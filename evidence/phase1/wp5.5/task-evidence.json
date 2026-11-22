@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "task_id": "REM-WP5.5",
-  "commit": "fe6db7259d7292dd65792d8c3983d914be5bda0f",
+  "commit": "c18e634281a0c9d552be34c507fe766d9639bfa0",
   "status": {
     "implementation": "complete",
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "passed"
+    "gate_verified": "pending"
   },
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "d70d7ee35b1aaaa0a1350feb01394ac25ba96896",
-    "implementation_commit": "fe6db7259d7292dd65792d8c3983d914be5bda0f"
+    "implementation_commit": "c18e634281a0c9d552be34c507fe766d9639bfa0"
   },
   "environment": {
     "node": "v26.7.0",
@@ -26,52 +26,42 @@
     {
       "command": "npm run test:wp5.5 (BDD-ENR-004; 15 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-fe6db72/live-bdd-command.log"
+      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-c18e634/live-bdd-command.log"
     },
     {
       "command": "Frozen BDD report validation",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-fe6db72/bdd-enr-004.json"
+      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-c18e634/bdd-enr-004.json"
     },
     {
       "command": "Authentication event/API log secret-canary assertions",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-fe6db72/api-redacted.raw.log"
+      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-c18e634/api-redacted.raw.log"
     },
     {
       "command": "npm run test:login (three required Playwright login cases)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-fe6db72/login-playwright.log"
+      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-c18e634/login-playwright.log"
     },
     {
       "command": "npm run verify:trace",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-fe6db72/traceability.log"
+      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-c18e634/traceability.log"
     },
     {
       "command": "WP5.5 runtime environment",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-fe6db72/runtime-environment.json"
+      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-c18e634/runtime-environment.json"
     },
     {
       "command": "npm run verify:phase1:contracts (112 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.4/local/2026-11-22/candidate-fe6db72/phase1-contracts.log"
-    },
-    {
-      "command": "node evidence/phase1/wp5.5/verify-exact-candidate.mjs fe6db7259d7292dd65792d8c3983d914be5bda0f --preflight",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-fe6db72/wp55-preflight-verification.log"
-    },
-    {
-      "command": "node evidence/phase1/wp5.5/verify-exact-candidate.mjs fe6db7259d7292dd65792d8c3983d914be5bda0f (final exact-candidate verifier)",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-fe6db72/wp55-final-verification.log"
+      "artifact": "evidence/phase1/wp5.4/local/2026-11-22/candidate-c18e634/phase1-contracts.log"
     }
   ],
   "claims": {
     "behavior_proved": "The frozen BDD-ENR-004 temporary-credential journey exercises actual persisted credentials, expiry and forced-change behavior, browser navigation, password establishment, revoked temporary login, fresh permanent-password login, session cookie and refresh; no API route interception or in-memory repository is used. Authentication events and captured API logs are checked for unique password canaries.",
-    "path_proved": "BDD-ENR-004 passed through the actual Vite workspace, Fastify API and PostgreSQL path; all three required login Playwright cases passed; verify:trace passed. Candidate-bound runner metadata and report are retained.",
+    "path_proved": "BDD-ENR-004 passed through the actual Vite workspace, Fastify API and PostgreSQL path on candidate c18e634281a0c9d552be34c507fe766d9639bfa0; all three required login Playwright cases and verify:trace passed. Candidate-bound runner metadata and report are retained.",
     "scope_limit": "Focused WP5.5 BDD evidence only; not all 41 Phase 1 scenarios, not the aggregate REM-WP7.2 gate, and not a full integrated regression suite.",
     "predecessors": {
       "REM-WP5.2": "Closed evidence is recorded in evidence/phase1/wp5.2/task-evidence.json.",
@@ -80,6 +70,7 @@
     }
   },
   "limitations": [
+    "WP5.5 gate remains pending until preflight and final exact-candidate verification pass on candidate c18e634.",
     "Only focused BDD-ENR-004 and the three required login checks are claimed. The integrated 41-scenario Phase 1 and REM-WP7.2 gates remain outstanding.",
     "Local test profile only; production deployment, TLS, database and expected-load qualification are not claimed."
   ],

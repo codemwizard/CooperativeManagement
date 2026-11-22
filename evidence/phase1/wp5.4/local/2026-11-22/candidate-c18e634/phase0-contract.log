@@ -1,0 +1,15 @@
+npm notice run symphony-prototype@1.0.0 test:phase0-contract
+npm notice run npx vitest run tests/tooling/phase0_scripts.test.ts
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/phase0_scripts.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/review-fixes-c18e634
+
+ ✓ tests/tooling/phase0_scripts.test.ts (12 tests | 1 skipped) 19512ms
+   ✓ Phase 0 script contracts > proves failure in a mandatory command stops later commands 19484ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed | 1 skipped (12)
+   Start at  12:35:34
+   Duration  23.84s (transform 670ms, setup 0ms, collect 702ms, tests 19.51s, environment 0ms, prepare 1.40s)
+

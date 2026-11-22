@@ -8,11 +8,11 @@
     "bdd_ui_test": "passed",
     "gate_verified": "pending"
   },
-  "commit": "fe6db7259d7292dd65792d8c3983d914be5bda0f",
+  "commit": "c18e634281a0c9d552be34c507fe766d9639bfa0",
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "4c60304c608052e67f978224a430286e33511ccc",
-    "implementation_commit": "fe6db7259d7292dd65792d8c3983d914be5bda0f"
+    "implementation_commit": "c18e634281a0c9d552be34c507fe766d9639bfa0"
   },
   "environment": {
     "node": "v26.7.0",
@@ -31,12 +31,17 @@
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP2.5 (2 mapped direct-cooperative scenarios; 2 scenarios and 22 steps passed)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-fe6db72/cucumber-wp25.stdout.log"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-c18e634/cucumber-wp25.stdout.log"
     },
     {
-      "command": "WP2.5 live BDD report and runner validation summary from the same clean candidate-fe6db72 run",
+      "command": "WP2.5 raw Cucumber report from the same clean candidate-c18e634 run",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-fe6db72/validator-summary.json"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-c18e634/default-cucumber.json"
+    },
+    {
+      "command": "WP2.5 raw report and validator summary from the same clean candidate-c18e634 run",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-c18e634/validator-summary.json"
     },
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (consumed retained mapped run; 6 IDs, 8 scenarios, 69 steps)",
@@ -49,14 +54,14 @@
       "artifact": "evidence/phase1/wp2.4/local/2026-11-21/postgres-capacity-ta-serialization.log"
     },
     {
-      "command": "node tools/verify_wp2_5_scope.mjs fe6db7259d7292dd65792d8c3983d914be5bda0f (blocked only by REM-WP1.6 gate status)",
+      "command": "node tools/verify_wp2_5_scope.mjs c18e634281a0c9d552be34c507fe766d9639bfa0 (blocked only by REM-WP1.6 gate status)",
       "result": "blocked",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-scope-audit-pending.log"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-scope-audit-pending-c18e634.log"
     },
     {
-      "command": "node evidence/phase1/wp2.5/verify-exact-candidate.mjs fe6db7259d7292dd65792d8c3983d914be5bda0f --preflight (blocked by REM-WP1.6 gate status)",
+      "command": "node evidence/phase1/wp2.5/verify-exact-candidate.mjs c18e634281a0c9d552be34c507fe766d9639bfa0 --preflight (blocked by REM-WP1.6 gate status)",
       "result": "blocked",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-preflight-verification.log"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-preflight-c18e634.log"
     }
   ],
   "claims": {
