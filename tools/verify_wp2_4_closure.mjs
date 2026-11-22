@@ -13,7 +13,8 @@ assert.equal(spawnSync('git', ['merge-base', '--is-ancestor', candidate, head], 
   'Implementation candidate must be an ancestor of the evidence commit');
 
 const evidenceChanges = git('diff', '--name-only', `${candidate}..${head}`).split(/\r?\n/).filter(Boolean);
-for (const path of evidenceChanges) assert.match(path, /^evidence\/phase1\/wp2\.4\//, `Post-candidate change is outside WP2.4 evidence: ${path}`);
+for (const path of evidenceChanges) assert.match(path, /^evidence\/phase1\/(?:wp1\.5|wp1\.6|wp1\.7|wp2\.1|wp2\.2|wp2\.3|wp2\.4|wp2\.6)\//,
+  `Post-candidate change is outside the reopened authority/acceptance evidence set: ${path}`);
 
 const recordPath = 'evidence/phase1/wp2.4/task-evidence.json';
 const record = JSON.parse(await readFile(recordPath, 'utf8'));
@@ -78,17 +79,19 @@ for (const phrase of [
   'linearizes capacity revocation after a protected read',
   'linearizes a TA-scope grant after a protected read',
   'linearizes TA-scope revocation after a protected read',
+  'linearizes a reconciliation takeover grant after a protected inbox read',
+  'linearizes reconciliation takeover revocation after a protected inbox read',
   'commits capacity grant and revoke before later protected reads',
   'commits TA-scope grant and revoke before later protected reads',
   'treats elapsed expiry as inactive without mutating source',
-  'Tests  13 passed',
+  'Tests  17 passed',
 ]) assert.ok(mutationLog.includes(phrase), `Mutation acceptance output is missing: ${phrase}`);
 const lockLog = await readArtifact('postgres-authority-scope-infrastructure.log');
 assert.match(lockLog, /allows concurrent protected readers and blocks a mutator until both release their FOR SHARE locks/);
 assert.match(lockLog, /Tests\s+6 passed/);
 const dbLog = await readArtifact('postgres-full-db-suite-with-env.log');
 assert.match(dbLog, /Test Files\s+14 passed/);
-assert.match(dbLog, /Tests\s+84 passed/);
+assert.match(dbLog, /Tests\s+90 passed/);
 const contractLog = await readArtifact('phase1-contract-verification.log');
 assert.match(contractLog, /Tests\s+112 passed/);
 assert.match(contractLog, /authority inventory v3|structurally valid/);

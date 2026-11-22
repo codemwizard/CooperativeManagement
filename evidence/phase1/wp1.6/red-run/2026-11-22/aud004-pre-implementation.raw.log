@@ -1,0 +1,57 @@
+You have specified paths in both your configuration file and as CLI arguments.
+In a future major version, the CLI argument will override the configuration file instead of being merged.
+To prepare for this change, see https://github.com/cucumber/cucumber-js/blob/main/docs/deprecations.md
+  Current result:     features/**/*.feature, false
+  Future result:      false
+--UUUUU-
+
+Undefined scenarios:
+  1) A stale expected version is rejected and both inputs are preserved # features\09_commands_audit_and_integrity.feature:33
+       Given two organisations "Org A" and "Org B" in separate tenants # packages\testkit\src\step-definitions\kernel-steps.ts:324
+       Given the member register is at version 5
+       When two officers submit edits both expecting version 5
+       Then the first edit is applied
+       And the second is rejected with reason "VERSION_CONFLICT"
+       And the rejected input is stored for reconciliation
+
+1 scenario (1 undefined)
+8 steps (3 skipped, 5 undefined)
+0m 0.035s (0m 0.000s executing your code)
+
+You can implement missing steps with the snippets below:
+
+Given('the member register is at version {int}', function (int) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the member register is at version {float}', function (float) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+When('two officers submit edits both expecting version {int}', function (int) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+When('two officers submit edits both expecting version {float}', function (float) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the first edit is applied', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the second is rejected with reason {string}', function (string) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the rejected input is stored for reconciliation', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+

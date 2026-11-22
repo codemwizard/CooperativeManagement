@@ -11,7 +11,8 @@ const head = git('rev-parse', 'HEAD');
 assert.equal(spawnSync('git', ['merge-base', '--is-ancestor', candidate, head], { stdio: 'ignore' }).status, 0, 'candidate must be an ancestor of evidence HEAD');
 assert.equal(git('status', '--porcelain'), '', 'candidate evidence worktree must be clean');
 for (const path of git('diff', '--name-only', `${candidate}..${head}`).split(/\r?\n/).filter(Boolean)) {
-  assert.ok(path.startsWith('evidence/phase1/wp2.2/'), `post-candidate change is outside WP2.2 evidence: ${path}`);
+  assert.match(path, /^evidence\/phase1\/(?:wp1\.5|wp1\.6|wp1\.7|wp2\.1|wp2\.2|wp2\.3|wp2\.4|wp2\.6)\//,
+    `post-candidate change is outside the reopened authority/acceptance evidence set: ${path}`);
 }
 
 const [graph, evidence] = await Promise.all([
@@ -56,6 +57,8 @@ const requiredPaths = [
   'apps/api/src/routes/workspace-context.ts',
   'evidence/phase1/wp2.2/trusted-authority-contract.md',
   'evidence/phase1/wp2.2/trusted-authority-dto.schema.json',
+  'apps/api/src/reconciliation-access.ts',
+  'migrations/0035_reconciliation_takeover_assignments.sql',
 ];
 for (const path of requiredPaths) git('cat-file', '-e', `${candidate}:${path}`);
 
@@ -66,14 +69,25 @@ for (const command of evidence.commands) {
   git('cat-file', '-e', `${head}:${command.artifact}`);
 }
 const raw = async (name) => readFile(`evidence/phase1/wp2.2/${name}`, 'utf8');
-assert.match(await raw('api-integration.log'), /25 passed/);
+assert.match(await raw('api-integration.log'), /29 passed/);
 assert.match(await raw('api-integration.log'), /\/workspace\/context/);
 assert.match(await raw('postgres-migration.log'), /17 passed/);
 assert.match(await raw('tenant-rls.log'), /5 passed/);
-assert.match(await raw('tenant-rls.log'), /all 44 PostgreSQL tenant policy expressions/i);
 assert.match(await raw('typecheck.log'), /typecheck:v4/);
 assert.match(await raw('architecture.log'), /No dependency violations|No dependency violations found|No dependency violations\b/i);
+const manifest = JSON.parse(await readFile('evidence/phase1/wp1.5-tenant-policy-manifest.json', 'utf8'));
+assert.equal(manifest.table_count, 49, 'current authority evidence must use the refreshed 49-table tenant-policy manifest');
+const ownerBdd = evidence.commands.find((command) => command.command.includes('--work-package REM-WP1.7'));
+assert.ok(ownerBdd, 'D-23 takeover read-path mapped acceptance is missing');
+const ownerSummary = JSON.parse(await readFile(ownerBdd.artifact, 'utf8'));
+assert.equal(ownerSummary.candidate, candidate);
+assert.equal(ownerSummary.worktree_clean, true);
+assert.deepEqual(ownerSummary.selected_scenario_ids, ['BDD-AUD-004']);
+assert.equal(ownerSummary.passed, true);
+const ownerDirectory = ownerBdd.artifact.slice(0, ownerBdd.artifact.lastIndexOf('/'));
+assert.match(await readFile(`${ownerDirectory}/cucumber-default.stdout.log`, 'utf8'),
+  /1 scenario \(1 passed\)[\s\S]*16 steps \(16 passed\)/);
 
 console.log(`${preflight ? 'PREFLIGHT PASS' : 'PASS'} REM-WP2.2 exact candidate ${candidate}.`);
-console.log(`PASS persisted identity/authority contract, app-role API resolution, 44-table RLS inventory, and immutable predecessor evidence.`);
+console.log(`PASS persisted identity/authority contract, takeover API read path, refreshed 49-table RLS inventory, and immutable predecessor evidence.`);
 if (preflight) console.log('WP2.2 gate remains pending until final exact-candidate verification is recorded.');

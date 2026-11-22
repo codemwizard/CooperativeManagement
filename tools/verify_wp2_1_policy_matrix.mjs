@@ -7,11 +7,13 @@ const unique = (values) => new Set(values).size === values.length;
 export function validateMatrix(matrix) {
   const errors = [];
 
-if (matrix.contract !== 'phase1-authorization-policy-matrix-v2' || matrix.status !== 'frozen') {
-  errors.push('matrix must declare the frozen v2 contract');
+if (matrix.contract !== 'phase1-authorization-policy-matrix-v3'
+  || matrix.status !== 'approved_addendum_implementation_in_progress') {
+  errors.push('matrix must declare the approved v3 addendum contract and implementation status');
 }
-if (matrix.owner_ruling?.id !== 'D-19' || !matrix.owner_ruling.date) {
-  errors.push('owner ruling D-19 with date is required');
+if (matrix.owner_ruling?.id !== 'D-19' || !matrix.owner_ruling.date
+  || matrix.owner_ruling?.reconciliation_takeover_decision !== 'D-23') {
+  errors.push('owner rulings D-19 and D-23 with dates are required');
 }
 
 const actorIds = matrix.actor_classes?.map((actor) => actor.id) ?? [];
@@ -28,7 +30,8 @@ const requiredActorClasses = [
 ];
 for (const id of requiredActorClasses) if (!actorIds.includes(id)) errors.push(`missing required actor class: ${id}`);
 
-const requiredActions = ['capacity.grant', 'capacity.revoke', 'ta_scope.grant', 'ta_scope.revoke'];
+const requiredActions = ['capacity.grant', 'capacity.revoke', 'ta_scope.grant', 'ta_scope.revoke',
+  'reconciliation.takeover.grant', 'reconciliation.takeover.revoke'];
 for (const id of requiredActions) if (!actionIds.includes(id)) errors.push(`missing required action: ${id}`);
 
 const requiredDimensions = [
@@ -67,7 +70,7 @@ for (const action of matrix.actions ?? []) {
     errors.push(`${action.id}: at least one source reference is required`);
   }
   for (const ref of action.source_refs ?? []) {
-  if (!Object.values(matrix.sources ?? {}).includes(ref) && ref !== 'D-17' && ref !== 'D-19' && ref !== 'IFV-3' && ref !== 'INV-001' && ref !== 'INV-024' && ref !== 'REQ-AUD-008' && ref !== 'ADR-020' && ref !== 'O-6') {
+  if (!Object.values(matrix.sources ?? {}).includes(ref) && ref !== 'D-02' && ref !== 'D-17' && ref !== 'D-19' && ref !== 'D-23' && ref !== 'IFV-3' && ref !== 'INV-001' && ref !== 'INV-024' && ref !== 'REQ-AUD-008' && ref !== 'ADR-020' && ref !== 'O-6') {
       errors.push(`${action.id}: unrecognized source reference ${ref}`);
     }
   }

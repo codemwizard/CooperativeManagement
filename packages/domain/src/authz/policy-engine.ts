@@ -37,6 +37,14 @@ export type PolicyAction =
       readonly type: 'ta_scope.revoke';
       readonly delegationId: string;
       readonly cooperativeOrganizationId: string;
+    }
+  | {
+      readonly type: 'reconciliation.takeover.grant' | 'reconciliation.takeover.revoke';
+      readonly cooperativeOrganizationId: string;
+      readonly granteeUserId: string;
+      readonly activeFrom?: string;
+      readonly activeTo?: string;
+      readonly sourceRef?: string;
     };
 
 export interface Appointment {
@@ -174,6 +182,15 @@ function isAction(value: unknown): value is PolicyAction {
       return hasOnlyKeys(value, ['type', 'delegationId', 'cooperativeOrganizationId'])
         && isNonEmptyString(value['delegationId'])
         && isNonEmptyString(value['cooperativeOrganizationId']);
+    case 'reconciliation.takeover.grant':
+      return hasOnlyKeys(value, ['type', 'cooperativeOrganizationId', 'granteeUserId', 'activeFrom', 'activeTo', 'sourceRef'])
+        && isNonEmptyString(value['cooperativeOrganizationId']) && isNonEmptyString(value['granteeUserId'])
+        && isNonEmptyString(value['sourceRef']) && isInstant(value['activeFrom']) && isInstant(value['activeTo'])
+        && hasValidInterval(value['activeFrom'], value['activeTo']);
+    case 'reconciliation.takeover.revoke':
+      return hasOnlyKeys(value, ['type', 'cooperativeOrganizationId', 'granteeUserId', 'sourceRef'])
+        && isNonEmptyString(value['cooperativeOrganizationId']) && isNonEmptyString(value['granteeUserId'])
+        && isNonEmptyString(value['sourceRef']);
     default:
       return false;
   }
@@ -300,6 +317,14 @@ export function decide(action: unknown, target: unknown, actor: unknown, context
       if (!hasValidInterval(action.activeFrom, action.activeTo) || Date.parse(action.activeTo) <= Date.parse(now)) return 'deny';
       return actor.platformRoles.includes('programme_manager')
         && (actor.managedTaOrganizationIds ?? []).includes(action.cooperativeOrganizationId) ? 'allow' : 'deny';
+    case 'reconciliation.takeover.grant':
+    case 'reconciliation.takeover.revoke':
+      if (target.type !== 'reconciliation_takeover' || target.organizationId !== action.cooperativeOrganizationId) return 'deny';
+      if (!isNonEmptyString(action.granteeUserId) || !isNonEmptyString(action.sourceRef)) return 'deny';
+      if (action.type === 'reconciliation.takeover.grant'
+        && (!action.activeFrom || !action.activeTo || !isInstant(action.activeFrom) || !isInstant(action.activeTo)
+          || !hasValidInterval(action.activeFrom, action.activeTo) || Date.parse(action.activeTo) <= Date.parse(now))) return 'deny';
+      return hasCooperativeAuthority(actor, target, now) ? 'allow' : 'deny';
     case 'ta_scope.revoke':
       if (target.type !== 'cooperative_ta_delegation' || target.organizationId !== action.cooperativeOrganizationId) return 'deny';
       return actor.platformRoles.includes('programme_manager')

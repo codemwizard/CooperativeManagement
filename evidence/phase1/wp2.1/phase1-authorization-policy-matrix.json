@@ -1,13 +1,16 @@
 {
-  "contract": "phase1-authorization-policy-matrix-v2",
-  "status": "frozen",
+  "contract": "phase1-authorization-policy-matrix-v3",
+  "status": "approved_addendum_implementation_in_progress",
   "owner_ruling": {
     "id": "D-19",
+    "reconciliation_takeover_decision": "D-23",
+    "reconciliation_takeover_date": "2026-11-22",
     "supersedes": "D-17 TA cohort-target wording and generic acting_officer grantability only",
     "date": "2026-11-21",
     "capacity_rule": "Chairperson or Vice-Chairperson for the target cooperative may grant or revoke internal_verifier, field_agent, and sourced delegate capacities; a valid persisted acting_officer appointment/delegation for either office may exercise that office but generic capacity commands cannot create or revoke acting_officer.",
     "assisted_enrolment_exception": "A platform_enroller may grant only internal_verifier when an open persisted session for the authenticated enroller and target cooperative identifies the representative and records the enroller's typed attestations of representative presence, NRC sighting and consent to act; the strict grant command records that representative's explicit grant decision against that session.",
-    "ta_scope_rule": "A programme_manager may grant or revoke TA scope for one eligible persisted cooperative per command only when that cooperative is in the manager's persisted ta_delegation scope; the delegatee must have an active union_ta assignment through the recorded union/federation. Agreement references are documentary only."
+    "ta_scope_rule": "A programme_manager may grant or revoke TA scope for one eligible persisted cooperative per command only when that cooperative is in the manager's persisted ta_delegation scope; the delegatee must have an active union_ta assignment through the recorded union/federation. Agreement references are documentary only.",
+    "reconciliation_takeover_rule": "A substantive or source-backed acting Chairperson/Vice-Chairperson for a cooperative may grant or revoke a persisted reconciliation.inbox.takeover capability for a current cooperative member. The assignment is cooperative-scoped, time-bounded, source-referenced, audited, and resolved only from persisted records. This D-02 bounded extension does not authorize general officer access to the inbox."
   },
   "sources": {
     "server_authorization": "03-specification-delta.md §9 REQ-AUD-008",
@@ -84,6 +87,24 @@
       "conditional_actor_classes": {},
       "denied_actor_classes": ["platform_admin", "platform_enroller", "self_enroller", "chairperson", "vice_chairperson", "secretary", "treasurer", "director", "committee_chair", "committee_member", "member", "internal_verifier", "field_agent", "delegate", "acting_officer", "ta", "pfi_analyst", "pfi_credit", "fund_manager", "external_verifier", "union_ta"],
       "source_refs": ["D-19", "ADR-020", "O-6", "REQ-AUD-008"]
+    },
+    {
+      "id": "reconciliation.takeover.grant",
+      "resource": "reconciliation_takeover",
+      "parameters": ["assignmentId", "targetUserId", "activeFrom", "activeTo", "sourceRef"],
+      "allowed_actor_classes": ["chairperson", "vice_chairperson"],
+      "conditional_actor_classes": {"acting_officer": "Active source-backed acting appointment for Chairperson/Vice-Chairperson and same target cooperative."},
+      "denied_actor_classes": ["platform_admin", "platform_enroller", "self_enroller", "secretary", "treasurer", "director", "committee_chair", "committee_member", "member", "internal_verifier", "field_agent", "delegate", "programme_manager", "ta", "pfi_analyst", "pfi_credit", "fund_manager", "external_verifier", "union_ta"],
+      "source_refs": ["D-02", "D-23"]
+    },
+    {
+      "id": "reconciliation.takeover.revoke",
+      "resource": "reconciliation_takeover",
+      "parameters": ["assignmentId"],
+      "allowed_actor_classes": ["chairperson", "vice_chairperson"],
+      "conditional_actor_classes": {"acting_officer": "Active source-backed acting appointment for Chairperson/Vice-Chairperson and same target cooperative."},
+      "denied_actor_classes": ["platform_admin", "platform_enroller", "self_enroller", "secretary", "treasurer", "director", "committee_chair", "committee_member", "member", "internal_verifier", "field_agent", "delegate", "programme_manager", "ta", "pfi_analyst", "pfi_credit", "fund_manager", "external_verifier", "union_ta"],
+      "source_refs": ["D-02", "D-23"]
     }
   ],
   "precedence": [

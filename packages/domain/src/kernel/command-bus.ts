@@ -328,7 +328,9 @@ export class CommandBus<TAggregate extends AggregateRoot> {
     const reconciliationId = this.deps.idGen.generate();
     const encryptedPayload = {
       command_id: envelope.commandId,
+      command_type: envelope.type,
       original_actor_id: envelope.actorUserId,
+      target_organization_id: envelope.organizationId ?? null,
       target_aggregate_id: aggregateId,
       expected_version: envelope.expectedVersion,
       observed_version: observedVersion,

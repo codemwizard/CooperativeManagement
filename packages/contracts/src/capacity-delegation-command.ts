@@ -55,10 +55,34 @@ export const delegateTaScopePayloadSchema = z.discriminatedUnion('operation', [
   delegateTaScopeRevokePayloadSchema,
 ]);
 
+const reconciliationTakeoverGrantPayloadSchema = z.object({
+  assignmentId: z.string().uuid(),
+  operation: z.literal('grant'),
+  targetUserId: z.string().uuid(),
+  activeFrom: instantSchema,
+  activeTo: instantSchema,
+  sourceRef: z.string().trim().min(1).max(256),
+}).strict();
+
+const reconciliationTakeoverRevokePayloadSchema = z.object({
+  assignmentId: z.string().uuid(),
+  operation: z.literal('revoke'),
+}).strict();
+
+export const reconciliationTakeoverPayloadSchema = z.discriminatedUnion('operation', [
+  reconciliationTakeoverGrantPayloadSchema,
+  reconciliationTakeoverRevokePayloadSchema,
+]).superRefine((value, context) => {
+  if (value.operation === 'grant' && Date.parse(value.activeFrom) >= Date.parse(value.activeTo)) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['activeTo'], message: 'activeTo must be later than activeFrom' });
+  }
+});
+
 export const capacityDelegationCommandPayloadSchemas = {
   GrantCapacity: grantCapacityPayloadSchema,
   RevokeCapacity: revokeCapacityPayloadSchema,
   DelegateTaScope: delegateTaScopePayloadSchema,
+  SetReconciliationTakeover: reconciliationTakeoverPayloadSchema,
 } as const;
 
 /** Exact registered command payload allowlists retained for stale-command reconciliation. */
@@ -67,6 +91,7 @@ export const capacityDelegationCommandReconciliationDataSchemas = capacityDelega
 export type GrantCapacityPayload = z.infer<typeof grantCapacityPayloadSchema>;
 export type RevokeCapacityPayload = z.infer<typeof revokeCapacityPayloadSchema>;
 export type DelegateTaScopePayload = z.infer<typeof delegateTaScopePayloadSchema>;
+export type ReconciliationTakeoverPayload = z.infer<typeof reconciliationTakeoverPayloadSchema>;
 
 export const capacityDelegationCommandResultSchema = z.object({
   operation: z.enum(['granted', 'revoked', 'unchanged']),
@@ -79,6 +104,7 @@ export const capacityDelegationCommandResultDataSchemas = {
   GrantCapacity: capacityDelegationCommandResultSchema,
   RevokeCapacity: capacityDelegationCommandResultSchema,
   DelegateTaScope: capacityDelegationCommandResultSchema,
+  SetReconciliationTakeover: capacityDelegationCommandResultSchema,
 } as const;
 
 const commandEnvelopeFields = {
@@ -94,6 +120,7 @@ export const capacityDelegationCommandRequestSchema = z.union([
   z.object({ ...commandEnvelopeFields, type: z.literal('GrantCapacity'), payload: grantCapacityPayloadSchema }).strict(),
   z.object({ ...commandEnvelopeFields, type: z.literal('RevokeCapacity'), payload: revokeCapacityPayloadSchema }).strict(),
   z.object({ ...commandEnvelopeFields, type: z.literal('DelegateTaScope'), payload: delegateTaScopePayloadSchema }).strict(),
+  z.object({ ...commandEnvelopeFields, type: z.literal('SetReconciliationTakeover'), payload: reconciliationTakeoverPayloadSchema }).strict(),
 ]);
 
 export type CapacityDelegationCommandRequest = z.infer<typeof capacityDelegationCommandRequestSchema>;
@@ -115,6 +142,12 @@ export const capacityDelegationCommandRegistry = {
     schemaVersion: 1,
     action: (payload: DelegateTaScopePayload) => payload.operation === 'grant' ? 'ta_scope.grant' : 'ta_scope.revoke',
     aggregateId: (payload: DelegateTaScopePayload) => payload.delegationId,
+    organizationId: (targetOrganizationId: string) => targetOrganizationId,
+  },
+  SetReconciliationTakeover: {
+    schemaVersion: 1,
+    action: (payload: ReconciliationTakeoverPayload) => payload.operation === 'grant' ? 'reconciliation.takeover.grant' : 'reconciliation.takeover.revoke',
+    aggregateId: (payload: ReconciliationTakeoverPayload) => payload.assignmentId,
     organizationId: (targetOrganizationId: string) => targetOrganizationId,
   },
 } as const;

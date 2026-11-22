@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "source": "evidence/phase1/tenant-table-inventory.json checked against root migrations 0001-0020; migrations 0019-0020 add D-16 authority scope serialization and frozen authority source grants.",
+  "source": "evidence/phase1/tenant-table-inventory.json checked against root migrations 0001-0035; migration 0035 adds two D-23 tenant tables and requires refreshed effective policy/grant verification.",
   "owner_decision": "D-03 strict tenant RLS and restricted role approved by explicit user direction 2026-11-07",
   "roles": {
     "application": "symphony_app (provisioned on local symphony_phase1_test; original 55-table WP1.5 matrix and ephemeral CI bootstrap/finalizer verified in CI run 43683206104 on candidate d7fbf5851b11b07b65bde36f062db7b21f487947; WP2.2 migration 0016 adds six physical tables and has separate candidate-bound app-role evidence)",
@@ -161,23 +161,21 @@
       "status": "REM-WP1.5 applied and verified this approved table grant/policy row under the actual restricted symphony_app role in CI run 43683206104; the raw full-suite result is retained in the candidate evidence directory."
     },
     {
-      "table": "aggregate_states",
+      "table": "acting_officer_appointment_endings",
       "classification": "tenant_scoped",
-      "scope_basis": "Direct tenant_id; aggregate projection state.",
-      "scope_resolution": "row.tenant_id matches transaction-local authenticated tenant context",
+      "scope_basis": "Direct tenant_id; appointment and organization composite references; exact supporting evidence version is cooperative-bound.",
+      "scope_resolution": "row.tenant_id matches app.tenant_id and the appointment and organization share the same tenant and cooperative.",
       "ordinary_runtime_role": "symphony_app",
       "permitted_sql_operations": [
-        "SELECT",
-        "INSERT",
-        "UPDATE"
+        "SELECT"
       ],
       "delete_grant": false,
       "required_rls": "ENABLE+FORCE",
-      "current_rls_enabled_and_forced": false,
+      "current_rls_enabled_and_forced": true,
       "explicit_tenant_predicate": true,
       "tenant_context": "SET LOCAL app.tenant_id from authenticated server context; never accept client-provided setting",
-      "access_policy": "Tenant context is transaction-local, derived only from authenticated server context; every query also includes an explicit tenant predicate.",
-      "status": "REM-WP1.5 applied and verified this approved table grant/policy row under the actual restricted symphony_app role in CI run 43683206104; the raw full-suite result is retained in the candidate evidence directory."
+      "access_policy": "D-22 immutable early-ending source record. Resolver SELECT only; no D-16 writer is registered.",
+      "status": "Created by migration 0032 with ENABLE+FORCE tenant RLS, appointment/evidence ownership and event-binding triggers, append-only source fields, and SELECT-only app-role privilege; PostgreSQL candidate verification pending."
     },
     {
       "table": "acting_officer_appointments",
@@ -197,19 +195,23 @@
       "status": "Created by migrations 0028 and 0032 with ENABLE+FORCE tenant RLS, same-cooperative office/evidence checks, immutable decision and recorder attribution, and SELECT-only app-role privilege; PostgreSQL candidate verification pending."
     },
     {
-      "table": "acting_officer_appointment_endings",
+      "table": "aggregate_states",
       "classification": "tenant_scoped",
-      "scope_basis": "Direct tenant_id; appointment and organization composite references; exact supporting evidence version is cooperative-bound.",
-      "scope_resolution": "row.tenant_id matches app.tenant_id and the appointment and organization share the same tenant and cooperative.",
+      "scope_basis": "Direct tenant_id; aggregate projection state.",
+      "scope_resolution": "row.tenant_id matches transaction-local authenticated tenant context",
       "ordinary_runtime_role": "symphony_app",
-      "permitted_sql_operations": ["SELECT"],
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
       "delete_grant": false,
       "required_rls": "ENABLE+FORCE",
-      "current_rls_enabled_and_forced": true,
+      "current_rls_enabled_and_forced": false,
       "explicit_tenant_predicate": true,
       "tenant_context": "SET LOCAL app.tenant_id from authenticated server context; never accept client-provided setting",
-      "access_policy": "D-22 immutable early-ending source record. Resolver SELECT only; no D-16 writer is registered.",
-      "status": "Created by migration 0032 with ENABLE+FORCE tenant RLS, appointment/evidence ownership and event-binding triggers, append-only source fields, and SELECT-only app-role privilege; PostgreSQL candidate verification pending."
+      "access_policy": "Tenant context is transaction-local, derived only from authenticated server context; every query also includes an explicit tenant predicate.",
+      "status": "REM-WP1.5 applied and verified this approved table grant/policy row under the actual restricted symphony_app role in CI run 43683206104; the raw full-suite result is retained in the candidate evidence directory."
     },
     {
       "table": "appointments",
@@ -1037,6 +1039,58 @@
       "status": "Created by REM-WP1.4 migration 0012_reconciliation_inbox.sql with ENABLE+FORCE RLS. REM-WP1.4 proves the scoped symphony_app inbox boundary; REM-WP1.5 migration 0013 preserves SELECT/INSERT/UPDATE and no-DELETE, verified within the full-matrix actual-role CI suite in run 43683206104."
     },
     {
+      "table": "reconciliation_inbox_access_audit",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; append-only authorized inbox-read audit.",
+      "scope_resolution": "row.tenant_id must equal transaction-local app.tenant_id; same-tenant foreign keys bind actor and organization.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context.",
+      "access_policy": "Append-only tenant-scoped access audit. INSERT only; No SELECT, UPDATE, or DELETE for ordinary application role.",
+      "status": "Migration 0035 D-23 table; added to RLS manifest and awaiting exact-candidate WP1.5 re-verification."
+    },
+    {
+      "table": "reconciliation_takeover_assignments",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; cooperative-scoped takeover grant and revocation history.",
+      "scope_resolution": "row.tenant_id must equal transaction-local app.tenant_id; same-tenant foreign keys bind actor and organization.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context.",
+      "access_policy": "Read current cooperative-scoped takeover grants; insert new grants; update only revocation columns; no delete.",
+      "status": "Migration 0035 D-23 table; added to RLS manifest and awaiting exact-candidate WP1.5 re-verification.",
+      "column_privileges": {
+        "INSERT": [
+          "active_from",
+          "active_to",
+          "granted_by_user_id",
+          "id",
+          "organization_id",
+          "source_event_id",
+          "source_ref",
+          "tenant_id",
+          "user_id"
+        ],
+        "UPDATE": [
+          "revoked_at",
+          "revoked_event_id",
+          "source_event_id"
+        ]
+      }
+    },
+    {
       "table": "record_approvals",
       "classification": "tenant_scoped",
       "scope_basis": "Tenant inherited through cooperative record.",
@@ -1267,7 +1321,7 @@
       "update_with_check",
       "mismatch_fixture_and_test"
     ],
-    "tenant_scoped_table_count": 47,
+    "tenant_scoped_table_count": 49,
     "rule": "The executable candidate expressions are in the REM-WP1.5 manifest and migrations 0013-0017. The original 37 tenant policies were verified in the historical PostgreSQL 18.0 candidate; later additions require task-specific restricted-role evidence. scope_resolution prose alone does not qualify."
   },
   "authority_source_boundary": {

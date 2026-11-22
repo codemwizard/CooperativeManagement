@@ -195,6 +195,15 @@ export interface TaScopeDelegationTable {
   expires_at: Date | null; revoked_at: Generated<Date | null>; agreement_ref: string;
   source_event_id: string | null; revoked_event_id: string | null;
 }
+export interface ReconciliationTakeoverAssignmentTable {
+  id: string; tenant_id: string; organization_id: string; user_id: string;
+  granted_by_user_id: string; source_ref: string; active_from: Date; active_to: Date;
+  granted_at: Generated<Date>; revoked_at: Date | null; source_event_id: string | null; revoked_event_id: string | null;
+}
+export interface ReconciliationInboxAccessAuditTable {
+  id: string; tenant_id: string; reconciliation_id: string; actor_user_id: string;
+  organization_id: string; access_basis: 'original_actor_current_authority' | 'reconciliation_takeover'; accessed_at: Generated<Date>;
+}
 
 export interface PasswordCredentialTable {
   id: Generated<string>;
@@ -234,5 +243,7 @@ export interface SymphonyDatabase {
   'symphony.programme_manager_scopes': ProgrammeManagerScopeTable;
   'symphony.institutional_role_assignments': InstitutionalRoleAssignmentTable;
   'symphony.ta_scope_delegations': TaScopeDelegationTable;
+    'symphony.reconciliation_takeover_assignments': ReconciliationTakeoverAssignmentTable;
+    'symphony.reconciliation_inbox_access_audit': ReconciliationInboxAccessAuditTable;
 }
 

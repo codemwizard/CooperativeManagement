@@ -19,7 +19,7 @@ function parseArguments(args) {
     if (!workPackage || workPackage.startsWith('--')) throw new Error('--work-package requires a work-package ID');
     index += 1;
   }
-  if (workPackage && !['REM-WP1.6', 'REM-WP1', 'REM-WP2.5'].includes(workPackage)) {
+  if (workPackage && !['REM-WP1.6', 'REM-WP1.7', 'REM-WP1', 'REM-WP2.5'].includes(workPackage)) {
     throw new Error(`Unsupported work-package selector: ${workPackage}`);
   }
   return workPackage;
@@ -28,6 +28,8 @@ const workPackage = parseArguments(process.argv.slice(2));
 const wp1CumulativeIds = new Set(['BDD-AUD-001', 'BDD-AUD-002', 'BDD-AUD-003', 'BDD-AUD-004', 'BDD-AUD-005', 'BDD-AUD-006', 'BDD-AUD-010', 'BDD-AUD-015']);
 const selectedScenarios = workPackage === 'REM-WP1.6'
   ? manifest.scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
+  : workPackage === 'REM-WP1.7'
+    ? manifest.scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
   : workPackage === 'REM-WP2.5'
     ? manifest.scenarios.filter((scenario) => ['BDD-UNI-001', 'BDD-UNI-002'].includes(scenario.id))
   : workPackage === 'REM-WP1'

@@ -11,7 +11,8 @@ assert.equal(git('status', '--porcelain'), '', 'WP2.3 evidence checkout must be 
 assert.equal(spawnSync('git', ['merge-base', '--is-ancestor', candidate, head], { stdio: 'ignore' }).status, 0, 'Implementation candidate must be an ancestor of the evidence commit');
 
 const evidenceChanges = git('diff', '--name-only', `${candidate}..${head}`).split(/\r?\n/).filter(Boolean);
-for (const path of evidenceChanges) assert.match(path, /^evidence\/phase1\/(?:wp2\.3|wp1\.6)\//, `Post-candidate change is outside WP2.3/WP1.6 evidence: ${path}`);
+for (const path of evidenceChanges) assert.match(path, /^evidence\/phase1\/(?:wp1\.5|wp1\.6|wp1\.7|wp2\.1|wp2\.2|wp2\.3|wp2\.4|wp2\.6)\//,
+  `Post-candidate change is outside the reopened authority/acceptance evidence set: ${path}`);
 
 const recordPath = 'evidence/phase1/wp2.3/task-evidence.json';
 const record = JSON.parse(await readFile(recordPath, 'utf8'));
@@ -22,6 +23,12 @@ assert.equal(record.status.implementation, 'complete');
 for (const key of ['unit_test', 'integration_test', 'bdd_ui_test']) assert.equal(record.status[key], 'passed', `${key} must pass before gate verification`);
 assert.equal(record.status.gate_verified, preflight ? 'pending' : 'passed');
 assert.equal(record.unresolved_decisions.length, 0);
+for (const file of [
+  'migrations/0035_reconciliation_takeover_assignments.sql',
+  'packages/contracts/src/capacity-delegation-command.ts',
+  'packages/db/src/repositories/postgres-capacity-delegation-policy-store.ts',
+  'packages/db/src/repositories/postgres-authority-scope-locks.ts',
+]) git('cat-file', '-e', `${candidate}:${file}`);
 
 const graph = JSON.parse(await readFile('evidence/phase1/task-dependencies.yml', 'utf8'));
 for (const predecessor of graph.tasks['REM-WP2.3'].depends_on) {
@@ -63,6 +70,16 @@ for (const id of mapped) {
   const scenarioText = features.split(new RegExp(`(?=\\s+@[^\\n]*@${id}\\b)`))[1]?.split(/\n\s*@[A-Za-z]/, 1)[0];
   assert.ok(scenarioText && !scenarioText.split('\n').slice(0, 1).join('').includes('@wip'), `${id} must be runnable, not @wip`);
 }
+
+const policyMatrix = JSON.parse(await readFile('evidence/phase1/wp2.1/phase1-authorization-policy-matrix.json', 'utf8'));
+assert.ok(policyMatrix.actions.some((action) => action.id === 'reconciliation.takeover.grant'), 'D-23 grant policy action is missing');
+assert.ok(policyMatrix.actions.some((action) => action.id === 'reconciliation.takeover.revoke'), 'D-23 revoke policy action is missing');
+const commandContract = JSON.parse(await readFile('evidence/phase1/wp2.3/capacity-delegation-command-contract.json', 'utf8'));
+assert.ok(commandContract.command_registry.some((entry) => entry.type === 'SetReconciliationTakeover'), 'D-23 strict command registration is missing');
+const takeoverDbCommand = record.commands.find((item) => item.command.includes('postgres-capacity-delegation-command.integration.test.ts'));
+assert.ok(takeoverDbCommand, 'WP2.3 PostgreSQL command persistence evidence is missing');
+assert.match(await readFile(takeoverDbCommand.artifact, 'utf8'), /persists cooperative-scoped reconciliation takeover[\s\S]*linearizes a reconciliation takeover grant[\s\S]*linearizes reconciliation takeover revocation/);
+assert.match(await readFile(takeoverDbCommand.artifact, 'utf8'), /Tests\s+17 passed/);
 
 console.log(`${preflight ? 'PREFLIGHT PASS' : 'PASS'} REM-WP2.3 implementation candidate ${candidate}; evidence HEAD ${head}.`);
 console.log(`PASS registered capacity/delegation acceptance evidence, ${record.commands.length} retained command artifacts, and direct predecessor candidates.`);

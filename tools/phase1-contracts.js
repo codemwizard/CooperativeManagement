@@ -344,7 +344,12 @@ export function validateTenantPolicyMatrix(matrix, inventory) {
       if (name === 'security_attempts') {
         if (JSON.stringify(entry.permitted_sql_operations) !== '["INSERT"]') errors.push(`${name} must be INSERT-only for the ordinary application role`);
         if (!String(entry.access_policy ?? '').includes('No SELECT')) errors.push(`${name} must explicitly prohibit ordinary application reads`);
-      } else if (!(entry.permitted_sql_operations ?? []).includes('SELECT')) errors.push(`${name} lacks an explicit tenant read grant`);
+      } else if (!(entry.permitted_sql_operations ?? []).includes('SELECT')
+        && !((entry.permitted_sql_operations ?? []).length === 1
+          && entry.permitted_sql_operations[0] === 'INSERT'
+          && String(entry.access_policy ?? '').includes('No SELECT'))) {
+        errors.push(`${name} lacks an explicit tenant read grant`);
+      }
     } else if (sourceEntry.classification === 'global_catalogue_read_only') {
       if (JSON.stringify(entry.permitted_sql_operations) !== '["SELECT"]') errors.push(`${name} global catalogue must be SELECT-only`);
     } else if (sourceEntry.classification === 'shared_security_store') {
@@ -416,7 +421,7 @@ export function validateTenantPolicyManifest(manifest, matrix) {
 export function validateAuthorityDependencyInventory(inventory, migrationInventory) {
   const required = new Set([
     'tenant-membership', 'platform-role-assignment', 'appointment-and-source-status',
-    'capacity-grant-and-revocation', 'ta-scope-delegation-and-revocation', 'organization-and-cohort-scope',
+    'capacity-grant-and-revocation', 'ta-scope-delegation-and-revocation', 'reconciliation-inbox-takeover', 'organization-and-cohort-scope',
     'identity-conflict-and-ineligibility-facts', 'policy-and-configuration-version',
   ]);
   const errors = [];

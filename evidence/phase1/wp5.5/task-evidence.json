@@ -76,7 +76,7 @@
     "predecessors": {
       "REM-WP5.2": "Closed evidence is recorded in evidence/phase1/wp5.2/task-evidence.json.",
       "REM-WP5.3": "Gate passed for implementation candidate 6ba1885035b330122570bf4602d88bcd19f73fc1; see evidence/phase1/wp5.3/task-evidence.json.",
-      "REM-WP5.4": "Candidate-bound focused acceptance is recorded for fe6db7259d7292dd65792d8c3983d914be5bda0f; its final gate status is pending until exact-candidate verification."
+      "REM-WP5.4": "Gate passed for implementation candidate c18e634281a0c9d552be34c507fe766d9639bfa0; see evidence/phase1/wp5.4/task-evidence.json and its retained c18-bound final exact-candidate verifier output."
     }
   },
   "limitations": [

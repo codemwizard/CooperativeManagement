@@ -72,7 +72,7 @@
       "The workspace capability-gap navigation surface is exercised for correct scope; no claim is made that a separate capability-gap domain dataset was introduced by WP2.5.",
       "Agreement references are persisted provenance only; the application does not establish legal validity of an external agreement.",
       "No Phase 2 Feature 05 verification scenario is claimed as Phase 1 acceptance.",
-      "The first candidate worktree run reported worktree_clean=false and is superseded by the fresh candidate-bound run in candidate-76bec16-clean, whose run metadata records worktree_clean=true."
+      "An earlier exploratory run used a different candidate and is not referenced by the candidate-c18e634 command record or exact-candidate evidence."
     ]
   },
   "limitations": [

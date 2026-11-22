@@ -1,7 +1,7 @@
 {
   "contract_id": "phase1-capacity-delegation-commands",
-  "version": 1,
-  "status": "owner_approved_implementation_in_progress",
+  "version": 2,
+  "status": "approved_bounded_extension_implementation_in_progress",
   "task_id": "REM-WP2.3",
   "decision": "D-19",
   "authority_sources": [
@@ -11,12 +11,14 @@
     "docs/phase1/COMMAND_TRANSACTION_CONTRACT.md",
     "docs/phase1/AUTHORIZATION_CAPACITY_CONTRACT.md",
     "evidence/phase1/wp2.4/authority-scope-serialization-spec.md",
-    "evidence/phase1/wp2.2/trusted-authority-contract.md"
+    "evidence/phase1/wp2.2/trusted-authority-contract.md",
+    "Implementation-Plan-V4/02-decision-register.md#d-23"
   ],
   "command_registry": [
     { "type": "GrantCapacity", "schemaVersion": 1, "action": "capacity.grant", "payload_schema": "grantCapacityPayloadSchema", "aggregate_uuid": "payload.capacityGrantId" },
     { "type": "RevokeCapacity", "schemaVersion": 1, "action": "capacity.revoke", "payload_schema": "revokeCapacityPayloadSchema", "aggregate_uuid": "payload.capacityGrantId" },
-    { "type": "DelegateTaScope", "schemaVersion": 1, "operation_discriminator": "payload.operation", "actions": { "grant": "ta_scope.grant", "revoke": "ta_scope.revoke" }, "payload_schema": "delegateTaScopePayloadSchema", "aggregate_uuid": "payload.delegationId" }
+    { "type": "DelegateTaScope", "schemaVersion": 1, "operation_discriminator": "payload.operation", "actions": { "grant": "ta_scope.grant", "revoke": "ta_scope.revoke" }, "payload_schema": "delegateTaScopePayloadSchema", "aggregate_uuid": "payload.delegationId" },
+    { "type": "SetReconciliationTakeover", "schemaVersion": 1, "operation_discriminator": "payload.operation", "actions": { "grant": "reconciliation.takeover.grant", "revoke": "reconciliation.takeover.revoke" }, "payload_schema": "reconciliationTakeoverPayloadSchema", "aggregate_uuid": "payload.assignmentId" }
   ],
   "shared_envelope": {
     "source": "docs/phase1/API_CONTRACT.md#command-api",
@@ -50,6 +52,18 @@
       "strict_fields": ["delegationId", "operation=revoke"],
       "target": "Resolve and revoke exactly one persisted delegation ID; verify its cooperative target is the outer organizationId and manager retains active persisted scope over that target.",
       "actor_authority": "Active programme_manager role and persisted ta_delegation scope for that cooperative."
+    },
+    "SetReconciliationTakeover.grant": {
+      "strict_fields": ["assignmentId", "operation=grant", "targetUserId", "activeFrom", "activeTo", "sourceRef"],
+      "target": "The outer organizationId is one existing active cooperative; targetUserId must resolve through a current user/person link to an active member of that cooperative.",
+      "actor_authority": "Substantive or trusted source-backed acting Chairperson/Vice-chairperson for the same cooperative.",
+      "provenance": "sourceRef is retained as documentary authority basis; the payload cannot assert actor position or acting status.",
+      "interval": "activeFrom < activeTo and activeTo > database transaction time; effective interval is [activeFrom, activeTo)."
+    },
+    "SetReconciliationTakeover.revoke": {
+      "strict_fields": ["assignmentId", "operation=revoke"],
+      "target": "Resolve and revoke exactly one existing persisted assignment for the outer cooperative.",
+      "actor_authority": "Substantive or trusted source-backed acting Chairperson/Vice-chairperson for the same cooperative."
     }
   },
   "lifecycle": {
@@ -62,22 +76,23 @@
     "timestamps": "Database transaction time records granted/revoked timestamps; effective times are explicit payload values."
   },
   "events": {
-    "names": ["CapacityGranted", "CapacityRevoked", "TaScopeDelegated", "TaScopeRevoked"],
+    "names": ["CapacityGranted", "CapacityRevoked", "TaScopeDelegated", "TaScopeRevoked", "ReconciliationTakeoverGranted", "ReconciliationTakeoverRevoked"],
     "payload": "Tenant-bound source ID, actor, grantee/delegatee, target organization, capacity or union, effective times, and documentary provenance; no client authority claims.",
     "revocation": "Append-only event and revoked timestamp; never rewrite historical findings or prior events."
   },
   "projection_and_locks": {
     "capacity_table": "symphony.capacity_grants with active_from, expires_at, source_ref, source_event_id and revoked_event_id; only registered command writers receive scoped DML. Insert starts with a null source_event_id; the same transaction binds the immutable event after repository persistence to satisfy tenant RLS.",
     "ta_table": "symphony.ta_scope_delegations with active_from, expires_at, agreement_ref, source_event_id and revoked_event_id; direct cooperative target. Event references are bound after event persistence within the same transaction.",
-    "scope_set": "Capacity changes lock target organization, tenant, actor_tenant for grantor and grantee, plus fixed D-16 global/actor dependencies required by the inventory. TA changes lock target cooperative, union/federation, tenant, actor_tenant for manager and delegatee, plus required fixed D-16 dependencies.",
+    "takeover_table": "symphony.reconciliation_takeover_assignments with cooperative, grantee, grantor, source reference, half-open interval, revocation and immutable event references; application role may insert and revoke only. Successful inbox reads create append-only rows in reconciliation_inbox_access_audit.",
+    "scope_set": "Capacity changes lock target organization, tenant, actor_tenant for grantor and grantee, plus fixed D-16 global/actor dependencies required by the inventory. TA changes lock target cooperative, union/federation, tenant, actor_tenant for manager and delegatee, plus required fixed D-16 dependencies. Takeover changes lock target cooperative, tenant, actor_tenant for grantor and grantee; inbox reads use protected-read locks before current authority facts are read.",
     "order": "Command target aggregate first, then canonical D-16 ordered scope set via WP2.6. Resolve immutable source identity before authority locks only under the command-target lock; read mutable authority/source state only after all authority locks are acquired.",
     "increments": "Increment exactly the changed mutable scopes once with the source write. No-op, conflict and denial increment none."
   },
   "known_limitations": [
     "Agreement references are documentary text and are not verified against a registry.",
     "No dedicated acting-officer appointment/delegation mutation model is included; generic capacity commands cannot create acting_officer. Acting authority remains usable only when the trusted context supplies a valid source-backed record.",
-    "The assisted-enrolment session fact source is frozen for runtime writes; session-start and attestation production workflow is outside WP2.3. The registered GrantCapacity command records the representative's approval atomically with the IFV grant.",
-    "WP2.4 still owns PostgreSQL two-order race/barrier evidence after WP2.3 source mutation exists."
+    "The assisted-enrolment session fact source is frozen for runtime writes; session-start and attestation production workflow is outside WP2.3.",
+    "The D-23 takeover extension reopens WP2.3 mutation and WP2.4 serial-order evidence; its implementation is not gate-verified."
   ],
-  "implementation_gate": "Owner contract is resolved by D-19. Implementation and exact-candidate WP2.3 gate evidence remain pending."
+  "implementation_gate": "D-19 remains the capacity/TA baseline; D-23 adds bounded reconciliation takeover authority. Implementation and exact-candidate WP2.3/WP1.7 gate evidence remain pending."
 }

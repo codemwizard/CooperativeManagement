@@ -1,0 +1,4 @@
+FAIL REM-WP2.5 scope audit at f66d06f18163807ade8dfe26e83c291750d408ff
+- REM-WP1.6: a passing standalone task-evidence record is required; mapped BDD output alone is not gate closure
+- REM-WP1.6: gate_verified is pending
+No frozen scenario was removed, retagged, or silently re-scoped.

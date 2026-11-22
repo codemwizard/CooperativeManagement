@@ -30,6 +30,9 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
   const unionOrganizationId = randomUUID();
   const personId = randomUUID();
   const actingPersonId = randomUUID();
+  const takeoverPersonId = randomUUID();
+  const takeoverRaceUserId = randomUUID();
+  const takeoverRacePersonId = randomUUID();
   const supportingEvidenceItemId = randomUUID();
   const supportingEvidenceVersionId = randomUUID();
   const actingAppointmentId = randomUUID();
@@ -41,6 +44,7 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
   const endingGrantId = randomUUID();
   const commandIds: string[] = [];
   const capacityGrantIds: string[] = [];
+  const reconciliationTakeoverIds: string[] = [];
   const enrolmentSessionIds: string[] = [];
   let programmeManagerRoleSeeded = false;
   let enrollerRoleSeeded = false;
@@ -80,14 +84,24 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
     await admin.query('INSERT INTO symphony.tenants(id,name) VALUES($1,$2)', [tenantId, 'wp2.3-command-fixture']);
     await admin.query(
       `INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status)
-       VALUES($1,$4,$5,$5,'active'),($2,$4,$6,$6,'active'),($3,$4,$7,$7,'active')`,
-      [actorId, delegateeId, actingOfficerUserId, tenantId, `wp2.3-${actorId}@example.invalid`, `wp2.3-${delegateeId}@example.invalid`, `wp2.3-${actingOfficerUserId}@example.invalid`],
+       VALUES($1,$5,$6,$6,'active'),($2,$5,$7,$7,'active'),($3,$5,$8,$8,'active'),($4,$5,$9,$9,'active')`,
+      [actorId, delegateeId, actingOfficerUserId, takeoverRaceUserId, tenantId, `wp2.3-${actorId}@example.invalid`, `wp2.3-${delegateeId}@example.invalid`, `wp2.3-${actingOfficerUserId}@example.invalid`, `wp2.3-${takeoverRaceUserId}@example.invalid`],
     );
     await admin.query(`INSERT INTO symphony.organizations(id,tenant_id,name,status,organization_kind)
       VALUES($1,$2,$3,'active','cooperative'),($4,$2,$5,'active','union')`,
       [targetOrganizationId, tenantId, 'wp2.3 cooperative', unionOrganizationId, 'wp2.3 union']);
     await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [personId, tenantId, `wp2.3-${personId}`]);
     await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [actingPersonId, tenantId, `wp2.3-${actingPersonId}`]);
+    await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [takeoverPersonId, tenantId, `wp2.3-${takeoverPersonId}`]);
+    await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [takeoverRacePersonId, tenantId, `wp2.3-${takeoverRacePersonId}`]);
+    await admin.query(`INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id)
+      VALUES($1,$2,$3,'wp2.3-takeover-fixture',$4)`, [tenantId, delegateeId, takeoverPersonId, actorId]);
+    await admin.query(`INSERT INTO symphony.organization_memberships(tenant_id,organization_id,person_id,status,joined_at,source_ref)
+      VALUES($1,$2,$3,'active',transaction_timestamp(),'wp2.3-takeover-fixture')`, [tenantId, targetOrganizationId, takeoverPersonId]);
+    await admin.query(`INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id)
+      VALUES($1,$2,$3,'wp2.4-takeover-race-fixture',$4)`, [tenantId, takeoverRaceUserId, takeoverRacePersonId, actorId]);
+    await admin.query(`INSERT INTO symphony.organization_memberships(tenant_id,organization_id,person_id,status,joined_at,source_ref)
+      VALUES($1,$2,$3,'active',transaction_timestamp(),'wp2.4-takeover-race-fixture')`, [tenantId, targetOrganizationId, takeoverRacePersonId]);
     await admin.query(
       `INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id)
        VALUES($1,$2,$3,'wp2.3-test-fixture',$2)`, [tenantId, actorId, personId],
@@ -155,8 +169,8 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
     );
     await admin.query(
       `INSERT INTO symphony.authority_scope_versions(scope_type,tenant_id,scope_id)
-       VALUES('actor',NULL,$1),('actor',NULL,$2),('actor',NULL,$3)
-       ON CONFLICT (scope_type,tenant_id,scope_id) DO NOTHING`, [actorId, delegateeId, actingOfficerUserId],
+       VALUES('actor',NULL,$1),('actor',NULL,$2),('actor',NULL,$3),('actor',NULL,$4)
+       ON CONFLICT (scope_type,tenant_id,scope_id) DO NOTHING`, [actorId, delegateeId, actingOfficerUserId, takeoverRaceUserId],
     );
     await admin.query(
       `INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id)
@@ -188,7 +202,7 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
 
   afterAll(async () => {
     if (adminUrl) {
-      await admin.query('DELETE FROM symphony.event_outbox WHERE event_id IN (SELECT id FROM symphony.domain_events WHERE aggregate_id=ANY($1::uuid[]))', [[...capacityGrantIds, ...delegationIds, actingAppointmentId, actingEndingId]]).catch(() => undefined);
+      await admin.query('DELETE FROM symphony.event_outbox WHERE event_id IN (SELECT id FROM symphony.domain_events WHERE aggregate_id=ANY($1::uuid[]))', [[...capacityGrantIds, ...delegationIds, ...reconciliationTakeoverIds, actingAppointmentId, actingEndingId]]).catch(() => undefined);
       await admin.query('ALTER TABLE symphony.acting_officer_appointment_endings DISABLE TRIGGER acting_appointment_ending_immutability').catch(() => undefined);
       await admin.query('DELETE FROM symphony.acting_officer_appointment_endings WHERE id=$1', [actingEndingId]).catch(() => undefined);
       await admin.query('ALTER TABLE symphony.acting_officer_appointment_endings ENABLE TRIGGER acting_appointment_ending_immutability').catch(() => undefined);
@@ -196,11 +210,15 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
       await admin.query('DELETE FROM symphony.acting_officer_appointments WHERE id=$1', [actingAppointmentId]).catch(() => undefined);
       await admin.query('ALTER TABLE symphony.acting_officer_appointments ENABLE TRIGGER acting_appointment_immutability').catch(() => undefined);
       await admin.query('DELETE FROM symphony.capacity_grants WHERE id=ANY($1::uuid[])', [capacityGrantIds]).catch(() => undefined);
+      await admin.query('DELETE FROM symphony.reconciliation_takeover_assignments WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
+      await admin.query('DELETE FROM symphony.organization_memberships WHERE tenant_id=$1 AND person_id=$2', [tenantId, takeoverPersonId]).catch(() => undefined);
+      await admin.query('DELETE FROM symphony.user_person_links WHERE tenant_id=$1 AND person_id=$2', [tenantId, takeoverPersonId]).catch(() => undefined);
+      await admin.query('DELETE FROM symphony.persons WHERE id=$1', [takeoverPersonId]).catch(() => undefined);
       await admin.query('DELETE FROM symphony.ta_scope_delegations WHERE id=ANY($1::uuid[])', [delegationIds]).catch(() => undefined);
       await admin.query('DELETE FROM symphony.command_receipts WHERE tenant_id=$1 AND command_id=ANY($2::uuid[])', [tenantId, commandIds]).catch(() => undefined);
-      await admin.query('DELETE FROM symphony.aggregate_states WHERE tenant_id=$1 AND id=ANY($2::uuid[])', [tenantId, [...capacityGrantIds, ...delegationIds]]).catch(() => undefined);
+      await admin.query('DELETE FROM symphony.aggregate_states WHERE tenant_id=$1 AND id=ANY($2::uuid[])', [tenantId, [...capacityGrantIds, ...delegationIds, ...reconciliationTakeoverIds]]).catch(() => undefined);
       await admin.query('ALTER TABLE symphony.domain_events DISABLE TRIGGER domain_events_immutability');
-      await admin.query('DELETE FROM symphony.domain_events WHERE tenant_id=$1 AND aggregate_id=ANY($2::uuid[])', [tenantId, [...capacityGrantIds, ...delegationIds, actingAppointmentId, actingEndingId]]);
+      await admin.query('DELETE FROM symphony.domain_events WHERE tenant_id=$1 AND aggregate_id=ANY($2::uuid[])', [tenantId, [...capacityGrantIds, ...delegationIds, ...reconciliationTakeoverIds, actingAppointmentId, actingEndingId]]);
       await admin.query('ALTER TABLE symphony.domain_events ENABLE TRIGGER domain_events_immutability');
       await admin.query('ALTER TABLE symphony.evidence_versions DISABLE TRIGGER evidence_versions_immutability');
       await admin.query('DELETE FROM symphony.evidence_versions WHERE id=ANY($1::uuid[])', [[supportingEvidenceVersionId, endingEvidenceVersionId]]).catch(() => undefined);
@@ -215,15 +233,18 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
       await admin.query('DELETE FROM symphony.organization_memberships WHERE tenant_id=$1 AND person_id=$2', [tenantId, actingPersonId]).catch(() => undefined);
       await admin.query('DELETE FROM symphony.user_person_links WHERE tenant_id=$1 AND person_id=$2', [tenantId, personId]).catch(() => undefined);
       await admin.query('DELETE FROM symphony.user_person_links WHERE tenant_id=$1 AND person_id=$2', [tenantId, actingPersonId]).catch(() => undefined);
+      await admin.query('DELETE FROM symphony.user_person_links WHERE tenant_id=$1 AND person_id=$2', [tenantId, takeoverRacePersonId]).catch(() => undefined);
       await admin.query('DELETE FROM symphony.persons WHERE id=$1', [personId]).catch(() => undefined);
       await admin.query('DELETE FROM symphony.persons WHERE id=$1', [actingPersonId]).catch(() => undefined);
+      await admin.query('DELETE FROM symphony.persons WHERE id=$1', [takeoverRacePersonId]).catch(() => undefined);
       await admin.query('DELETE FROM symphony.organizations WHERE id=ANY($1::uuid[])', [[targetOrganizationId, unionOrganizationId]]).catch(() => undefined);
-      await admin.query('DELETE FROM symphony.users WHERE id=ANY($1::uuid[])', [[actorId, delegateeId, actingOfficerUserId]]).catch(() => undefined);
+      await admin.query('DELETE FROM symphony.users WHERE id=ANY($1::uuid[])', [[actorId, delegateeId, actingOfficerUserId, takeoverRaceUserId]]).catch(() => undefined);
       if (programmeManagerRoleSeeded) await admin.query("DELETE FROM symphony.platform_roles WHERE code='programme_manager'").catch(() => undefined);
       if (enrollerRoleSeeded) await admin.query("DELETE FROM symphony.platform_roles WHERE code='platform_enroller'").catch(() => undefined);
       await admin.query('DELETE FROM symphony.authority_scope_versions WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
       await admin.query("DELETE FROM symphony.authority_scope_versions WHERE scope_type='actor' AND scope_id=$1", [actorId]).catch(() => undefined);
       await admin.query("DELETE FROM symphony.authority_scope_versions WHERE scope_type='actor' AND scope_id=ANY($1::uuid[])", [[delegateeId, actingOfficerUserId]]).catch(() => undefined);
+      await admin.query("DELETE FROM symphony.authority_scope_versions WHERE scope_type='actor' AND scope_id=$1", [takeoverRaceUserId]).catch(() => undefined);
       await admin.query('DELETE FROM symphony.tenants WHERE id=$1', [tenantId]).catch(() => undefined);
     }
     await Promise.all([db.destroy(), recoveryDb.destroy(), admin.end()]);
@@ -247,6 +268,20 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
         WHERE c.id=$1`, [grantId, actingAppointmentId],
     );
     expect(source.rows[0]).toMatchObject({ revoked: true, event_type: 'CapacityRevoked', source_event_id: actingAppointmentEventId });
+
+    const takeoverAssignmentId = randomUUID();
+    reconciliationTakeoverIds.push(takeoverAssignmentId);
+    const activeFrom = new Date(Date.now() - 1_000).toISOString();
+    const activeTo = new Date(Date.now() + 60_000).toISOString();
+    const takeoverGrant = await dispatch('SetReconciliationTakeover', {
+      assignmentId: takeoverAssignmentId, operation: 'grant', targetUserId: delegateeId,
+      activeFrom, activeTo, sourceRef: 'WP1.7-acting-chair-source-backed',
+    }, targetOrganizationId, actingOfficerUserId);
+    expect(takeoverGrant).toMatchObject({ ok: true, data: { operation: 'granted', sourceId: takeoverAssignmentId } });
+    const takeoverRevoke = await dispatch('SetReconciliationTakeover', {
+      assignmentId: takeoverAssignmentId, operation: 'revoke',
+    }, targetOrganizationId, actingOfficerUserId, 1);
+    expect(takeoverRevoke).toMatchObject({ ok: true, data: { operation: 'revoked', sourceId: takeoverAssignmentId } });
   });
 
   it('stops resolving an acting office at its immutable, source-backed termination time', async () => {
@@ -339,9 +374,32 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
          (SELECT count(*)::text FROM symphony.event_outbox o JOIN symphony.domain_events e ON e.id=o.event_id WHERE e.aggregate_id=$1) AS outbox_count
        FROM symphony.capacity_grants WHERE id=$1`, [grantId, tenantId, commandIds],
     );
-    expect(source.rows[0]).toMatchObject({ revoked: true, source_event_count: '1', revoke_event_count: '1', receipt_count: '6', outbox_count: '2' });
+    expect(source.rows[0]).toMatchObject({ revoked: true, source_event_count: '1', revoke_event_count: '1', receipt_count: '8', outbox_count: '2' });
     expect(source.rows[0]?.source_event_id).toBeTruthy();
     expect(source.rows[0]?.revoked_event_id).toBeTruthy();
+  });
+
+  it('persists cooperative-scoped reconciliation takeover only for a Chair/Vice and changes D-16 scopes atomically', async () => {
+    const assignmentId = randomUUID();
+    reconciliationTakeoverIds.push(assignmentId);
+    const activeFrom = new Date(Date.now() - 1_000).toISOString();
+    const activeTo = new Date(Date.now() + 60_000).toISOString();
+    const before = await organizationVersion();
+    const granted = await dispatch('SetReconciliationTakeover', {
+      assignmentId, operation: 'grant', targetUserId: delegateeId, activeFrom, activeTo, sourceRef: 'WP1.7-board-resolution-1',
+    }, targetOrganizationId, actorId);
+    expect(granted).toMatchObject({ ok: true, data: { operation: 'granted', sourceId: assignmentId } });
+    expect(await organizationVersion()).toBe(before + 1);
+    const row = await admin.query<{ user_id: string; granted_by_user_id: string; source_ref: string; source_event: string }>(
+      `SELECT a.user_id,a.granted_by_user_id,a.source_ref,e.event_type AS source_event
+         FROM symphony.reconciliation_takeover_assignments a JOIN symphony.domain_events e ON e.id=a.source_event_id
+        WHERE a.id=$1`, [assignmentId]);
+    expect(row.rows[0]).toEqual({ user_id: delegateeId, granted_by_user_id: actorId,
+      source_ref: 'WP1.7-board-resolution-1', source_event: 'ReconciliationTakeoverGranted' });
+    const revoked = await dispatch('SetReconciliationTakeover', { assignmentId, operation: 'revoke' }, targetOrganizationId, actorId, 1);
+    expect(revoked, JSON.stringify(revoked)).toMatchObject({ ok: true, data: { operation: 'revoked', sourceId: assignmentId } });
+    expect(await organizationVersion()).toBe(before + 2);
+
   });
 
   it('authorizes assisted IFV grants from the exact persisted session and records the representative decision atomically', async () => {
@@ -637,6 +695,67 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
     expect(history.map((event) => event.event_type)).toEqual(['TaScopeDelegated', 'TaScopeRevoked']);
   });
 
+  it('linearizes a reconciliation takeover grant after a protected inbox read', async () => {
+    const assignmentId = randomUUID();
+    reconciliationTakeoverIds.push(assignmentId);
+    const activeFrom = new Date(Date.now() - 1_000).toISOString();
+    const activeTo = new Date(Date.now() + 120_000).toISOString();
+    const request = { tenantId, actorUserId: takeoverRaceUserId, organizationIds: [targetOrganizationId],
+      affectedActorUserIds: [takeoverRaceUserId], actionId: 'reconciliation.takeover.grant' as const };
+    const reader = holdProtectedSnapshot(request, async (trx) =>
+      (await trx.selectFrom('symphony.reconciliation_takeover_assignments').select('id').where('id', '=', assignmentId).executeTakeFirst()) !== undefined);
+    const before = await reader.acquired;
+    expect(before.active).toBe(false);
+    const blocked = dispatchWhileProtectedSnapshotBlocked(before.pid, () => dispatch('SetReconciliationTakeover', {
+      operation: 'grant', assignmentId, targetUserId: takeoverRaceUserId, sourceRef: 'WP2.4-TAKEOVER-GRANT-RACE', activeFrom, activeTo,
+    }, targetOrganizationId, actorId));
+    await blocked.observed;
+    reader.release();
+    await reader.completed;
+    expect(await blocked.result).toMatchObject({ ok: true, data: { operation: 'granted', sourceId: assignmentId } });
+    const after = await openProtectedSnapshot(request, async (trx) =>
+      (await trx.selectFrom('symphony.reconciliation_takeover_assignments').select('id').where('id', '=', assignmentId).executeTakeFirst()) !== undefined);
+    expect(after.active).toBe(true);
+    expect(after.versions.get(authorityScopeKey({ scopeType: 'organization', tenantId, scopeId: targetOrganizationId })))
+      .toBe((before.versions.get(authorityScopeKey({ scopeType: 'organization', tenantId, scopeId: targetOrganizationId })) ?? 0) + 1);
+    expect(after.versions.get(authorityScopeKey({ scopeType: 'actor_tenant', tenantId, scopeId: takeoverRaceUserId })))
+      .toBe((before.versions.get(authorityScopeKey({ scopeType: 'actor_tenant', tenantId, scopeId: takeoverRaceUserId })) ?? 0) + 1);
+    expect(await dispatch('SetReconciliationTakeover', { operation: 'revoke', assignmentId }, targetOrganizationId, actorId, 1))
+      .toMatchObject({ ok: true, data: { operation: 'revoked', sourceId: assignmentId } });
+  });
+
+  it('linearizes reconciliation takeover revocation after a protected inbox read and preserves grant history', async () => {
+    const assignmentId = randomUUID();
+    reconciliationTakeoverIds.push(assignmentId);
+    const activeFrom = new Date(Date.now() - 1_000).toISOString();
+    const activeTo = new Date(Date.now() + 120_000).toISOString();
+    const grantResult = await dispatch('SetReconciliationTakeover', {
+      operation: 'grant', assignmentId, targetUserId: takeoverRaceUserId, sourceRef: 'WP2.4-TAKEOVER-REVOKE-RACE', activeFrom, activeTo,
+    }, targetOrganizationId, actorId);
+    expect(grantResult).toMatchObject({ ok: true, data: { operation: 'granted', sourceId: assignmentId } });
+    const eventBefore = await readEventHistory(assignmentId);
+    const request = { tenantId, actorUserId: takeoverRaceUserId, organizationIds: [targetOrganizationId],
+      affectedActorUserIds: [takeoverRaceUserId], actionId: 'reconciliation.takeover.revoke' as const };
+    const reader = holdProtectedSnapshot(request, async (trx) =>
+      (await trx.selectFrom('symphony.reconciliation_takeover_assignments').select('revoked_at')
+        .where('id', '=', assignmentId).executeTakeFirst())?.revoked_at === null);
+    const before = await reader.acquired;
+    expect(before.active).toBe(true);
+    const blocked = dispatchWhileProtectedSnapshotBlocked(before.pid,
+      () => dispatch('SetReconciliationTakeover', { operation: 'revoke', assignmentId }, targetOrganizationId, actorId, 1));
+    await blocked.observed;
+    reader.release();
+    await reader.completed;
+    expect(await blocked.result).toMatchObject({ ok: true, data: { operation: 'revoked', sourceId: assignmentId } });
+    const after = await openProtectedSnapshot(request, async (trx) =>
+      (await trx.selectFrom('symphony.reconciliation_takeover_assignments').select('revoked_at')
+        .where('id', '=', assignmentId).executeTakeFirst())?.revoked_at === null);
+    expect(after.active).toBe(false);
+    const history = await readEventHistory(assignmentId);
+    expect(history).toHaveLength(2);
+    expect(history[0]).toEqual(eventBefore[0]);
+  });
+
   it('commits capacity grant and revoke before later protected reads, which observe the new source state', async () => {
     const grantId = randomUUID();
     capacityGrantIds.push(grantId);
@@ -807,6 +926,7 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
       type, schemaVersion: 1, payload,
     };
     const handler = handlers[type as keyof typeof handlers] as (typeof handlers)[keyof typeof handlers];
-    return bus.dispatch(envelope as never, handler as never, { trustedPrincipal: { actorUserId, tenantId } });
+    const aggregateId = (payload['capacityGrantId'] ?? payload['delegationId'] ?? payload['assignmentId']) as string | undefined;
+    return bus.dispatch(envelope as never, handler as never, { trustedPrincipal: { actorUserId, tenantId }, ...(aggregateId ? { aggregateId } : {}) });
   }
 });

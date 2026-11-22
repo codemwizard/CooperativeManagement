@@ -17,10 +17,10 @@ import { isOrganizationInContext, presentWorkspaceContexts } from '../apps/works
 import type { SymphonyWorld } from '../packages/testkit/src/step-definitions/world.js';
 
 type Actor = { userId: string; tenantId: string; organizationId: string; role: string; password: string };
-type GrantRequest = { commandId: string; organizationId: string; occurredAt: string; expectedVersion: number | null; schemaVersion: 1; type: 'GrantCapacity'; payload: { capacityGrantId: string; targetUserId: string; capacityType: 'field_agent'; activeFrom: string; activeTo: string; sourceRef: string } };
+type GrantRequest = { commandId: string; organizationId: string; occurredAt: string; expectedVersion: number | null; schemaVersion: 1; type: 'GrantCapacity'; payload: { capacityGrantId: string; targetUserId: string; capacityType: 'field_agent' | 'internal_verifier'; activeFrom: string; activeTo: string; sourceRef: string } };
 type LiveState = {
   admin: pg.Pool; appPool: pg.Pool; database: string; adminUrl: string; appUrl: string;
-  tenantA: string; tenantB: string; orgA: string; orgB: string; secretary: Actor; chair: Actor; targetUserA: string; targetUserB: string;
+  tenantA: string; tenantB: string; orgA: string; orgB: string; secretary: Actor; chair: Actor; viceChair: Actor; targetUserA: string; targetUserB: string;
   orgC: string; unionOrganizationId?: string; programmeManager?: Actor; unionTa?: Actor;
   piiCanaries?: { name: string; nrc: string }; delegationId?: string;
   delegationCommandIds?: string[]; grantAuditSnapshot?: { events: unknown[]; receipts: unknown[] };
@@ -28,13 +28,19 @@ type LiveState = {
   app: import('fastify').FastifyInstance; commands: ReturnType<typeof createPostgresCommandComposition>;
   session?: { cookie: string; csrf: string; actor: Actor };
   lastResponse?: { statusCode: number; body: Record<string, unknown> };
+  lastConflictResponse?: { statusCode: number; body: Record<string, unknown> };
+  firstStaleTestCommand?: GrantRequest;
+  conflictingStaleTestCommand?: GrantRequest;
+  reconciliationId?: string;
+  takeoverAssignmentId?: string;
+  lastConflictAggregateId?: string;
   request?: GrantRequest; eventCountBefore?: number; auditCommandId?: string;
   orgBSnapshot?: { evidence: string; capacities: string; events: string };
 };
 const stateOf = (world: SymphonyWorld): LiveState | undefined => (world as unknown as { _wp16Live?: LiveState })._wp16Live;
 // Use canonical scenario IDs for WP2.5 so the runnable feature remains
 // synchronized with its frozen source; retain the existing WP1.6 selector.
-const liveTag = '(@wp16-live or @BDD-UNI-001 or @BDD-UNI-002)';
+const liveTag = '(@wp16-live or @BDD-UNI-001 or @BDD-UNI-002 or @BDD-AUD-004)';
 
 setDefaultTimeout(120_000);
 
@@ -66,10 +72,12 @@ Before({ tags: liveTag }, async function (this: SymphonyWorld) {
     database, adminUrl: isolatedAdminUrl.toString(), appUrl: isolatedAppUrl.toString(),
     tenantA: randomUUID(), tenantB: randomUUID(), orgA: randomUUID(), orgB: randomUUID(), orgC: randomUUID(), targetUserA: randomUUID(), targetUserB: randomUUID(),
     secretary: makeActor(randomUUID(), '', '', 'secretary'), chair: makeActor(randomUUID(), '', '', 'chairperson'),
+    viceChair: makeActor(randomUUID(), '', '', 'vice_chairperson'),
     app: undefined as never, commands: undefined as never,
   };
   state.secretary = { ...state.secretary, tenantId: state.tenantA, organizationId: state.orgA };
   state.chair = { ...state.chair, tenantId: state.tenantA, organizationId: state.orgA };
+  state.viceChair = { ...state.viceChair, tenantId: state.tenantA, organizationId: state.orgA };
   const env: NodeJS.ProcessEnv = {
     ...process.env, DATABASE_URL: state.appUrl, RUNTIME_PROFILE: 'test', APP_ENV: 'test', DATA_MODE: 'test',
     NODE_ENV: 'test', SYNTHETIC_ONLY: 'true', PUBLIC_ORIGIN: 'http://localhost:5174',
@@ -97,7 +105,8 @@ Before({ tags: liveTag }, async function (this: SymphonyWorld) {
   await state.admin.query('INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status) VALUES($1,$2,$3,$3,\'active\'),($4,$5,$6,$6,\'active\')',
     [state.targetUserA, state.tenantA, `target-${state.targetUserA}@example.invalid`, state.targetUserB, state.tenantB, `target-${state.targetUserB}@example.invalid`]);
   await insertActor(state, state.secretary, false);
-  await insertActor(state, state.chair, true);
+  await insertActor(state, state.chair, true, 'chairperson');
+  await insertActor(state, state.viceChair, true, 'vice_chairperson');
   (this as unknown as { _wp16Live: LiveState })._wp16Live = state;
   this.organisations['Org A'] = { id: state.orgA, tenantId: state.tenantA };
   this.organisations['Org B'] = { id: state.orgB, tenantId: state.tenantB };
@@ -149,6 +158,145 @@ After({ tags: liveTag }, async function (this: SymphonyWorld) {
 
 Given('a persisted Chairperson session in {string}', async function (this: SymphonyWorld, _org: string) {
   const state = requireLive(this); state.session = await login(state, state.chair); this.currentActor = { userId: state.chair.userId, tenantId: state.tenantA, role: 'chairperson' };
+});
+
+Given('a supported capacity aggregate has no prior version', async function (this: SymphonyWorld) {
+  const state = requireLive(this);
+  state.request = grantRequest(state, state.orgA);
+  state.request.expectedVersion = 0;
+  state.request.payload.targetUserId = state.targetUserA;
+  const aggregate = await state.admin.query('SELECT version FROM symphony.aggregate_states WHERE tenant_id=$1 AND id=$2', [state.tenantA, state.request.payload.capacityGrantId]);
+  assert.equal(aggregate.rowCount, 0, 'The command fixture must not insert an aggregate outcome before the product command runs.');
+});
+
+When('the Chairperson and Vice-Chairperson submit capacity grants both expecting version 0', async function (this: SymphonyWorld) {
+  const state = requireLive(this); assert.ok(state.request);
+  const aggregateId = state.request.payload.capacityGrantId;
+  const firstCommand = { ...state.request, commandId: randomUUID(), expectedVersion: 0 };
+  state.session = await login(state, state.chair);
+  state.lastResponse = await post(state, firstCommand, state.session);
+  state.firstStaleTestCommand = firstCommand;
+
+  const secondCommand: GrantRequest = {
+    ...firstCommand,
+    commandId: randomUUID(),
+    expectedVersion: 0,
+    payload: { ...firstCommand.payload, targetUserId: state.targetUserA, capacityType: 'internal_verifier', sourceRef: 'wp16-aud004-second-input' },
+  };
+  state.session = await login(state, state.viceChair);
+  state.conflictingStaleTestCommand = secondCommand;
+  state.lastConflictResponse = await post(state, secondCommand, state.session);
+  state.lastConflictAggregateId = aggregateId;
+});
+
+Then('the first edit is applied', async function (this: SymphonyWorld) {
+  const state = requireLive(this); assert.ok(state.firstStaleTestCommand);
+  assert.equal(state.lastResponse?.statusCode, 200, `First supported command must apply via POST /commands: ${JSON.stringify(state.lastResponse?.body)}`);
+  assert.equal(state.lastResponse?.body.ok, true);
+  const source = await state.admin.query(
+    `SELECT g.id, g.capacity_type, r.result_classification, r.safe_result
+       FROM symphony.capacity_grants g
+       JOIN symphony.command_receipts r ON r.command_id=$2 AND r.tenant_id=$3
+      WHERE g.id=$1 AND r.tenant_id=$3`,
+    [state.firstStaleTestCommand.payload.capacityGrantId, state.firstStaleTestCommand.commandId, state.tenantA],
+  );
+  assert.equal(source.rowCount, 1, 'The winning registered command must persist its source and receipt.');
+  assert.equal(source.rows[0]?.capacity_type, 'field_agent');
+  assert.equal(source.rows[0]?.result_classification, 'committed_success');
+});
+
+Then('the second is rejected with reason {string}', async function (this: SymphonyWorld, expected: string) {
+  const state = requireLive(this);
+  assert.equal(expected, 'VERSION_CONFLICT');
+  assert.equal(state.lastConflictResponse?.statusCode, 409);
+  assert.equal(state.lastConflictResponse?.body.code, 'VERSION_CONFLICT');
+  const command = state.conflictingStaleTestCommand!;
+  const receipt = await state.admin.query<{ result_classification: string; safe_result: Record<string, unknown> }>(
+    'SELECT result_classification,safe_result FROM symphony.command_receipts WHERE tenant_id=$1 AND command_id=$2',
+    [state.tenantA, command.commandId],
+  );
+  assert.equal(receipt.rowCount, 1);
+  assert.equal(receipt.rows[0]?.result_classification, 'terminal_rejection');
+  assert.equal(receipt.rows[0]?.safe_result['code'], 'VERSION_CONFLICT');
+  assert.equal(receipt.rows[0]?.safe_result['expected_version'], 0);
+  assert.equal(receipt.rows[0]?.safe_result['observed_version'], 1);
+  state.reconciliationId = String(receipt.rows[0]?.safe_result['reconciliation_id']);
+});
+
+Then('the rejected input is stored for reconciliation', async function (this: SymphonyWorld) {
+  const state = requireLive(this); assert.ok(state.reconciliationId && state.conflictingStaleTestCommand);
+  const inbox = await state.admin.query<{ payload_ciphertext: Buffer; encryption_key_ref: string; lifecycle: string }>(
+    `SELECT payload_ciphertext,encryption_key_ref,lifecycle FROM symphony.reconciliation_inbox
+      WHERE tenant_id=$1 AND reconciliation_id=$2`, [state.tenantA, state.reconciliationId],
+  );
+  assert.equal(inbox.rowCount, 1);
+  assert.equal(inbox.rows[0]?.lifecycle, 'open');
+  const provider = new LocalDevKeyProvider({ rootKeyHex: '71'.repeat(32), pepper: Buffer.from('phase1-synthetic-test-only') });
+  const plaintext = await provider.decrypt(inbox.rows[0]!.payload_ciphertext, inbox.rows[0]!.encryption_key_ref);
+  const attempted = JSON.parse(Buffer.from(plaintext).toString('utf8')) as Record<string, any>;
+  assert.equal(attempted.command_id, state.conflictingStaleTestCommand.commandId);
+  assert.equal(attempted.original_actor_id, state.viceChair.userId);
+  assert.equal(attempted.expected_version, 0);
+  assert.equal(attempted.observed_version, 1);
+  assert.deepEqual(attempted.changes, state.conflictingStaleTestCommand.payload);
+  assert.equal((await state.admin.query('SELECT count(*)::int AS n FROM symphony.domain_events WHERE tenant_id=$1 AND aggregate_id=$2', [state.tenantA, state.lastConflictAggregateId])).rows[0]?.n, 1,
+    'The rejected input must not create a business event.');
+});
+
+When('the rejected-command submitter opens their reconciliation item', async function (this: SymphonyWorld) {
+  const state = requireLive(this); assert.ok(state.reconciliationId);
+  state.session = await login(state, state.viceChair);
+  const response = await state.app.inject({ method: 'GET', url: `/reconciliation/${state.reconciliationId}`, headers: { cookie: state.session.cookie } });
+  state.lastResponse = { statusCode: response.statusCode, body: response.json<Record<string, unknown>>() };
+});
+
+Then('the current authorized submitter can read the item', async function (this: SymphonyWorld) {
+  const state = requireLive(this);
+  assert.equal(state.lastResponse?.statusCode, 200, 'The current source-backed original actor should retain access.');
+  const audit = await state.admin.query('SELECT 1 FROM symphony.reconciliation_inbox_access_audit WHERE tenant_id=$1 AND reconciliation_id=$2 AND actor_user_id=$3 AND access_basis=$4',
+    [state.tenantA, state.reconciliationId, state.viceChair.userId, 'original_actor_current_authority']);
+  assert.equal(audit.rowCount, 1);
+});
+
+When('the Chairperson grants cooperative reconciliation takeover to a current member', async function (this: SymphonyWorld) {
+  const state = requireLive(this); assert.ok(state.reconciliationId);
+  state.takeoverAssignmentId = randomUUID();
+  const command = { commandId: randomUUID(), organizationId: state.orgA, occurredAt: new Date().toISOString(),
+    expectedVersion: 0, schemaVersion: 1, type: 'SetReconciliationTakeover', payload: {
+      assignmentId: state.takeoverAssignmentId, operation: 'grant', targetUserId: state.secretary.userId,
+      activeFrom: new Date(Date.now() - 60_000).toISOString(), activeTo: new Date(Date.now() + 3_600_000).toISOString(),
+      sourceRef: 'WP1.7-synthetic-resolution-1',
+    } };
+  state.session = await login(state, state.chair);
+  const result = await post(state, command, state.session);
+  assert.equal(result.statusCode, 200, `The scoped takeover grant must be persisted through the command API: ${JSON.stringify(result.body)}`);
+});
+
+Then('the assigned member can read the item and the access is audited', async function (this: SymphonyWorld) {
+  const state = requireLive(this); assert.ok(state.reconciliationId);
+  state.session = await login(state, state.secretary);
+  const response = await state.app.inject({ method: 'GET', url: `/reconciliation/${state.reconciliationId}`, headers: { cookie: state.session.cookie } });
+  assert.equal(response.statusCode, 200, 'A current cooperative member with the persisted takeover capability should read the item.');
+  const audit = await state.admin.query('SELECT 1 FROM symphony.reconciliation_inbox_access_audit WHERE tenant_id=$1 AND reconciliation_id=$2 AND actor_user_id=$3 AND access_basis=$4',
+    [state.tenantA, state.reconciliationId, state.secretary.userId, 'reconciliation_takeover']);
+  assert.equal(audit.rowCount, 1);
+});
+
+When('the Chairperson revokes that reconciliation takeover', async function (this: SymphonyWorld) {
+  const state = requireLive(this); assert.ok(state.takeoverAssignmentId);
+  const command = { commandId: randomUUID(), organizationId: state.orgA, occurredAt: new Date().toISOString(),
+    expectedVersion: 1, schemaVersion: 1, type: 'SetReconciliationTakeover',
+    payload: { assignmentId: state.takeoverAssignmentId, operation: 'revoke' } };
+  state.session = await login(state, state.chair);
+  const result = await post(state, command, state.session);
+  assert.equal(result.statusCode, 200, `The Chairperson must be able to revoke the exact takeover assignment: ${JSON.stringify(result.body)}`);
+});
+
+Then('the former assignee cannot read the item', async function (this: SymphonyWorld) {
+  const state = requireLive(this); assert.ok(state.reconciliationId);
+  state.session = await login(state, state.secretary);
+  const response = await state.app.inject({ method: 'GET', url: `/reconciliation/${state.reconciliationId}`, headers: { cookie: state.session.cookie } });
+  assert.equal(response.statusCode, 404, 'Revoked takeover access must fail with the non-disclosing not-found response.');
 });
 
 Given('the Programme Manager delegates TA scope for cooperative {string} through the union to the assigned Union TA', async function (this: SymphonyWorld, cooperative: string) {
@@ -428,15 +576,19 @@ async function chairAuthorityFacts(state: LiveState): Promise<unknown> {
   } finally { client.release(); }
 }
 
-async function insertActor(state: LiveState, actor: Actor, officeholder: boolean): Promise<void> {
+async function insertActor(state: LiveState, actor: Actor, officeholder: boolean, positionCode = 'chairperson'): Promise<void> {
   await state.admin.query('INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status) VALUES($1,$2,$3,$3,\'active\')', [actor.userId, actor.tenantId, `${actor.role}-${actor.userId}@example.invalid`]);
   const personId = randomUUID();
   await state.admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [personId, actor.tenantId, `wp16-${personId}`]);
   await state.admin.query('INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id) VALUES($1,$2,$3,\'wp16-bdd-fixture\',$2)', [actor.tenantId, actor.userId, personId]);
   await state.admin.query("INSERT INTO symphony.authority_scope_versions(scope_type,tenant_id,scope_id) VALUES('actor',NULL,$1) ON CONFLICT DO NOTHING", [actor.userId]);
   await state.admin.query('INSERT INTO symphony.organization_memberships(tenant_id,organization_id,person_id,status,joined_at,source_ref) VALUES($1,$2,$3,\'active\',clock_timestamp()-interval \'1 day\',\'wp16-bdd-fixture\')', [actor.tenantId, actor.organizationId, personId]);
-  if (officeholder) await state.admin.query('INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,source_ref) VALUES($1,$2,\'00000000-0000-4000-8000-000000000001\',clock_timestamp()-interval \'1 hour\',\'wp16-bdd-fixture\')', [actor.organizationId, personId]);
-  if (actor.role !== 'chairperson' && actor.role !== 'secretary') {
+  if (officeholder) await state.admin.query(
+    `INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,source_ref)
+     SELECT $1,$2,id,clock_timestamp()-interval '1 hour','wp16-bdd-fixture' FROM symphony.position_catalog WHERE code=$3`,
+    [actor.organizationId, personId, positionCode],
+  );
+  if (actor.role !== 'chairperson' && actor.role !== 'vice_chairperson' && actor.role !== 'secretary') {
     const role = await state.admin.query<{ id: string }>('INSERT INTO symphony.platform_roles(code,name) VALUES($1,$1) ON CONFLICT(code) DO UPDATE SET name=EXCLUDED.name RETURNING id', [actor.role]);
     await state.admin.query('INSERT INTO symphony.user_role_assignments(user_id,platform_role_id,tenant_id) VALUES($1,$2,$3)', [actor.userId, role.rows[0]!.id, actor.tenantId]);
   }
