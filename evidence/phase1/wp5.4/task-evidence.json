@@ -82,6 +82,11 @@
       "command": "node evidence/phase1/wp5.4/verify-exact-candidate.mjs c18e634281a0c9d552be34c507fe766d9639bfa0 --preflight",
       "result": "passed",
       "artifact": "evidence/phase1/wp5.4/local/2026-11-22/candidate-c18e634/wp54-preflight-verification.log"
+    },
+    {
+      "command": "node evidence/phase1/wp5.4/verify-exact-candidate.mjs c18e634281a0c9d552be34c507fe766d9639bfa0 (final exact-candidate verifier)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp5.4/local/2026-11-22/candidate-c18e634/wp54-final-verification.log"
     }
   ],
   "claims": {

@@ -1,0 +1,3 @@
+PASS REM-WP5.4 exact implementation candidate c18e634281a0c9d552be34c507fe766d9639bfa0; evidence HEAD f51b62c628a402aae6467757f74ccffd4cc8e466.
+PASS CI-equivalent WP1.5 role setup cleanup, PostgreSQL DB suite (14 files/87 tests), API suite (7 files/29 tests), real browser acceptance, toolchain, architecture and contracts.
+
