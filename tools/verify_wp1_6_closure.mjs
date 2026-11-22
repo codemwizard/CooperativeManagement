@@ -102,6 +102,10 @@ const hash = async (file) => createHash('sha256').update(await readFile(file)).d
 const redReadme = await readFile(`${redRoot}/README.md`, 'utf8');
 assert.ok(redReadme.includes(await hash(redLogPath)), 'red-run log SHA-256 is not recorded');
 assert.ok(redReadme.includes(await hash(redJsonPath)), 'red-run JSON SHA-256 is not recorded');
+const redDeviation = await readFile('evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md', 'utf8');
+assert.match(redDeviation, /owner-approved deviation/i);
+assert.match(redDeviation, /historical red run.*earlier AUD-004 wording/i);
+assert.match(redDeviation, /current supported-command\/takeover scenario/);
 
 const dependencyCheck = spawnSync(process.execPath, ['tools/verify_wp1_6_dependencies.mjs', `--candidate=${candidate}`], { encoding: 'utf8' });
 assert.equal(dependencyCheck.status, 0, `WP1.6 dependency verifier failed:\n${dependencyCheck.stdout}\n${dependencyCheck.stderr}`);

@@ -239,6 +239,7 @@
         "REM-WP2.3",
         "REM-WP2.4",
         "REM-WP2.6",
+    "REM-WP1.7",
         "REM-WP5.3"
       ],
       "edge_reasons": {
@@ -251,7 +252,8 @@
         "REM-WP2.3": "The HTTP facade must compose an approved, registered Phase 1 product command with its strict command-specific schema and persisted mutation path.",
         "REM-WP2.6": "The supported authority command path requires the D-16 scope-version infrastructure and canonical lock service before HTTP composition is accepted.",
         "REM-WP5.3": "The HTTP command route must authenticate through persisted-session middleware; a caller-provided or test-only principal would bypass the production boundary.",
-        "REM-WP2.4": "Registered command HTTP composition includes cooperative takeover and requires both serial orders for protected inbox reads and grant/revoke."
+    "REM-WP2.4": "Registered command HTTP composition includes cooperative takeover and requires both serial orders for protected inbox reads and grant/revoke.",
+    "REM-WP1.7": "BDD-AUD-004 is jointly owned by WP1.4 and WP1.7; its current-authorization, takeover and retention acceptance must close before WP1.6."
       }
     },
     "REM-WP2.1": {
