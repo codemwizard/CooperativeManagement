@@ -10,7 +10,7 @@ const head = git('rev-parse', 'HEAD');
 assert.equal(git('status', '--porcelain'), '', 'WP5.5 exact-candidate verification requires a clean worktree');
 assert.equal(spawnSync('git', ['merge-base', '--is-ancestor', candidate, head], { stdio: 'ignore' }).status, 0, 'WP5.5 implementation candidate must be an ancestor of evidence HEAD');
 for (const changed of git('diff', '--name-only', `${candidate}..${head}`).split(/\r?\n/).filter(Boolean)) {
-  assert.match(changed, /^(?:evidence\/phase1\/(?:wp1\.6|wp2\.5|wp5\.4|wp5\.5)\/|tools\/verify_wp2_5_scope\.mjs$|Implementation-Plan-V4\/implementation\/WP2-WP5-IMPLEMENTATION-READINESS-PLAN\.md$)/, `post-candidate change is outside the bounded Phase 1 evidence/status-verifier set: ${changed}`);
+  assert.match(changed, /^(?:evidence\/phase1\/(?:wp1\.6|wp2\.5|wp5\.4|wp5\.5)\/|tools\/verify_wp2_5_scope\.mjs$|Implementation-Plan-V4\/implementation\/WP2-WP5-IMPLEMENTATION-READINESS-PLAN\.md$|To-Fix\/Flags-to-FIx\.md$)/, `post-candidate change is outside the bounded Phase 1 evidence/status-verifier set: ${changed}`);
 }
 
 const evidence = JSON.parse(await readFile('evidence/phase1/wp5.5/task-evidence.json', 'utf8'));

@@ -34,9 +34,9 @@
       "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-fe6db72/cucumber-wp25.stdout.log"
     },
     {
-      "command": "WP2.5 live BDD report and runner validation summary",
+      "command": "WP2.5 live BDD report and runner validation summary from the same clean candidate-fe6db72 run",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-21/wp25-validator-summary.json"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-fe6db72/validator-summary.json"
     },
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (consumed retained mapped run; 6 IDs, 8 scenarios, 69 steps)",
