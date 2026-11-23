@@ -99,12 +99,12 @@ if (wp16Evidence.task_id !== 'REM-WP1.6' || wp16Evidence.status?.gate_verified !
 const wp16Run = wp16Evidence.commands.find((command) => command.command.includes('--work-package REM-WP1.6'));
 if (!wp16Run || wp16Run.result !== 'passed') fail('REM-WP1.6: standalone evidence does not contain a passing mapped BDD runner result');
 else {
-  const log = await read(wp16Run.artifact);
+  const runDirectory = path.posix.dirname(wp16Run.artifact);
+  const log = await read(`${runDirectory}/cucumber-default.stdout.log`);
   for (const required of [
     '8 scenarios (8 passed)',
     '69 steps (69 passed)',
   ]) if (!log.includes(required)) fail(`REM-WP1.6: retained mapped runner artifact is missing expected evidence: ${required}`);
-  const runDirectory = path.posix.dirname(wp16Run.artifact);
   const runMetadata = await readJson(`${runDirectory}/run-metadata.json`);
   const runSummary = await readJson(`${runDirectory}/validator-summary.json`);
   const wp16Candidate = wp16Evidence.commit ?? wp16Evidence.candidate?.implementation_commit;
@@ -157,7 +157,7 @@ else {
     'linearizes a TA-scope grant after a protected read',
     'linearizes TA-scope revocation after a protected read',
     'commits TA-scope grant and revoke before later protected reads',
-    'Tests  13 passed',
+    'Tests  17 passed (17)',
   ]) if (!raceLog.includes(phrase)) fail(`REM-WP2.4: both serial orders and immutable mutation tests are not demonstrated: ${phrase}`);
 }
 
