@@ -6,7 +6,7 @@
     "unit_test": "not_applicable",
     "integration_test": "passed",
     "bdd_ui_test": "not_applicable",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
   "environment": {
@@ -71,5 +71,5 @@
     "The successful RLS run used the isolated WP2.2 PostgreSQL 18 test database to avoid schema drift in the shared local test database."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Owner approved the preflight-backed two-step transition; the final exact-candidate verifier is pending."
+  "reviewer": "Owner approved preflight transition; WP2.2 exact-candidate final verifier passed on clean evidence head."
 }
