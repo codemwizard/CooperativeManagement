@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "not_applicable",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "candidate": {
@@ -81,5 +81,5 @@
     "No production concurrency workload or production database is claimed; the qualification is local PostgreSQL 18 integration evidence."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.2 exact-candidate final verifier passed; WP2.6 preflight pending."
+  "reviewer": "WP2.6 exact-candidate preflight passed; final verifier pending."
 }
