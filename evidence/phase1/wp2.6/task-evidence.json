@@ -72,7 +72,7 @@
         "artifact": "evidence/phase1/wp2.1/task-evidence.json"
       },
       "REM-WP2.2": {
-        "result": "pending",
+        "result": "passed",
         "artifact": "evidence/phase1/wp2.2/task-evidence.json"
       }
     }
@@ -81,5 +81,5 @@
     "No production concurrency workload or production database is claimed; the qualification is local PostgreSQL 18 integration evidence."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Candidate-bound cumulative PostgreSQL, migration, contract, typecheck and D-16 lock evidence refreshed; final verifier is pending."
+  "reviewer": "WP2.2 exact-candidate final verifier passed; WP2.6 preflight pending."
 }
