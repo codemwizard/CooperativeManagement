@@ -8,11 +8,11 @@
     "bdd_ui_test": "passed",
     "gate_verified": "pending"
   },
-  "commit": "c18e634281a0c9d552be34c507fe766d9639bfa0",
+  "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "candidate": {
-    "status": "immutable implementation candidate",
+    "status": "post-predecessor immutable qualification candidate",
     "head_commit_before_implementation": "4c60304c608052e67f978224a430286e33511ccc",
-    "implementation_commit": "c18e634281a0c9d552be34c507fe766d9639bfa0"
+    "implementation_commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d"
   },
   "environment": {
     "node": "v26.7.0",
@@ -29,39 +29,39 @@
       "artifact": "evidence/phase1/wp2.5-contract-check.log"
     },
     {
-      "command": "npm run test:bdd:phase1 -- --work-package REM-WP2.5 (2 mapped direct-cooperative scenarios; 2 scenarios and 22 steps passed)",
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP2.5 (candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d; 2 scenarios, 22 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-c18e634/cucumber-wp25.stdout.log"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/cucumber-wp25.stdout.log"
     },
     {
-      "command": "WP2.5 raw Cucumber report from the same clean candidate-c18e634 run",
+      "command": "WP2.5 same-run raw Cucumber report",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-c18e634/default-cucumber.json"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/default-cucumber.json"
     },
     {
-      "command": "WP2.5 raw report and validator summary from the same clean candidate-c18e634 run",
+      "command": "WP2.5 same-run run metadata",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/candidate-c18e634/validator-summary.json"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/run-metadata.json"
     },
     {
-      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (consumed retained mapped run; 6 IDs, 8 scenarios, 69 steps)",
+      "command": "WP2.5 same-run validator summary",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-22/candidate-fe6db72/cucumber-default.stdout.log"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/validator-summary.json"
     },
     {
-      "command": "REM-WP2.4 PostgreSQL TA grant/revoke serialization tests (13 passed, including protected-read-first and mutation-first orders)",
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d; 8 scenarios, 69 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.4/local/2026-11-21/postgres-capacity-ta-serialization.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-35dcd309e72e2a6c410745c6b77e33dfca6c676d/mapped-wp1.6/cucumber-default.stdout.log"
     },
     {
-      "command": "node tools/verify_wp2_5_scope.mjs c18e634281a0c9d552be34c507fe766d9639bfa0 (blocked only by REM-WP1.6 gate status)",
-      "result": "blocked",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-scope-audit-pending-c18e634.log"
+      "command": "REM-WP2.4 PostgreSQL capacity, TA and takeover serialization tests (17 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/postgres-capacity-ta-serialization.log"
     },
     {
-      "command": "node evidence/phase1/wp2.5/verify-exact-candidate.mjs c18e634281a0c9d552be34c507fe766d9639bfa0 --preflight (blocked by REM-WP1.6 gate status)",
-      "result": "blocked",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-preflight-c18e634.log"
+      "command": "node tools/verify_wp2_5_scope.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-scope-audit.log"
     }
   ],
   "claims": {
@@ -76,9 +76,10 @@
     ]
   },
   "limitations": [
-    "WP2.5 closure remains pending because graph-defined REM-WP1.6 has a candidate-bound standalone mapped BDD pass but gate_verified is pending: cumulative REM-WP1 acceptance fails while mandatory BDD-AUD-004 remains @wip. Both current WP2.5 scope audit and exact-candidate preflight explicitly stop on that predecessor gate.",
-    "The standalone WP1.6 mapped HTTP run passes on candidate fe6db7259d7292dd65792d8c3983d914be5bda0f, but it cannot substitute for the failed cumulative predecessor acceptance. WP2.4 serial-order evidence remains retained from its passing PostgreSQL run."
+    "WP2.5 exact-candidate preflight and final verification are pending against the post-predecessor candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d.",
+    "Agreement references are persisted provenance only; the application does not establish legal validity of an external agreement.",
+    "No Phase 2 Feature 05 verification scenario is claimed as Phase 1 acceptance."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.5 mapped BDD passes; dependency audit and exact-candidate preflight correctly report REM-WP1.6 gate pending."
+  "reviewer": "WP2.5 mapped BDD was rerun on candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d after WP1.6 closure; scope audit passed. Exact-candidate gate remains pending."
 }
