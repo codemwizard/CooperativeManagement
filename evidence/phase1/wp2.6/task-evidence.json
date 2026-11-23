@@ -29,7 +29,7 @@
       "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/migration-apply.raw.log"
     },
     {
-      "command": "npm run test:db:migrations (3 files, 19 tests)",
+      "command": "PostgreSQL migration suite (3 files, 19 tests); raw runner invocation retained in the output",
       "result": "passed",
       "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/migration-suite.raw.log"
     },
