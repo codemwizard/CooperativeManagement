@@ -6,13 +6,13 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "not_applicable",
-    "gate_verified": "passed"
+    "gate_verified": "pending"
   },
-  "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
+  "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "5c6eb42912405c60198a461b999bba64363dc0be",
-    "implementation_commit": "9a77bd04a12253c002f5bec5387024f133b3b220"
+    "implementation_commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d"
   },
   "environment": {
     "node": "v26.7.0",
@@ -26,37 +26,37 @@
     {
       "command": "npm run db:migrate:test (migration state through 0035; current test database is up to date)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/migration-apply.raw.log"
+      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-35dcd30/migration-apply.raw.log"
     },
     {
       "command": "PostgreSQL migration suite (3 files, 19 tests); raw runner invocation retained in the output",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/migration-suite.raw.log"
+      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-35dcd30/migration-suite.raw.log"
     },
     {
       "command": "npm run test:db --workspace @symphony/db (14 files, 90 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/postgres-db-suite.raw.log"
+      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-35dcd30/postgres-db-suite.raw.log"
     },
     {
       "command": "npm run verify:phase1:contracts",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/phase1-contract-verification.raw.log"
+      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-35dcd30/phase1-contract-verification.raw.log"
     },
     {
       "command": "npm run typecheck:v4",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/typecheck-v4.raw.log"
+      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-35dcd30/typecheck-v4.raw.log"
     },
     {
       "command": "PostgreSQL D-16 canonical locks and readiness plus D-23 takeover serialization (6 focused tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/postgres-authority-scope-infrastructure.raw.log"
+      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-35dcd30/postgres-authority-scope-infrastructure.raw.log"
     }
   ],
   "claims": {
     "behavior_proved": "PostgreSQL 18 acceptance proves transaction-local authenticated actor context; persisted trusted scope resolution; canonical lock ordering and same-tenant provisioning; fail-closed tenant/actor mismatch; read-mode version immutability; exact scope-table privilege boundary; application-role DML denial on frozen authority source tables; one-time mutation version increments with transaction rollback; and concurrent protected readers blocking an authority mutator until release.",
-    "path_proved": "WP2.6 canonical lock/readiness infrastructure was revalidated on exact candidate 9a77bd04a12253c002f5bec5387024f133b3b220. Candidate-bound PostgreSQL 18 evidence proves the 6-test D-16 lock suite, D-23 privilege readiness, takeover grant/revoke linearization in the 17-test command suite, and complete 14-file/90-test database suite.",
+    "path_proved": "WP2.6 canonical lock/readiness infrastructure was revalidated on exact candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d. Candidate-bound PostgreSQL 18 evidence proves the 6-test D-16 lock suite, D-23 privilege readiness, takeover grant/revoke linearization in the 17-test command suite, and complete 14-file/90-test database suite.",
     "configuration_proved": "Node v26.7.0, npm 12.2.0, PostgreSQL 18.0, isolated synthetic/test database, and restricted symphony_app runtime role. Migration setup used the configured migration/test-admin path; no real data was used.",
     "coverage_limitations": [
       "This task proves D-16 infrastructure, protected-reader locks, atomic versioning and runtime freeze enforcement. It does not prove supported capacity/delegation command persistence or authority grant/revoke behavior.",
@@ -72,7 +72,7 @@
         "artifact": "evidence/phase1/wp2.1/task-evidence.json"
       },
       "REM-WP2.2": {
-        "result": "passed",
+        "result": "pending",
         "artifact": "evidence/phase1/wp2.2/task-evidence.json"
       }
     }
@@ -81,5 +81,5 @@
     "No production concurrency workload or production database is claimed; the qualification is local PostgreSQL 18 integration evidence."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.6 exact-candidate preflight passed; authoritative final verifier now being run on the clean evidence candidate."
+  "reviewer": "Candidate-bound cumulative PostgreSQL, migration, contract, typecheck and D-16 lock evidence refreshed; final verifier is pending."
 }

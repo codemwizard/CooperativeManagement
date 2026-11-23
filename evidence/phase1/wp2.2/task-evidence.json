@@ -6,9 +6,9 @@
     "unit_test": "not_applicable",
     "integration_test": "passed",
     "bdd_ui_test": "not_applicable",
-    "gate_verified": "passed"
+    "gate_verified": "pending"
   },
-  "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
+  "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "environment": {
     "node": "v26.7.0",
     "npm": "v12.2.0",
@@ -46,22 +46,12 @@
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.7 (BDD-AUD-004; clean candidate; 1 scenario, 16 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/mapped-wp1.7/validator-summary.json"
-    },
-    {
-      "command": "node tools/verify_wp2_2_closure.mjs 9a77bd04a12253c002f5bec5387024f133b3b220 --preflight",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/preflight-9a77bd.log"
-    },
-    {
-      "command": "node tools/verify_wp2_2_closure.mjs 9a77bd04a12253c002f5bec5387024f133b3b220",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/final-9a77bd.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-35dcd309e72e2a6c410745c6b77e33dfca6c676d/mapped-wp1.7/validator-summary.json"
     }
   ],
   "claims": {
     "behavior_proved": "The authenticated API returns only current persisted, same-tenant identity/membership/appointment/capacity/platform/institutional/delegation/enrolment facts derived from the opaque server session. Person and account identities remain separate. Cooperative membership is independent from office appointments. Current chairperson, vice-chairperson, secretary and treasurer appointments resolve as typed authority facts. Expired appointments and grants are omitted; Union TA scope requires the persisted role, active delegation, still-active programme-manager role and matching persisted manager scope. The API returns no account email or person PII and denies forced-change sessions.",
-    "path_proved": "The trusted workspace-context resolver and D-23 reconciliation read route were revalidated on exact candidate 9a77bd04a12253c002f5bec5387024f133b3b220. API suite passed 29 tests; the current 19-test migration suite and 5-test app-role RLS suite passed. BDD-AUD-004 passed on a clean start with current persisted authorization and cooperative takeover.",
+    "path_proved": "The trusted workspace-context resolver and D-23 reconciliation read route were revalidated on exact candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d. API suite passed 29 tests; the current 19-test migration suite and 5-test app-role RLS suite passed. BDD-AUD-004 passed on a clean start with current persisted authorization and cooperative takeover.",
     "configuration_proved": "Local synthetic test mode only. PostgreSQL is 18.0; resolver operations run as symphony_app in a read-only repeatable-read transaction with transaction-local app.tenant_id. The runtime role has SELECT-only access to the five resolver source tables and the global position catalogue. Fixture setup uses the isolated test administrator path.",
     "coverage_limitations": [
       "Member activity and household data-entry workflows remain unimplemented; their current screens are explicit capability gaps and this task does not add member-data persistence.",
@@ -76,5 +66,5 @@
     "The successful RLS run used the isolated WP2.2 PostgreSQL 18 test database to avoid schema drift in the shared local test database."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Owner approved preflight transition; WP2.2 exact-candidate final verifier passed on clean evidence head."
+  "reviewer": "Candidate-bound API, migration, RLS, typecheck, architecture and AUD-004 evidence refreshed; final verifier is pending."
 }

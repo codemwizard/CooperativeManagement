@@ -6,13 +6,13 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "passed"
+    "gate_verified": "pending"
   },
-  "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
+  "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "a0267a38eed5200e6637f104d1a90342d04b4b24",
-    "implementation_commit": "9a77bd04a12253c002f5bec5387024f133b3b220"
+    "implementation_commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d"
   },
   "environment": {
     "node": "v26.7.0",
@@ -26,52 +26,47 @@
     {
       "command": "npm run verify:phase1:contracts (112 tests; feature, task graph and inventory checks)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/phase1-contracts.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-35dcd30/phase1-contracts.log"
     },
     {
       "command": "npm run typecheck:v4",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/typecheck.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-35dcd30/typecheck.log"
     },
     {
       "command": "npm run verify:wp2.1:matrix (6 actions × 22 actor classes)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/wp2.1-matrix.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-35dcd30/wp2.1-matrix.log"
     },
     {
       "command": "npm run test:db:migrations (19 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/migration-suite.raw.log"
+      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-35dcd30/migration-suite.raw.log"
     },
     {
       "command": "npm run test:db --workspace @symphony/db (14 files, 90 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/postgres-full-db-suite.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-35dcd30/postgres-full-db-suite.log"
     },
     {
       "command": "npm run test:api (7 files, 29 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/api-suite.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-35dcd30/api-suite.log"
     },
     {
       "command": "PostgreSQL command persistence and D-16 serial orders; postgres-capacity-delegation-command.integration.test.ts (17 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/postgres-capacity-delegation-command.integration.test.ts.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-35dcd30/postgres-capacity-delegation-command.integration.test.ts.log"
     },
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (six IDs; 8 scenarios, 69 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/bdd-wp1.6.log"
-    },
-    {
-      "command": "node tools/verify_wp2_3_closure.mjs 9a77bd04a12253c002f5bec5387024f133b3b220",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/final-verifier.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-35dcd30/bdd-wp1.6.log"
     }
   ],
   "claims": {
     "behavior_proved": "Strict GrantCapacity, RevokeCapacity and DelegateTaScope schemas and PostgreSQL handlers implement four capacity/TA-scope mutation actions with atomic source, event, outbox, receipt and D-16 effects. D-20 assisted-enrolment provenance is bound to the exact persisted session. D-21 acting-office source provenance and immutable termination records are resolved by the PostgreSQL policy/context paths; generic capacity commands reject acting_officer.",
-    "path_proved": "The registered commands and PostgreSQL command persistence implementation are included in exact candidate 9a77bd04a12253c002f5bec5387024f133b3b220. Full database/API suites pass 90/29 tests, the focused command persistence/race suite passes 17/17, and mapped REM-WP1.6 BDD acceptance passes 8 scenarios/69 steps with clean-candidate metadata.",
+    "path_proved": "The registered commands and PostgreSQL command persistence implementation are included in exact candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d. Full database/API suites pass 90/29 tests, the focused command persistence/race suite passes 17/17, and mapped REM-WP1.6 BDD acceptance passes 8 scenarios/69 steps with clean-candidate metadata.",
     "configuration_proved": "Isolated PostgreSQL 18 *_test databases; symphony_app for runtime and command assertions; restricted app-role database; DATA_MODE=test. No production hardware qualification is claimed.",
     "coverage_limitations": [
       "Acting appointment and termination source tables remain SELECT-only. Their writers are outside WP2.3 registered capacity/TA-scope command families and require a separately registered D-16 command transaction before runtime write access.",
@@ -100,5 +95,5 @@
     "Acting appointment/termination writes remain deferred under the four-command WP2.3 registration boundary."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.3 exact-candidate verifier passed on clean HEAD 5f66d540d673f4c3db1c5c3c28529a29570a2066; raw verifier output retained."
+  "reviewer": "Candidate-bound PostgreSQL, API, contracts and WP1.6 mapped BDD evidence refreshed; final verifier is pending."
 }

@@ -1,16 +1,16 @@
-npm notice run symphony-prototype@1.0.0 npx
-npm notice run vitest run src/__tests__/tenant-rls-app-role.integration.test.ts --reporter=verbose --no-file-parallelism
+npm notice run @symphony/db@0.1.0 test:db
+npm notice run vitest run --reporter=verbose --no-file-parallelism src/__tests__/tenant-rls-app-role.integration.test.ts
 
- RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/phase1-candidates/wp16-3790-validation/packages/db
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/phase1-candidates/wp16-35dcd-validation2/packages/db
 
- ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > matches all migrated tables, all manifested PostgreSQL tenant policy expressions, the frozen manifest, and effective grants 1538ms
- ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > fails closed for missing, empty, mismatched, and cross-tenant inherited scopes 898ms
- ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > uses unfiltered app-role reads to cover every distinct manifested tenant-parent chain 844ms
+ ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > matches all migrated tables, all manifested PostgreSQL tenant policy expressions, the frozen manifest, and effective grants 1095ms
+ ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > fails closed for missing, empty, mismatched, and cross-tenant inherited scopes 628ms
+ ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > uses unfiltered app-role reads to cover every distinct manifested tenant-parent chain 777ms
  ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > keeps app.tenant_id transaction-local across pool reuse and rollback
  ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > denies direct outbox access and keeps command event/outbox writes atomic through the real repository adapter
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  07:03:50
-   Duration  6.21s (transform 424ms, setup 0ms, collect 1.54s, tests 4.06s, environment 1ms, prepare 256ms)
+   Start at  08:02:06
+   Duration  4.59s (transform 269ms, setup 0ms, collect 1.03s, tests 3.13s, environment 0ms, prepare 193ms)
 

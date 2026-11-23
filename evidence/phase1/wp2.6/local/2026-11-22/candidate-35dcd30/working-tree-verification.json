@@ -1,0 +1,18 @@
+{
+  "candidate_commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
+  "working_tree_base_commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
+  "validation_worktree_clean": true,
+  "validation_worktree": "C:\\Workspace\\GitHub\\Prototype\\artifacts\\phase1-candidates\\wp16-35dcd-validation2",
+  "artifacts_sha256": {
+    "postgres-authority-scope-infrastructure.raw.log": "016ecb74fee408e5b5ff3f91304a8bb87d7f82214d17931659a1d5958cf936a9",
+    "migration-apply.raw.log": "9f6312ed93c7583f97bacc33536b33732cc52875d0419f7397f0f929ea28b924",
+    "phase1-contract-verification.raw.log": "88434ffbb022c3696b16c4628d8303b24d32af6a1afaaed0a91ef784844c6702",
+    "postgres-capacity-ta-serialization.raw.log": "156b02ef3a84016dc87e29098ffab41504d958eb472646be35afb85d9d1f3884",
+    "wp1.7-bdd.raw.log": "68b642f5b3b746f648d0afde43fb4095d626dd2f62479906bb0530606c7916e4",
+    "migration-suite.raw.log": "2316857c448d4dfe9216048a906e5975adda1e5c112ee97035baa0833b775a0b",
+    "tenant-rls.raw.log": "70121a3ef6855f7aa0644e1ec4b5bb1a77a72d42730b4338310f2874ec47a15e",
+    "postgres-db-suite.raw.log": "28295cf5e7eb571605f97cd9059f3b6831a006f4a2931f0138cc0e6d4a017d05",
+    "wp1.6-bdd.raw.log": "054e44c3c4871988108f3f0bf32e6dff746bd9eb25229da3d3e5daf1612a654e",
+    "typecheck-v4.raw.log": "210ca8284f5332a14d73d1a511ef359639b5e97cf1882bade52e102b32de7bf2"
+  }
+}

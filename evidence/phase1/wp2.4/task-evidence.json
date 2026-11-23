@@ -6,13 +6,13 @@
     "unit_test": "not_applicable",
     "integration_test": "passed",
     "bdd_ui_test": "not_applicable",
-    "gate_verified": "passed"
+    "gate_verified": "pending"
   },
-  "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
+  "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "88370d01a278425ca90b61c91f1ab8219d14ade9",
-    "implementation_commit": "9a77bd04a12253c002f5bec5387024f133b3b220"
+    "implementation_commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d"
   },
   "environment": {
     "node": "v26.7.0",
@@ -26,42 +26,37 @@
     {
       "command": "PostgreSQL capacity, TA and takeover command serial-order suite (17 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-9a77bd0/postgres-capacity-ta-serialization.log"
+      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/postgres-capacity-ta-serialization.log"
     },
     {
       "command": "PostgreSQL D-16 scope infrastructure serialization suite (6 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-9a77bd0/postgres-authority-scope-infrastructure.log"
+      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/postgres-authority-scope-infrastructure.log"
     },
     {
       "command": "npm run test:db --workspace @symphony/db (14 files, 90 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-9a77bd0/postgres-full-db-suite-with-env.log"
+      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/postgres-full-db-suite-with-env.log"
     },
     {
       "command": "npm run verify:phase1:contracts (112 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-9a77bd0/phase1-contract-verification.log"
+      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/phase1-contract-verification.log"
     },
     {
       "command": "npm run typecheck:v4",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-9a77bd0/typecheck.log"
+      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/typecheck.log"
     },
     {
       "command": "npm run verify:arch",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-9a77bd0/architecture.log"
-    },
-    {
-      "command": "node tools/verify_wp2_4_closure.mjs 9a77bd04a12253c002f5bec5387024f133b3b220",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-9a77bd0/final-verifier.log"
+      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/architecture.log"
     }
   ],
   "claims": {
     "behavior_proved": "On the exact implementation candidate, PostgreSQL 18 barrier tests prove that protected FOR SHARE reads block each of the four supported capacity/direct-TA mutation actions until reader commit; later protected reads observe committed source and D-16 versions. Capacity and TA revokes append events without rewriting grant history. Exact changed scopes advance once while unchanged grantor and referenced union scopes do not. Elapsed source expiry is observed without a source mutation or version increment. The test asserts its runtime transaction uses symphony_app.",
-    "path_proved": "WP2.4 serial-order acceptance was rerun on exact candidate 9a77bd04a12253c002f5bec5387024f133b3b220: 17/17 command tests and 6/6 D-16 lock tests passed, and the full 14-file/90-test PostgreSQL suite passed.",
+    "path_proved": "WP2.4 serial-order acceptance was rerun on exact candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d: 17/17 command tests and 6/6 D-16 lock tests passed, and the full 14-file/90-test PostgreSQL suite passed.",
     "configuration_proved": "Node v26.7.0, npm 12.2.0, PostgreSQL 18.0, DATA_MODE=test, isolated synthetic *_test databases, symphony_app for product operations, and separate configured fixture/migration roles. Database URLs were loaded through the repository's .env.local environment-file mechanism; no values are recorded.",
     "coverage_limitations": [
       "D-19 approves one cooperative per TA grant/revoke. Phase 1 has no cohort, nested TA delegation, or descendant cascade; no parent/descendant revoke behavior is claimed. The inventory and D-16 specification now make this boundary explicit.",
@@ -98,5 +93,5 @@
     "The implementation candidate is local; no remote CI result is available."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.4 exact-candidate final verifier passed; raw output retained."
+  "reviewer": "Candidate-bound PostgreSQL, lock, contract, typecheck and architecture evidence refreshed; final verifier is pending."
 }
