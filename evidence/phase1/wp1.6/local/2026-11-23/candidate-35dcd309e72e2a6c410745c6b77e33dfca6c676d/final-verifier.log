@@ -1,0 +1,2 @@
+PASS REM-WP1.6 exact candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d; evidence HEAD 4f8bba7b1f5762feb71ff265ad8a44a0e18c08e6.
+PASS cumulative REM-WP1, mapped WP1.6 and WP1.7 live BDD acceptance, PostgreSQL/unit/API/contract/architecture checks, predecessor ancestry and retained pre-implementation red evidence.
