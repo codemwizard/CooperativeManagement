@@ -7,4 +7,4 @@ The red run establishes that the earlier acceptance wording had no executable st
 SHA-256:
 
 - `aud004-pre-implementation.raw.log`: `a31e9dfc06ece2ee18e55ec102736bdec8fec317347917cfb1a47e6cc4ab5e38`
-- `aud004-pre-implementation.cucumber.json`: `e24d5579a7d3526ca5fc08bd39fd34a6e0ae89f769d19899f5727e1239706f62`
+- `aud004-pre-implementation.cucumber.json`: `71ab1378dc6051b0fdaf4ed839fe6ac4c6329a4a73f821b2910a314c3601cd1a`
