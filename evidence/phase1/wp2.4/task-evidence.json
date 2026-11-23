@@ -52,6 +52,11 @@
       "command": "npm run verify:arch",
       "result": "passed",
       "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/architecture.log"
+    },
+    {
+      "command": "node tools/verify_wp2_4_closure.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/final-verifier.log"
     }
   ],
   "claims": {
@@ -93,5 +98,5 @@
     "The implementation candidate is local; no remote CI result is available."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.4 exact-candidate preflight passed; final verifier pending."
+  "reviewer": "WP2.4 exact-candidate final verifier passed; actual verifier output retained."
 }
