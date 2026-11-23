@@ -74,10 +74,10 @@ for (const file of [
 const wp16Evidence = JSON.parse(await readFile('evidence/phase1/wp1.6/task-evidence.json', 'utf8'));
 const wp16RunCommand = wp16Evidence.commands.find((item) => item.command.includes('--work-package REM-WP1.6'));
 assert.ok(wp16RunCommand && wp16RunCommand.result === 'passed', 'WP1.6 must retain its own passing mapped HTTP acceptance');
-const source = await readFile(wp16RunCommand.artifact, 'utf8');
+const wp16RunDirectory = dirname(wp16RunCommand.artifact);
+const source = await readFile(`${wp16RunDirectory}/cucumber-default.stdout.log`, 'utf8');
 assert.match(source, /8 scenarios \(8 passed\)/);
 assert.match(source, /69 steps \(69 passed\)/);
-const wp16RunDirectory = dirname(wp16RunCommand.artifact);
 const wp16Metadata = JSON.parse(await readFile(`${wp16RunDirectory}/run-metadata.json`, 'utf8'));
 assert.equal(wp16Metadata.candidate, wp16Evidence.commit);
 assert.equal(wp16Metadata.work_package, 'REM-WP1.6');
