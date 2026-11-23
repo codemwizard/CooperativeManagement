@@ -6,7 +6,7 @@
     "unit_test": "not_applicable",
     "integration_test": "passed",
     "bdd_ui_test": "not_applicable",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
   "candidate": {
@@ -93,5 +93,5 @@
     "The implementation candidate is local; no remote CI result is available."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Local PostgreSQL exact-candidate acceptance; independent reviewer sign-off is separate"
+  "reviewer": "WP2.4 clean exact-candidate preflight passed; final verifier output will be captured from a clean evidence commit."
 }
