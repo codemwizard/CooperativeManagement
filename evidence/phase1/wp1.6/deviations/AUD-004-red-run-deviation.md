@@ -12,6 +12,8 @@ The project owner approved a deviation from retaining a contemporaneous red run 
 
 The retained raw red run at `evidence/phase1/wp1.6/red-run/2026-11-22/` is genuine pre-implementation evidence for the earlier AUD-004 wording. Its feature and undefined-step output are preserved byte-for-byte with SHA-256 values recorded in the adjacent README. That historical red run uses different wording and does not demonstrate a red result for the current supported-command/takeover scenario.
 
+This is the historical red run for the earlier AUD-004 wording; the owner-approved deviation records why no contemporaneous red run exists for the revised scenario.
+
 The current scenario was implemented before this red-run requirement was reconciled. Recreating a red result now by disabling or mutating the implementation would not be contemporaneous evidence and would misstate the development history. No such reconstructed red run is presented.
 
 ## Accepted replacement evidence
