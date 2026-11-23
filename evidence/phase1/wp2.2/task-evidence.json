@@ -47,6 +47,11 @@
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.7 (BDD-AUD-004; clean candidate; 1 scenario, 16 steps)",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/mapped-wp1.7/validator-summary.json"
+    },
+    {
+      "command": "node tools/verify_wp2_2_closure.mjs 9a77bd04a12253c002f5bec5387024f133b3b220 --preflight",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.2/preflight-9a77bd.log"
     }
   ],
   "claims": {
@@ -67,4 +72,4 @@
   ],
   "unresolved_decisions": [],
   "reviewer": "Owner approved the preflight-backed two-step transition. The authoritative final exact-candidate verifier passed; independent review remains outstanding."
-}
+}\n
