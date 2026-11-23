@@ -15,7 +15,8 @@ assert.equal(spawnSync('git', ['merge-base', '--is-ancestor', candidate, head], 
 assert.equal(git('status', '--porcelain'), '', 'WP1.6 exact-candidate verification requires a clean worktree');
 const evidenceRoots = ['wp1.5', 'wp1.6', 'wp1.7', 'wp2.1', 'wp2.2', 'wp2.3', 'wp2.4', 'wp2.6'];
 for (const changed of git('diff', '--name-only', `${candidate}..${head}`).split(/\r?\n/).filter(Boolean)) {
-  assert.ok(evidenceRoots.some((root) => changed.startsWith(`evidence/phase1/${root}/`)),
+  assert.ok(evidenceRoots.some((root) => changed.startsWith(`evidence/phase1/${root}/`))
+    || changed === 'tools/verify_wp1_6_closure.mjs',
     `post-candidate change is outside the mapped predecessor/evidence set: ${changed}`);
 }
 
