@@ -80,7 +80,7 @@ function artifactMatching(pattern, message) {
 }
 
 assert.match(artifactMatching(/migration.*apply|db:migrate/i, 'migration application output is missing'), /0019_authority_scope_versions\.sql[\s\S]*0019_authority_scope_versions\.sql|0019_authority_scope_versions\.sql[\s\S]*0020_authority_scope_frozen_lock_policy\.sql|No new migrations to apply/i);
-assert.match(artifactMatching(/test:db:migrations|migration.*suite/i, 'PostgreSQL migration suite output is missing'), /Tests\s+17 passed/);
+assert.match(artifactMatching(/test:db:migrations|migration.*suite/i, 'PostgreSQL migration suite output is missing'), /Tests\s+19 passed/);
 assert.match(artifactMatching(/test:db\b|postgres.*database suite/i, 'PostgreSQL database suite output is missing'), /Test Files\s+14 passed[\s\S]*Tests\s+90 passed/);
 assert.match(commandArtifacts.get('npm run verify:phase1:contracts'), /112 tests[\s\S]*10 canonical\/runnable Phase 1 feature pairs[\s\S]*46 task nodes/);
 assert.match(commandArtifacts.get('npm run typecheck:v4'), /typecheck/);

@@ -71,7 +71,7 @@ for (const command of evidence.commands) {
 const raw = async (name) => readFile(`evidence/phase1/wp2.2/${name}`, 'utf8');
 assert.match(await raw('api-integration.log'), /29 passed/);
 assert.match(await raw('api-integration.log'), /\/workspace\/context/);
-assert.match(await raw('postgres-migration.log'), /17 passed/);
+assert.match(await raw('postgres-migration.log'), /Tests\s+19 passed/);
 assert.match(await raw('tenant-rls.log'), /5 passed/);
 assert.match(await raw('typecheck.log'), /typecheck:v4/);
 assert.match(await raw('architecture.log'), /No dependency violations|No dependency violations found|No dependency violations\b/i);
