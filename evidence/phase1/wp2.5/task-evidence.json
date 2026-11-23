@@ -64,9 +64,9 @@
       "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-scope-audit.log"
     },
     {
-      "command": "node evidence/phase1/wp2.5/verify-exact-candidate.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d --preflight",
+      "command": "node evidence/phase1/wp2.5/verify-exact-candidate.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/preflight.log"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/final-verifier.log"
     }
   ],
   "claims": {
@@ -81,10 +81,9 @@
     ]
   },
   "limitations": [
-    "WP2.5 final exact-candidate verification remains pending.",
     "Agreement references are persisted provenance only; the application does not establish legal validity of an external agreement.",
     "No Phase 2 Feature 05 verification scenario is claimed as Phase 1 acceptance."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.5 candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d passed mapped BDD, scope/traceability audit, predecessor checks, and exact-candidate preflight; final verification pending."
+  "reviewer": "WP2.5 exact-candidate preflight and final verification passed for candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d after REM-WP1.6 closure; mapped scenarios and scope audit are retained in the same candidate evidence package."
 }
