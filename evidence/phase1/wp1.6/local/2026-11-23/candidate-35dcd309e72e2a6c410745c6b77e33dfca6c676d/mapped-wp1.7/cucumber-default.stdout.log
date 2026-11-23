@@ -1,3 +1,7 @@
+npm notice run symphony-prototype@1.0.0 test:bdd:phase1
+npm notice run node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_phase1_bdd.mjs --work-package REM-WP1.7
+.env not found. Continuing without it.
+Running REM-WP1.7: 1 mapped scenarios [BDD-AUD-004]. Artifacts: C:\Workspace\GitHub\Prototype\artifacts\phase1-candidates\wp16-35dcd-validation2\artifacts\phase1-bdd\35dcd309e72e2a6c410745c6b77e33dfca6c676d\2026-11-23T054505302Z
 ....{"level":30,"time":1795412712110,"pid":16444,"hostname":"DESKTOP-VV0116A","reqId":"req-1","req":{"method":"GET","url":"/auth/csrf","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
 {"level":30,"time":1795412712122,"pid":16444,"hostname":"DESKTOP-VV0116A","reqId":"req-1","res":{"statusCode":200},"responseTime":11.261700000000019,"msg":"request completed"}
 {"level":30,"time":1795412712122,"pid":16444,"hostname":"DESKTOP-VV0116A","reqId":"req-2","req":{"method":"POST","url":"/auth/login","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
@@ -59,3 +63,5 @@
 1 scenario (1 passed)
 16 steps (16 passed)
 0m 4.388s (0m 4.353s executing your code)
+All 1 selected REM-WP1.7 scenarios were executed and passed.
+BDD artifacts retained at C:\Workspace\GitHub\Prototype\artifacts\phase1-candidates\wp16-35dcd-validation2\artifacts\phase1-bdd\35dcd309e72e2a6c410745c6b77e33dfca6c676d\2026-11-23T054505302Z

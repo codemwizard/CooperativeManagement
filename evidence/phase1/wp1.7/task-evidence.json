@@ -24,7 +24,7 @@
       "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-35dcd309e72e2a6c410745c6b77e33dfca6c676d/mapped-wp1.7/validator-summary.json"
     },
     {
-      "command": "BDD-AUD-004 raw Cucumber live output",
+      "command": "BDD-AUD-004 combined runner and Cucumber stdout with mapped scenario summary",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-35dcd309e72e2a6c410745c6b77e33dfca6c676d/mapped-wp1.7/cucumber-default.stdout.log"
     },
