@@ -81,5 +81,5 @@
     "No production concurrency workload or production database is claimed; the qualification is local PostgreSQL 18 integration evidence."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.2 predecessor closure was reconciled; WP2.6 exact-candidate preflight is pending."
+  "reviewer": "WP2.2 predecessor pass reconciled; WP2.6 evidence now includes the exact-candidate 14-file PostgreSQL suite result; preflight pending."
 }
