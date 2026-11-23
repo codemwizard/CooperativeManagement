@@ -85,14 +85,14 @@ assert.match(artifactMatching(/test:db\b|postgres.*database suite/i, 'PostgreSQL
 assert.match(commandArtifacts.get('npm run verify:phase1:contracts'), /112 tests[\s\S]*10 canonical\/runnable Phase 1 feature pairs[\s\S]*46 task nodes/);
 assert.match(commandArtifacts.get('npm run typecheck:v4'), /typecheck/);
 
-const localEvidence = 'evidence/phase1/wp2.6/local/2026-11-22/candidate-3790/working-tree-verification.json';
+const localEvidence = `evidence/phase1/wp2.6/local/2026-11-22/candidate-${candidate.slice(0, 7)}/working-tree-verification.json`;
 const verification = JSON.parse(await readFile(localEvidence, 'utf8'));
 assert.equal(verification.candidate_commit, candidate, 'local evidence manifest must identify exact candidate');
 assert.equal(verification.validation_worktree_clean, true, 'WP2.6 validation must start from the exact clean candidate');
 assert.equal(verification.working_tree_base_commit, candidate);
-assert.match(verification.validation_worktree, /wp16-3790-validation/);
+assert.match(verification.validation_worktree, /wp16-[0-9a-f]+-validation/);
 for (const [name, expectedHash] of Object.entries(verification.artifacts_sha256 ?? {})) {
-  const actual = await readFile(`evidence/phase1/wp2.6/local/2026-11-22/candidate-3790/${name}`);
+  const actual = await readFile(`evidence/phase1/wp2.6/local/2026-11-22/candidate-${candidate.slice(0, 7)}/${name}`);
   assert.equal(createHash('sha256').update(actual).digest('hex'), expectedHash.toLowerCase(), `${name} SHA-256 differs from local manifest`);
 }
 
