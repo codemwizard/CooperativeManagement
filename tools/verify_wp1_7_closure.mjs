@@ -29,13 +29,10 @@ assert.equal(record.environment?.data_mode, 'test');
 assert.deepEqual(record.unresolved_decisions, []);
 
 const graph = JSON.parse(await readFile('evidence/phase1/task-dependencies.yml', 'utf8'));
-const records = JSON.parse(await readFile('evidence/phase1/tasks.json', 'utf8'));
 for (const predecessor of graph.tasks['REM-WP1.7'].depends_on) {
   const match = /^REM-WP(\d+(?:\.\d+)?)$/.exec(predecessor);
   assert.ok(match, `unsupported WP1.7 predecessor ${predecessor}`);
-  const evidence = predecessor === 'REM-WP1.4'
-    ? records.find((entry) => entry.task_id === predecessor)
-    : JSON.parse(await readFile(`evidence/phase1/wp${match[1]}/task-evidence.json`, 'utf8'));
+  const evidence = JSON.parse(await readFile(`evidence/phase1/wp${match[1]}/task-evidence.json`, 'utf8'));
   assert.ok(evidence, `${predecessor} evidence is missing`);
   assert.equal(evidence.status.implementation, 'complete');
   for (const key of ['unit_test', 'integration_test', 'bdd_ui_test', 'gate_verified']) {
