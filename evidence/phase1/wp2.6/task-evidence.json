@@ -52,6 +52,11 @@
       "command": "PostgreSQL D-16 canonical locks and readiness plus D-23 takeover serialization (6 focused tests)",
       "result": "passed",
       "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-35dcd30/postgres-authority-scope-infrastructure.raw.log"
+    },
+    {
+      "command": "node tools/verify_wp2_6_closure.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-35dcd30/final-verifier.log"
     }
   ],
   "claims": {
@@ -81,5 +86,5 @@
     "No production concurrency workload or production database is claimed; the qualification is local PostgreSQL 18 integration evidence."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.6 exact-candidate preflight passed; final verifier pending."
+  "reviewer": "WP2.6 exact-candidate final verifier passed; raw output retained."
 }
