@@ -45,7 +45,14 @@ const sourceFiles = [
 ];
 for (const file of sourceFiles) git('cat-file', '-e', `${candidate}:${file}`);
 const feature = await readFile('features/09_commands_audit_and_integrity.feature', 'utf8');
-const aud004 = feature.split(/(?=\s+@[^\n]*@BDD-AUD-004\b)/)[1]?.split(/\n\s*@[A-Za-z]/, 1)[0];
+const featureLines = feature.split(/\r?\n/);
+const aud004Start = featureLines.findIndex((line) => /^\s*@[^\n]*@BDD-AUD-004\b/.test(line));
+const aud004EndOffset = aud004Start < 0
+  ? -1
+  : featureLines.slice(aud004Start + 1).findIndex((line) => /^\s*@[A-Za-z]/.test(line));
+const aud004 = aud004Start < 0
+  ? undefined
+  : featureLines.slice(aud004Start, aud004EndOffset < 0 ? undefined : aud004Start + 1 + aud004EndOffset).join('\n');
 assert.ok(aud004, 'runnable feature must retain BDD-AUD-004');
 assert.ok(!/^\s*@[^\n]*@wip\b/m.test(aud004), 'BDD-AUD-004 must not remain @wip');
 assert.match(aud004, /SetReconciliationTakeover|reconciliation takeover/i);
