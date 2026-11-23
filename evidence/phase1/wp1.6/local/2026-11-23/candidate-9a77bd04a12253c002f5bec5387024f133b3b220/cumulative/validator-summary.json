@@ -1,0 +1,27 @@
+{
+  "candidate": "9a77bd04a12253c002f5bec5387024f133b3b220",
+  "work_package": "REM-WP1",
+  "selected_scenario_ids": [
+    "BDD-AUD-001",
+    "BDD-AUD-002",
+    "BDD-AUD-003",
+    "BDD-AUD-004",
+    "BDD-AUD-005",
+    "BDD-AUD-006",
+    "BDD-AUD-010",
+    "BDD-AUD-015"
+  ],
+  "branch": "",
+  "worktree_clean": true,
+  "started_at": "2026-11-23T04:54:37.748Z",
+  "profile_exit_codes": {
+    "default": 0,
+    "live_auth": 0,
+    "live_workspace": 0,
+    "live_telemetry": 0
+  },
+  "validation_errors": [],
+  "passed": true,
+  "finished_at": "2026-11-23T04:55:06.410Z",
+  "exit_code": 0
+}

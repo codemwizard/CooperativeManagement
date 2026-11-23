@@ -6,16 +6,16 @@
     "unit_test": "passed",
     "integration_test": "not_applicable",
     "bdd_ui_test": "not_applicable",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
-  "commit": "15d0ec2d67ae0274a3df522e56be48fb05aa06f5",
+  "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
   "environment": {
     "node": "v26.7.0",
-    "npm": "v12.2.0 (elevated CLI; ordinary shell is denied access to the global npm prefix)",
-    "postgres": "not used; pure policy task",
-    "database_role": "not applicable; pure domain function",
-    "data_mode": "unknown",
-    "key_provider": "unknown"
+    "npm": "12.2.0",
+    "postgres": "not used by domain policy; integrated PostgreSQL results separately retained",
+    "database_role": "not applicable for pure policy evaluation",
+    "data_mode": "test",
+    "key_provider": "local-test"
   },
   "commands": [
     {
@@ -44,11 +44,6 @@
       "artifact": "evidence/phase1/wp2.1/pinned-toolchain-rerun.log"
     },
     {
-      "command": "npm run test:unit --workspace @symphony/domain -- src/authz/__tests__/policy-matrix.test.ts (expected test-first red before production implementation)",
-      "result": "failed",
-      "artifact": "evidence/phase1/wp2.1/red-policy-default-allow.log"
-    },
-    {
       "command": "node --version and elevated npm --version",
       "result": "passed",
       "artifact": "evidence/phase1/wp2.1/pinned-toolchain-rerun.log"
@@ -62,16 +57,36 @@
       "command": "WP2.1 policy and capacity unit tests rerun on integrated WP1.5+WP2.2 source; policy implementation files unchanged since 15d0ec2",
       "result": "passed",
       "artifact": "evidence/phase1/wp2.1/integration-revalidation-policy-unit.log"
+    },
+    {
+      "command": "node tools/verify_wp2_1_policy_matrix.mjs and node --test tools/__tests__/verify_wp2_1_policy_matrix.test.mjs (6 actions × 22 actor classes)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.1/local/2026-11-23/candidate-9a77bd0/policy-matrix.log"
+    },
+    {
+      "command": "npm run test:unit (222 tests; includes policy, D-23 Chair/Vice and source-backed acting-authority tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.1/local/2026-11-23/candidate-9a77bd0/unit-tests.log"
+    },
+    {
+      "command": "npm run typecheck:v4",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.1/local/2026-11-23/candidate-9a77bd0/typecheck.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts (112 tests and current graph/inventory consistency)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.1/local/2026-11-23/candidate-9a77bd0/contracts.log"
     }
   ],
   "claims": {
     "behavior_proved": "A closed Phase 1 action union and fail-closed runtime validation authorize capacity grant/revocation only for target-organization Chairperson/Vice-Chairperson authority or an active acting-officer delegation for those offices. Assisted enrollers can grant only internal_verifier with an active representative-present session and recorded decision. TA scope mutations require programme_manager role and the target cohort in persisted managed scope. Institutional read-only precedence, malformed/unknown action denial, tenant/organization boundaries, half-open intervals, expiry equality and invalid grant intervals are covered. Capacity revocation emits its event without a historical finding annotation mutation.",
-    "path_proved": "WP2.1 implementation is committed at 15d0ec2d67ae0274a3df522e56be48fb05aa06f5, an ancestor of the WP2.2 integration candidate. The policy implementation and matrix verifier files have no changes between that commit and the WP2.2 merge candidate. The original WP2.1 matrix, focused policy, typecheck, architecture and traceability checks are retained. The matrix verifier/mutation tests and focused policy/capacity unit tests were rerun on the integrated source and retained as integration-revalidation artifacts.",
+    "path_proved": "The direct-cooperative and D-23 matrix policy source is included in candidate 9a77bd04a12253c002f5bec5387024f133b3b220; the exhaustive matrix verifier (6 actions × 22 actor classes), mutation tests, complete 222-test domain suite and Phase 1 contract graph validation passed on that candidate.",
     "configuration_proved": "Node v26.7.0 was used. `npm.cmd --version` returned 11.19.0 while repository metadata pins npm 12.2.0. No PostgreSQL, API server, database role or key provider is used by this pure policy task.",
     "coverage_limitations": [
       "The pinned npm 12.2.0 CLI was verified and used for the focused policy, typecheck, architecture and trace gates. In this managed shell, ordinary npm invocation still resolves to 11.19.0 because access to the global roaming prefix is denied; elevated invocation resolves to 12.2.0.",
       "No database/API resolution, forged-header path, durable command, PostgreSQL race, BDD product path or independent review is claimed; those remain with REM-WP2.2–REM-WP2.5 and REM-WP1.6.",
-      "TA cohort scope and assisted-enrolment session facts are accepted trusted inputs here; their persisted construction is owned by REM-WP2.2."
+      "Policy-only WP2.1 does not by itself establish persisted authority; PostgreSQL/API command, D-16 race and mapped route acceptance are recorded under WP2.2–WP2.4 and WP1.7."
     ]
   },
   "limitations": [

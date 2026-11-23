@@ -8,11 +8,11 @@
     "bdd_ui_test": "passed",
     "gate_verified": "pending"
   },
-  "commit": "86feb09f334f8c6374ea364850631b8eccbafc5a",
+  "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "a0267a38eed5200e6637f104d1a90342d04b4b24",
-    "implementation_commit": "86feb09f334f8c6374ea364850631b8eccbafc5a"
+    "implementation_commit": "9a77bd04a12253c002f5bec5387024f133b3b220"
   },
   "environment": {
     "node": "v26.7.0",
@@ -24,59 +24,49 @@
   },
   "commands": [
     {
-      "command": "npm run verify:phase1:contracts (112 tests, feature sync, graph and manifest checks)",
+      "command": "npm run verify:phase1:contracts (112 tests; feature, task graph and inventory checks)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-21/phase1-contract-gate.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/phase1-contracts.log"
     },
     {
       "command": "npm run typecheck:v4",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-21/typecheck.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/typecheck.log"
     },
     {
-      "command": "npm run verify:wp2.1:matrix (4 actions x 22 actor classes)",
+      "command": "npm run verify:wp2.1:matrix (6 actions × 22 actor classes)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-21/wp2.1-matrix-verification.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/wp2.1-matrix.log"
     },
     {
-      "command": "npm run test:db:migrations (17 tests)",
+      "command": "npm run test:db:migrations (19 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-21/postgres-migration-gate.log"
+      "artifact": "evidence/phase1/wp2.6/local/2026-11-22/candidate-9a77bd0/migration-suite.raw.log"
     },
     {
-      "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --reporter=verbose --no-file-parallelism --root packages/db (77 tests)",
+      "command": "npm run test:db --workspace @symphony/db (14 files, 90 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-21/postgres-full-suite.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/postgres-full-db-suite.log"
     },
     {
-      "command": "npm run test:api (28 tests)",
+      "command": "npm run test:api (7 files, 29 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-21/api-integration.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/api-suite.log"
     },
     {
-      "command": "npm exec --workspace @symphony/domain vitest run src/authz/__tests__/policy.test.ts src/authz/__tests__/policy-matrix.test.ts src/authz/__tests__/capacity-service.test.ts (108 tests)",
+      "command": "PostgreSQL command persistence and D-16 serial orders; postgres-capacity-delegation-command.integration.test.ts (17 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-21/wp2.3-domain-policy-tests.log"
+      "artifact": "evidence/phase1/wp2.3/local/2026-11-23/candidate-9a77bd0/postgres-capacity-delegation-command.integration.test.ts.log"
     },
     {
-      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (6 mapped IDs; 8 scenarios; 69 steps)",
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (six IDs; 8 scenarios, 69 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-21/wp2.3-candidate-86feb09.mapped-runner.log"
-    },
-    {
-      "command": "npm run verify:wp2.3 -- 86feb09f334f8c6374ea364850631b8eccbafc5a",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-21/wp2.3-exact-candidate-closure-86feb09.log"
-    },
-    {
-      "command": "npm run verify:wp1.6:dependencies",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp2.3/local/2026-11-21/wp1.6-predecessor-dependency-gate-86feb09.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/bdd-wp1.6.log"
     }
   ],
   "claims": {
     "behavior_proved": "Strict GrantCapacity, RevokeCapacity and DelegateTaScope schemas and PostgreSQL handlers implement four capacity/TA-scope mutation actions with atomic source, event, outbox, receipt and D-16 effects. D-20 assisted-enrolment provenance is bound to the exact persisted session. D-21 acting-office source provenance and immutable termination records are resolved by the PostgreSQL policy/context paths; generic capacity commands reject acting_officer.",
-    "path_proved": "Focused policy tests, PostgreSQL migration/command/resolver suite, Fastify/PostgreSQL API integration, and six mapped WP1.6 scenarios run through persisted sessions and the real /commands HTTP composition. The mapped run passed 8 expanded scenarios and 69 steps, covering replay, changed-envelope rejection, cross-tenant denial/audit, read-only roles, rejected status injection with event-linked capability state, and forged role header rejection.",
+    "path_proved": "The registered commands and PostgreSQL command persistence implementation are included in exact candidate 9a77bd04a12253c002f5bec5387024f133b3b220. Full database/API suites pass 90/29 tests, the focused command persistence/race suite passes 17/17, and mapped REM-WP1.6 BDD acceptance passes 8 scenarios/69 steps with clean-candidate metadata.",
     "configuration_proved": "Isolated PostgreSQL 18 *_test databases; symphony_app for runtime and command assertions; restricted app-role database; DATA_MODE=test. No production hardware qualification is claimed.",
     "coverage_limitations": [
       "Acting appointment and termination source tables remain SELECT-only. Their writers are outside WP2.3 registered capacity/TA-scope command families and require a separately registered D-16 command transaction before runtime write access.",

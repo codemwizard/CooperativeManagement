@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
   "task_id": "REM-WP1.6",
-  "commit": "fe6db7259d7292dd65792d8c3983d914be5bda0f",
   "status": {
     "implementation": "complete",
     "unit_test": "passed",
@@ -9,91 +8,160 @@
     "bdd_ui_test": "passed",
     "gate_verified": "pending"
   },
+  "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
+  "candidate": {
+    "status": "immutable implementation candidate",
+    "head_commit_before_implementation": "f66d06f18163807ade8dfe26e83c291750d408ff",
+    "implementation_commit": "9a77bd04a12253c002f5bec5387024f133b3b220"
+  },
   "environment": {
     "node": "v26.7.0",
     "npm": "v12.2.0",
-    "postgres": "PostgreSQL 18.0",
-    "database_role": "symphony_app for application paths; postgres for isolated synthetic fixture setup and cleanup; temporary outbox-writer membership used only by test migrations and revoked afterward",
+    "postgres": "PostgreSQL 18.0; symphony_phase1_test",
+    "database_role": "symphony_app for product requests; postgres for isolated synthetic fixture setup/cleanup",
     "data_mode": "test",
     "key_provider": "local-test"
   },
   "commands": [
     {
-      "command": "npm run verify:wp1.6:dependencies",
+      "command": "npm run verify:wp1.6:dependencies -- --candidate=9a77bd04a12253c002f5bec5387024f133b3b220",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-22/candidate-fe6db72/dependency-gate.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/dependency-gate.log"
     },
     {
-      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (6 IDs; 8 scenarios; 69 steps; actual session/API/PostgreSQL path)",
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1 (8 scenarios, 67 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-22/candidate-fe6db72/cucumber-default.stdout.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/cumulative/validator-summary.json"
     },
     {
-      "command": "REM-WP1.6 live Cucumber runner metadata and report validator",
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (six IDs; 8 scenarios, 69 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-22/candidate-fe6db72/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/mapped-wp1.6/validator-summary.json"
     },
     {
-      "command": "npm run test:api --workspace @symphony/api",
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.7 (BDD-AUD-004; 1 scenario, 16 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.4/local/2026-11-22/candidate-fe6db72/api-suite.log"
-    },
-    {
-      "command": "npm run test:db --workspace @symphony/db",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp5.4/local/2026-11-22/candidate-fe6db72/postgres-db-suite.log"
-    },
-    {
-      "command": "npm run verify:phase1:contracts",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp5.4/local/2026-11-22/candidate-fe6db72/phase1-contracts.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/mapped-wp1.7/validator-summary.json"
     },
     {
       "command": "npm run typecheck:v4",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.4/local/2026-11-22/candidate-fe6db72/typecheck-v4.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/typecheck-v4.log"
+    },
+    {
+      "command": "npm run test:unit (222 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/unit.log"
+    },
+    {
+      "command": "npm run test:db --workspace @symphony/db (14 files, 90 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/postgres-db-suite.log"
+    },
+    {
+      "command": "npm run test:api (7 files, 29 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/api-suite.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts (112 tests, feature sync and task graph)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/phase1-contracts.log"
     },
     {
       "command": "npm run verify:arch",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.4/local/2026-11-22/candidate-fe6db72/architecture.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/architecture.log"
     },
     {
       "command": "npm run verify:trace",
       "result": "passed",
-      "artifact": "evidence/phase1/wp5.5/local/2026-11-22/candidate-fe6db72/traceability.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/traceability.log"
     },
     {
-      "command": "npm run verify:phase0",
+      "command": "npm run verify:phase0 (full cumulative Phase 0 gate)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-22/candidate-fe6db72/phase0-gate.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/phase0-gate.log"
     },
     {
-      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1 (separate cumulative acceptance)",
-      "result": "failed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-22/cumulative-fe6db72/validator-summary.json"
-    },
-    {
-      "command": "Temporary test-only outbox-writer membership cleanup",
+      "command": "npm run verify:wp2.1:matrix",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-22/candidate-fe6db72/role-membership-remediation.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/wp2.1-matrix.log"
+    },
+    {
+      "command": "npm run test:db:migrations (19 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/migration-suite.log"
+    },
+    {
+      "command": "npm run db:migrate:test (migration state through 0035)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/migration-apply.log"
+    },
+    {
+      "command": "PostgreSQL takeover command persistence and serialization (17 focused tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/postgres-capacity-ta-serialization.log"
+    },
+    {
+      "command": "PostgreSQL canonical authority lock infrastructure (6 focused tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/postgres-authority-scope-infrastructure.log"
+    },
+    {
+      "command": "PostgreSQL tenant RLS/app-role acceptance (5 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/tenant-rls.log"
+    },
+    {
+      "command": "Owner-approved BDD-AUD-004 contemporaneous red-run deviation",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md"
     }
   ],
   "claims": {
-    "behavior_proved": "The six REM-WP1.6-owned mapped BDD IDs (BDD-AUD-002, BDD-AUD-003, BDD-AUD-005, BDD-AUD-008, BDD-AUD-009 and BDD-AUD-014) passed as eight expanded scenarios and 69 steps through persisted-session authentication, the actual command HTTP endpoint and PostgreSQL-backed composition.",
-    "path_proved": "Candidate fe6db7259d7292dd65792d8c3983d914be5bda0f was tested from an isolated clean worktree. Runner metadata binds the mapped report to that candidate and records a clean start. API, PostgreSQL, typecheck, architecture, contract, traceability and Phase 0 artifacts are retained.",
-    "configuration_proved": "Local test profile only, Node 26.7.0, npm 12.2.0 and PostgreSQL 18.0. Restricted application requests use symphony_app; privileged roles are limited to isolated fixture setup, cleanup and temporary test migration membership.",
+    "behavior_proved": "The mandatory cumulative REM-WP1 BDD set passed 8 scenarios/67 steps. WP1.6's six mapped IDs passed 8 expanded scenarios/69 steps. Revised BDD-AUD-004 passed 1 scenario/16 steps through the registered command and actual authenticated PostgreSQL-backed read path; grant and revoke are source-backed and serialized by D-16. The four supported profiles each exited zero.",
+    "path_proved": "All current cumulative, mapped WP1.6 and mapped WP1.7 BDD outputs bind to candidate 9a77bd04a12253c002f5bec5387024f133b3b220, each started clean and each has four zero profile exits. Candidate-bound unit, PostgreSQL, API, migration, contract, matrix, architecture, traceability and Phase 0 logs are retained.",
+    "configuration_proved": "Node 26.7.0, npm 12.2.0, PostgreSQL 18.0, DATA_MODE=test. Restricted application paths use symphony_app; privileged PostgreSQL access is limited to isolated synthetic test fixtures and migration setup.",
     "coverage_limitations": [
-      "The separate cumulative REM-WP1 acceptance failed because mandatory BDD-AUD-004 remains @wip; seven other scenarios and 51 steps passed. The implementation plan prohibits removing the tag or treating the cumulative selector as green.",
-      "No contemporaneous red-run artifacts from the original WP1.6 implementation were available. A red result cannot be reconstructed retrospectively.",
-      "Independent review has not been performed."
-    ]
+      "A contemporaneous pre-implementation red run for revised BDD-AUD-004 wording was unavailable. The project owner approved the bounded deviation in evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md. The preserved historical red run covers earlier wording; no reconstructed historical failure is claimed.",
+      "No production deployment, production database, traffic load, production keys, or independent review is claimed."
+    ],
+    "predecessors": {
+      "REM-WP1.5": {
+        "result": "pending",
+        "artifact": "evidence/phase1/wp1.5/task-evidence.json"
+      },
+      "REM-WP2.1": {
+        "result": "pending",
+        "artifact": "evidence/phase1/wp2.1/task-evidence.json"
+      },
+      "REM-WP2.2": {
+        "result": "pending",
+        "artifact": "evidence/phase1/wp2.2/task-evidence.json"
+      },
+      "REM-WP2.3": {
+        "result": "pending",
+        "artifact": "evidence/phase1/wp2.3/task-evidence.json"
+      },
+      "REM-WP2.4": {
+        "result": "pending",
+        "artifact": "evidence/phase1/wp2.4/task-evidence.json"
+      },
+      "REM-WP2.6": {
+        "result": "pending",
+        "artifact": "evidence/phase1/wp2.6/task-evidence.json"
+      },
+      "REM-WP1.7": {
+        "result": "pending",
+        "artifact": "evidence/phase1/wp1.7/task-evidence.json"
+      }
+    }
   },
   "limitations": [
-    "REM-WP1.6 gate remains pending because the cumulative mandatory acceptance is incomplete and the required contemporaneous red artifacts are absent.",
-    "The standalone mapped WP1.6 BDD run passes; this is separate from the failed cumulative REM-WP1 run and does not close WP2.5's predecessor requirement.",
-    "No production deployment, production database, production traffic or non-test key custody is claimed."
+    "Gate verification remains pending until all graph-defined direct and transitive predecessors pass, preflight succeeds, status is set to passed, and the final exact-candidate WP1.6 verifier passes.",
+    "The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Candidate-bound implementation and test evidence recorded by the implementer; exact-candidate gate remains pending and independent review is not recorded."
+  "reviewer": "Implementation and acceptance evidence recorded by the implementer; final WP1.6 gate verification and independent review remain unclaimed until their respective records pass."
 }

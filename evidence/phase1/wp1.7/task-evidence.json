@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP1.7",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "passed",
+    "gate_verified": "pending"
+  },
+  "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18.0",
+    "database_role": "symphony_app for authenticated reconciliation reads and command paths; postgres only for isolated fixture setup/cleanup",
+    "data_mode": "test",
+    "key_provider": "local-test"
+  },
+  "commands": [
+    {
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.7 (BDD-AUD-004; four profiles; 1 scenario, 16 steps)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/mapped-wp1.7/validator-summary.json"
+    },
+    {
+      "command": "BDD-AUD-004 raw Cucumber live output",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/mapped-wp1.7/cucumber-default.stdout.log"
+    },
+    {
+      "command": "npm run test:api (7 files, 29 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/api-suite.log"
+    },
+    {
+      "command": "npm run test:db --workspace @symphony/db (14 files, 90 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-9a77bd04a12253c002f5bec5387024f133b3b220/postgres-db-suite.log"
+    },
+    {
+      "command": "owner-approved AUD-004 red-run deviation record",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The current supported-command/takeover version of BDD-AUD-004 passed through persisted-session authentication, registered command HTTP composition, PostgreSQL-backed cooperative takeover grant/revoke, protected reconciliation access and retained audit. The scenario also proves the stale-version result and preserves both inputs. The four supported BDD profiles all exited zero.",
+    "path_proved": "Current BDD-AUD-004 passed against exact candidate 9a77bd04a12253c002f5bec5387024f133b3b220; run metadata binds it to a clean candidate start. The evidence includes the actual persisted-session API route, protected PostgreSQL read and takeover source. The historical red-run limitation is handled only by the owner-approved bounded deviation.",
+    "configuration_proved": "Local test profile only; Node 26.7.0, npm 12.2.0 and PostgreSQL 18.0. Product requests use the restricted application role; privileged roles are limited to synthetic test fixture setup and cleanup.",
+    "coverage_limitations": [
+      "The retained pre-implementation red run is for earlier AUD-004 wording and is not a red run of the current supported-command/takeover scenario. The project owner approved a bounded deviation; no reconstructed historical red run is claimed.",
+      "No production deployment, production data, or production key custody is claimed."
+    ]
+  },
+  "limitations": [
+    "WP1.7 gate remains pending until its exact-candidate verifier passes after WP1.4, WP1.5, WP2.2, WP2.3 and WP2.6 predecessor evidence is closed.",
+    "The red-run deviation applies only to contemporaneous red evidence for revised AUD-004 wording; all green mapped acceptance and predecessor gates remain mandatory."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation and mapped acceptance evidence recorded by the implementer; exact-candidate gate is pending, and independent review is not claimed."
+}
