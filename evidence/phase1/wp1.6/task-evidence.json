@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "candidate": {
@@ -117,6 +117,11 @@
       "command": "Owner-approved BDD-AUD-004 contemporaneous red-run deviation",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md"
+    },
+    {
+      "command": "node tools/verify_wp1_6_closure.mjs --preflight 35dcd309e72e2a6c410745c6b77e33dfca6c676d",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-35dcd309e72e2a6c410745c6b77e33dfca6c676d/preflight.log"
     }
   ],
   "claims": {
@@ -163,5 +168,5 @@
     "The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
   ],
   "unresolved_decisions": [],
-  "reviewer": "All candidate-bound acceptance rerun on 35dcd309e72e2a6c410745c6b77e33dfca6c676d; predecessor gate verification remains pending."
+  "reviewer": "All candidate-bound acceptance rerun on 35dcd309e72e2a6c410745c6b77e33dfca6c676d; WP1.6 dependency gate and exact-candidate preflight passed; final verification pending."
 }
