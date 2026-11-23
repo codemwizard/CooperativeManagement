@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "environment": {
@@ -58,5 +58,5 @@
     "The red-run deviation applies only to contemporaneous red evidence for revised AUD-004 wording; all green mapped acceptance and predecessor gates remain mandatory."
   ],
   "unresolved_decisions": [],
-  "reviewer": "The canonical WP1.4 evidence lookup is fixed; candidate-bound predecessor closure is pending."
+  "reviewer": "WP1.7 exact-candidate preflight passed; final verifier pending."
 }
