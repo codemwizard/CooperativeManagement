@@ -6,7 +6,7 @@
     "unit_test": "not_applicable",
     "integration_test": "passed",
     "bdd_ui_test": "not_applicable",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "candidate": {
@@ -93,5 +93,5 @@
     "The implementation candidate is local; no remote CI result is available."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Candidate-bound PostgreSQL, lock, contract, typecheck and architecture evidence refreshed; final verifier is pending."
+  "reviewer": "WP2.4 exact-candidate preflight passed; final verifier pending."
 }
