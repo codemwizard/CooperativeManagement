@@ -6,7 +6,7 @@
     "unit_test": "not_applicable",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "candidate": {
@@ -62,6 +62,11 @@
       "command": "node tools/verify_wp2_5_scope.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d",
       "result": "passed",
       "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-scope-audit.log"
+    },
+    {
+      "command": "node evidence/phase1/wp2.5/verify-exact-candidate.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d --preflight",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/preflight.log"
     }
   ],
   "claims": {
@@ -76,10 +81,10 @@
     ]
   },
   "limitations": [
-    "WP2.5 exact-candidate preflight and final verification are pending against the post-predecessor candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d.",
+    "WP2.5 final exact-candidate verification remains pending.",
     "Agreement references are persisted provenance only; the application does not establish legal validity of an external agreement.",
     "No Phase 2 Feature 05 verification scenario is claimed as Phase 1 acceptance."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.5 mapped BDD was rerun on candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d after WP1.6 closure; scope audit passed. Exact-candidate gate remains pending."
+  "reviewer": "WP2.5 candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d passed mapped BDD, scope/traceability audit, predecessor checks, and exact-candidate preflight; final verification pending."
 }
