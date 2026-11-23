@@ -52,6 +52,11 @@
       "command": "node tools/verify_wp2_2_closure.mjs 9a77bd04a12253c002f5bec5387024f133b3b220 --preflight",
       "result": "passed",
       "artifact": "evidence/phase1/wp2.2/preflight-9a77bd.log"
+    },
+    {
+      "command": "node tools/verify_wp2_2_closure.mjs 9a77bd04a12253c002f5bec5387024f133b3b220",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.2/final-9a77bd.log"
     }
   ],
   "claims": {
