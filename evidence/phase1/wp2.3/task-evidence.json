@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "9a77bd04a12253c002f5bec5387024f133b3b220",
   "candidate": {
@@ -95,5 +95,5 @@
     "Acting appointment/termination writes remain deferred under the four-command WP2.3 registration boundary."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Exact-candidate closure and WP1.6 predecessor dependency verifiers passed for the status-reconciliation candidate"
+  "reviewer": "WP2.3 clean exact-candidate preflight passed, including WP2.2 and WP2.6 predecessors; final verifier output recorded below."
 }
