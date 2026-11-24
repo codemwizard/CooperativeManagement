@@ -102,8 +102,8 @@ export type ConsentCheckResult = ConsentCheckSuccess | ConsentCheckFailure;
 // ─── ConsentService ───────────────────────────────────────────────────────────
 
 /**
- * ConsentRecord — in-memory representation of a recorded consent.
- * In production this is persisted in the consent_records table.
+ * ConsentRecord — in-memory representation used by domain unit tests and the
+ * synthetic Cucumber fixtures. Runtime API persistence uses PostgresConsentRepository.
  */
 interface ConsentRecord {
   readonly personId: string;
@@ -115,7 +115,7 @@ interface ConsentRecord {
 }
 
 export class ConsentService {
-  /** In-memory consent store — replaced by DB persistence in production. */
+  /** Test-only state. Do not use this service as the runtime source of truth. */
   private readonly store = new Map<string, ConsentRecord>();
 
   private static key(personId: string, purpose: string): string {

@@ -1,0 +1,261 @@
+[
+  {
+    "description": "  Personal data is encrypted, masked by role and tied to consent. Union/TA and institutions\n  see capability gaps and aggregates, never member PII. The platform runs on test data only\n  but behaves as if the Data Protection Act and residency rules were enforced.",
+    "elements": [
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;identifiers-are-encrypted-and-duplicates-are-found-by-blind-index",
+        "keyword": "Scenario",
+        "line": 27,
+        "name": "Identifiers are encrypted and duplicates are found by blind index",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1717861899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8840800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\auth-steps.ts:396"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 101180299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 28,
+            "name": "a member with NRC \"TS0001/01/1\" matching the synthetic pattern",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:170"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 34840700
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 29,
+            "name": "the stored identifier is encrypted",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:178"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1646600
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "a blind index exists for the identifier",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:195"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 54983899
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 31,
+            "name": "another person is added with the same NRC",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:203"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6170599
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 32,
+            "name": "a duplicate review is opened",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:211"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 3044999
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 33,
+            "name": "the two records are not merged automatically",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:216"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 212335399
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-002",
+            "line": 26
+          },
+          {
+            "name": "@REQ-ID-005",
+            "line": 26
+          },
+          {
+            "name": "@BDD-PRV-003",
+            "line": 26
+          },
+          {
+            "name": "@hard",
+            "line": 26
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;members-without-an-nrc-use-fallback-identifiers",
+        "keyword": "Scenario",
+        "line": 36,
+        "name": "Members without an NRC use fallback identifiers",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 339878699
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 586299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\auth-steps.ts:396"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 68641100
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 37,
+            "name": "a Secretary adds an adult member without an NRC with identifier type \"community_attested\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:225"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6666799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 38,
+            "name": "the member is recorded with identifier type \"community_attested\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:234"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 59003499
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 39,
+            "name": "duplicate review uses the blind indexes that exist for that person",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:241"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 220082599
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-ID-005",
+            "line": 35
+          },
+          {
+            "name": "@BDD-PRV-004",
+            "line": 35
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "identity,-privacy-and-access",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Identity, privacy and access",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-PRV",
+        "line": 1
+      }
+    ],
+    "uri": "features\\02_identity_privacy_and_access.feature"
+  }
+]

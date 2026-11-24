@@ -1,0 +1,10 @@
+{
+  "command": "node --import=tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.cjs --profile wp32",
+  "started_at": "2026-11-24T02:49:53.877Z",
+  "finished_at": "2026-11-24T02:50:12.010Z",
+  "exit_code": 0,
+  "candidate_head_sha": "d9794cb6302a48857799c8e6ee312bfea0b9e285",
+  "worktree_dirty_at_start": true,
+  "output_error": null,
+  "cucumber_report_present": true
+}

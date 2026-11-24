@@ -50,6 +50,7 @@ describe('Phase 0 script contracts', () => {
     }
     expect(scripts['test:db:migrations']).toContain('tools/run_migration_test_gate.mjs');
     expect(scripts['test:db:migrations']).toContain('--env-file-if-exists=.env.local');
+    expect(scripts['test:db:isolated']).toContain('tools/run_migration_test_gate.mjs --full-db');
     expect(scripts['verify:legacy-floor']).toContain('npm run test');
     expect(scripts['verify:all']).toContain('npm run test:e2e');
   });
@@ -147,6 +148,8 @@ describe('Phase 0 script contracts', () => {
     expect(gate).toContain("'REVOKE symphony_outbox_writer FROM symphony_migrator'");
     expect(gate).toContain('DROP ROLE IF EXISTS');
     expect(gate).toContain("spawnSync(command, args");
+    expect(gate).toContain("process.argv.includes('--full-db')");
+    expect(gate).toContain("const packageScript = fullDatabaseSuite ? 'test:db' : 'test:migrations'");
     expect(gate).not.toMatch(/console\.(log|error)\([^\n]*(adminUrl|migrationUrl|temporaryPassword)/);
   });
 

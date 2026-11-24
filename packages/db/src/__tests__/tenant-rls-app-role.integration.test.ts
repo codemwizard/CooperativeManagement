@@ -222,7 +222,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
         });
         expect(actualAdmission, `${entry.table} expected admission policy exists`).toMatchObject({
           permissive: 'PERMISSIVE',
-          cmd: entry.table === 'security_attempts' ? 'INSERT' : 'ALL',
+          cmd: ['security_attempts', 'identifier_index_rotation_audit'].includes(entry.table) ? 'INSERT' : 'ALL',
         });
         const expectedAdmissionRoles = ['symphony_app', catalog.get(entry.table)!.table_owner];
         if (entry.table === 'domain_events') expectedAdmissionRoles.push('symphony_outbox_writer');

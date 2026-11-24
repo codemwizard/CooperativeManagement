@@ -1,0 +1,341 @@
+# Prototype Remediation Task Checklist
+
+**Companion to:** `Prototype-16-Remediation-Implementation-Plan.md`  
+**Rule:** Work strictly from top to bottom. Only one task may be `IN PROGRESS`; do not parallelize tasks or run their test gates concurrently. Existing implementation, tests, docs and evidence are untrusted carry-forward material until audited. For each behavior, write/update the acceptance test first, run and retain the failing red result, implement the smallest correction, and rerun that same test green before regression checks. Do not check an item merely because code exists or an old test passed. Check it only after the required implementation/test/evidence condition is met on the recorded candidate SHA.
+
+## Current execution order and status — 2026-11-24
+
+This dated update controls where older numbered task sections below conflict. Follow the companion checklist in this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then return to the authorized REM-WP3.1 API scope. D-24 approved the minimum member add/edit/verify API path on 2026-11-23; WP3.1 is waiting on WP3.2, not awaiting another scope decision. Do not add a member-list/read endpoint or extra register fields.
+
+REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 implementation and its API, PostgreSQL, OpenBao BDD, unit, typecheck, architecture, traceability and Phase 1 contract checks passed locally on the dirty checkout at `d9794cb6302a48857799c8e6ee312bfea0b9e285`. This is not a clean candidate SHA and does not formally accept WP3.2. No later checklist task is accepted on that basis. Candidate assembly and candidate-bound reruns remain required before advancing to WP3.1.
+
+---
+## Carry-forward state and trust reset
+
+The current worktree contains partial changes from an earlier attempt that did not follow continuous TDD. The statuses below are execution statuses, not endorsements of that work. Inspect each existing change, establish a valid failing test for its required behavior, and then repair or replace it. Historical test logs and evidence remain historical; do not edit their SHA or reuse them as acceptance for the new candidate.
+
+| Work package | Starting classification | Required treatment |
+| --- | --- | --- |
+| REM-WP3.1 | Existing partial work — untrusted | Re-audit serializer and canary tests; add required API/event/log-path tests first. |
+| REM-WP3.2 | Locally re-audited; implementation and task-specific checks pass, exact candidate acceptance pending | Re-run the required task checks on a clean candidate and bind evidence to its exact SHA before moving to WP3.1. |
+| REM-WP3.3 | Local task gate passed; exact candidate binding pending | Candidate-bound evidence remains required; its persisted consent boundary is consumed by WP3.2. |
+| REM-WP3.4 / REM-WP3.5 | NOT STARTED | Verify graph predecessors and implement only after WP3.2 is accepted. |
+| REM-WP4.1 | Existing partial work — untrusted | Re-audit preflight helper with red tests; live dedicated-role/target proof is still required. |
+| REM-WP4.2 / REM-WP4.3 | NOT STARTED | Wait for accepted WP4.1, then implement transaction and CLI/BDD paths. |
+| REM-WP6.2 | Existing partial work — untrusted | Re-audit UI/helper tests; real authenticated server route, target proof and mutation tests remain. |
+| REM-WP6.3 | Existing partial work — untrusted | Re-audit chip and UI changes; route, provenance, blocked-action, BDD and accessibility acceptance remain. |
+| REM-WP7.1 | Existing partial work — untrusted | Re-audit validator and its tests test-first; actual script/environment/failure propagation requirements remain. |
+
+Only the next task actually being executed may be marked `IN PROGRESS`. The table above records carry-forward classification, not simultaneous active work. Do not start a task until the previous task is accepted.
+
+The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. WP1.7 is closed for that candidate; the older pending caveat is stale. None of these records closes the current candidate. Preserve them as historical evidence and revalidate changed dependencies on the final clean candidate.
+
+**Current serial order (D-24):** The owner authorized the minimum authenticated member add/edit/verify API path for BDD-PRV-006 on 2026-11-23. This resolves the earlier product-path scope question but does not accept WP3.1. Execute REM-WP3.6 verification → REM-WP3.3 → REM-WP3.2 → return to REM-WP3.1. WP3.1 remains unaccepted until the actual API/event/log path passes its mapped tests. The previous WP3.1 section status and task numbering below are historical wherever they conflict with this dated order.
+
+## Run control
+
+- [x] Confirmed current source is the Prototype repository; this is the active working tree, not a newly extracted archive.
+- [x] Recorded candidate branch and HEAD: `codex/prototype14-remediation-resync` / `d9794cb6302a48857799c8e6ee312bfea0b9e285` (working tree dirty; not an acceptance candidate).
+- [x] Confirmed known working-tree state: dirty; captured `git status --short` at task start. Full diff inventory remains outstanding.
+- [x] Confirmed Node 26.7.0 and npm 12.2.0.
+- [x] `npm ci` succeeded earlier in this session; `npm ls --workspaces --depth=0` confirms current declared workspace dependencies resolve.
+- [x] Ran `npm run verify:toolchain`: passed.
+- [x] Ran baseline/current-state `npm run typecheck:v4`: passed; reran after Task 1 source edits and it passed.
+- [x] Ran baseline/current-state `npm run verify:arch` and `npm run verify:trace`; reran both after Task 1 edits and both passed.
+- [x] Verified Task 1 predecessors REM-WP0.7 and REM-WP0.9 are marked passed in the task ledger at `f1fa5f9413747c0ac3cbd73413179101d33f653e`, an ancestor of current HEAD; inspected their limited contract/mapping scope.
+- [ ] Captured the full dirty starting diff and untracked-file inventory; no existing partial change was silently discarded or marked accepted.
+- [x] Confirmed only Task 1 is active; commands were run serially.
+- [ ] Confirmed the disposable PostgreSQL fixture can grant/assume `symphony_outbox_writer`; the API integration run currently fails with `permission denied to set role`.
+- [x] Inspected command environment behavior. The root BDD script explicitly loads `.env.local`/`.env`; API Vitest does not, so its full suite was run through Node with both files explicitly loaded.
+- [x] Recorded WP1.6/WP1.7/WP2.5 prior pass scope: candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`, an ancestor of HEAD. WP1.7 exact verifier requires an explicit candidate SHA; the current dirty worktree is not certified.
+
+## Task 1 — REM-WP3.1 Audience disclosure and serialization
+
+- [x] Read the WP0.7 privacy map, WP0.9 BDD owner map, and frozen BDD-PRV-006/009 scenarios; exact product-path mismatch recorded below.
+- [x] Recorded the current audience-to-field behavior and its limits in the execution record.
+- [x] Searched real event/log/API serialization call sites; found no production caller of the masking/scrubbing helpers and no member lifecycle command in the API.
+- [x] Distinguished field projection from record omission; no approved collection caller exists to establish row-omission behavior.
+- [x] Confirmed no member-list API is being invented.
+- [x] Wrote tests before the related production edits and ran red cases. Red outcomes are recorded in the execution note; full raw red stdout was not saved separately at the time.
+- [ ] Implemented centralized trusted-audience serialization decision.
+- [ ] Implemented record filtering at a real collection boundary; no accepted caller/path has been found.
+- [x] Unknown runtime role fails closed; red/green test covers the prior full-record leak.
+- [ ] Added nested-field and complete API-response canary tests; current helper tests are flat and do not substitute for API proof.
+- [ ] Added event/log output canary tests on the real serialization path; BDD-PRV-006 currently fabricates events/logs in memory.
+- [ ] Added test-profile synthetic identifier tests at the required domain/API boundary; existing BDD step calls `DataModeGuard` directly, with no member API command.
+- [x] `npm run test:api --workspace @symphony/api -- src/__tests__/masking-serialiser.test.ts`: 9 passed after red/green cycles.
+- [ ] Full API package tests/typecheck passed: typecheck passed, but full suite failed in WP5.3 migration setup (`SET ROLE symphony_outbox_writer` permission denied; 34 passed, 2 skipped).
+- [x] `npm run typecheck:v4` passed after Task 1 edits.
+- [x] `npm run verify:arch` and `npm run verify:trace` passed after Task 1 edits.
+- [ ] BDD-PRV-006 ran (1 scenario) but did **not** use its required path; it only exercised fabricated testkit events/log lines.
+- [x] BDD-PRV-009 tag selection ran as part of 5 scenarios/26 steps and passed through the domain `DataModeGuard`; API member persistence is not proved.
+- [x] Recorded command outcomes, candidate context and blocker in `evidence/phase1/remediation/wp3.1/2026-11-23-execution-record.md`; current tree remains dirty and evidence is not candidate acceptance.
+- [ ] Created candidate-bound WP3.1 task evidence; no acceptance claim has been made.
+- [ ] WP3.1 accepted. **Authorized by D-24; implementation waits for WP3.2 acceptance.** BDD-PRV-006 still requires the production API/event/log path; do not add member-list/read endpoints or extra fields.
+
+**Task status:** `AUTHORIZED SCOPE / IMPLEMENTATION WAITS FOR WP3.2`  
+**Candidate context:** `d9794cb6302a48857799c8e6ee312bfea0b9e285` (dirty working tree)  
+**Evidence path(s):** `evidence/phase1/remediation/wp3.1/2026-11-23-execution-record.md`; raw test output remains in this execution session for the focused red/green runs.
+
+## Task 2 — REM-WP3.6 predecessor verification (revalidated)
+
+- [x] Inspected WP3.6 source, task evidence, tests and historical candidate SHA; revalidated locally at HEAD `d9794cb6302a48857799c8e6ee312bfea0b9e285`.
+- [x] No implementation changes were needed, so no new red test was warranted; existing acceptance tests cover the generic provider boundary.
+- [x] Confirmed AES-256-GCM authenticated encryption and per-call randomized IV from implementation and tests.
+- [x] Confirmed SFE1 envelope version and provider metadata; WP3.2 can use the provider interface without redefining generic crypto.
+- [x] Confirmed focused tests assert tamper/wrong-key/version rejection and local-only provider disclosure.
+- [x] Re-ran npm run test:unit --workspace @symphony/domain -- src/privacy/__tests__/pii-vault.test.ts: 12 passed.
+- [x] Re-ran npm run typecheck:v4: passed.
+- [x] Recorded outcomes in evidence/phase1/remediation/wp3.6/2026-11-23-execution-record.md.
+- [x] WP3.6 predecessor behavior verified locally; final candidate SHA binding remains pending.
+
+**Task status:** `PREDECESSOR REVALIDATED — FINAL SHA BINDING PENDING`  
+**Candidate context:** `d9794cb6302a48857799c8e6ee312bfea0b9e285` (dirty worktree; not final acceptance SHA)  
+**Evidence path(s):** evidence/phase1/remediation/wp3.6/2026-11-23-execution-record.md
+
+## Task 3 — REM-WP3.3 Minimum required privacy-state persistence
+
+- [x] Verified WP0.7 contract and WP1.2 transaction boundary; final candidate SHA binding remains pending.
+- [x] Wrote API/repository tests before implementation; initial red failures are recorded in the WP3.3 execution record.
+- [x] Traced the exact minimum consent fields and transitions to the privacy contract and existing schema.
+- [x] Confirmed grant fields and withdrawn_at semantics; retention evaluation starts from the persisted timestamp.
+- [x] Kept consent-dependent and statutory/legal-obligation data distinct; added no scheduler or numeric retention duration.
+- [x] Confirmed the existing schema and RLS/grants suffice; no migration was needed.
+- [x] Implemented and wired PostgreSQL consent persistence as the runtime API source of truth; the in-memory service remains test-only.
+- [x] Implemented transactional grant/withdrawal and authenticated actor/tenant derivation with persisted-session authority checks.
+- [x] Exposed hasActiveInTransaction for WP3.2 atomic consent-gated member writes.
+- [x] Tested fresh-connection persistence, concurrency, repeated withdrawal, statutory-basis refusal, wrong actor and cross-tenant denial under restricted symphony_app.
+- [x] Assigned end-to-end BDD-PRV-001/002 to WP3.2; WP3.3 alone does not claim member-operation acceptance.
+- [x] Re-ran typecheck, architecture, traceability and Phase 1 contracts after the API/repository work.
+- [x] Retained local API, repository, red/green and regression outcomes; exact candidate binding remains pending.
+
+**Task status:** `IMPLEMENTED / TESTED — LOCAL GATE PASSED; FINAL SHA BINDING PENDING`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** evidence/phase1/remediation/wp3.3/2026-11-23-execution-record.md
+
+## Task 4 — REM-WP3.2 Identifier encryption and blind index (after Task 2; then return to Task 1)
+
+- [x] Verified WP3.6, WP0.7, WP1.2 and WP1.5 predecessor scope locally; final candidate binding remains pending.
+- [x] Wrote normalization/key-separation tests before implementation and retained red results.
+- [x] Implemented and tested NRC normalization and byte-preserving community-attested token handling; passport/birth-certificate indexes remain excluded.
+- [x] Implemented tenant/type/version-scoped HMAC indexing and separate AEAD/HMAC keys through the OpenBao provider.
+- [x] Added migrations 0036–0039 for key-version metadata, review limits and append-only rotation completion evidence; rollback preserves identifiers.
+- [x] Implemented restricted-role PostgreSQL identifier persistence, authenticated API add/review response, tenant isolation and RLS.
+- [x] Tested atomic consent/authority checks, duplicate candidates, no automatic merge, key-version rotation/reindex, completion audit and failure rollback.
+- [x] Ran live BDD-PRV-003/004 through authenticated API, PostgreSQL and OpenBao: 2 scenarios / 15 steps passed.
+- [x] Re-ran the full isolated DB suite (17 files / 97 tests), API suite (10 files / 39 passed / 1 skipped), domain suite (17 files / 234 passed / 1 skipped), and reindex CLI tests (4 passed).
+- [x] Re-ran typecheck, architecture (203 modules / 479 dependencies), traceability (32 hard scenarios), and Phase 1 contract tests (112 passed).
+- [ ] Re-run checks on the clean exact candidate and bind fresh evidence to its SHA.
+- [ ] WP3.2 formally accepted before returning to WP3.1.
+
+**Latest local verification:** evidence/phase1/remediation/wp3.2/2026-11-24-status.md  
+**Task status:** `IMPLEMENTATION AND WP3.2-SPECIFIC CHECKS PASS LOCALLY — FORMAL ACCEPTANCE PENDING CLEAN CANDIDATE`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** evidence/phase1/remediation/wp3.2/
+
+## Task 5 — REM-WP3.4 Key lifecycle and shredding
+
+- [ ] Verified WP0.11 and accepted WP3.2 predecessor.
+- [ ] Recorded provider composition by runtime/data-mode tuple.
+- [ ] Defined key creation, active version, rotation, retirement and missing-key behavior.
+- [ ] Wrote failing lifecycle/crypto-shredding acceptance tests before changing implementation and retained the red result.
+- [ ] Implemented bounded lifecycle behavior required by BDD-PRV-007.
+- [ ] Proved shredded subject/record key makes personal payload unrecoverable.
+- [ ] Proved pseudonymised transaction facts remain intact.
+- [ ] Proved unrelated tenant/subject keys remain usable.
+- [ ] Added failure, retry and audit correctness tests.
+- [ ] Executed BDD-PRV-007 on persistence/key-provider lifecycle path.
+- [ ] Retained evidence and candidate SHA.
+- [ ] WP3.4 formally accepted before starting Task 6.
+
+**Task status:** `NOT STARTED`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** `________________`
+
+## Task 6 — REM-WP3.5 Residency and startup enforcement
+
+- [ ] Verified WP0.11, WP3.2 and WP3.4 predecessors.
+- [ ] Wrote failing startup-composition acceptance tests before changing implementation and retained the red result.
+- [ ] Implemented real-data residency refusal before readiness.
+- [ ] Implemented refusal for unapproved key provider before readiness/DB mutation.
+- [ ] Confirmed test/demo profiles cannot select real-data credentials/providers accidentally.
+- [ ] Added approved/unapproved/missing/unknown/conflicting configuration tests.
+- [ ] Proved rejected startup performs no forbidden DB access/mutation.
+- [ ] Executed BDD-PRV-010 against actual application startup composition.
+- [ ] Retained startup logs and candidate SHA.
+- [ ] WP3.5 formally accepted before starting Task 7.
+
+**Task status:** `NOT STARTED`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** `________________`
+
+## Task 7 — REM-WP4.1 Purge target guard and inventory
+
+- [ ] Verified WP0.3 and WP0.5 predecessors.
+- [ ] Wrote failing preflight/zero-destructive-SQL tests before changing implementation and retained the red result.
+- [ ] Reconciled target DB/schema/marker with purge contract and policy matrix.
+- [ ] Provisioned dedicated purge role only in disposable test DB.
+- [ ] Proved purge role is not owner/superuser/CREATEDB/CREATEROLE/BYPASSRLS/DDL-capable.
+- [ ] Proved purge credential cannot connect to production/other databases.
+- [ ] Confirmed audit ledger is outside allowlist and protected from update/delete.
+- [ ] Compared table/row allowlist against current migrations and FK inventory.
+- [ ] Confirmed unknown/new/unclassified tables fail closed.
+- [ ] Hardened trusted expected host/port source; caller cannot self-assert target identity.
+- [ ] Guard validates profile, DB, schema, marker, role, privileges and inventory before SQL.
+- [ ] Guard performs no destructive writes.
+- [ ] Added zero-destructive-statement assertions for every refusal case.
+- [ ] Added actual PostgreSQL role/privilege integration tests.
+- [ ] Ran focused purge guard tests and DB inventory tests.
+- [ ] Ran typecheck, architecture and traceability checks.
+- [ ] Retained role grants, DB identity, marker and zero-write evidence.
+- [ ] WP4.1 formally accepted before starting Task 8.
+
+**Task status:** `NOT STARTED — UNTRUSTED PREFLIGHT; LIVE ROLE/TARGET PROOF NOT ACCEPTED`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** `________________`
+
+## Task 8 — REM-WP4.2 Transactional purge/reseed
+
+- [ ] Verified accepted WP4.1 predecessor.
+- [ ] Wrote failing transaction/rollback/tenant-scope tests before changing implementation and retained the red result.
+- [ ] Implemented separate privileged transaction boundary.
+- [ ] Preflight runs on same connection/target immediately before destructive SQL.
+- [ ] Implemented explicit allowlisted tenant-predicated DELETE statements only.
+- [ ] No TRUNCATE/CASCADE/DROP/schema-wide deletion/dynamic all-table deletion.
+- [ ] Tenant context is transaction-local and parameterized.
+- [ ] Wrong/unset tenant context deletes zero rows.
+- [ ] Global catalogues and audit ledger are preserved.
+- [ ] Deterministic seed restoration is implemented.
+- [ ] Success audit is atomic with purge/reseed and immutable to purge role.
+- [ ] Failure/refusal never records successful purge.
+- [ ] Tested success, rollback, repeatability, RLS, catalogue preservation and audit.
+- [ ] Tested using exact dedicated purge credentials on disposable PostgreSQL.
+- [ ] Retained DB before/after inventory and candidate SHA.
+- [ ] WP4.2 formally accepted before starting Task 9.
+
+**Task status:** `NOT STARTED — WAITS FOR WP4.1 ACCEPTANCE`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** `________________`
+
+## Task 9 — REM-WP4.3 Purge CLI and BDD
+
+- [ ] Verified WP4.2 and WP0.9 predecessors.
+- [ ] Wrote failing CLI/BDD acceptance tests before changing implementation and retained the red result.
+- [ ] Implemented narrow CLI entry point.
+- [ ] CLI cannot override target/tenant/table beyond approved contract.
+- [ ] CLI is explicitly test-only and guarded.
+- [ ] Executed BDD-PRV-011 through CLI/product path.
+- [ ] Verified success/refusal/rollback/repeatability/audit/seed assertions.
+- [ ] Retained CLI logs, BDD report and DB evidence.
+- [ ] WP4.3 formally accepted before starting Task 10.
+
+**Task status:** `NOT STARTED — WAITS FOR WP4.2 ACCEPTANCE`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** `________________`
+
+## Task 10 — REM-WP6.2 Demo controls and server authorization
+
+- [ ] Verified WP0.6, WP2.2 and WP6.1 predecessors.
+- [ ] Wrote failing route/API/UI authorization tests before changing implementation and retained the red result.
+- [ ] Approved synthetic demo actor(s) identified from authoritative configuration.
+- [ ] Approved synthetic demo tenant identified.
+- [ ] Trusted server-side target marker source established.
+- [ ] Confirmed demo reset resource/command allowlist.
+- [ ] Confirmed demo reset cannot call WP4 purge service.
+- [ ] Implemented minimal authenticated server route.
+- [ ] Server derives actor/tenant from persisted session, not request claims.
+- [ ] Server verifies profile, environment, data mode, synthetic scope and marker.
+- [ ] All negative cases deny before mutation.
+- [ ] Positive reset mutates only allowlisted synthetic demo data.
+- [ ] Added privacy-safe audit and retry/failure behavior.
+- [ ] UI requires explicit confirmation and accurately labels synthetic data.
+- [ ] Build flag only controls presentation; it does not authorize server action.
+- [ ] Production bundle excludes demo panel/reset controls as contracted.
+- [ ] Added API authorization and real DB mutation/no-mutation tests.
+- [ ] Added browser tests for build flag, confirmation, denial and success.
+- [ ] Executed exact mapped demo BDD scenario(s), including BDD-UXW-010 where assigned.
+- [ ] Ran accessibility, typecheck, architecture and traceability checks.
+- [ ] Retained API/DB/browser/build evidence and candidate SHA.
+- [ ] WP6.2 formally accepted before starting Task 11.
+
+**Task status:** `NOT STARTED — UNTRUSTED UI/HELPER; SERVER ROUTE NOT ACCEPTED`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** `________________`
+
+## Task 11 — REM-WP6.3 Capability and presentation acceptance
+
+- [ ] Verified WP6.1 predecessor.
+- [ ] Wrote failing component/route/accessibility acceptance tests before changing implementation and retained the red result.
+- [ ] Read Feature 10 and all WP6.3-owned BDD scenarios.
+- [ ] Defined supported statuses and audience claims.
+- [ ] Completed text+shape status chip and safe unknown fallback.
+- [ ] Implemented accessible blocked-action explanations.
+- [ ] Blocked actions issue no request and do not imply executable capability.
+- [ ] Completed provenance drawer with authoritative supported fields only.
+- [ ] Implemented keyboard/focus management for drawer.
+- [ ] Implemented institutional audience wording without overstated verification claims.
+- [ ] Proved institutional API response and rendered DOM contain no PII canaries.
+- [ ] Proved synthetic fixtures are never presented as real records.
+- [ ] Added component tests for status, blocked actions and provenance.
+- [ ] Added audience/route/browser tests.
+- [ ] Executed WP6.3-owned BDD-UXW scenarios (including 003/004/009/013/015 where mapped).
+- [ ] Executed shared BDD-PRV-005 with both WP3.3 and WP6.3 proof.
+- [ ] Ran axe/accessibility tests on real routes.
+- [ ] Ran workspace build/tests, typecheck, architecture and traceability checks.
+- [ ] Retained reports and candidate SHA.
+- [ ] WP6.3 formally accepted before starting Task 12.
+
+**Task status:** `NOT STARTED — UNTRUSTED CHIP/UI; MAPPED ACCEPTANCE NOT ACCEPTED`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** `________________`
+
+## Task 12 — REM-WP7.1 Gate command contract
+
+- [ ] Verified WP0.9 and WP0.12 predecessors.
+- [ ] Wrote failing validator tests before changing implementation and retained red output for missing/incorrect command and evidence cases.
+- [ ] Enumerated all required Phase 1 commands and intended targets.
+- [ ] Recorded prerequisites, environment and artifact expectations per command.
+- [ ] Validator checks exact required command inventory.
+- [ ] Validator checks command ordering where order matters.
+- [ ] Validator checks all package typechecks and V4 package coverage.
+- [ ] Validator checks BDD scenario/tag completeness and owner mapping.
+- [ ] Validator rejects skipped/@wip/zero-step/mocked-only acceptance.
+- [ ] Validator checks candidate SHA and evidence completeness.
+- [ ] Validator checks child process exit propagation.
+- [ ] Validator rejects ignored errors, swallowed promises and continue-on-error bypasses.
+- [ ] Added negative tests for failing child, spawn error, signal and missing executable.
+- [ ] Added tests for missing script, stale SHA, missing evidence and incomplete BDD report.
+- [ ] CI workflow static checks prove required gate is mandatory.
+- [ ] `npm run test:phase1:contracts` passes after red/green tests.
+- [ ] `npm run verify:phase1:contracts` passes.
+- [ ] `npm run typecheck:v4` passes.
+- [ ] `npm run verify:arch` passes.
+- [ ] `npm run verify:trace` passes.
+- [ ] Clean CI run of approved aggregate gate passes.
+- [ ] Deliberately failing required child is proven to fail the CI job in a safe test branch/fixture.
+- [ ] Retained CI run ID/URL, logs, reports and candidate SHA.
+- [ ] WP7.1 formally accepted.
+
+**Task status:** `NOT STARTED — UNTRUSTED VALIDATOR; AUDIT AND RED/GREEN REQUIRED`  
+**Candidate SHA:** `________________`  
+**Evidence path(s):** `________________`
+
+## Final integrated closeout
+
+- [ ] All direct predecessors of the integrated Phase 1 gate are accepted on the same candidate or explicitly revalidated for that candidate.
+- [ ] Full integrated Phase 1 gate executed only after its prerequisites are ready.
+- [ ] No required scenario is skipped, pending, `@wip`, zero-step or mocked-only.
+- [ ] No test-only adapter is represented as product-path acceptance.
+- [ ] All DB acceptance used disposable PostgreSQL and exact restricted roles.
+- [ ] Task evidence files are candidate-SHA-bound and complete.
+- [ ] Dependency graph updated only for approved technical relationship changes.
+- [ ] BDD owner map updated only for approved ownership/path changes; frozen IDs preserved.
+- [ ] Task ledger and this checklist agree.
+- [ ] WP7.2 remains open until its own complete predecessor set passes.
+- [ ] WP8 independent closure review completed separately; no self-declared Phase 1 closure.
+- [ ] Final report lists accepted, tested-not-accepted, blocked and not-started tasks individually.
+
+**Final candidate SHA:** `____________________________`  
+**Integrated gate evidence:** `____________________________`  
+**Independent reviewer:** `____________________________`  
+**Final disposition:** `NOT CLOSED / CLOSED AFTER INDEPENDENT REVIEW`

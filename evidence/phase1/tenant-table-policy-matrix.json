@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "source": "evidence/phase1/tenant-table-inventory.json checked against root migrations 0001-0035; migration 0035 adds two D-23 tenant tables and requires refreshed effective policy/grant verification.",
+  "source": "evidence/phase1/tenant-table-inventory.json checked against root migrations 0001-0039; migration 0039 adds the append-only tenant-scoped identifier rotation audit table.",
   "owner_decision": "D-03 strict tenant RLS and restricted role approved by explicit user direction 2026-11-07",
   "roles": {
     "application": "symphony_app (provisioned on local symphony_phase1_test; original 55-table WP1.5 matrix and ephemeral CI bootstrap/finalizer verified in CI run 43683206104 on candidate d7fbf5851b11b07b65bde36f062db7b21f487947; WP2.2 migration 0016 adds six physical tables and has separate candidate-bound app-role evidence)",
@@ -1307,6 +1307,23 @@
       "tenant_context": "SET LOCAL app.tenant_id from authenticated server context; never accept client-provided setting",
       "access_policy": "Tenant context is transaction-local, derived only from authenticated server context; every query also includes an explicit tenant predicate.",
       "status": "REM-WP1.5 applied and verified this approved table grant/policy row under the actual restricted symphony_app role in CI run 43683206104; the raw full-suite result is retained in the candidate evidence directory."
+    },
+    {
+      "table": "identifier_index_rotation_audit",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct immutable tenant_id scopes non-identifying key-rotation completion facts; tenant_fk only supports ON DELETE SET NULL retention.",
+      "scope_resolution": "row.tenant_id must equal transaction-local app.tenant_id; no tenant context means the policy is false.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id from trusted rotation command context; INSERT policy binds tenant_id to that context.",
+      "access_policy": "Append-only rotation completion evidence containing key versions and counts only. No SELECT, UPDATE or DELETE for ordinary app role; privileged audit review requires a separate audited database role.",
+      "status": "Created by migration 0039; repository enforces completion and application INSERT privilege. Effective restricted-role evidence is recorded in REM-WP3.2 integration."
     }
   ],
   "policy_specification": {
@@ -1321,7 +1338,7 @@
       "update_with_check",
       "mismatch_fixture_and_test"
     ],
-    "tenant_scoped_table_count": 49,
+    "tenant_scoped_table_count": 50,
     "rule": "The executable candidate expressions are in the REM-WP1.5 manifest and migrations 0013-0017. The original 37 tenant policies were verified in the historical PostgreSQL 18.0 candidate; later additions require task-specific restricted-role evidence. scope_resolution prose alone does not qualify."
   },
   "authority_source_boundary": {

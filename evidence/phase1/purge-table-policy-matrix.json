@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Original migration inventory plus REM-WP1.2 security_attempts, REM-WP1.4 reconciliation_inbox, REM-WP5.2 credential tables, REM-WP5.3 auth stores, REM-WP2.6 D-16 scope versions, and D-23 takeover tables through migration 0035; proposed isolated-test deletion only.",
+  "source": "Migration inventory through 0039; includes WP3.2 durable identifier rotation audit. The new audit table is retained outside the deletion allowlist.",
   "status": "REM-WP0 proposed, reviewable table/row allowlist; no destructive statements executed",
   "target": {
     "database": "symphony_phase1_test",
@@ -420,6 +420,11 @@
       "table": "authority_scope_versions",
       "disposition": "preserve_authority_scope_serialization_control_plane",
       "reason": "D-16 authority serialization rows are policy/concurrency metadata, not disposable business data. The table is read/updated only through the registered authority transaction path; purge does not delete scope rows or reset their versions."
+    },
+    {
+      "table": "identifier_index_rotation_audit",
+      "disposition": "preserve_append_only_identifier_rotation_audit_outside_purge_allowlist",
+      "reason": "Blind-index rotation completion evidence is an immutable security/privacy audit record and is retained outside test-data purge. Migration 0039 sets tenant_fk NULL on tenant deletion while preserving tenant_id as a non-identifying audit reference."
     }
   ],
   "audit_ledger": {

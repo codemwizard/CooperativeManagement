@@ -12,6 +12,7 @@
     "./authz/policy-engine": "./src/authz/policy-engine.ts",
     "./authz/capacity-service": "./src/authz/capacity-service.ts",
     "./privacy/key-provider": "./src/privacy/key-provider.ts",
+    "./privacy/identifier-blind-index": "./src/privacy/identifier-blind-index.ts",
     "./privacy/consent-service": "./src/privacy/consent-service.ts",
     "./privacy/retention-policy": "./src/privacy/retention-policy.ts",
     "./privacy/data-mode-guard": "./src/privacy/data-mode-guard.ts"

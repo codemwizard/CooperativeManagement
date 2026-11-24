@@ -10,6 +10,7 @@ import {
 
 const { Client } = pg;
 const roleNames = ['symphony_migrator', 'symphony_app', 'symphony_outbox_writer'];
+const fullDatabaseSuite = process.argv.includes('--full-db');
 const env = { ...process.env };
 const adminUrl = env.PHASE1_TEST_ADMIN_DATABASE_URL;
 const configuredMigrationUrl = env.MIGRATION_TEST_DATABASE_URL;
@@ -135,9 +136,10 @@ try {
 
   const npmCli = env.npm_execpath;
   const command = npmCli ? process.execPath : process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  const packageScript = fullDatabaseSuite ? 'test:db' : 'test:migrations';
   const args = npmCli
-    ? [npmCli, 'run', 'test:migrations', '--workspace', '@symphony/db']
-    : ['run', 'test:migrations', '--workspace', '@symphony/db'];
+    ? [npmCli, 'run', packageScript, '--workspace', '@symphony/db']
+    : ['run', packageScript, '--workspace', '@symphony/db'];
   const result = spawnSync(command, args, {
     cwd: process.cwd(),
     env: { ...env, MIGRATION_TEST_DATABASE_URL: migrationUrl },

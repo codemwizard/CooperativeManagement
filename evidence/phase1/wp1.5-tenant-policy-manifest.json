@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "candidate_frozen_pending_restricted_role_integration_and_review",
-  "source": "Migration inventory through 0035; D-23 takeover assignment and access-audit tables added, candidate-bound restricted-role verification pending.",
-  "table_count": 49,
+  "source": "Migration inventory through 0039; WP3.2 adds identifier versioning and append-only rotation audit. Effective restricted-role verification for this addition is tied to the WP3.2 candidate evidence.",
+  "table_count": 50,
   "policy_entries": [
     {
       "table": "acting_officer_appointment_endings",
@@ -698,6 +698,18 @@
       "update_with_check": "EXISTS (SELECT 1 FROM symphony.verification_assignments a JOIN symphony.evidence_items i ON i.id = a.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE a.id = assignment_id AND a.evidence_version_id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))",
       "mismatch_fixture": "wp15-verification_findings-cross-tenant-parent",
       "missing_parent_fixture": "wp15-verification_findings-missing-parent"
+    },
+    {
+      "table": "identifier_index_rotation_audit",
+      "parent_tables": [],
+      "tenant_resolution_sql": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "missing_parent_behavior": "The immutable tenant UUID remains present after tenant deletion; absent tenant context makes the direct predicate false.",
+      "cross_tenant_parent_behavior": "A different transaction-local tenant makes the direct tenant predicate false.",
+      "insert_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_using": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "mismatch_fixture": "wp32-rotation-audit-cross-tenant-insert",
+      "missing_parent_fixture": "wp32-rotation-audit-missing-tenant-context"
     }
   ],
   "outbox_policy": {
@@ -721,5 +733,5 @@
       "app_execute": true
     }
   },
-  "required_tenant_scoped_count": 49
+  "required_tenant_scoped_count": 50
 }
