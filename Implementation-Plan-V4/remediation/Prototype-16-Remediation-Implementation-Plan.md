@@ -25,7 +25,7 @@
 
 This dated update controls where older numbered task sections below conflict. Follow the companion checklist in this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then return to the authorized REM-WP3.1 API scope. D-24 approved the minimum member add/edit/verify API path on 2026-11-23; WP3.1 is waiting on WP3.2, not awaiting another scope decision. Do not add a member-list/read endpoint or extra register fields.
 
-REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 implementation and its API, PostgreSQL, OpenBao BDD, unit, typecheck, architecture, traceability and Phase 1 contract checks passed locally on the dirty checkout at `d9794cb6302a48857799c8e6ee312bfea0b9e285`. This is not a clean candidate SHA and does not formally accept WP3.2. No later checklist task is accepted on that basis. Candidate assembly and candidate-bound reruns remain required before advancing to WP3.1.
+REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 passed its bounded privacy gate on candidate `ca0630be7c4f124ee805191a44acead94dea2fdd`; the unrelated full API WP5.3 migration-fixture failure remains disclosed in its candidate evidence. REM-WP3.1 is active after that acceptance. Its first acceptance-test checkpoint is committed at `433985350234d64f8ba95a5485ee62de8ee555c5`; implementation is currently blocked pending an approved write boundary for `organization_memberships`, whose accepted WP2.2 migration revokes application-role mutation privileges.
 
 ---
 ## 1. Completion standard and status vocabulary

@@ -5,9 +5,9 @@
 
 ## Current execution order and status — 2026-11-24
 
-This dated update controls where older numbered task sections below conflict. Follow the companion checklist in this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then return to the authorized REM-WP3.1 API scope. D-24 approved the minimum member add/edit/verify API path on 2026-11-23; WP3.1 is waiting on WP3.2, not awaiting another scope decision. Do not add a member-list/read endpoint or extra register fields.
+This dated update controls where older numbered task sections below conflict. Follow this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then execute the authorized REM-WP3.1 API scope. D-24 approved the minimum member add/edit/verify API path on 2026-11-23. WP3.2 passed its bounded candidate gate on `ca0630be7c4f124ee805191a44acead94dea2fdd`; WP3.1 is active. Its acceptance-test checkpoint is committed at `433985350234d64f8ba95a5485ee62de8ee555c5`. Implementation is blocked pending a reviewed write boundary because the accepted WP2.2 migration revokes `symphony_app` mutation privileges on `organization_memberships`. Do not add a member-list/read endpoint or extra register fields.
 
-REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 implementation and its API, PostgreSQL, OpenBao BDD, unit, typecheck, architecture, traceability and Phase 1 contract checks passed locally on the dirty checkout at `d9794cb6302a48857799c8e6ee312bfea0b9e285`. This is not a clean candidate SHA and does not formally accept WP3.2. No later checklist task is accepted on that basis. Candidate assembly and candidate-bound reruns remain required before advancing to WP3.1.
+REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 passed its bounded privacy gate on candidate `ca0630be7c4f124ee805191a44acead94dea2fdd`; see candidate evidence for the unrelated full API WP5.3 fixture failure. WP3.1 is active; no later task is accepted.
 
 ---
 ## Carry-forward state and trust reset
@@ -30,7 +30,7 @@ Only the next task actually being executed may be marked `IN PROGRESS`. The tabl
 
 The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. WP1.7 is closed for that candidate; the older pending caveat is stale. None of these records closes the current candidate. Preserve them as historical evidence and revalidate changed dependencies on the final clean candidate.
 
-**Current serial order (D-24):** The owner authorized the minimum authenticated member add/edit/verify API path for BDD-PRV-006 on 2026-11-23. This resolves the earlier product-path scope question but does not accept WP3.1. Execute REM-WP3.6 verification → REM-WP3.3 → REM-WP3.2 → return to REM-WP3.1. WP3.1 remains unaccepted until the actual API/event/log path passes its mapped tests. The previous WP3.1 section status and task numbering below are historical wherever they conflict with this dated order.
+**Current serial order (D-24; 2026-11-25 update):** D-24 authorizes the minimum authenticated member add/edit/verify API path. WP3.6 and WP3.3 were locally revalidated; WP3.2 has now passed candidate-bound privacy gates on SHA `ca0630be7c4f124ee805191a44acead94dea2fdd`. The complete API package has one unrelated WP5.3 isolated-migration fixture failure; WP3.2-focused API tests pass. WP3.2 is accepted for its bounded task scope on that candidate; WP3.1 is now the active serial task. Do not add member-list/read endpoints or extra fields.
 
 ## Run control
 
@@ -73,9 +73,9 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Created candidate-bound WP3.1 task evidence; no acceptance claim has been made.
 - [ ] WP3.1 accepted. **Authorized by D-24; implementation waits for WP3.2 acceptance.** BDD-PRV-006 still requires the production API/event/log path; do not add member-list/read endpoints or extra fields.
 
-**Task status:** `AUTHORIZED SCOPE / IMPLEMENTATION WAITS FOR WP3.2`  
-**Candidate context:** `d9794cb6302a48857799c8e6ee312bfea0b9e285` (dirty working tree)  
-**Evidence path(s):** `evidence/phase1/remediation/wp3.1/2026-11-23-execution-record.md`; raw test output remains in this execution session for the focused red/green runs.
+**Task status:** `IN PROGRESS — test-first checkpoint committed; implementation blocked by missing reviewed writer boundary for organization_memberships`  
+**Candidate context:** candidate base `ca0630be7c4f124ee805191a44acead94dea2fdd`; test checkpoint `433985350234d64f8ba95a5485ee62de8ee555c5`  
+**Evidence path(s):** `evidence/phase1/remediation/wp3.1/2026-11-25-red-test.md`.
 
 ## Task 2 — REM-WP3.6 predecessor verification (revalidated)
 
