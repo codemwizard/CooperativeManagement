@@ -11,13 +11,13 @@ const config = {
 describe('authenticated member mutation privacy boundary', () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it('accepts add/edit/verify through the trusted session and keeps NRC canaries out of response, events, and logs', async () => {
+  it('accepts add/edit through the trusted session, rejects a verify endpoint, and keeps PII canaries out of responses and logs', async () => {
     const logs: string[] = [];
     const logStream = { write: (line: string) => { logs.push(line); return true; } };
     const repository = {
       add: vi.fn(async (input: { tenantId: string; actorUserId: string; identifier: string }) => ({
-        personId: '6f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', pseudonymId: 'person-test-001',
-        identifierId: '4f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        personId: '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        membershipId: '4f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
         event: { eventType: 'MemberAdded', payload: { personId: 'person-test-001', actorUserId: input.actorUserId } },
       })),
       edit: vi.fn(async () => ({ event: { eventType: 'MemberEdited', payload: { personId: 'person-test-001' } } })),
@@ -33,16 +33,23 @@ describe('authenticated member mutation privacy boundary', () => {
     const nrc = '123456/78/9';
     try {
       const added = await app.inject({ method: 'POST', url: '/privacy/members', payload: {
-        organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', name: 'NRC-CANARY-NAME',
+        organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        personId: '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', name: 'NRC-CANARY-NAME',
         identifier: nrc, identifierType: 'nrc',
       }, headers: { origin: 'http://test.local' } });
       expect(added.statusCode).toBe(201);
       expect(added.body).not.toContain(nrc);
+      expect(added.json()).toEqual({
+        membershipId: '4f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        personId: '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+      });
       expect(repository.add).toHaveBeenCalledWith(expect.objectContaining({ tenantId: 'tenant-01', actorUserId: 'user-01' }));
 
-      const personId = added.json().personId as string;
-      const edited = await app.inject({ method: 'PATCH', url: `/privacy/members/${personId}`, payload: { name: 'NRC-CANARY-EDITED-NAME' }, headers: { origin: 'http://test.local' } });
-      expect(edited.statusCode).toBe(200);
+      const personId = '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039';
+      const edited = await app.inject({ method: 'PATCH', url: `/privacy/members/${personId}`, payload: {
+        organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', name: 'NRC-CANARY-EDITED-NAME',
+      }, headers: { origin: 'http://test.local' } });
+      expect(edited.statusCode, edited.body).toBe(200);
       // WP2.2 treats membership as a persisted read-model fact. Verify persistence
       // in the integration test; do not invent a member-verification API/event.
       const unsupportedVerifyEndpoint = await app.inject({ method: 'POST', url: `/privacy/members/${personId}/verify`, payload: {}, headers: { origin: 'http://test.local' } });
@@ -51,7 +58,7 @@ describe('authenticated member mutation privacy boundary', () => {
       expect(observable).not.toContain(nrc);
       expect(observable).not.toContain('NRC-CANARY-NAME');
       expect(observable).not.toContain('NRC-CANARY-EDITED-NAME');
-      expect(observable).toContain('person-test-001');
+      expect(repository.edit).toHaveBeenCalledWith(expect.objectContaining({ tenantId: 'tenant-01', actorUserId: 'user-01', personId }));
     } finally {
       await app.close();
     }
