@@ -70,4 +70,16 @@ module.exports = {
     tags: '(@BDD-PRV-003 or @BDD-PRV-004)',
     parallel: 1,
   },
+  wp31: {
+    paths: ['features/02_identity_privacy_and_access.feature'],
+    requireModule: [],
+    import: [
+      'packages/testkit/src/step-definitions/world.ts',
+      'packages/testkit/src/step-definitions/auth-steps.ts',
+      'tools/wp3_2-privacy-live-steps.ts',
+    ],
+    format: ['progress'],
+    tags: '(@BDD-PRV-006 or @BDD-PRV-009)',
+    parallel: 1,
+  },
 };

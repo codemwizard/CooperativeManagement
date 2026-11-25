@@ -23,14 +23,14 @@ describe('authenticated member mutation privacy boundary', () => {
       edit: vi.fn(async () => ({ event: { eventType: 'MemberEdited', payload: { personId: 'person-test-001' } } })),
     };
     const app = buildApiServer({ config, logStream, routes: {
-      privacy: createMemberRoutes(repository as never),
+      privacy: createMemberRoutes(repository as never, { dataMode: 'test' }),
       authorize: async (request) => {
         request.authSession = { userId: 'user-01', tenantId: 'tenant-01', sessionId: 'session-01' } as never;
         return undefined;
       },
       verifyCsrf: async () => true,
     } });
-    const nrc = '123456/78/9';
+    const nrc = 'TS123456/78/1';
     try {
       const added = await app.inject({ method: 'POST', url: '/privacy/members', payload: {
         organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
@@ -44,6 +44,14 @@ describe('authenticated member mutation privacy boundary', () => {
         personId: '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
       });
       expect(repository.add).toHaveBeenCalledWith(expect.objectContaining({ tenantId: 'tenant-01', actorUserId: 'user-01' }));
+
+      const rejectedRealIdentifier = await app.inject({ method: 'POST', url: '/privacy/members', payload: {
+        organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        personId: '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', name: 'TEST-MODE-NAME',
+        identifier: '123456/78/9', identifierType: 'nrc',
+      }, headers: { origin: 'http://test.local' } });
+      expect(rejectedRealIdentifier.statusCode).toBe(422);
+      expect(rejectedRealIdentifier.json()).toEqual({ code: 'NON_SYNTHETIC_IDENTIFIER_IN_TEST_MODE' });
 
       const personId = '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039';
       const edited = await app.inject({ method: 'PATCH', url: `/privacy/members/${personId}`, payload: {
@@ -64,3 +72,5 @@ describe('authenticated member mutation privacy boundary', () => {
     }
   });
 });
+
+\n

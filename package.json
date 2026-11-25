@@ -47,6 +47,7 @@
     "test:wp2.1:matrix": "node --test tools/__tests__/verify_wp2_1_policy_matrix.test.mjs",
     "test:bdd:phase1": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_phase1_bdd.mjs",
     "test:bdd:wp3.2": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_wp3_2_privacy_bdd.mjs",
+    "test:bdd:wp3.1": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_wp3_1_privacy_bdd.mjs",
     "test:api": "npm run test:api --workspace @symphony/api",
     "test:workspace": "npm run test:unit --workspace @symphony/workspace",
     "test:login": "node tools/run_e2e.mjs --workspace-only tests/workspace/login.spec.ts --workers=1",

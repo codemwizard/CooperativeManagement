@@ -14,6 +14,8 @@ import { createPostgresCommandComposition } from './command-composition.js';
 import { createCommandRoutes } from './routes/commands.js';
 import { createIdentifierRoutes } from './routes/identifiers.js';
 import { checkOpenBaoIdentifierKeys, createIdentifierRepositoryFromEnvironment } from './identifier-key-composition.js';
+import { PostgresMemberMutationRepository } from './member-mutation-repository.js';
+import { createMemberRoutes } from './routes/members.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -48,6 +50,9 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
   const privacyRoutes: FastifyPluginAsync = async (fastify) => {
     await fastify.register(createConsentRoutes(new PostgresConsentRepository(pool)));
     await fastify.register(createIdentifierRoutes(identifierKeys.repository, { dataMode: config.dataMode === 'test' ? 'test' : 'real' }));
+    await fastify.register(createMemberRoutes(new PostgresMemberMutationRepository(pool, identifierKeys.provider, identifierKeys.repository), {
+      dataMode: config.dataMode === 'test' ? 'test' : 'real',
+    }));
   };
   const app = buildApiServer({
     config,

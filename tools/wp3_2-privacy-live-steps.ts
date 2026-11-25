@@ -10,6 +10,8 @@ import { loadApiRuntimeConfig } from '../apps/api/src/runtime-config.js';
 import { createAuthComposition } from '../apps/api/src/authentication-composition.js';
 import { createIdentifierRepositoryFromEnvironment } from '../apps/api/src/identifier-key-composition.js';
 import { createIdentifierRoutes } from '../apps/api/src/routes/identifiers.js';
+import { createMemberRoutes } from '../apps/api/src/routes/members.js';
+import { PostgresMemberMutationRepository } from '../apps/api/src/member-mutation-repository.js';
 import type { OpenBaoIdentifierKeyProvider } from '@symphony/domain';
 import { CredentialLifecycleService } from '@symphony/domain/identity/credential-lifecycle';
 import type { SymphonyWorld } from '../packages/testkit/src/step-definitions/world.js';
@@ -29,6 +31,11 @@ type LiveState = {
   personIds: string[];
   identifiers: Map<string, { personId: string; value: string; response: IdentifierResponse }>;
   startedAt: Date;
+  logLines: string[];
+  memberPersonId?: string;
+  memberPseudonymId?: string;
+  memberNrc?: string;
+  memberName?: string;
 };
 type W = SymphonyWorld & { _wp32?: LiveState };
 
@@ -47,8 +54,8 @@ BeforeAll(async () => {
   if (!databaseName.endsWith('_test')) throw new Error('WP3.2 live BDD refuses a PostgreSQL database without the _test suffix.');
   const admin = new pg.Pool({ connectionString: adminUrl, max: 1 });
   try {
-    const migration = await admin.query<{ present: boolean }>("SELECT EXISTS(SELECT 1 FROM symphony.schema_migrations WHERE name='0039_wp3_2_identifier_rotation_audit.sql') AS present");
-    if (!migration.rows[0]?.present) throw new Error('WP3.2 live BDD requires migration 0039 in the test database migration ledger.');
+    const migration = await admin.query<{ present: boolean }>("SELECT count(*) FILTER (WHERE name IN ('0039_wp3_2_identifier_rotation_audit.sql','0040_wp3_1_member_api_insert.sql'))=2 AS present FROM symphony.schema_migrations");
+    if (!migration.rows[0]?.present) throw new Error('WP3 privacy live BDD requires migrations 0039 and 0040 in the test database migration ledger.');
     const auditRls = await admin.query<{ enabled: boolean; forced: boolean }>("SELECT c.relrowsecurity AS enabled, c.relforcerowsecurity AS forced FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='symphony' AND c.relname='identifier_index_rotation_audit'");
     if (!auditRls.rows[0]?.enabled || !auditRls.rows[0]?.forced) throw new Error('WP3.2 live BDD requires ENABLE+FORCE RLS on the durable rotation audit.');
     const key = await admin.query<{ definition: string }>(
@@ -91,17 +98,22 @@ Before(async function (this: W) {
     OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS: '1',
   };
   const { repository, provider } = createIdentifierRepositoryFromEnvironment(appPool, environment);
+  const logLines: string[] = [];
   const config = loadApiRuntimeConfig({ RUNTIME_PROFILE: 'test', APP_ENV: 'test', DATA_MODE: 'test', NODE_ENV: 'test', PUBLIC_ORIGIN: origin });
   const auth = createAuthComposition({ pool: appPool, config, throttleHmacKey: Buffer.alloc(32, 0x32) });
   const app = buildApiServer({
     config,
     routes: {
       authentication: auth.authentication,
-      privacy: createIdentifierRoutes(repository, { dataMode: 'test' }),
+      privacy: async (fastify) => {
+        await fastify.register(createIdentifierRoutes(repository, { dataMode: 'test' }));
+        await fastify.register(createMemberRoutes(new PostgresMemberMutationRepository(appPool, provider, repository), { dataMode: 'test' }));
+      },
       verifyCsrf: auth.verifyCsrf,
       authorize: auth.authorize,
       rotateSession: auth.rotateSession,
     },
+    logStream: { write: (line: string) => { logLines.push(line); return true; } },
   });
   await app.ready();
   await admin.query('INSERT INTO symphony.tenants(id,name) VALUES($1,$2)', [tenantId, `WP3.2 BDD ${tenantId}`]);
@@ -110,7 +122,7 @@ Before(async function (this: W) {
   await admin.query('INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status) VALUES($1,$2,$3,$3,\'active\')', [actorId, tenantId, `secretary-${actorId}@example.invalid`]);
   await admin.query('INSERT INTO symphony.enrolment_sessions(tenant_id,enroller_user_id,organization_id) VALUES($1,$2,$3)', [tenantId, actorId, organizationId]);
   const syntheticCredential = `wp3.2 BDD credential ${randomUUID()}`;
-  const passwordHash = await new CredentialLifecycleService().hashPermanentPassword(syntheticCredential);
+  const passwordHash = await new CredentialLifecycleService({ now: () => new Date().toISOString() }).hashPermanentPassword(syntheticCredential);
   const credentialClient = await appPool.connect();
   try {
     await credentialClient.query('BEGIN');
@@ -134,7 +146,7 @@ Before(async function (this: W) {
   this._wp32 = {
     admin, appPool, app, provider, tenantId, organizationId, actorId, authCookie,
     csrfToken: sessionResponse.json<{ csrfToken: string }>().csrfToken,
-    personIds: [], identifiers: new Map(), startedAt: new Date(),
+    personIds: [], identifiers: new Map(), startedAt: new Date(), logLines,
   };
 });
 
@@ -150,8 +162,19 @@ After(async function (this: W) {
     );
     await state.admin.query("DELETE FROM symphony.auth_attempt_events WHERE dimension='identifier_review' AND identity_hmac=$1", [identityHmac]);
     if (state.personIds.length) {
+      await state.admin.query('DELETE FROM symphony.organization_memberships WHERE tenant_id=$1 AND person_id=ANY($2::uuid[])', [state.tenantId, state.personIds]);
+      await state.admin.query('DELETE FROM symphony.person_pii_vault WHERE person_id=ANY($1::uuid[])', [state.personIds]);
       await state.admin.query('DELETE FROM symphony.person_identifiers WHERE person_id=ANY($1::uuid[])', [state.personIds]);
       await state.admin.query('DELETE FROM symphony.consent_records WHERE person_id=ANY($1::uuid[])', [state.personIds]);
+    }
+    const events = state.memberPersonId
+      ? await state.admin.query<{id:string}>('SELECT id FROM symphony.domain_events WHERE tenant_id=$1 AND aggregate_type=\'organization_membership\' AND payload->>\'personId\'=$2', [state.tenantId, state.memberPseudonymId])
+      : { rows: [] as {id:string}[] };
+    if (events.rows.length) {
+      await state.admin.query('DELETE FROM symphony.event_outbox WHERE event_id=ANY($1::uuid[])', [events.rows.map((row) => row.id)]);
+      await state.admin.query('ALTER TABLE symphony.domain_events DISABLE TRIGGER domain_events_immutability');
+      await state.admin.query('DELETE FROM symphony.domain_events WHERE id=ANY($1::uuid[])', [events.rows.map((row) => row.id)]);
+      await state.admin.query('ALTER TABLE symphony.domain_events ENABLE TRIGGER domain_events_immutability');
     }
     await state.admin.query('DELETE FROM symphony.enrolment_sessions WHERE tenant_id=$1', [state.tenantId]);
     await state.admin.query('DELETE FROM symphony.auth_sessions WHERE user_id=$1 AND tenant_id=$2', [state.actorId, state.tenantId]);
@@ -253,6 +276,142 @@ function requireState(world: W): LiveState {
   return world._wp32;
 }
 
+When('members are added, edited and verified', async function (this: W) {
+  const state = requireState(this);
+  const personId = await createConsentedPerson(state);
+  const pseudonymResult = await state.admin.query<{pseudonym_id:string}>('SELECT pseudonym_id FROM symphony.persons WHERE id=$1 AND tenant_id=$2', [personId,state.tenantId]);
+  const pseudonymId = pseudonymResult.rows[0]?.pseudonym_id;
+  assert.ok(pseudonymId, 'Expected the member tenant pseudonym.');
+  const identifier = `TS${randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase()}/01/1`;
+  const name = `WP31-NAME-CANARY-${randomUUID()}`;
+  const headers = { origin, 'content-type': 'application/json', cookie: state.authCookie, 'x-csrf-token': state.csrfToken };
+  const added = await state.app.inject({
+    method: 'POST', url: '/privacy/members', headers,
+    payload: { organizationId: state.organizationId, personId, name, identifierType: 'nrc', identifier },
+  });
+  assert.equal(added.statusCode, 201, `Member API add rejected: ${added.statusCode} ${added.body}`);
+  assert.ok(!added.body.includes(identifier) && !added.body.includes(name), 'Add response must not echo member PII.');
+  const duplicate = await state.app.inject({ method: 'POST', url: '/privacy/members', headers,
+    payload: { organizationId: state.organizationId, personId, name, identifierType: 'nrc', identifier },
+  });
+  assert.equal(duplicate.statusCode, 409, 'A repeated add must not create another pending membership.');
+  assert.ok(!duplicate.body.includes(identifier) && !duplicate.body.includes(name));
+  const editedName = `WP31-EDIT-CANARY-${randomUUID()}`;
+  const edited = await state.app.inject({
+    method: 'PATCH', url: `/privacy/members/${personId}`, headers,
+    payload: { organizationId: state.organizationId, name: editedName },
+  });
+  assert.equal(edited.statusCode, 200, `Member API edit rejected: ${edited.statusCode} ${edited.body}`);
+  assert.ok(!edited.body.includes(identifier) && !edited.body.includes(editedName), 'Edit response must not echo member PII.');
+  const verify = await state.appPool.connect();
+  try {
+    await verify.query('BEGIN');
+    await verify.query("SELECT set_config('app.tenant_id',$1,true)", [state.tenantId]);
+    const persisted = await verify.query<{status:string}>('SELECT status FROM symphony.organization_memberships WHERE tenant_id=$1 AND organization_id=$2 AND person_id=$3', [state.tenantId, state.organizationId, personId]);
+    assert.deepEqual(persisted.rows, [{status:'pending'}], 'BDD “verified” is the tenant-scoped read-after-write membership assertion only.');
+    const pii = await verify.query<{encrypted_value:Buffer;key_ref:string}>('SELECT encrypted_value,key_ref FROM symphony.person_pii_vault WHERE person_id=$1 AND field_name=\'name\'', [personId]);
+    assert.equal(pii.rowCount, 1);
+    assert.ok(!pii.rows[0]!.encrypted_value.toString('utf8').includes(editedName));
+    assert.equal((await state.provider.decrypt(pii.rows[0]!.encrypted_value, pii.rows[0]!.key_ref)).toString('utf8'), editedName);
+    const identifierRow = await verify.query<{identifier_encrypted:Buffer;blind_index:Buffer;id:string}>('SELECT id,identifier_encrypted,blind_index FROM symphony.person_identifiers WHERE person_id=$1', [personId]);
+    assert.equal(identifierRow.rowCount, 1);
+    assert.equal(identifierRow.rows[0]!.blind_index.length, 32);
+    assert.ok(!identifierRow.rows[0]!.identifier_encrypted.toString('utf8').includes(identifier));
+    assert.ok(!identifierRow.rows[0]!.blind_index.toString('utf8').includes(identifier));
+    assert.equal((await state.provider.decrypt(identifierRow.rows[0]!.identifier_encrypted, identifierRow.rows[0]!.id)).toString('utf8'), identifier);
+    await verify.query('COMMIT');
+  } catch (error) { await verify.query('ROLLBACK').catch(() => undefined); throw error; }
+  finally { verify.release(); }
+  state.memberPersonId = personId;
+  state.memberPseudonymId = pseudonymId;
+  state.memberNrc = identifier;
+  state.memberName = `${name}|${editedName}`;
+});
+
+Given('data mode {string}', function (this: W, mode: string) {
+  assert.equal(mode, 'test');
+  assert.equal(process.env.DATA_MODE, 'test');
+});
+
+When('a Secretary adds a member with NRC {string}', async function (this: W, nrc: string) {
+  const state = requireState(this);
+  const personId = await createConsentedPerson(state);
+  const pseudonym = await state.admin.query<{ pseudonym_id: string }>(
+    'SELECT pseudonym_id FROM symphony.persons WHERE id=$1 AND tenant_id=$2', [personId, state.tenantId],
+  );
+  const name = `WP31-PRV009-NAME-${randomUUID()}`;
+  const response = await state.app.inject({
+    method: 'POST', url: '/privacy/members',
+    headers: { origin, 'content-type': 'application/json', cookie: state.authCookie, 'x-csrf-token': state.csrfToken },
+    payload: { organizationId: state.organizationId, personId, name, identifierType: 'nrc', identifier: nrc },
+  });
+  if (response.statusCode === 201) {
+    state.memberPersonId = personId;
+    state.memberPseudonymId = pseudonym.rows[0]?.pseudonym_id;
+    state.memberNrc = nrc;
+    state.memberName = name;
+    (this as W & { _outlineResult?: { ok: boolean } })._outlineResult = { ok: true };
+  } else {
+    (this as W & { _outlineResult?: { ok: boolean; code?: string } })._outlineResult = {
+      ok: false, code: response.json<{ code: string }>().code,
+    };
+  }
+});
+
+Then('the result is {string}', function (this: W, expected: string) {
+  const result = (this as W & { _outlineResult?: { ok: boolean; code?: string } })._outlineResult;
+  assert.ok(result, 'Expected the authenticated member API result.');
+  if (expected === 'recorded') assert.equal(result.ok, true);
+  else if (expected.startsWith('rejected ')) {
+    assert.equal(result.ok, false);
+    assert.equal(result.code, expected.slice('rejected '.length));
+  } else assert.fail(`Unsupported expected WP3.1 result: ${expected}`);
+});
+
+Then('no domain event payload contains an NRC-shaped value', async function (this: W) {
+  const state = requireState(this);
+  const client = await state.appPool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query("SELECT set_config('app.tenant_id',$1,true)", [state.tenantId]);
+    const events = await client.query<{event_type:string; payload:Record<string,unknown>}>('SELECT event_type,payload FROM symphony.domain_events WHERE tenant_id=$1 AND aggregate_type=\'organization_membership\'', [state.tenantId]);
+    assert.ok(events.rowCount && events.rowCount >= 2, 'Expected persisted MemberAdded and MemberEdited events.');
+    assert.deepEqual(events.rows.map((row) => row.event_type).sort(), ['MemberAdded','MemberEdited']);
+    const serialized = JSON.stringify(events.rows);
+    assert.doesNotMatch(serialized, /\d{6}\/\d{2}\/\d/);
+    assert.ok(!serialized.includes(state.memberNrc!), 'Persisted event payload must not contain the submitted identifier.');
+    assert.ok(!serialized.includes(state.memberName!.split('|')[0]!) && !serialized.includes(state.memberName!.split('|')[1]!));
+    assert.ok(events.rows.every((row) => row.payload.personId === state.memberPseudonymId));
+    await client.query('COMMIT');
+  } catch (error) { await client.query('ROLLBACK').catch(() => undefined); throw error; }
+  finally { client.release(); }
+});
+
+Then('no application log line contains an NRC-shaped value', function (this: W) {
+  const state = requireState(this);
+  assert.ok(state.logLines.length > 0, 'Expected actual API application log output to be captured.');
+  const logs = state.logLines.join('\n');
+  assert.doesNotMatch(logs, /\d{6}\/\d{2}\/\d/);
+  assert.ok(!logs.includes(state.memberNrc!), 'Application logs must not contain the submitted identifier.');
+  for (const canary of state.memberName!.split('|')) assert.ok(!logs.includes(canary), 'Application logs must not contain member name canaries.');
+});
+
+Then('events reference persons by pseudonymous id only', async function (this: W) {
+  const state = requireState(this);
+  const client = await state.appPool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query("SELECT set_config('app.tenant_id',$1,true)", [state.tenantId]);
+    const events = await client.query<{payload:Record<string,unknown>}>('SELECT payload FROM symphony.domain_events WHERE tenant_id=$1 AND aggregate_type=\'organization_membership\'', [state.tenantId]);
+    assert.ok(events.rowCount && events.rowCount >= 2);
+    for (const {payload} of events.rows) assert.deepEqual(Object.keys(payload).sort(), ['personId']);
+    assert.ok(events.rows.every(({payload}) => payload.personId === state.memberPseudonymId));
+    assert.ok(!JSON.stringify(events.rows).includes(state.memberPersonId!), 'Events must not use internal person UUIDs.');
+    await client.query('COMMIT');
+  } catch (error) { await client.query('ROLLBACK').catch(() => undefined); throw error; }
+  finally { client.release(); }
+});
+
 function mustIdentifier(state: LiveState, key: string) {
   const item = state.identifiers.get(key);
   assert.ok(item, `Missing identifier fixture "${key}".`);
@@ -262,7 +421,7 @@ function mustIdentifier(state: LiveState, key: string) {
 async function createConsentedPerson(state: LiveState): Promise<string> {
   const personId = randomUUID();
   await state.admin.query("SELECT set_config('app.tenant_id',$1,false)", [state.tenantId]);
-  await state.admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [personId, state.tenantId, `wp32-${personId}`]);
+  await state.admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [personId, state.tenantId, `wp32-${randomUUID()}`]);
   await state.admin.query("INSERT INTO symphony.consent_records(person_id,purpose,lawful_basis,granted_at,evidence_ref) VALUES($1,'cooperative_record_keeping','consent',clock_timestamp(),'wp3.2-live-bdd-synthetic')", [personId]);
   state.personIds.push(personId);
   return personId;

@@ -822,8 +822,16 @@
       "current_rls_enabled_and_forced": false,
       "explicit_tenant_predicate": true,
       "tenant_context": "SET LOCAL app.tenant_id from authenticated server context; never accept client-provided setting",
-      "access_policy": "WP2.2 resolver may read only; source mutations require their owning grant/identity lifecycle command.",
-      "status": "Migration 0016 applies ENABLE+FORCE RLS and actual-role SELECT-only access; REM-WP2.2 candidate verification required."
+      "operation_specific_capabilities": [
+        {
+          "name": "symphony.create_pending_member_membership(uuid, uuid, uuid, uuid, uuid)",
+          "grantee": "symphony_app (EXECUTE only)",
+          "implementation": "SECURITY DEFINER function owned by symphony_outbox_writer. It validates transaction-local tenant, active enrolment authority, cooperative organization, same-tenant person, active consent, and duplicate membership; it inserts only a pending row. PUBLIC EXECUTE is revoked; forced RLS and same-tenant composite foreign keys remain enforced. symphony_app has no direct INSERT, UPDATE, or DELETE grant on organization_memberships.",
+          "forbidden_table_privileges": ["INSERT", "UPDATE", "DELETE", "TRUNCATE"]
+        }
+      ],
+      "access_policy": "WP2.2 resolver remains read-only. D-24 allows only the bounded REM-WP3.1 API to execute the pending-only membership function; ordinary runtime table access remains SELECT-only. No active membership, approval, or lifecycle transition can be created through this path.",
+      "status": "Migration 0016 applies ENABLE+FORCE RLS; migration 0040 adds the pending-only D-24 function. Actual-role privilege, function contract, and WP3.1 API/BDD acceptance required."
     },
     {
       "table": "organization_requirements",

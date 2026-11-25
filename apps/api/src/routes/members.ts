@@ -1,4 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify';
+import { DataModeGuard } from '@symphony/domain';
 import { z } from 'zod';
 
 const addMemberSchema = z.object({
@@ -31,7 +32,11 @@ export interface MemberMutationRepository {
 }
 
 /** D-24's minimal authenticated member add/edit API. Membership verification is read-only integration evidence. */
-export function createMemberRoutes(repository: MemberMutationRepository): FastifyPluginAsync {
+export function createMemberRoutes(
+  repository: MemberMutationRepository,
+  options: { readonly dataMode: 'test' | 'real' },
+): FastifyPluginAsync {
+  const dataModeGuard = new DataModeGuard({ mode: options.dataMode });
   return async (fastify) => {
     fastify.post<{ Body: unknown }>('/privacy/members', async (request, reply) => {
       reply.header('Cache-Control', 'no-store, private');
@@ -39,6 +44,8 @@ export function createMemberRoutes(repository: MemberMutationRepository): Fastif
       if (!session) return reply.status(401).send({ code: 'UNAUTHENTICATED' });
       const parsed = addMemberSchema.safeParse(request.body);
       if (!parsed.success) return reply.status(400).send({ code: 'INVALID_REQUEST' });
+      const identifierValidation = dataModeGuard.validateIdentifier(parsed.data.identifier, parsed.data.identifierType);
+      if (!identifierValidation.ok) return reply.status(422).send({ code: identifierValidation.code });
       try {
         const result = await repository.add({
           tenantId: session.tenantId,
@@ -81,5 +88,7 @@ function memberError(reply: import('fastify').FastifyReply, error: unknown) {
   if (code === 'SUBJECT_UNAVAILABLE') return reply.status(404).send({ code: 'NOT_FOUND' });
   if (code === 'CONSENT_REQUIRED') return reply.status(409).send({ code: 'CONSENT_REQUIRED' });
   if (code === 'IDENTIFIER_INVALID') return reply.status(422).send({ code: 'IDENTIFIER_INVALID' });
+  if (code === 'MEMBERSHIP_EXISTS') return reply.status(409).send({ code: 'ALREADY_EXISTS' });
+  if (code === 'KEY_UNAVAILABLE') return reply.status(503).send({ code: 'PRIVACY_SERVICE_UNAVAILABLE' });
   return reply.status(500).send({ code: 'INTERNAL_ERROR' });
 }
