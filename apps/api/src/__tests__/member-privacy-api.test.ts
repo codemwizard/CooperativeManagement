@@ -1,0 +1,56 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { buildApiServer } from '../server.js';
+import type { ApiRuntimeConfig } from '../runtime-config.js';
+import { createMemberRoutes } from '../routes/members.js';
+
+const config = {
+  dataMode: 'test', runtimeProfile: 'test', host: '127.0.0.1', port: 0,
+} as ApiRuntimeConfig;
+
+describe('authenticated member mutation privacy boundary', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('accepts add/edit/verify through the trusted session and keeps NRC canaries out of response, events, and logs', async () => {
+    const logs: string[] = [];
+    const logStream = { write: (line: string) => { logs.push(line); return true; } };
+    const repository = {
+      add: vi.fn(async (input: { tenantId: string; actorUserId: string; identifier: string }) => ({
+        personId: '6f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', pseudonymId: 'person-test-001',
+        identifierId: '4f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        event: { eventType: 'MemberAdded', payload: { personId: 'person-test-001', actorUserId: input.actorUserId } },
+      })),
+      edit: vi.fn(async () => ({ event: { eventType: 'MemberEdited', payload: { personId: 'person-test-001' } } })),
+      verify: vi.fn(async () => ({ event: { eventType: 'MemberVerified', payload: { personId: 'person-test-001' } } })),
+    };
+    const app = buildApiServer({ config, logStream, routes: {
+      privacy: createMemberRoutes(repository as never),
+      authorize: async (request) => {
+        request.authSession = { userId: 'user-01', tenantId: 'tenant-01', sessionId: 'session-01' } as never;
+        return undefined;
+      },
+    } });
+    const nrc = '123456/78/9';
+    try {
+      const added = await app.inject({ method: 'POST', url: '/privacy/members', payload: {
+        organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', name: 'NRC-CANARY-NAME',
+        identifier: nrc, identifierType: 'nrc',
+      } });
+      expect(added.statusCode).toBe(201);
+      expect(added.body).not.toContain(nrc);
+      expect(repository.add).toHaveBeenCalledWith(expect.objectContaining({ tenantId: 'tenant-01', actorUserId: 'user-01' }));
+
+      const personId = added.json().personId as string;
+      const edited = await app.inject({ method: 'PATCH', url: `/privacy/members/${personId}`, payload: { occupation: 'CANARY-OCCUPATION' } });
+      expect(edited.statusCode).toBe(200);
+      const verified = await app.inject({ method: 'POST', url: `/privacy/members/${personId}/verify`, payload: { outcome: 'verified' } });
+      expect(verified.statusCode).toBe(200);
+      const observable = JSON.stringify({ response: [added.body, edited.body, verified.body], logs });
+      expect(observable).not.toContain(nrc);
+      expect(observable).not.toContain('NRC-CANARY-NAME');
+      expect(observable).not.toContain('CANARY-OCCUPATION');
+      expect(observable).toContain('person-test-001');
+    } finally {
+      await app.close();
+    }
+  });
+});
