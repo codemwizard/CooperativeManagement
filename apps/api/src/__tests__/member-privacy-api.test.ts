@@ -40,14 +40,14 @@ describe('authenticated member mutation privacy boundary', () => {
       expect(repository.add).toHaveBeenCalledWith(expect.objectContaining({ tenantId: 'tenant-01', actorUserId: 'user-01' }));
 
       const personId = added.json().personId as string;
-      const edited = await app.inject({ method: 'PATCH', url: `/privacy/members/${personId}`, payload: { occupation: 'CANARY-OCCUPATION' } });
+      const edited = await app.inject({ method: 'PATCH', url: `/privacy/members/${personId}`, payload: { name: 'NRC-CANARY-EDITED-NAME' } });
       expect(edited.statusCode).toBe(200);
       const verified = await app.inject({ method: 'POST', url: `/privacy/members/${personId}/verify`, payload: { outcome: 'verified' } });
       expect(verified.statusCode).toBe(200);
       const observable = JSON.stringify({ response: [added.body, edited.body, verified.body], logs });
       expect(observable).not.toContain(nrc);
       expect(observable).not.toContain('NRC-CANARY-NAME');
-      expect(observable).not.toContain('CANARY-OCCUPATION');
+      expect(observable).not.toContain('NRC-CANARY-EDITED-NAME');
       expect(observable).toContain('person-test-001');
     } finally {
       await app.close();
