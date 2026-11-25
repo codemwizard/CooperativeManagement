@@ -72,5 +72,3 @@ describe('authenticated member mutation privacy boundary', () => {
     }
   });
 });
-
-\n
