@@ -121,7 +121,6 @@ export class OpenBaoIdentifierKeyProvider implements IdentifierCryptoProvider {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Vault-Token': this.options.token },
         body: JSON.stringify(body),
-        cache: 'no-store',
       });
     } catch {
       throw new PiiVaultError(failureCode, 'OpenBao request failed');
