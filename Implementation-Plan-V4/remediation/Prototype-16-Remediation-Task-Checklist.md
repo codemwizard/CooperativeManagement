@@ -5,7 +5,7 @@
 
 ## Current execution order and status — 2026-11-24
 
-This dated update controls where older numbered task sections below conflict. Follow this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then execute the authorized REM-WP3.1 API scope. D-24 approved the minimum member add/edit/verify API path on 2026-11-23. WP3.2 passed its bounded candidate gate on `ca0630be7c4f124ee805191a44acead94dea2fdd`; WP3.1 is active. Its scope-corrected test-first checkpoint is committed at `f97f6b3c4bd762305def65fad4ca53c1c2a2f4bd`. Implementation is blocked pending a reviewed write boundary because the accepted WP2.2 migration revokes `symphony_app` mutation privileges on `organization_memberships`. Do not add a member-list/read endpoint or extra register fields.
+This dated update controls where older numbered task sections below conflict. Follow this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then execute REM-WP3.1 using accepted REM-WP2.2 read-only tenant-scoped identity/membership facts. D-24 approves only the minimum authenticated member add/edit API path. Frozen BDD-PRV-006 “verify” means an integration read-after-write membership assertion, not a member verify endpoint or lifecycle transition. WP3.2 passed its bounded candidate gate on `ca0630be7c4f124ee805191a44acead94dea2fdd`; WP3.1 is active. Its test-first checkpoint is committed at `f97f6b3c4bd762305def65fad4ca53c1c2a2f4bd`. WP2.2's read-only grants remain unchanged; WP3.1 must implement its own narrow writer boundary under D-24. Do not add member-list/read/verify endpoints or extra register fields.
 
 REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 passed its bounded privacy gate on candidate `ca0630be7c4f124ee805191a44acead94dea2fdd`; see candidate evidence for the unrelated full API WP5.3 fixture failure. WP3.1 is active; no later task is accepted.
 
@@ -30,7 +30,7 @@ Only the next task actually being executed may be marked `IN PROGRESS`. The tabl
 
 The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. WP1.7 is closed for that candidate; the older pending caveat is stale. None of these records closes the current candidate. Preserve them as historical evidence and revalidate changed dependencies on the final clean candidate.
 
-**Current serial order (D-24; 2026-11-25 update):** D-24 authorizes the minimum authenticated member add/edit/verify API path. WP3.6 and WP3.3 were locally revalidated; WP3.2 has now passed candidate-bound privacy gates on SHA `ca0630be7c4f124ee805191a44acead94dea2fdd`. The complete API package has one unrelated WP5.3 isolated-migration fixture failure; WP3.2-focused API tests pass. WP3.2 is accepted for its bounded task scope on that candidate; WP3.1 is now the active serial task. Do not add member-list/read endpoints or extra fields.
+**Current serial order (D-24; 2026-11-25 update):** WP2.2 remains the accepted read-only trusted membership resolver; it did not own member lifecycle writes. D-24 assigns the bounded member add/edit API to WP3.1. The frozen scenario's “verify” is an integration read-after-write membership assertion only. WP3.6 and WP3.3 were locally revalidated; WP3.2 passed candidate-bound privacy gates on SHA `ca0630be7c4f124ee805191a44acead94dea2fdd`. The complete API package has one unrelated WP5.3 isolated-migration fixture failure; WP3.2-focused API tests pass. WP3.1 is the active serial task. Do not add member-list/read/verify endpoints or extra fields.
 
 ## Run control
 
@@ -52,6 +52,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 ## Task 1 — REM-WP3.1 Audience disclosure and serialization
 
 - [x] Read the WP0.7 privacy map, WP0.9 BDD owner map, and frozen BDD-PRV-006/009 scenarios; exact product-path mismatch recorded below.
+- [x] Re-read the accepted WP2.2 requirements and evidence: membership is a tenant-scoped persisted fact exposed through a read-only resolver; member lifecycle writes were explicitly excluded from WP2.2 and are assigned to the later D-24 WP3.1 API path.
+- [x] Defined BDD-PRV-006 “verify” from that WP2.2 boundary as an integration read-after-write assertion, with no member verification endpoint, identity/IFV claim, activation, or lifecycle event.
 - [x] Recorded the current audience-to-field behavior and its limits in the execution record.
 - [x] Searched real event/log/API serialization call sites; found no production caller of the masking/scrubbing helpers and no member lifecycle command in the API.
 - [x] Distinguished field projection from record omission; no approved collection caller exists to establish row-omission behavior.
@@ -71,9 +73,9 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] BDD-PRV-009 tag selection ran as part of 5 scenarios/26 steps and passed through the domain `DataModeGuard`; API member persistence is not proved.
 - [x] Recorded command outcomes, candidate context and blocker in `evidence/phase1/remediation/wp3.1/2026-11-23-execution-record.md`; current tree remains dirty and evidence is not candidate acceptance.
 - [ ] Created candidate-bound WP3.1 task evidence; no acceptance claim has been made.
-- [ ] WP3.1 accepted. **Authorized by D-24; implementation waits for WP3.2 acceptance.** BDD-PRV-006 still requires the production API/event/log path; do not add member-list/read endpoints or extra fields.
+- [ ] WP3.1 accepted. **D-24 authorizes only the minimum add/edit API path; prerequisites REM-WP2.2, REM-WP3.2 and REM-WP3.3 are satisfied.** BDD-PRV-006 still requires the production API/event/log path and tenant-scoped membership read-after-write assertion; do not add member-list/read/verify endpoints or extra fields.
 
-**Task status:** `IN PROGRESS — test-first checkpoint committed; implementation blocked by missing reviewed writer boundary for organization_memberships`  
+**Task status:** `IN PROGRESS — test-first checkpoint committed; WP3.1 narrow writer boundary and live BDD path remain to implement`
 **Candidate context:** candidate base `ca0630be7c4f124ee805191a44acead94dea2fdd`; test checkpoint `f97f6b3c4bd762305def65fad4ca53c1c2a2f4bd`
 **Evidence path(s):** `evidence/phase1/remediation/wp3.1/2026-11-25-red-test.md`.
 

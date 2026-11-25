@@ -5,6 +5,7 @@ import { createMemberRoutes } from '../routes/members.js';
 
 const config = {
   dataMode: 'test', runtimeProfile: 'test', host: '127.0.0.1', port: 0,
+  publicOrigin: 'http://test.local',
 } as ApiRuntimeConfig;
 
 describe('authenticated member mutation privacy boundary', () => {
@@ -20,7 +21,6 @@ describe('authenticated member mutation privacy boundary', () => {
         event: { eventType: 'MemberAdded', payload: { personId: 'person-test-001', actorUserId: input.actorUserId } },
       })),
       edit: vi.fn(async () => ({ event: { eventType: 'MemberEdited', payload: { personId: 'person-test-001' } } })),
-      verify: vi.fn(async () => ({ event: { eventType: 'MemberVerified', payload: { personId: 'person-test-001' } } })),
     };
     const app = buildApiServer({ config, logStream, routes: {
       privacy: createMemberRoutes(repository as never),
@@ -28,23 +28,26 @@ describe('authenticated member mutation privacy boundary', () => {
         request.authSession = { userId: 'user-01', tenantId: 'tenant-01', sessionId: 'session-01' } as never;
         return undefined;
       },
+      verifyCsrf: async () => true,
     } });
     const nrc = '123456/78/9';
     try {
       const added = await app.inject({ method: 'POST', url: '/privacy/members', payload: {
         organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', name: 'NRC-CANARY-NAME',
         identifier: nrc, identifierType: 'nrc',
-      } });
+      }, headers: { origin: 'http://test.local' } });
       expect(added.statusCode).toBe(201);
       expect(added.body).not.toContain(nrc);
       expect(repository.add).toHaveBeenCalledWith(expect.objectContaining({ tenantId: 'tenant-01', actorUserId: 'user-01' }));
 
       const personId = added.json().personId as string;
-      const edited = await app.inject({ method: 'PATCH', url: `/privacy/members/${personId}`, payload: { name: 'NRC-CANARY-EDITED-NAME' } });
+      const edited = await app.inject({ method: 'PATCH', url: `/privacy/members/${personId}`, payload: { name: 'NRC-CANARY-EDITED-NAME' }, headers: { origin: 'http://test.local' } });
       expect(edited.statusCode).toBe(200);
-      const verified = await app.inject({ method: 'POST', url: `/privacy/members/${personId}/verify`, payload: { outcome: 'verified' } });
-      expect(verified.statusCode).toBe(200);
-      const observable = JSON.stringify({ response: [added.body, edited.body, verified.body], logs });
+      // WP2.2 treats membership as a persisted read-model fact. Verify persistence
+      // in the integration test; do not invent a member-verification API/event.
+      const unsupportedVerifyEndpoint = await app.inject({ method: 'POST', url: `/privacy/members/${personId}/verify`, payload: {}, headers: { origin: 'http://test.local' } });
+      expect(unsupportedVerifyEndpoint.statusCode).toBe(404);
+      const observable = JSON.stringify({ response: [added.body, edited.body], logs });
       expect(observable).not.toContain(nrc);
       expect(observable).not.toContain('NRC-CANARY-NAME');
       expect(observable).not.toContain('NRC-CANARY-EDITED-NAME');

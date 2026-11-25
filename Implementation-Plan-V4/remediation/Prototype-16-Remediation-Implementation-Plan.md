@@ -23,9 +23,9 @@
 
 ## Current execution order and status — 2026-11-24
 
-This dated update controls where older numbered task sections below conflict. Follow the companion checklist in this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then return to the authorized REM-WP3.1 API scope. D-24 approved the minimum member add/edit/verify API path on 2026-11-23; WP3.1 is waiting on WP3.2, not awaiting another scope decision. Do not add a member-list/read endpoint or extra register fields.
+This dated update controls where older numbered task sections below conflict. Follow the companion checklist in this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then execute REM-WP3.1 using accepted REM-WP2.2 read-only tenant-scoped identity/membership facts. D-24 authorizes the minimum authenticated member add/edit API path. Frozen BDD-PRV-006 “verify” means an integration read-after-write membership assertion, not a member verify endpoint or lifecycle transition. Do not add member-list/read/verify endpoints or extra register fields.
 
-REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 passed its bounded privacy gate on candidate `ca0630be7c4f124ee805191a44acead94dea2fdd`; the unrelated full API WP5.3 migration-fixture failure remains disclosed in its candidate evidence. REM-WP3.1 is active after that acceptance. Its scope-corrected test-first checkpoint is committed at `f97f6b3c4bd762305def65fad4ca53c1c2a2f4bd`; implementation is currently blocked pending an approved write boundary for `organization_memberships`, whose accepted WP2.2 migration revokes application-role mutation privileges.
+REM-WP2.2 remains implemented as planned: a read-only tenant-scoped identity/membership authority resolver. It did not implement member lifecycle writes because its accepted scope explicitly excludes them; D-24 assigns the bounded member add/edit path to WP3.1. REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 passed its bounded privacy gate on candidate `ca0630be7c4f124ee805191a44acead94dea2fdd`; the unrelated full API WP5.3 migration-fixture failure remains disclosed in its candidate evidence. REM-WP3.1 is active. The test-first checkpoint is committed at `f97f6b3c4bd762305def65fad4ca53c1c2a2f4bd`; implementation must establish a narrowly scoped WP3.1 writer boundary without changing WP2.2's read-only grant model.
 
 ---
 ## 1. Completion standard and status vocabulary
@@ -92,7 +92,7 @@ An earlier status report attributed a V4 typecheck failure to unresolved imports
 
 Before the first implementation task, inspect the current candidate-bound evidence for these graph predecessors:
 
-- WP3.1: `REM-WP0.7`, `REM-WP0.9`.
+- WP3.1: `REM-WP0.7`, `REM-WP0.9`, `REM-WP2.2`, `REM-WP3.2`, `REM-WP3.3`.
 - WP3.2: `REM-WP3.6`, `REM-WP0.7`, `REM-WP1.2`, `REM-WP1.5`.
 - WP3.3: `REM-WP0.7`, `REM-WP1.2`.
 - WP3.4: `REM-WP0.11`, `REM-WP3.2`.
