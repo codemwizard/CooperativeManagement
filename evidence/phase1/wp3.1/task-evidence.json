@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP3.1",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "not_applicable",
+    "gate_verified": "passed"
+  },
+  "commit": "529fa9a2dfe5bed9feaabdf24e37388834cb24d4",
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18.0; isolated test database symphony_phase1_test",
+    "database_role": "symphony_app for authenticated API and tenant-scoped persistence; test admin for isolated fixture setup",
+    "data_mode": "test",
+    "key_provider": "OpenBao Transit v2.7.3 dev server for live BDD; no production key custody claim"
+  },
+  "commands": [
+    {
+      "command": "npm run test:bdd:wp3.1",
+      "result": "passed: BDD-PRV-006 and BDD-PRV-009 (including all four outline examples), 5 scenarios, 31 steps, 0 skipped",
+      "artifact": "evidence/phase1/remediation/wp3.1/live-bdd/"
+    },
+    {
+      "command": "npm run test:api --workspace @symphony/api",
+      "result": "passed: 11 files passed, 1 skipped; 35 tests passed, 1 skipped",
+      "artifact": "evidence/phase1/remediation/wp3.1/api-suite.log"
+    },
+    {
+      "command": "npm run test:db:isolated",
+      "result": "passed: 16 files, 92 tests",
+      "artifact": "evidence/phase1/remediation/wp3.1/db-isolated.log"
+    },
+    {
+      "command": "npm run typecheck:v4",
+      "result": "passed: domain, contracts, database, testkit, API and workspace",
+      "artifact": "evidence/phase1/remediation/wp3.1/typecheck-v4.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts",
+      "result": "passed: 112 tests; feature sync, 46-node dependency graph, and gate manifest valid",
+      "artifact": "evidence/phase1/remediation/wp3.1/phase1-contracts.log"
+    },
+    {
+      "command": "npm run verify:arch",
+      "result": "passed: no dependency violations",
+      "artifact": "evidence/phase1/remediation/wp3.1/architecture.log"
+    },
+    {
+      "command": "npm run verify:trace",
+      "result": "passed: all 32 hard non-WIP scenarios have step definitions",
+      "artifact": "evidence/phase1/remediation/wp3.1/trace.log"
+    },
+    {
+      "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env --import=tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.cjs --profile wp32",
+      "result": "passed: WP3.2 regression, 2 scenarios, 15 steps",
+      "artifact": "evidence/phase1/remediation/wp3.1/wp32-regression.log"
+    },
+    {
+      "command": "npm ls --depth=0",
+      "result": "passed in the implementation worktree at the same code commit; installed versions retained",
+      "artifact": "evidence/phase1/remediation/wp3.1/npm-dependencies-installed.log"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The D-24 member add/edit API derives actor and tenant from the authenticated session, validates test-mode NRCs at the API boundary, requires active enrolment and consent, persists only pending membership through a bounded database function, encrypts name and identifier data with the configured provider, stores a blind index, emits pseudonymous event payloads, and returns a fixed non-PII response. Duplicate membership is rejected without a lifecycle transition or verify endpoint.",
+    "path_proved": "BDD-PRV-006 exercises authenticated add/edit against Fastify and PostgreSQL, then reads the persisted tenant membership and inspects real event and application-log outputs for canaries. BDD-PRV-009 exercises four synthetic/real-looking identifier examples through the authenticated member API. API tests also prove the institutional workspace-context response allowlist and reject nested PII canaries.",
+    "configuration_proved": "Candidate source SHA 529fa9a2dfe5bed9feaabdf24e37388834cb24d. The WP3.1 BDD runner began from a clean Git worktree and its execution summary records that SHA. Runtime: test mode, PostgreSQL 18.0, restricted symphony_app for application persistence, and OpenBao Transit v2.7.3 dev server.",
+    "coverage_limitations": [
+      "No member collection/read endpoint is authorized by D-24; therefore no record-level filtering behavior was invented or claimed. WP2.2 remains the read-only membership fact resolver.",
+      "OpenBao used a local development Transit server; this does not establish production key custody or lifecycle acceptance owned by WP3.4/WP3.5.",
+      "A fresh npm ci could not fetch from registry.npmjs.org in this environment (initial cache EPERM, fresh-cache EACCES, elevated retry ECONNRESET). Candidate gates passed using the already-installed dependency tree with versions recorded in npm-dependencies-installed.log; no package or lockfile was changed."
+    ]
+  },
+  "limitations": [
+    "Independent Phase 1 review and integrated WP7.2 gate remain separate work and are not claimed by this task evidence."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation acceptance record; independent reviewer not yet performed."
+}

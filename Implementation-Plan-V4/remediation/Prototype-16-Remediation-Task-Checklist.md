@@ -5,7 +5,7 @@
 
 ## Current execution order and status — 2026-11-25
 
-This dated update controls where older numbered task sections below conflict. The serial order has reached REM-WP3.1 after revalidating WP3.6, WP3.3 and WP3.2. D-24 approves only the minimum authenticated member add/edit API path, implemented through a pending-only database capability; WP2.2's read-only table grants remain unchanged. BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition. WP3.1 local task gates now pass, including the real authenticated API/event/log path and API-boundary BDD-PRV-009; exact clean-candidate evidence and final task status remain pending. Do not add member-list/read/verify endpoints or extra register fields.
+This dated update controls where older numbered task sections below conflict. The serial order has reached REM-WP3.1 after revalidating WP3.6, WP3.3 and WP3.2. D-24 approves only the minimum authenticated member add/edit API path, implemented through a pending-only database capability; WP2.2's read-only table grants remain unchanged. BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition. WP3.1 passed its exact-candidate task gates on `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`, including the real authenticated API/event/log path and API-boundary BDD-PRV-009. Evidence is retained at `evidence/phase1/wp3.1/task-evidence.json`; the evidence-only update is being committed separately. Do not add member-list/read/verify endpoints or extra register fields.
 
 REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 passed its bounded privacy gate on candidate `ca0630be7c4f124ee805191a44acead94dea2fdd`. Its earlier full API run exposed a WP5.3 isolated-migration fixture omission; the fixture now supplies temporary migration-role membership and the complete API suite passes locally. WP3.1 is active pending clean-candidate binding; no later task is accepted.
 
@@ -16,7 +16,7 @@ The current worktree contains partial changes from an earlier attempt that did n
 
 | Work package | Starting classification | Required treatment |
 | --- | --- | --- |
-| REM-WP3.1 | Implementation and local task gates pass; exact clean-candidate binding pending | Re-run required WP3.1 checks on a clean exact-SHA candidate, record task evidence, then mark accepted. |
+| REM-WP3.1 | Accepted on exact implementation candidate `529fa9a2dfe5bed9feaabdf24e37388834cb24d4` | Preserve candidate-bound evidence; proceed serially to the next task only after the evidence-only commit leaves the worktree clean. |
 | REM-WP3.2 | Bounded candidate gate passed on `ca0630be7c4f124ee805191a44acead94dea2fdd` | Preserve its candidate-bound record; the WP3.2 BDD regression also passes on current WP3.1 work. |
 | REM-WP3.3 | Local task gate passed; exact candidate binding pending | Candidate-bound evidence remains required; its persisted consent boundary is consumed by WP3.2. |
 | REM-WP3.4 / REM-WP3.5 | NOT STARTED | Verify graph predecessors and implement only after WP3.2 is accepted. |
@@ -30,7 +30,7 @@ Only the next task actually being executed may be marked `IN PROGRESS`. The tabl
 
 The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. WP1.7 is closed for that candidate; the older pending caveat is stale. None of these records closes the current candidate. Preserve them as historical evidence and revalidate changed dependencies on the final clean candidate.
 
-**Current serial order (D-24; 2026-11-25 update):** WP2.2 remains the accepted read-only trusted membership resolver; it did not own member lifecycle writes. D-24 assigns the bounded member add/edit API to WP3.1. The frozen scenario's “verify” is an integration read-after-write membership assertion only. WP3.6 and WP3.3 were locally revalidated; WP3.2 passed candidate-bound privacy gates on SHA `ca0630be7c4f124ee805191a44acead94dea2fdd`. The WP5.3 isolated-migration test fixture was repaired to provide temporary `SET` membership only around migration; full API and DB suites now pass locally. WP3.1 local implementation gates pass; clean exact-candidate evidence remains the open step. Do not add member-list/read/verify endpoints or extra fields.
+**Current serial order (D-24; 2026-11-25 update):** WP2.2 remains the accepted read-only trusted membership resolver; it did not own member lifecycle writes. D-24 assigns the bounded member add/edit API to WP3.1. The frozen scenario's “verify” is an integration read-after-write membership assertion only. WP3.6 and WP3.3 were locally revalidated; WP3.2 passed candidate-bound privacy gates on SHA `ca0630be7c4f124ee805191a44acead94dea2fdd`. The WP5.3 isolated-migration test fixture was repaired to provide temporary `SET` membership only around migration; full API and DB suites pass. REM-WP3.1 passed its exact candidate gate on SHA `529fa9a2dfe5bed9feaabdf24e37388834cb24d`; candidate-bound evidence is in `evidence/phase1/wp3.1/task-evidence.json`. No member-list/read/verify endpoint or extra fields were added.
 
 ## Run control
 
@@ -72,12 +72,12 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] BDD-PRV-006 and BDD-PRV-009 run on the live authenticated API/PostgreSQL/OpenBao path: 5 scenarios, 31 steps, all passed.
 - [x] BDD-PRV-009 tag selection ran as part of 5 scenarios/26 steps and passed through the domain `DataModeGuard`; API member persistence is not proved.
 - [x] Recorded command outcomes, candidate context and blocker in `evidence/phase1/remediation/wp3.1/2026-11-23-execution-record.md`; current tree remains dirty and evidence is not candidate acceptance.
-- [ ] Created final candidate-bound WP3.1 task evidence; implementation worktree evidence exists but is not yet bound to a clean exact SHA.
-- [ ] WP3.1 accepted. **D-24 authorizes only the minimum add/edit API path; prerequisites REM-WP2.2, REM-WP3.2 and REM-WP3.3 are satisfied.** The live BDD path and local regression gates pass; final exact-candidate verification is still required.
+- [x] Created candidate-bound WP3.1 task evidence at `evidence/phase1/wp3.1/task-evidence.json`, tied to clean-start candidate SHA `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`.
+- [x] WP3.1 accepted on candidate SHA `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`. **D-24 authorizes only the minimum add/edit API path; prerequisites REM-WP2.2, REM-WP3.2 and REM-WP3.3 are satisfied.** BDD-PRV-006 and BDD-PRV-009, API, database, typecheck, contract, architecture and trace gates passed; no member-list/read/verify endpoint or lifecycle transition was added.
 
-**Task status:** `IMPLEMENTED / LOCAL GATES PASS — exact clean-candidate evidence pending`
+**Task status:** `ACCEPTED — exact implementation SHA 529fa9a2dfe5bed9feaabdf24e37388834cb24d4; evidence-only commit pending`
 **Candidate context:** candidate base `ca0630be7c4f124ee805191a44acead94dea2fdd`; test checkpoint `f97f6b3c4bd762305def65fad4ca53c1c2a2f4bd`
-**Evidence path(s):** `evidence/phase1/remediation/wp3.1/2026-11-25-red-test.md`; `evidence/phase1/remediation/wp3.1/2026-11-25-implementation-record.md`; `evidence/phase1/remediation/wp3.1/live-bdd/`.
+**Evidence path(s):** `evidence/phase1/remediation/wp3.1/2026-11-25-red-test.md`; `evidence/phase1/remediation/wp3.1/2026-11-25-implementation-record.md`; `evidence/phase1/remediation/wp3.1/live-bdd/`; `evidence/phase1/wp3.1/task-evidence.json`.
 
 ## Task 2 — REM-WP3.6 predecessor verification (revalidated)
 
