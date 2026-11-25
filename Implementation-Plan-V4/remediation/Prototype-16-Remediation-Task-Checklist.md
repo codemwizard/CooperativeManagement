@@ -5,7 +5,7 @@
 
 ## Current execution order and status — 2026-11-24
 
-This dated update controls where older numbered task sections below conflict. Follow this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then execute the authorized REM-WP3.1 API scope. D-24 approved the minimum member add/edit/verify API path on 2026-11-23. WP3.2 passed its bounded candidate gate on `ca0630be7c4f124ee805191a44acead94dea2fdd`; WP3.1 is active. Its acceptance-test checkpoint is committed at `433985350234d64f8ba95a5485ee62de8ee555c5`. Implementation is blocked pending a reviewed write boundary because the accepted WP2.2 migration revokes `symphony_app` mutation privileges on `organization_memberships`. Do not add a member-list/read endpoint or extra register fields.
+This dated update controls where older numbered task sections below conflict. Follow this serial order: revalidate REM-WP3.6, complete REM-WP3.3, complete REM-WP3.2, then execute the authorized REM-WP3.1 API scope. D-24 approved the minimum member add/edit/verify API path on 2026-11-23. WP3.2 passed its bounded candidate gate on `ca0630be7c4f124ee805191a44acead94dea2fdd`; WP3.1 is active. Its scope-corrected test-first checkpoint is committed at `f97f6b3c4bd762305def65fad4ca53c1c2a2f4bd`. Implementation is blocked pending a reviewed write boundary because the accepted WP2.2 migration revokes `symphony_app` mutation privileges on `organization_memberships`. Do not add a member-list/read endpoint or extra register fields.
 
 REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 passed its bounded privacy gate on candidate `ca0630be7c4f124ee805191a44acead94dea2fdd`; see candidate evidence for the unrelated full API WP5.3 fixture failure. WP3.1 is active; no later task is accepted.
 
@@ -74,7 +74,7 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] WP3.1 accepted. **Authorized by D-24; implementation waits for WP3.2 acceptance.** BDD-PRV-006 still requires the production API/event/log path; do not add member-list/read endpoints or extra fields.
 
 **Task status:** `IN PROGRESS — test-first checkpoint committed; implementation blocked by missing reviewed writer boundary for organization_memberships`  
-**Candidate context:** candidate base `ca0630be7c4f124ee805191a44acead94dea2fdd`; test checkpoint `433985350234d64f8ba95a5485ee62de8ee555c5`  
+**Candidate context:** candidate base `ca0630be7c4f124ee805191a44acead94dea2fdd`; test checkpoint `f97f6b3c4bd762305def65fad4ca53c1c2a2f4bd`
 **Evidence path(s):** `evidence/phase1/remediation/wp3.1/2026-11-25-red-test.md`.
 
 ## Task 2 — REM-WP3.6 predecessor verification (revalidated)
