@@ -1,0 +1,11 @@
+{
+  "command": "node --import=tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.cjs --profile wp32",
+  "started_at": "2026-11-26T05:19:31.235Z",
+  "finished_at": "2026-11-26T05:19:48.496Z",
+  "exit_code": 0,
+  "candidate_head_sha": "ca584b9e4e31a3ed173f12df992e47e6fe174ac7",
+  "evidence_directory": "evidence/phase1/remediation/wp3.2/candidates/ca584b9e4e31a3ed173f12df992e47e6fe174ac7/runs/20261126T051931235Z/live-bdd",
+  "worktree_dirty_at_start": false,
+  "output_error": null,
+  "cucumber_report_present": true
+}
