@@ -1,13 +1,13 @@
 # Prototype Remediation Task Checklist
 
-**Companion to:** `Prototype-16-Remediation-Implementation-Plan.md`  
+**Companion to:** `Prototype-16-Remediation-Implementation-Plan.md`
 **Rule:** Work strictly from top to bottom. Only one task may be `IN PROGRESS`; do not parallelize tasks or run their test gates concurrently. Existing implementation, tests, docs and evidence are untrusted carry-forward material until audited. For each behavior, write/update the acceptance test first, run and retain the failing red result, implement the smallest correction, and rerun that same test green before regression checks. Do not check an item merely because code exists or an old test passed. Check it only after the required implementation/test/evidence condition is met on the recorded candidate SHA.
 
 ## Current execution order and status — 2026-11-26
 
-This dated update controls where older numbered task sections below conflict. The current clean exact candidate is `2c32c298b354a80d8c8ce5e73e6bd1853af0008c`; WP3.1 implementation acceptance is pinned to `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`, with its evidence-only commit recorded at current HEAD. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition.
+This dated update controls where older numbered task sections below conflict. REM-WP3.2 is accepted on clean exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`; implementation is commit `ab67eab38c202669763ec780eae30bac123e2807`, with separate test and evidence commits. Canonical evidence is `evidence/phase1/wp3.2/task-evidence.json`. The next serial task is to revalidate REM-WP3.1 on a clean candidate containing this accepted WP3.2 evidence, then continue the listed order. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition.
 
-REM-WP3.3 is accepted on implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`; canonical task evidence and command logs are recorded under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`. The active task is now REM-WP3.2 on clean starting candidate `b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b`. Re-audit and rerun all required checks against this candidate; older WP3.2 green logs are historical only. BDD-PRV-001/002's member-operation proof remains WP3.2 acceptance.
+REM-WP3.3 is accepted on implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`; canonical task evidence and command logs are recorded under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`. REM-WP3.2 was re-audited from starting candidate `b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b`; its missing live execution of BDD-PRV-001/002 was added, tested red/green against the runner profile, and all four mapped privacy BDDs passed on clean candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`. Full domain, isolated DB, API and static/contract gates also passed; exact outputs and limitations are in the task-evidence record. Return to WP3.1 for current-candidate revalidation before starting WP3.4.
 
 WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. Its evidence JSON says `gate_verified: passed` but also retains a limitation saying the gate remains pending. The exact-candidate verifier fails against current HEAD `2c32c298b354a80d8c8ce5e73e6bd1853af0008c` because the WP1.7 evidence and BDD summary are pinned to `35dcd3…`. Historical implementation acceptance is recorded; current-candidate acceptance is not established. Rebind/rerun the verifier and required evidence on an eligible clean candidate before WP7.2.
 
@@ -19,7 +19,7 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | Work package | Starting classification | Required treatment |
 | --- | --- | --- |
 | REM-WP3.1 | Accepted on implementation candidate `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`; evidence commit is current HEAD | Evidence update is committed and worktree clean; continue serially. |
-| REM-WP3.2 | IN PROGRESS — carried implementation being audited on candidate `b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b` | Establish test-first coverage for any gap, then run the full WP3.2 acceptance gate and create canonical candidate-bound evidence. |
+| REM-WP3.2 | ACCEPTED — exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e` | All four mapped privacy scenarios execute through live authenticated API/PostgreSQL/OpenBao test composition; full relevant suites and static/contract gates pass. |
 | REM-WP3.3 | Accepted on exact implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd` | Focused consent unit/API/PostgreSQL tests, full API/DB suites, typecheck, architecture, traceability and Phase 1 contract gates passed; evidence and raw logs retained. |
 | REM-WP3.4 / REM-WP3.5 | NOT STARTED | Verify graph predecessors and implement only after WP3.2 is accepted. |
 | REM-WP4.1 | Existing partial work — untrusted | Re-audit preflight helper with red tests; live dedicated-role/target proof is still required. |
@@ -36,7 +36,7 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 
 ## Run control
 
-**Current candidate (2026-11-26):** detached HEAD `2c32c298b354a80d8c8ce5e73e6bd1853af0008c`; worktree clean. The historical `d9794cb…` dirty-worktree entries below describe the start of remediation, not current run control. Fresh-candidate `npm ci` did not complete due cache/registry access errors; WP3.1 records dependency versions from the implementation worktree at the same source SHA.
+**WP3.2 accepted candidate (2026-11-26):** `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`; the final mapped BDD run started from this clean SHA. Follow-up task-record commits may advance HEAD without changing the accepted implementation candidate. Earlier `d9794cb…` and `2c32c29…` references below are historical baseline records.
 
 - [x] Confirmed current source is the Prototype repository; this is the active working tree, not a newly extracted archive.
 - [x] Recorded candidate branch and HEAD: `codex/prototype14-remediation-resync` / `d9794cb6302a48857799c8e6ee312bfea0b9e285` (working tree dirty; not an acceptance candidate).
@@ -95,8 +95,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] Recorded outcomes in evidence/phase1/remediation/wp3.6/2026-11-23-execution-record.md.
 - [x] WP3.6 predecessor behavior verified locally; final candidate SHA binding remains pending.
 
-**Task status:** `PREDECESSOR REVALIDATED — FINAL SHA BINDING PENDING`  
-**Candidate context:** `d9794cb6302a48857799c8e6ee312bfea0b9e285` (dirty worktree; not final acceptance SHA)  
+**Task status:** `PREDECESSOR REVALIDATED — FINAL SHA BINDING PENDING`
+**Candidate context:** `d9794cb6302a48857799c8e6ee312bfea0b9e285` (dirty worktree; not final acceptance SHA)
 **Evidence path(s):** evidence/phase1/remediation/wp3.6/2026-11-23-execution-record.md
 
 ## Task 3 — REM-WP3.3 Minimum required privacy-state persistence
@@ -132,13 +132,16 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] Ran live BDD-PRV-003/004 through authenticated API, PostgreSQL and OpenBao: 2 scenarios / 15 steps passed.
 - [x] Re-ran the full isolated DB suite (17 files / 97 tests), API suite (10 files / 39 passed / 1 skipped), domain suite (17 files / 234 passed / 1 skipped), and reindex CLI tests (4 passed).
 - [x] Re-ran typecheck, architecture (203 modules / 479 dependencies), traceability (32 hard scenarios), and Phase 1 contract tests (112 passed).
-- [ ] Re-run checks on the clean exact candidate and bind fresh evidence to its SHA.
-- [ ] WP3.2 formally accepted before returning to WP3.1.
+- [x] Added a profile regression test; retained red against the old config (PRV-001/002 omitted and simulated consent steps imported), then green against the live profile.
+- [x] Ran BDD-PRV-001/002 through authenticated member/enroller sessions, consent API, member API, and PostgreSQL persistence; BDD-PRV-003/004 also passed through the live API/PostgreSQL/OpenBao path: 4 scenarios, 31 steps, 0 skipped.
+- [x] Re-ran full domain (234 passed/1 skipped), isolated DB (92 passed), and API (35 passed/1 skipped) suites; typecheck, architecture, trace, 112 Phase 1 contract tests, graph and runner checks passed.
+- [x] Recorded canonical evidence and full outputs; the final live BDD run started clean and is bound to candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`.
+- [x] WP3.2 accepted; return to Task 1 and revalidate WP3.1 on the clean candidate containing this evidence before beginning WP3.4.
 
-**Latest local verification:** evidence/phase1/remediation/wp3.2/2026-11-24-status.md  
-**Task status:** `IMPLEMENTATION AND WP3.2-SPECIFIC CHECKS PASS LOCALLY — FORMAL ACCEPTANCE PENDING CLEAN CANDIDATE`  
-**Candidate SHA:** `________________`  
-**Evidence path(s):** evidence/phase1/remediation/wp3.2/
+**Latest verification:** evidence/phase1/wp3.2/task-evidence.json and `evidence/phase1/remediation/wp3.2/2026-11-26/`.
+**Task status:** `ACCEPTED — exact candidate cb28de2d0516655f5ba47c4c3b5638a98c008f8e`
+**Implementation commit:** `ab67eab38c202669763ec780eae30bac123e2807`
+**Next task:** return to REM-WP3.1 for candidate-current revalidation.
 
 ## Task 5 — REM-WP3.4 Key lifecycle and shredding
 
@@ -155,8 +158,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained evidence and candidate SHA.
 - [ ] WP3.4 formally accepted before starting Task 6.
 
-**Task status:** `NOT STARTED`  
-**Candidate SHA:** `________________`  
+**Task status:** `NOT STARTED`
+**Candidate SHA:** `________________`
 **Evidence path(s):** `________________`
 
 ## Task 6 — REM-WP3.5 Residency and startup enforcement
@@ -172,8 +175,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained startup logs and candidate SHA.
 - [ ] WP3.5 formally accepted before starting Task 7.
 
-**Task status:** `NOT STARTED`  
-**Candidate SHA:** `________________`  
+**Task status:** `NOT STARTED`
+**Candidate SHA:** `________________`
 **Evidence path(s):** `________________`
 
 ## Task 7 — REM-WP4.1 Purge target guard and inventory
@@ -197,8 +200,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained role grants, DB identity, marker and zero-write evidence.
 - [ ] WP4.1 formally accepted before starting Task 8.
 
-**Task status:** `NOT STARTED — UNTRUSTED PREFLIGHT; LIVE ROLE/TARGET PROOF NOT ACCEPTED`  
-**Candidate SHA:** `________________`  
+**Task status:** `NOT STARTED — UNTRUSTED PREFLIGHT; LIVE ROLE/TARGET PROOF NOT ACCEPTED`
+**Candidate SHA:** `________________`
 **Evidence path(s):** `________________`
 
 ## Task 8 — REM-WP4.2 Transactional purge/reseed
@@ -220,8 +223,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained DB before/after inventory and candidate SHA.
 - [ ] WP4.2 formally accepted before starting Task 9.
 
-**Task status:** `NOT STARTED — WAITS FOR WP4.1 ACCEPTANCE`  
-**Candidate SHA:** `________________`  
+**Task status:** `NOT STARTED — WAITS FOR WP4.1 ACCEPTANCE`
+**Candidate SHA:** `________________`
 **Evidence path(s):** `________________`
 
 ## Task 9 — REM-WP4.3 Purge CLI and BDD
@@ -236,8 +239,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained CLI logs, BDD report and DB evidence.
 - [ ] WP4.3 formally accepted before starting Task 10.
 
-**Task status:** `NOT STARTED — WAITS FOR WP4.2 ACCEPTANCE`  
-**Candidate SHA:** `________________`  
+**Task status:** `NOT STARTED — WAITS FOR WP4.2 ACCEPTANCE`
+**Candidate SHA:** `________________`
 **Evidence path(s):** `________________`
 
 ## Task 10 — REM-WP6.2 Demo controls and server authorization
@@ -265,8 +268,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained API/DB/browser/build evidence and candidate SHA.
 - [ ] WP6.2 formally accepted before starting Task 11.
 
-**Task status:** `NOT STARTED — UNTRUSTED UI/HELPER; SERVER ROUTE NOT ACCEPTED`  
-**Candidate SHA:** `________________`  
+**Task status:** `NOT STARTED — UNTRUSTED UI/HELPER; SERVER ROUTE NOT ACCEPTED`
+**Candidate SHA:** `________________`
 **Evidence path(s):** `________________`
 
 ## Task 11 — REM-WP6.3 Capability and presentation acceptance
@@ -292,8 +295,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained reports and candidate SHA.
 - [ ] WP6.3 formally accepted before starting Task 12.
 
-**Task status:** `NOT STARTED — UNTRUSTED CHIP/UI; MAPPED ACCEPTANCE NOT ACCEPTED`  
-**Candidate SHA:** `________________`  
+**Task status:** `NOT STARTED — UNTRUSTED CHIP/UI; MAPPED ACCEPTANCE NOT ACCEPTED`
+**Candidate SHA:** `________________`
 **Evidence path(s):** `________________`
 
 ## Task 12 — REM-WP7.1 Gate command contract
@@ -323,8 +326,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained CI run ID/URL, logs, reports and candidate SHA.
 - [ ] WP7.1 formally accepted.
 
-**Task status:** `NOT STARTED — UNTRUSTED VALIDATOR; AUDIT AND RED/GREEN REQUIRED`  
-**Candidate SHA:** `________________`  
+**Task status:** `NOT STARTED — UNTRUSTED VALIDATOR; AUDIT AND RED/GREEN REQUIRED`
+**Candidate SHA:** `________________`
 **Evidence path(s):** `________________`
 
 ## Final integrated closeout
@@ -342,7 +345,7 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] WP8 independent closure review completed separately; no self-declared Phase 1 closure.
 - [ ] Final report lists accepted, tested-not-accepted, blocked and not-started tasks individually.
 
-**Final candidate SHA:** `____________________________`  
-**Integrated gate evidence:** `____________________________`  
-**Independent reviewer:** `____________________________`  
+**Final candidate SHA:** `____________________________`
+**Integrated gate evidence:** `____________________________`
+**Independent reviewer:** `____________________________`
 **Final disposition:** `NOT CLOSED / CLOSED AFTER INDEPENDENT REVIEW`

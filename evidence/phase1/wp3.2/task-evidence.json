@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP3.2",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "passed",
+    "gate_verified": "passed"
+  },
+  "commit": "cb28de2d0516655f5ba47c4c3b5638a98c008f8e",
+  "candidate": {
+    "status": "immutable implementation candidate",
+    "head_commit_before_implementation": "b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b",
+    "implementation_commit": "ab67eab38c202669763ec780eae30bac123e2807"
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18.0; isolated database symphony_phase1_test",
+    "database_role": "symphony_app for product API/repository operations; test admin URL limited to fixture setup and cleanup",
+    "data_mode": "test",
+    "key_provider": "local-development"
+  },
+  "commands": [
+    {
+      "command": "npm run test:unit (17 files; 234 passed, 1 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/domain-full.log"
+    },
+    {
+      "command": "npm run test:db:isolated (16 files; 92 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/db-full-isolated.log"
+    },
+    {
+      "command": "npm run test:api (11 files; 35 passed, 1 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/api-full.log"
+    },
+    {
+      "command": "npm run test:bdd:wp3.2 (BDD-PRV-001/002/003/004; 4 scenarios, 31 steps, 0 skipped; clean worktree at start)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/cb28de2d0516655f5ba47c4c3b5638a98c008f8e/runs/20261126T060211589Z/live-bdd/execution-summary.json"
+    },
+    {
+      "command": "npm run typecheck:v4",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/typecheck-v4.log"
+    },
+    {
+      "command": "npm run verify:arch (253 modules and 561 dependencies)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/verify-arch.log"
+    },
+    {
+      "command": "npm run verify:trace (32 hard non-wip scenarios)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/verify-trace.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts (112 contract tests; feature, graph, gate manifest and runtime-mode checks passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/verify-phase1-contracts.log"
+    },
+    {
+      "command": "npm run test:wp3.2:runner (test-first red against old profile, green after correction; 4 tests passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/live-profile-green.log"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The mapped identifier values are normalized only under the documented field-specific rules, encrypted with a distinct OpenBao Transit key, and indexed with tenant/type/key-version scoped HMAC. PostgreSQL persistence, RLS and authority checks prevent cross-tenant or unauthorized access. Duplicate matches open advisory review only and never merge records. Re-index and rotation completion are bounded, transactional and durably audited. The consent-gated member API paths reject personal-data entry before grant, persist consent before the successful write, and record authenticated member withdrawal and the exact retention start timestamp.",
+    "path_proved": "Candidate-bound unit, isolated PostgreSQL, API and live Cucumber runs exercise the identifier and consent operations. The live BDD profile executes the exact frozen PRV-001 through PRV-004 scenarios through authenticated sessions, Fastify routes, restricted-role PostgreSQL and a temporary OpenBao Transit instance. No in-memory consent step is imported by the WP3.2 profile. The runner-profile regression has retained red/green evidence.",
+    "configuration_proved": "Node 26.7.0 and npm 12.2.0; PostgreSQL 18 isolated test database; DATA_MODE=test; synthetic-only fixtures; restricted application-role access for product operations; OpenBao 2.7.3 dev Transit instance for test keys. No production key custody or real-data readiness is claimed.",
+    "coverage_limitations": [
+      "The full domain suite reports one existing skipped test and the full API suite reports one existing skipped test; all four WP3.2 mapped live BDD scenarios executed with zero skips.",
+      "OpenBao was used in development mode for test-only Transit keys. Production custody, durable deletion, and independent legal validation are outside this task.",
+      "No member read/list/verify endpoint or lifecycle approval transition is added; D-24 remains the bounded add/edit path and tenant-scoped integration read-after-write assertion."
+    ]
+  },
+  "limitations": [
+    "A first development BDD run exposed fixture teardown ordering that left a linked synthetic test account. Teardown was fixed, the affected test fixtures were removed from the isolated _test database, and the corrected live run plus final clean-candidate BDD run passed. The failed and successful outputs are retained.",
+    "The full API package reports one skipped test; it is not one of the mapped WP3.2 scenarios. The exact live BDD path executes all four WP3.2-owned scenarios.",
+    "Independent Phase 1 review remains REM-WP8 after the integrated REM-WP7.2 gate."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation self-verification on clean candidate cb28de2d0516655f5ba47c4c3b5638a98c008f8e; independent review not performed."
+}
