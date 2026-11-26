@@ -3,6 +3,7 @@ import { wp32CucumberCli, wp32EvidenceDirectory } from '../../tools/wp3_2_bdd_ev
 import { posix } from 'node:path';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 
 describe('WP3.2 BDD evidence path', () => {
   const root = 'C:/candidate';
@@ -27,5 +28,16 @@ describe('WP3.2 BDD evidence path', () => {
     const cli = wp32CucumberCli(repositoryRoot);
     expect(cli.replaceAll('\\', '/')).toContain('/node_modules/@cucumber/cucumber/bin/cucumber.js');
     expect(existsSync(cli)).toBe(true);
+  });
+
+  it('runs mapped consent scenarios on the live profile without importing simulated consent steps', () => {
+    const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
+    const config = readFileSync(`${repositoryRoot}/cucumber.cjs`, 'utf8');
+    const profile = config.slice(config.indexOf('wp32:'), config.indexOf('wp31:'));
+    expect(profile).toContain('@BDD-PRV-001');
+    expect(profile).toContain('@BDD-PRV-002');
+    expect(profile).toContain('@BDD-PRV-003');
+    expect(profile).toContain('@BDD-PRV-004');
+    expect(profile).not.toContain('auth-steps.ts');
   });
 });
