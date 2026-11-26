@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validatePhase1BddReport } from './phase1-contracts.js';
 import { readFileSync } from 'node:fs';
+import { startTestOpenBao } from './test-openbao.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const adminUrl = process.env['PHASE1_TEST_ADMIN_DATABASE_URL'];
@@ -71,7 +72,10 @@ function runCucumber() {
 }
 
 let exitCode = 1;
+let openBao;
 try {
+  openBao = await startTestOpenBao();
+  Object.assign(commonEnv, openBao.environment);
   const api = start(process.execPath, ['--env-file-if-exists=.env.local', '--env-file-if-exists=.env', '--import', 'tsx', 'apps/api/src/main.ts']);
   const workspace = start(process.execPath, ['node_modules/vite/bin/vite.js', 'apps/workspace', '--config', 'apps/workspace/vite.config.ts', '--host', '127.0.0.1', '--port', String(workspacePort), '--strictPort']);
   await Promise.all([waitFor(`http://127.0.0.1:${apiPort}/health/live`, api), waitFor(`${origin}/login`, workspace)]);
@@ -93,6 +97,7 @@ try {
   }
 } finally {
   for (const child of children.reverse()) stop(child);
+  await openBao?.stop();
   await delay(250);
 }
 process.exit(exitCode);

@@ -62,8 +62,17 @@ Before({ tags: liveTag }, async function (this: SymphonyWorld) {
   await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quoted} TO "${migrationRole}"`);
   await admin.query(`GRANT CONNECT ON DATABASE ${quoted} TO symphony_app`);
   const isolatedMigrationUrl = new URL(migrationBase); isolatedMigrationUrl.pathname = `/${database}`;
-  const migrated = await runMigration(isolatedMigrationUrl.toString());
-  if (migrated.status !== 0) throw new Error(`WP1.6 isolated PostgreSQL migrations failed: ${migrated.stderr}\n${migrated.stdout}`);
+  let migrated: { status: number | null; stdout: string; stderr: string };
+  try {
+    migrated = await runMigrationWithTemporaryWriterMembership(admin, migrationRole, isolatedMigrationUrl.toString());
+  } catch (error) {
+    await admin.query(`DROP DATABASE IF EXISTS ${quoted}`).catch(() => undefined);
+    throw error;
+  }
+  if (migrated.status !== 0) {
+    await admin.query(`DROP DATABASE IF EXISTS ${quoted}`).catch(() => undefined);
+    throw new Error(`WP1.6 isolated PostgreSQL migrations failed: ${migrated.stderr}\n${migrated.stdout}`);
+  }
   const isolatedAdminUrl = new URL(adminBase); isolatedAdminUrl.pathname = `/${database}`;
   const isolatedAppUrl = new URL(appBase); isolatedAppUrl.pathname = `/${database}`;
   const state: LiveState = {
@@ -692,4 +701,17 @@ function runMigration(databaseUrl: string): Promise<{ status: number | null; std
     const child = spawn(process.execPath, ['--import', 'tsx', 'packages/db/src/migrate.ts'], { cwd: resolve(process.cwd()), env: { ...process.env, DATABASE_URL: databaseUrl, DATABASE_SCHEMA: 'symphony' }, stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = ''; let stderr = ''; child.stdout.setEncoding('utf8').on('data', (chunk: string) => { stdout += chunk; }); child.stderr.setEncoding('utf8').on('data', (chunk: string) => { stderr += chunk; }); child.once('error', reject); child.once('close', (status) => resolvePromise({ status, stdout, stderr }));
   });
+}
+async function runMigrationWithTemporaryWriterMembership(admin: pg.Pool, migrationRole: string, databaseUrl: string): Promise<{ status: number | null; stdout: string; stderr: string }> {
+  const membership = await admin.query<{ can_set_writer: boolean }>(
+    "SELECT pg_catalog.pg_has_role($1::name, 'symphony_outbox_writer', 'SET') AS can_set_writer",
+    [migrationRole],
+  );
+  if (membership.rows[0]?.can_set_writer) return runMigration(databaseUrl);
+  await admin.query(`GRANT symphony_outbox_writer TO \"${migrationRole}\"`);
+  try {
+    return await runMigration(databaseUrl);
+  } finally {
+    await admin.query(`REVOKE symphony_outbox_writer FROM \"${migrationRole}\"`);
+  }
 }
