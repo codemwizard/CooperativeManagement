@@ -55,15 +55,18 @@ describe('DataModeGuard', () => {
   });
 
   it('realMode_outsideApprovedRegion_refusesToStart', () => {
-    const guard = new DataModeGuard({ mode: 'real' });
-    // Approved regions — ZM is Zambia (approved)
+    const guard = new DataModeGuard({ mode: 'real', approvedResidencyRegions: new Set(['test-region']) });
     expect(() => guard.enforceResidency('not-approved')).toThrow('RESIDENCY_REGION_NOT_APPROVED');
   });
 
   it('realMode_approvedRegion_starts', () => {
+    const guard = new DataModeGuard({ mode: 'real', approvedResidencyRegions: new Set(['test-region']) });
+    expect(() => guard.enforceResidency('test-region')).not.toThrow();
+  });
+
+  it('realMode_withoutApprovedResidencyPolicy_failsClosed', () => {
     const guard = new DataModeGuard({ mode: 'real' });
-    // ZM is approved — should not throw
-    expect(() => guard.enforceResidency('ZM')).not.toThrow();
+    expect(() => guard.enforceResidency('test-region')).toThrow('RESIDENCY_POLICY_NOT_CONFIGURED');
   });
 });
 

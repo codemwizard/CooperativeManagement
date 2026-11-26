@@ -1,6 +1,6 @@
 import { buildApiServer } from './server.js';
 import type { FastifyPluginAsync } from 'fastify';
-import { loadApiRuntimeConfig } from './runtime-config.js';
+import { loadApiRuntimeConfig, validateApiStartupPolicy } from './runtime-config.js';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomBytes } from 'node:crypto';
@@ -20,6 +20,7 @@ import { createMemberRoutes } from './routes/members.js';
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
   const config = loadApiRuntimeConfig(environment);
+  validateApiStartupPolicy(config, environment);
   if (!config.publicOrigin) throw new Error('PUBLIC_ORIGIN is required to start the authenticated API.');
   const databaseUrl = environment['DATABASE_URL'];
   if (!databaseUrl && config.runtimeProfile === 'test') {

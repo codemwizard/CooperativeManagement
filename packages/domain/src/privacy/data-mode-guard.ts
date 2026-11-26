@@ -38,16 +38,9 @@ export type ValidationResult = ValidationSuccess | ValidationFailure;
 
 export interface DataModeGuardOptions {
   readonly mode: DataMode;
+  /** Deployment-approved region identifiers supplied by trusted runtime configuration. */
+  readonly approvedResidencyRegions?: ReadonlySet<string>;
 }
-
-// ─── Approved residency regions ───────────────────────────────────────────────
-
-/**
- * Approved regions where Symphony may operate in real mode.
- * Currently: Zambia only (ZM — The Cooperative Societies Act, Cap. 397).
- * Additional regions require a legal review and explicit approval.
- */
-const APPROVED_REGIONS = new Set(['ZM']);
 
 // ─── Synthetic identifier patterns ───────────────────────────────────────────
 
@@ -83,9 +76,11 @@ function isSyntheticCoopReg(value: string): boolean {
 
 export class DataModeGuard {
   private readonly mode: DataMode;
+  private readonly approvedResidencyRegions: ReadonlySet<string> | undefined;
 
   constructor(options: DataModeGuardOptions) {
     this.mode = options.mode;
+    this.approvedResidencyRegions = options.approvedResidencyRegions;
   }
 
   /**
@@ -156,8 +151,11 @@ export class DataModeGuard {
    */
   enforceResidency(region: string): void {
     if (this.mode !== 'real') return;
-    if (!APPROVED_REGIONS.has(region)) {
-      throw new Error(`RESIDENCY_REGION_NOT_APPROVED: region "${region}" is not on the approved list. Approved: ${[...APPROVED_REGIONS].join(', ')}`);
+    if (!this.approvedResidencyRegions?.size) {
+      throw new Error('RESIDENCY_POLICY_NOT_CONFIGURED');
+    }
+    if (!this.approvedResidencyRegions.has(region)) {
+      throw new Error('RESIDENCY_REGION_NOT_APPROVED');
     }
   }
 }

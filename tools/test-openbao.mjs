@@ -39,6 +39,7 @@ export async function startTestOpenBao() {
     token,
     environment: {
       OPENBAO_ADDR: address,
+      IDENTIFIER_KEY_PROVIDER_CLASS: 'test-development',
       OPENBAO_TOKEN: token,
       OPENBAO_TRANSIT_ENCRYPTION_KEY: keyNames.encryption,
       OPENBAO_TRANSIT_HMAC_KEY: keyNames.hmac,
