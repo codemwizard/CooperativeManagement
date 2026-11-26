@@ -25,7 +25,12 @@
       ],
       "lawful_basis": "Consent only for consent-dependent fields; do not treat as universal basis.",
       "retention": "Per-category retention_policies policy; no value inferred by this mapping.",
-      "status": "existing candidate schema; API/DB behavior belongs to REM-WP3.3",
+      "tenant_ownership": "consent_records.person_id references persons.id; tenant is derived from persons.tenant_id and the authenticated session, with the transaction-local tenant setting and explicit tenant predicate enforced by PostgreSQL RLS.",
+      "actor_authority": "The API derives actor and tenant from the persisted authenticated session. Grant requires an open enrolment session for the same organization; actor identity is intentionally not stored because the accepted minimum schema has no actor field.",
+      "transition_semantics": "Grant time is generated server-side. An identical active grant is idempotent; a changed evidence reference or lawful basis conflicts; a withdrawn grant cannot be silently re-granted.",
+      "test_scope": "Repository persistence and tenant tests: packages/db/src/__tests__/postgres-consent-repository.integration.test.ts. Authenticated API and PostgreSQL path: apps/api/src/__tests__/consent-routes.postgres.integration.test.ts. Member personal-data operation is owned by REM-WP3.2.",
+      "audit_and_minimization": "Persist only the evidence reference and grant timestamp required by the scenario; raw personal data and actor identifiers are not written to consent event/audit payloads because the accepted schema defines no such payload or actor field.",
+      "status": "REM-WP3.3 implementation is present; exact-candidate API/PostgreSQL and regression evidence is recorded separately. Atomic member personal-data acceptance remains REM-WP3.2.",
       "requirements": [
         "REQ-PRV-001"
       ]
@@ -52,7 +57,12 @@
       ],
       "lawful_basis": "Withdrawal ends the specified consent basis only; independently sourced legal obligation is evaluated separately.",
       "retention": "Policy-controlled per data category, including recorded legal/retention conflict review.",
-      "status": "candidate state exists; transition/job behavior belongs to REM-WP3.3/REM-WP3.4",
+      "tenant_ownership": "The withdrawal row is selected through consent_records.person_id joined to persons.tenant_id, with transaction-local tenant context and explicit tenant predicate under RLS.",
+      "actor_authority": "The API derives actor and tenant from the persisted authenticated session. Withdrawal requires a current user_person_links row for the same tenant/person; actor identity is intentionally not stored because the accepted minimum schema has no actor field.",
+      "transition_semantics": "Withdrawal time is server-generated and written once to withdrawn_at. Concurrent withdrawals serialize; repeats do not replace the original timestamp. A statutory legal-obligation record cannot be withdrawn as consent.",
+      "test_scope": "Fresh-connection persistence, tenant isolation, replay/concurrency and legal-obligation refusal: packages/db/src/__tests__/postgres-consent-repository.integration.test.ts. Authenticated API path: apps/api/src/__tests__/consent-routes.postgres.integration.test.ts. Identifier display and member mutation scenarios remain assigned to their mapped work packages.",
+      "audit_and_minimization": "The transition retains the required withdrawn_at timestamp and existing grant/evidence facts; it adds no actor column, raw PII, scheduler or audit/event schema outside the accepted scenario.",
+      "status": "REM-WP3.3 withdrawal persistence/API behavior is present and tested; identifier visibility/retention policy enforcement remains owned by the relevant downstream scenarios and work packages.",
       "requirements": [
         "REQ-PRV-001"
       ]
