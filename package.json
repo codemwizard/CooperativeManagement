@@ -31,6 +31,7 @@
     "test:toolchain": "node --test tests/tooling/verify_toolchain.test.mjs",
     "test:phase0-contract": "npx vitest run tests/tooling/phase0_scripts.test.ts",
     "test:wp3.2:runner": "npx vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts",
+    "test:wp3.1:runner": "npx vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts",
     "test:phase1:contracts": "npx vitest run tests/tooling/phase1_contracts.test.ts",
     "verify:phase1:contracts": "npm run test:phase1:contracts && node tools/verify_phase1_feature_sync.mjs && node tools/phase1-contracts.js",
     "verify:phase1:feature-sync": "node tools/verify_phase1_feature_sync.mjs",

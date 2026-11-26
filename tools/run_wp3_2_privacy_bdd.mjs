@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { wp32CucumberCli, wp32EvidenceDirectory } from './wp3_2_bdd_evidence_path.mjs';
+import { resolveCucumberCli, candidateBddEvidenceDirectory } from './wp3_2_bdd_evidence_path.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' });
@@ -10,12 +10,12 @@ if (head.status !== 0) throw new Error('Could not identify the WP3.2 BDD candida
 const candidateSha = head.stdout.trim();
 const status = spawnSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' });
 const startedAt = new Date().toISOString();
-const evidence = wp32EvidenceDirectory(root, candidateSha, startedAt);
+const evidence = candidateBddEvidenceDirectory(root, 'wp3.2', candidateSha, startedAt);
 mkdirSync(evidence, { recursive: true });
 const reportPath = resolve(evidence, 'cucumber-report.json');
 const child = spawnSync(process.execPath, [
   '--import=tsx',
-  wp32CucumberCli(root),
+  resolveCucumberCli(root),
   '--config', 'cucumber.cjs',
   '--profile', 'wp32',
   '--format', `json:${relative(root, reportPath).split(sep).join('/')}`,
