@@ -1,0 +1,551 @@
+[
+  {
+    "description": "  Personal data is encrypted, masked by role and tied to consent. Union/TA and institutions\n  see capability gaps and aggregates, never member PII. The platform runs on test data only\n  but behaves as if the Data Protection Act and residency rules were enforced.",
+    "elements": [
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;events-and-logs-carry-no-personal-data",
+        "keyword": "Scenario",
+        "line": 55,
+        "name": "Events and logs carry no personal data",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 745037199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7530800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 377452899
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 56,
+            "name": "members are added, edited and verified",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:385"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8534300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 57,
+            "name": "no domain event payload contains an NRC-shaped value",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:477"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1603699
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 58,
+            "name": "no application log line contains an NRC-shaped value",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:496"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 3320600
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 59,
+            "name": "events reference persons by pseudonymous id only",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:505"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 271523299
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-004",
+            "line": 54
+          },
+          {
+            "name": "@BDD-PRV-006",
+            "line": 54
+          },
+          {
+            "name": "@hard",
+            "line": 54
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;test-mode-accepts-only-the-synthetic-identifier-pattern",
+        "keyword": "Scenario Outline",
+        "line": 85,
+        "name": "Test mode accepts only the synthetic identifier pattern",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 306424399
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 355300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1204600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 79,
+            "name": "data mode \"test\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:437"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 90350099
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 80,
+            "name": "a Secretary adds a member with NRC \"TS0001/01/1\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:442"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1102100
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 81,
+            "name": "the result is \"recorded\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:467"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 256831200
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-007",
+            "line": 77
+          },
+          {
+            "name": "@REQ-PRV-009",
+            "line": 77
+          },
+          {
+            "name": "@BDD-PRV-009",
+            "line": 77
+          },
+          {
+            "name": "@hard",
+            "line": 77
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;test-mode-accepts-only-the-synthetic-identifier-pattern",
+        "keyword": "Scenario Outline",
+        "line": 86,
+        "name": "Test mode accepts only the synthetic identifier pattern",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 306936700
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 149800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 183399
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 79,
+            "name": "data mode \"test\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:437"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 88287800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 80,
+            "name": "a Secretary adds a member with NRC \"TSAB12/05/2\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:442"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 271899
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 81,
+            "name": "the result is \"recorded\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:467"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 268297199
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-007",
+            "line": 77
+          },
+          {
+            "name": "@REQ-PRV-009",
+            "line": 77
+          },
+          {
+            "name": "@BDD-PRV-009",
+            "line": 77
+          },
+          {
+            "name": "@hard",
+            "line": 77
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;test-mode-accepts-only-the-synthetic-identifier-pattern",
+        "keyword": "Scenario Outline",
+        "line": 87,
+        "name": "Test mode accepts only the synthetic identifier pattern",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 311475899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 188400
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 87199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 79,
+            "name": "data mode \"test\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:437"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26774900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 80,
+            "name": "a Secretary adds a member with NRC \"123456/78/1\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:442"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 95600
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 81,
+            "name": "the result is \"rejected NON_SYNTHETIC_IDENTIFIER_IN_TEST_MODE\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:467"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 194481200
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-007",
+            "line": 77
+          },
+          {
+            "name": "@REQ-PRV-009",
+            "line": 77
+          },
+          {
+            "name": "@BDD-PRV-009",
+            "line": 77
+          },
+          {
+            "name": "@hard",
+            "line": 77
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;test-mode-accepts-only-the-synthetic-identifier-pattern",
+        "keyword": "Scenario Outline",
+        "line": 88,
+        "name": "Test mode accepts only the synthetic identifier pattern",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 439086600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 129899
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 54299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 79,
+            "name": "data mode \"test\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:437"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 25057600
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 80,
+            "name": "a Secretary adds a member with NRC \"TS0001/01/4\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:442"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 113699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 81,
+            "name": "the result is \"rejected NON_SYNTHETIC_IDENTIFIER_IN_TEST_MODE\"",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:467"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 198571900
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-007",
+            "line": 77
+          },
+          {
+            "name": "@REQ-PRV-009",
+            "line": 77
+          },
+          {
+            "name": "@BDD-PRV-009",
+            "line": 77
+          },
+          {
+            "name": "@hard",
+            "line": 77
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "identity,-privacy-and-access",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Identity, privacy and access",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-PRV",
+        "line": 1
+      }
+    ],
+    "uri": "features\\02_identity_privacy_and_access.feature"
+  }
+]

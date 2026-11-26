@@ -1,0 +1,47 @@
+npm notice run symphony-prototype@1.0.0 test:wp3.1:runner
+npm notice run npx vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a
+
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts (6 tests | 1 failed) 19ms
+   × WP3.2 BDD evidence path > keeps the WP3.1 live profile free of duplicate simulated consent step definitions 9ms
+     → expected 'wp31: {\r\n    paths: [\'features/02_…' not to contain 'auth-steps.ts'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/tooling/wp3_2_privacy_bdd_runner.test.ts > WP3.2 BDD evidence path > keeps the WP3.1 live profile free of duplicate simulated consent step definitions
+AssertionError: expected 'wp31: {\r\n    paths: [\'features/02_…' not to contain 'auth-steps.ts'
+
+- Expected
++ Received
+
+- auth-steps.ts
++ wp31: {
++     paths: ['features/02_identity_privacy_and_access.feature'],
++     requireModule: [],
++     import: [
++       'packages/testkit/src/step-definitions/world.ts',
++       'packages/testkit/src/step-definitions/auth-steps.ts',
++       'tools/wp3_2-privacy-live-steps.ts',
++     ],
++     format: ['progress'],
++     tags: '(@BDD-PRV-006 or @BDD-PRV-009)',
++     parallel: 1,
+
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts:48:25
+     46|     const config = readFileSync(`${repositoryRoot}/cucumber.cjs`, 'utf…
+     47|     const profile = config.slice(config.indexOf('wp31:'), config.index…
+     48|     expect(profile).not.toContain('auth-steps.ts');
+       |                         ^
+     49|     expect(profile).toContain('tools/wp3_2-privacy-live-steps.ts');
+     50|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  09:13:39
+   Duration  600ms (transform 54ms, setup 0ms, collect 65ms, tests 19ms, environment 0ms, prepare 152ms)
+
