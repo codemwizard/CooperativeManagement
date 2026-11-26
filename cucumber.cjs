@@ -63,11 +63,10 @@ module.exports = {
     requireModule: [],
     import: [
       'packages/testkit/src/step-definitions/world.ts',
-      'packages/testkit/src/step-definitions/auth-steps.ts',
       'tools/wp3_2-privacy-live-steps.ts',
     ],
     format: ['progress'],
-    tags: '(@BDD-PRV-003 or @BDD-PRV-004)',
+    tags: '(@BDD-PRV-001 or @BDD-PRV-002 or @BDD-PRV-003 or @BDD-PRV-004)',
     parallel: 1,
   },
   wp31: {
