@@ -7,7 +7,7 @@
 
 This dated update controls where older numbered task sections below conflict. The current clean exact candidate is `2c32c298b354a80d8c8ce5e73e6bd1853af0008c`; WP3.1 implementation acceptance is pinned to `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`, with its evidence-only commit recorded at current HEAD. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition.
 
-WP3.3 is the active task for revalidation on source candidate `5d8c773c836133ae919b81c920686824a0d50ce6`; its implementation was present but its earlier checks were tied to a dirty worktree. The consent repository and authenticated API/PostgreSQL tests have now passed locally; final candidate-bound acceptance evidence and scope-map validation are in progress. WP3.2 remains not accepted on this candidate and follows WP3.3 in graph order. BDD-PRV-001/002's full member-operation proof remains WP3.2 acceptance. Do not start WP3.2 until WP3.3 evidence is accepted.
+REM-WP3.3 is accepted on implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`; canonical task evidence and command logs are recorded under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`. The consent field/authority/transition/test map is now explicit. REM-WP3.2 remains not accepted and is next in graph order; BDD-PRV-001/002's full member-operation proof remains WP3.2 acceptance.
 
 WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. Its evidence JSON says `gate_verified: passed` but also retains a limitation saying the gate remains pending. The exact-candidate verifier fails against current HEAD `2c32c298b354a80d8c8ce5e73e6bd1853af0008c` because the WP1.7 evidence and BDD summary are pinned to `35dcd3…`. Historical implementation acceptance is recorded; current-candidate acceptance is not established. Rebind/rerun the verifier and required evidence on an eligible clean candidate before WP7.2.
 
@@ -20,7 +20,7 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | --- | --- | --- |
 | REM-WP3.1 | Accepted on implementation candidate `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`; evidence commit is current HEAD | Evidence update is committed and worktree clean; continue serially. |
 | REM-WP3.2 | Historical focused checks reported; not accepted on current candidate | Re-run required red/green and integration/BDD gates, then create canonical candidate-bound task evidence. |
-| REM-WP3.3 | Historical local checks reported; not accepted on current candidate | Complete graph-ordered acceptance and canonical evidence, including required API/PostgreSQL behavior. |
+| REM-WP3.3 | Accepted on exact implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd` | Focused consent unit/API/PostgreSQL tests, full API/DB suites, typecheck, architecture, traceability and Phase 1 contract gates passed; evidence and raw logs retained. |
 | REM-WP3.4 / REM-WP3.5 | NOT STARTED | Verify graph predecessors and implement only after WP3.2 is accepted. |
 | REM-WP4.1 | Existing partial work — untrusted | Re-audit preflight helper with red tests; live dedicated-role/target proof is still required. |
 | REM-WP4.2 / REM-WP4.3 | NOT STARTED | Wait for accepted WP4.1, then implement transaction and CLI/BDD paths. |
@@ -113,11 +113,12 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] Tested fresh-connection persistence, concurrency, repeated withdrawal, statutory-basis refusal, wrong actor and cross-tenant denial under restricted symphony_app.
 - [x] Assigned end-to-end BDD-PRV-001/002 to WP3.2; WP3.3 alone does not claim member-operation acceptance.
 - [x] Re-ran typecheck, architecture, traceability and Phase 1 contracts after the API/repository work.
-- [x] Retained local API, repository, red/green and regression outcomes; exact candidate binding remains pending.
+- [x] Revalidated consent unit, repository/PostgreSQL, authenticated API/PostgreSQL, full DB/API, typecheck, architecture, traceability and Phase 1 contract gates on clean candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`.
+- [x] Completed BDD-PRV-001/002 field, tenant/actor authority, transition/timestamp, test and minimization mapping; kept member-operation BDD acceptance assigned to WP3.2.
+- [x] Recorded canonical task evidence and raw outputs under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`.
 
-**Task status:** `IMPLEMENTED / TESTED — LOCAL GATE PASSED; FINAL SHA BINDING PENDING`  
-**Candidate SHA:** `________________`  
-**Evidence path(s):** evidence/phase1/remediation/wp3.3/2026-11-23-execution-record.md
+**Task status:** `ACCEPTED — exact implementation candidate 60c5aa319eb51306f08750a45d51c3e883fbccdd`
+**Evidence path(s):** `evidence/phase1/wp3.3/task-evidence.json`; raw command outputs under `evidence/phase1/remediation/wp3.3/2026-11-26/`; historical TDD narrative at `evidence/phase1/remediation/wp3.3/2026-11-23-execution-record.md`.
 
 ## Task 4 — REM-WP3.2 Identifier encryption and blind index (after Task 2; then return to Task 1)
 

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP3.3",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "not_applicable",
+    "gate_verified": "passed"
+  },
+  "commit": "60c5aa319eb51306f08750a45d51c3e883fbccdd",
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18.0; isolated Phase 1 test database",
+    "database_role": "symphony_app for consent API/repository operations; admin URL limited to fixture setup and cleanup",
+    "data_mode": "test",
+    "key_provider": "unknown"
+  },
+  "commands": [
+    {
+      "command": "npm run test:unit --workspace @symphony/domain -- src/privacy/__tests__/consent.test.ts",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/consent-domain.log"
+    },
+    {
+      "command": "npm run test:db --workspace @symphony/db -- src/__tests__/postgres-consent-repository.integration.test.ts",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/consent-db.log"
+    },
+    {
+      "command": "npm run test:api --workspace @symphony/api -- src/__tests__/consent-routes.postgres.integration.test.ts src/__tests__/consent-routes.test.ts",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/consent-api.log"
+    },
+    {
+      "command": "npm run test:db:isolated",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/full-db.log"
+    },
+    {
+      "command": "npm run test:api --workspace @symphony/api",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/full-api.log"
+    },
+    {
+      "command": "npm run typecheck:v4",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/typecheck-v4.log"
+    },
+    {
+      "command": "npm run verify:arch",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/architecture.log"
+    },
+    {
+      "command": "npm run verify:trace",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/trace.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/phase1-contracts.log"
+    },
+    {
+      "command": "npm run test:db --workspace @symphony/db -- src/__tests__/postgres-repository-contract.test.ts (initial run before candidate-local @symphony/testkit link)",
+      "result": "failed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/repository-contract-retry.log"
+    },
+    {
+      "command": "npm run test:db --workspace @symphony/db -- src/__tests__/postgres-repository-contract.test.ts (after candidate-local @symphony/testkit link)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/repository-contract-exact-workspace.log"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The bounded consent repository persists the mapped grant and withdrawal facts using existing consent_records fields; grant and withdrawal authority are derived from server-side authenticated actor/tenant context and persisted authority relationships. Tenant isolation, fresh-connection persistence, grant replay, concurrent withdrawal, immutable withdrawal time, consent-gated lookup, and legal-obligation distinction are covered. The API exposes no consent read endpoint and returns a minimal response.",
+    "path_proved": "The WP3.3 repository integration and authenticated Fastify/PostgreSQL API tests passed on source candidate 60c5aa319eb51306f08750a45d51c3e883fbccdd. The full isolated database package passed 16 files/92 tests; full API package passed 12 files/36 tests. Typecheck, architecture, traceability and Phase 1 contract gates passed. Candidate-local workspace junctions ensure API/DB/testkit packages resolve to this checkout; they are ignored environment setup and not source changes.",
+    "configuration_proved": "Node v26.7.0, npm 12.2.0, PostgreSQL 18.0, test mode, synthetic records, restricted application database URL for product operations, and separate admin fixture URL for setup/cleanup. No credentials are recorded.",
+    "coverage_limitations": [
+      "BDD-PRV-001/002 end-to-end member add/withdraw behavior is assigned to REM-WP3.2 and remains required there; this record accepts only REM-WP3.3 consent-state persistence and its authenticated API boundary.",
+      "The 2026-11-23 TDD execution record documents the initial missing-repository red result and subsequent green run on a dirty worktree. This revalidation changes no product code and reruns the green acceptance gates on the clean source candidate.",
+      "No consent actor/audit columns, event schema, retention scheduler, numeric retention duration, production key custody, or production-data claim is added. The bounded schema requires none of these."
+    ]
+  },
+  "limitations": [
+    "The first full DB run in this revalidation failed one shared repository-contract assertion because the exact-candidate testkit dependency resolved from the main checkout. Candidate-local workspace junctions corrected the source resolution; the focused contract retry and complete DB suite then passed. The initial failure and successful retry are both retained.",
+    "No independent Phase 1 review is claimed; that remains REM-WP8 after REM-WP7.2."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation self-verification on exact source candidate; independent review not performed."
+}
