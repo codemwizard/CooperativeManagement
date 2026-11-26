@@ -1,0 +1,14 @@
+................F................
+
+Failed scenarios:
+  1) Withdrawal of consent flags the record and starts the retention clock # features\02_identity_privacy_and_access.feature:19
+       After # tools\wp3_2-privacy-live-steps.ts:161
+           error: update or delete on table "users" violates foreign key constraint "user_person_links_linked_by_tenant_fk" on table "user_person_links"
+               at C:\Workspace\GitHub\Prototype\node_modules\pg-pool\index.js:45:11
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+               at async SymphonyWorld.<anonymous> (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\tools\wp3_2-privacy-live-steps.ts:190:5)
+
+2 hooks (2 passed)
+4 scenarios (3 passed, 1 failed)
+31 steps (30 passed, 1 failed)
+0m 8.656s (0m 5.251s executing your code)
