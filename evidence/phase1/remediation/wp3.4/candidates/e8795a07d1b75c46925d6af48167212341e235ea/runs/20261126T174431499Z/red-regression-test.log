@@ -1,0 +1,37 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run src/privacy/__tests__/openbao-retention-key-provider.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/packages/domain
+
+ ✓ src/privacy/__tests__/openbao-retention-key-provider.test.ts > OpenBaoRetentionKeyProvider > creates an isolated retention-unit key, encrypts, and permanently destroys its decrypt capability
+ ✓ src/privacy/__tests__/openbao-retention-key-provider.test.ts > OpenBaoRetentionKeyProvider > uses different Transit key names for different retention units
+ × src/privacy/__tests__/openbao-retention-key-provider.test.ts > OpenBaoRetentionKeyProvider > does not treat a tombstone as successful destruction when the original Transit key still exists
+   → promise resolved "undefined" instead of rejecting
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/privacy/__tests__/openbao-retention-key-provider.test.ts > OpenBaoRetentionKeyProvider > does not treat a tombstone as successful destruction when the original Transit key still exists
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected: 
+[Error: rejected promise]
+
++ Received: 
+undefined
+
+ ❯ src/privacy/__tests__/openbao-retention-key-provider.test.ts:97:44
+     95|     const keyRef='retention-unit-failure';
+     96|     await provider.encrypt(Buffer.from('synthetic'),keyRef);
+     97|     await expect(provider.deleteKey(keyRef)).rejects.toMatchObject({co…
+       |                                            ^
+     98|   });
+     99| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  19:56:51
+   Duration  4.72s (transform 2.04s, setup 0ms, collect 2.03s, tests 80ms, environment 0ms, prepare 635ms)
+
+EXPECTED_RED_EXIT_CODE=1

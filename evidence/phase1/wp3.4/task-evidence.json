@@ -41,6 +41,11 @@
       "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/live-bdd/execution-summary.json"
     },
     {
+      "command": "TDD regression check: temporarily reintroduced the false-success deletion condition and ran the OpenBao provider test file (1 expected failure, 2 passed); restored accepted source and reran (3 passed)",
+      "result": "passed_red_green",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/red-green-regression-note.md"
+    },
+    {
       "command": "npm run typecheck:v4",
       "result": "passed",
       "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/typecheck-v4.log"
