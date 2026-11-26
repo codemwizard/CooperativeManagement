@@ -260,6 +260,7 @@ API/BDD:
 ### 3F. Acceptance gate
 
 - Focused domain privacy tests.
+- `npm run test:wp3.2:runner` verifies the live BDD runner resolves the installed Cucumber CLI and keeps each candidate/run's raw evidence in a unique directory.
 - DB migration/repository tests on isolated PostgreSQL.
 - Actual app-role/RLS integration test.
 - API tests and exact BDD-PRV-003/004 execution.
