@@ -1,0 +1,20 @@
+npm notice run @symphony/domain@0.1.0 test:unit
+npm notice run vitest run --reporter=verbose src/privacy/__tests__/blind-index-contract.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/packages/domain
+
+ ✓ src/privacy/__tests__/blind-index-contract.test.ts > identifier blind-index contract > normalizes NRC by ASCII edge trimming and ASCII case only
+ ✓ src/privacy/__tests__/blind-index-contract.test.ts > identifier blind-index contract > keeps community-attested matching byte-exact apart from edge whitespace
+ ✓ src/privacy/__tests__/blind-index-contract.test.ts > identifier blind-index contract > rejects empty and control-character values without including them in errors
+ ✓ src/privacy/__tests__/blind-index-contract.test.ts > identifier blind-index contract > uses only approved ASCII edge trimming for encrypted presentation values
+ ✓ src/privacy/__tests__/blind-index-contract.test.ts > identifier blind-index contract > creates deterministic HMACs scoped by tenant and identifier type
+ ✓ src/privacy/__tests__/blind-index-contract.test.ts > identifier blind-index contract > scopes the digest to the blind-index key version
+ ✓ src/privacy/__tests__/blind-index-contract.test.ts > identifier blind-index contract > supports OpenBao managed blind-index keys without exposing key material to the application
+ ✓ src/privacy/__tests__/blind-index-contract.test.ts > identifier blind-index contract > rejects encryption and blind-index secrets configured as the same value
+ ✓ src/privacy/__tests__/blind-index-contract.test.ts > identifier blind-index contract > rejects unversioned keys and invalid tenant identifiers before HMAC
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  07:22:14
+   Duration  1.03s (transform 166ms, setup 0ms, collect 199ms, tests 21ms, environment 0ms, prepare 304ms)
+
