@@ -1,4 +1,15 @@
-import { isAbsolute, relative, resolve, sep } from 'node:path';
+import { existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+
+/** Resolve the installed Cucumber CLI without relying on an unexported package subpath. */
+export function wp32CucumberCli(root) {
+  const require = createRequire(resolve(root, 'package.json'));
+  const packageEntry = require.resolve('@cucumber/cucumber');
+  const cli = resolve(dirname(dirname(packageEntry)), 'bin', 'cucumber.js');
+  if (!existsSync(cli)) throw new Error('Installed @cucumber/cucumber package has no bin/cucumber.js');
+  return cli;
+}
 
 /** Build a non-overwriting, candidate- and run-specific WP3.2 BDD evidence directory. */
 export function wp32EvidenceDirectory(root, candidateSha, startedAt) {

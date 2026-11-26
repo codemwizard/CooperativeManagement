@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { wp32EvidenceDirectory } from './wp3_2_bdd_evidence_path.mjs';
+import { wp32CucumberCli, wp32EvidenceDirectory } from './wp3_2_bdd_evidence_path.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' });
@@ -15,7 +15,7 @@ mkdirSync(evidence, { recursive: true });
 const reportPath = resolve(evidence, 'cucumber-report.json');
 const child = spawnSync(process.execPath, [
   '--import=tsx',
-  'node_modules/@cucumber/cucumber/bin/cucumber.js',
+  wp32CucumberCli(root),
   '--config', 'cucumber.cjs',
   '--profile', 'wp32',
   '--format', `json:${relative(root, reportPath).split(sep).join('/')}`,

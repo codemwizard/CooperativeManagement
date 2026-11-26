@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { wp32EvidenceDirectory } from '../../tools/wp3_2_bdd_evidence_path.mjs';
+import { wp32CucumberCli, wp32EvidenceDirectory } from '../../tools/wp3_2_bdd_evidence_path.mjs';
 import { posix } from 'node:path';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 describe('WP3.2 BDD evidence path', () => {
   const root = 'C:/candidate';
@@ -18,5 +20,12 @@ describe('WP3.2 BDD evidence path', () => {
   it('rejects missing or malformed candidate evidence identity', () => {
     expect(() => wp32EvidenceDirectory(root, 'not-a-sha', '2026-11-26T07:00:00.123Z')).toThrow(/candidate SHA/i);
     expect(() => wp32EvidenceDirectory(root, candidate, 'not-a-timestamp')).toThrow(/timestamp/i);
+  });
+
+  it('resolves the installed Cucumber CLI through the package entry when a deep import is not exported', () => {
+    const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
+    const cli = wp32CucumberCli(repositoryRoot);
+    expect(cli.replaceAll('\\', '/')).toContain('/node_modules/@cucumber/cucumber/bin/cucumber.js');
+    expect(existsSync(cli)).toBe(true);
   });
 });
