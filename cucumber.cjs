@@ -74,7 +74,6 @@ module.exports = {
     requireModule: [],
     import: [
       'packages/testkit/src/step-definitions/world.ts',
-      'packages/testkit/src/step-definitions/auth-steps.ts',
       'tools/wp3_2-privacy-live-steps.ts',
     ],
     format: ['progress'],

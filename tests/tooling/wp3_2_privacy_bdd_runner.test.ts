@@ -41,6 +41,14 @@ describe('WP3.2 BDD evidence path', () => {
     expect(profile).not.toContain('auth-steps.ts');
   });
 
+  it('keeps the WP3.1 live profile free of duplicate simulated consent step definitions', () => {
+    const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
+    const config = readFileSync(`${repositoryRoot}/cucumber.cjs`, 'utf8');
+    const profile = config.slice(config.indexOf('wp31:'), config.indexOf('\n  },', config.indexOf('wp31:')));
+    expect(profile).not.toContain('auth-steps.ts');
+    expect(profile).toContain('tools/wp3_2-privacy-live-steps.ts');
+  });
+
   it('keeps WP3.1 candidate BDD evidence unique and resolves the installed Cucumber CLI', () => {
     const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
     const runner = readFileSync(`${repositoryRoot}/tools/run_wp3_1_privacy_bdd.mjs`, 'utf8');
