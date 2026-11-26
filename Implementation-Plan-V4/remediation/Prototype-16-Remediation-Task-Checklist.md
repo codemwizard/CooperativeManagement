@@ -5,7 +5,7 @@
 
 ## Current execution order and status — 2026-11-26
 
-This dated update controls where older numbered task sections below conflict. REM-WP3.2 is accepted on clean exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`; implementation is commit `ab67eab38c202669763ec780eae30bac123e2807`, with separate test and evidence commits. REM-WP3.1's runner/profile correction and candidate-current revalidation passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`; canonical evidence is updated in `evidence/phase1/wp3.1/task-evidence.json`. The next serial task is REM-WP3.4. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition.
+This dated update controls where older numbered task sections below conflict. REM-WP3.2 is accepted on clean exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`; implementation is commit `ab67eab38c202669763ec780eae30bac123e2807`, with separate test and evidence commits. REM-WP3.1's runner/profile correction and candidate-current revalidation passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`; canonical evidence is updated in `evidence/phase1/wp3.1/task-evidence.json`. REM-WP3.4 is the active task but blocked pending a product-model decision: BDD-PRV-007 requires a persistent pseudonymous contribution fact and per-subject key destruction, while neither path exists in the current product model; see `evidence/phase1/remediation/wp3.4/2026-11-26/blocker-assessment.md`. The implementation plan prohibits inventing schema when the accepted entity model cannot satisfy the contract. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition.
 
 REM-WP3.3 is accepted on implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`; canonical task evidence and command logs are recorded under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`. REM-WP3.2 was re-audited from starting candidate `b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b`; its missing live execution of BDD-PRV-001/002 was added, tested red/green against the runner profile, and all four mapped privacy BDDs passed on clean candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`. WP3.1 runner/profile defects were corrected test-first; its API suite, typecheck, architecture, traceability, Phase 1 contracts and runner tests passed, and five mapped BDD scenarios passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`. Exact outputs and limitations are in the two task-evidence records. The next serial task is WP3.4.
 
@@ -21,7 +21,8 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | REM-WP3.1 | ACCEPTED — clean revalidation candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`; implementation candidate `529fa9a2dfe5bed9feaabdf24e37388834cb24d4` | Runner defects were corrected under red/green; clean BDD, API suite and static gates passed. |
 | REM-WP3.2 | ACCEPTED — exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e` | All four mapped privacy scenarios execute through live authenticated API/PostgreSQL/OpenBao test composition; full relevant suites and static/contract gates pass. |
 | REM-WP3.3 | Accepted on exact implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd` | Focused consent unit/API/PostgreSQL tests, full API/DB suites, typecheck, architecture, traceability and Phase 1 contract gates passed; evidence and raw logs retained. |
-| REM-WP3.4 / REM-WP3.5 | NOT STARTED | Verify graph predecessors and implement only after WP3.2 is accepted. |
+| REM-WP3.4 | BLOCKED — product model decision required | WP0.11 and WP3.2 predecessors are passed. LocalDev deletion is process-only, OpenBao uses a shared Transit encryption key with no per-subject deletion operation, and the required persistent contribution-fact path is absent. Do not add speculative schema/API behavior before the owner decides the bounded fact and key lifecycle boundary. See blocker assessment. |
+| REM-WP3.5 | NOT STARTED | Wait for accepted WP3.4 and verify graph predecessors. |
 | REM-WP4.1 | Existing partial work — untrusted | Re-audit preflight helper with red tests; live dedicated-role/target proof is still required. |
 | REM-WP4.2 / REM-WP4.3 | NOT STARTED | Wait for accepted WP4.1, then implement transaction and CLI/BDD paths. |
 | REM-WP6.2 | Existing partial work — untrusted | Re-audit UI/helper tests; real authenticated server route, target proof and mutation tests remain. |
@@ -148,10 +149,12 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 
 ## Task 5 — REM-WP3.4 Key lifecycle and shredding
 
-- [ ] Verified WP0.11 and accepted WP3.2 predecessor.
-- [ ] Recorded provider composition by runtime/data-mode tuple.
-- [ ] Defined key creation, active version, rotation, retirement and missing-key behavior.
-- [ ] Wrote failing lifecycle/crypto-shredding acceptance tests before changing implementation and retained the red result.
+- [x] Verified WP0.11 runtime matrix and accepted WP3.2 predecessor.
+- [x] Audited provider composition by runtime/data-mode tuple; retained test/dev vs real/production distinction.
+- [x] Characterized LocalDev provider restart behavior and per-key isolation in `packages/domain/src/privacy/__tests__/key-provider-lifecycle.test.ts`; focused result is retained.
+- [x] Recorded blocker: mapped BDD requires persistent pseudonymous contribution fact and per-subject destruction path; current product model has neither, LocalDev deletion is process-only, and OpenBao Transit adapter has a shared key/no deletion port. No product behavior was claimed.
+- [ ] Define bounded contribution fact and per-subject key lifecycle contract after owner decision.
+- [ ] Write failing integration/BDD acceptance tests for the authorized boundary before product implementation.
 - [ ] Implemented bounded lifecycle behavior required by BDD-PRV-007.
 - [ ] Proved shredded subject/record key makes personal payload unrecoverable.
 - [ ] Proved pseudonymised transaction facts remain intact.
@@ -161,9 +164,9 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained evidence and candidate SHA.
 - [ ] WP3.4 formally accepted before starting Task 6.
 
-**Task status:** `NOT STARTED`
-**Candidate SHA:** `________________`
-**Evidence path(s):** `________________`
+**Task status:** `BLOCKED — awaiting owner decision on bounded persistent contribution fact and per-subject key lifecycle model`
+**Candidate SHA:** `No acceptance candidate; characterization only`
+**Evidence path(s):** `evidence/phase1/remediation/wp3.4/2026-11-26/blocker-assessment.md`; `evidence/phase1/remediation/wp3.4/2026-11-26/key-provider-lifecycle-characterization.log`
 
 ## Task 6 — REM-WP3.5 Residency and startup enforcement
 
