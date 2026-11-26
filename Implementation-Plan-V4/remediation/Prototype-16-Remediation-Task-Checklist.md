@@ -5,7 +5,7 @@
 
 ## Current execution order and status — 2026-11-26
 
-This dated update controls where older numbered task sections below conflict. REM-WP3.2 is accepted on clean exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`; implementation is commit `ab67eab38c202669763ec780eae30bac123e2807`, with separate test and evidence commits. REM-WP3.1's runner/profile correction and candidate-current revalidation passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`; canonical evidence is updated in `evidence/phase1/wp3.1/task-evidence.json`. REM-WP3.4's owner-decision blocker is resolved and its test/dev implementation checkpoint is `b145ed74b608f5a4d5b32838fa4c95be87447c62`. Dirty-tree focused tests and mapped privacy scenarios passed; clean-candidate reruns and canonical evidence remain in progress. Production key custody, OpenBao backup recovery, controller-specific legal classification and production retention schedules are outside the task's bounded acceptance. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition.
+This dated update controls where older numbered task sections below conflict. REM-WP3.2 is accepted on clean exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`; implementation is commit `ab67eab38c202669763ec780eae30bac123e2807`, with separate test and evidence commits. REM-WP3.1's runner/profile correction and candidate-current revalidation passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`; canonical evidence is updated in `evidence/phase1/wp3.1/task-evidence.json`. REM-WP3.4 is accepted for the bounded test/dev contract on clean exact candidate `e8795a07d1b75c46925d6af48167212341e235ea`; canonical evidence and raw logs are under `evidence/phase1/wp3.4/`. Production key custody, OpenBao backup recovery, controller-specific legal classification and production retention schedules are outside this task's bounded acceptance. The aggregate Phase 1 BDD and repository-wide predecessor checks remain open for separate issues documented in the WP3.4 evidence. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition.
 
 REM-WP3.3 is accepted on implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`; canonical task evidence and command logs are recorded under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`. REM-WP3.2 was re-audited from starting candidate `b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b`; its missing live execution of BDD-PRV-001/002 was added, tested red/green against the runner profile, and all four mapped privacy BDDs passed on clean candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`. WP3.1 runner/profile defects were corrected test-first; its API suite, typecheck, architecture, traceability, Phase 1 contracts and runner tests passed, and five mapped BDD scenarios passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`. Exact outputs and limitations are in the two task-evidence records. The next serial task is WP3.4.
 
@@ -21,7 +21,7 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | REM-WP3.1 | ACCEPTED — clean revalidation candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`; implementation candidate `529fa9a2dfe5bed9feaabdf24e37388834cb24d4` | Runner defects were corrected under red/green; clean BDD, API suite and static gates passed. |
 | REM-WP3.2 | ACCEPTED — exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e` | All four mapped privacy scenarios execute through live authenticated API/PostgreSQL/OpenBao test composition; full relevant suites and static/contract gates pass. |
 | REM-WP3.3 | Accepted on exact implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd` | Focused consent unit/API/PostgreSQL tests, full API/DB suites, typecheck, architecture, traceability and Phase 1 contract gates passed; evidence and raw logs retained. |
-| REM-WP3.4 | IMPLEMENTED / NOT VERIFIED — checkpoint `b145ed74b608f5a4d5b32838fa4c95be87447c62` | Owner decision resolved the bounded product model. Dirty-tree OpenBao Transit, persistence and mapped BDD runs passed. Clean-candidate reruns and canonical evidence are required before acceptance. Production key custody and key-service backup recovery are outside scope. |
+| REM-WP3.4 | ACCEPTED — test/dev scope; clean candidate `e8795a07d1b75c46925d6af48167212341e235ea` | WP3.4-specific unit, isolated DB, BDD-PRV-007, typecheck, architecture, traceability, Phase 1 contracts and graph predecessors passed. Production key custody and key-service backup recovery are outside scope. |
 | REM-WP3.5 | NOT STARTED | Wait for accepted WP3.4 and verify graph predecessors. |
 | REM-WP4.1 | Existing partial work — untrusted | Re-audit preflight helper with red tests; live dedicated-role/target proof is still required. |
 | REM-WP4.2 / REM-WP4.3 | NOT STARTED | Wait for accepted WP4.1, then implement transaction and CLI/BDD paths. |
@@ -156,16 +156,16 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] Recorded owner decisions and bounded transaction-evidence/key-lifecycle contract; no generic contribution subsystem or universal retention default.
 - [x] Implemented bounded tenant-scoped evidence and lifecycle persistence with per-record controller-approved retention fields; no universal duration (implementation checkpoint only).
 - [x] Implemented test/dev OpenBao Transit per-retention-unit keys and external destruction tombstone; runtime refuses decrypt after key destruction (implementation checkpoint only).
-- [ ] Re-run focused unit, PostgreSQL and BDD-PRV-007 acceptance on a clean exact candidate and retain outputs.
-- [ ] Prove on that clean candidate that held/early records refuse shred; key-service failure does not falsely record success; retries are safe.
-- [ ] Prove on that clean candidate shredded identity ciphertext is removed while pseudonymous facts remain, unrelated keys still decrypt, and pre-shred DB restore cannot restore decryption.
-- [ ] Run typecheck, architecture, trace, Phase 1 contracts and required predecessor checks on the candidate.
-- [ ] Record canonical `evidence/phase1/wp3.4/task-evidence.json` and commit the evidence/status update.
-- [ ] Mark WP3.4 accepted for the explicitly bounded test/dev contract; keep production custody, OpenBao backup recovery and legal/retention approvals outside acceptance.
+- [x] Re-ran focused unit, PostgreSQL and BDD-PRV-007 acceptance on clean exact candidate `e8795a07d1b75c46925d6af48167212341e235ea` and retained outputs.
+- [x] Proved held/early records refuse shred; key-service failure does not falsely record success; retries are safe.
+- [x] Proved shredded identity ciphertext is removed while pseudonymous facts remain, unrelated keys still decrypt, and pre-shred DB restore cannot restore decryption.
+- [x] Ran typecheck, architecture, trace, Phase 1 contracts and WP3.4 graph predecessor checks on the candidate.
+- [x] Recorded canonical `evidence/phase1/wp3.4/task-evidence.json` and candidate-bound command logs.
+- [x] Accepted WP3.4 for the explicitly bounded test/dev contract; production custody, OpenBao backup recovery and legal/retention approvals remain outside acceptance.
 
-**Task status:** `IMPLEMENTED / NOT VERIFIED — exact-candidate acceptance pending`
-**Implementation checkpoint:** `b145ed74b608f5a4d5b32838fa4c95be87447c62`
-**Evidence path(s):** `evidence/phase1/remediation/wp3.4/`; canonical evidence pending clean-candidate run
+**Task status:** `ACCEPTED — test/dev scope; clean exact candidate e8795a07d1b75c46925d6af48167212341e235ea`
+**Implementation commit:** `b145ed74b608f5a4d5b32838fa4c95be87447c62`
+**Evidence path(s):** `evidence/phase1/wp3.4/task-evidence.json`; `evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/`
 
 ## Task 6 — REM-WP3.5 Residency and startup enforcement
 

@@ -1,0 +1,13 @@
+{
+  "task_id": "REM-WP3.4",
+  "scenario_id": "BDD-PRV-007",
+  "command": "node --import=tsx <installed-cucumber-cli> --config cucumber.cjs --profile wp34",
+  "started_at": "2026-11-26T17:44:31.499Z",
+  "finished_at": "2026-11-26T17:44:48.090Z",
+  "exit_code": 0,
+  "candidate_head_sha": "e8795a07d1b75c46925d6af48167212341e235ea",
+  "worktree_dirty_at_start": false,
+  "evidence_directory": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/live-bdd",
+  "output_error": null,
+  "cucumber_report_present": true
+}

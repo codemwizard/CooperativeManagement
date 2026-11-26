@@ -1,0 +1,23 @@
+npm notice run symphony-prototype@1.0.0 verify:phase1:predecessors
+npm notice run node tools/verify_phase1_predecessors.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: REM-WP2.2 final proof SHA differs from its approved evidence record
++ actual - expected
+
++ '5c5c730843ba3b5627a5389383496b9653caae04'
+- '35dcd309e72e2a6c410745c6b77e33dfca6c676d'
+
+    at file:///C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/tools/verify_phase1_predecessors.mjs:50:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '5c5c730843ba3b5627a5389383496b9653caae04',
+  expected: '35dcd309e72e2a6c410745c6b77e33dfca6c676d',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.7.0
+EXIT_CODE=1

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP3.4",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "passed",
+    "gate_verified": "passed"
+  },
+  "commit": "e8795a07d1b75c46925d6af48167212341e235ea",
+  "candidate": {
+    "status": "clean exact implementation-and-test candidate; evidence is committed separately",
+    "implementation_commit": "b145ed74b608f5a4d5b32838fa4c95be87447c62",
+    "acceptance_run_candidate": "e8795a07d1b75c46925d6af48167212341e235ea",
+    "worktree_clean_at_acceptance_run_start": true
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "openbao": "OpenBao v2.7.3",
+    "postgres": "PostgreSQL 18.0; isolated database symphony_phase1_test",
+    "database_role": "restricted symphony_app for product repository operations; test admin URL used only for fixtures and restore simulation",
+    "data_mode": "test",
+    "key_provider": "temporary OpenBao 2.7.3 Transit dev instance; test/dev only"
+  },
+  "commands": [
+    {
+      "command": "npm run test:unit (21 files; 242 passed, 1 existing skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/domain-full.log"
+    },
+    {
+      "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_migration_test_gate.mjs --full-db (17 files; 93 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/db-full-isolated.log"
+    },
+    {
+      "command": "npm run test:bdd:wp3.4 (BDD-PRV-007; 1 scenario, 10 steps; clean worktree at start)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/live-bdd/execution-summary.json"
+    },
+    {
+      "command": "npm run typecheck:v4",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/typecheck-v4.log"
+    },
+    {
+      "command": "npm run verify:arch (243 modules; 549 dependencies)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/verify-arch.log"
+    },
+    {
+      "command": "npm run verify:trace (32 hard non-wip scenarios)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/verify-trace.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts (112 tests; feature sync, graph and contract checks passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/verify-phase1-contracts.log"
+    },
+    {
+      "command": "WP3.4 graph predecessor evidence check: REM-WP0.11 and REM-WP3.2 are gate-passed and their commits are ancestors of the candidate",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/wp3.4-graph-predecessors.log"
+    },
+    {
+      "command": "npm run verify:phase1:predecessors (repository-wide verifier)",
+      "result": "failed_unrelated_stale_evidence",
+      "artifact": "evidence/phase1/remediation/wp3.4/candidates/e8795a07d1b75c46925d6af48167212341e235ea/runs/20261126T174431499Z/verify-phase1-predecessors.log",
+      "note": "This verifier checks WP2.2 and WP5.3 rather than WP3.4's graph predecessors. It refuses WP2.2 because its final proof log records candidate 5c5c730843ba3b5627a5389383496b9653caae04 while canonical evidence records 35dcd309e72e2a6c410745c6b77e33dfca6c676d. The WP3.4-specific graph predecessor check passed. This stale repository-wide verifier evidence remains a Phase 1 gate issue."
+    }
+  ],
+  "claims": {
+    "behavior_proved": "A cooperative-authorized tenant-scoped repository persists a bounded pseudonymous transaction evidence record and separate encrypted identity link. Holds and premature disposition are refused. OpenBao Transit issues a distinct non-exportable test/dev key per retention unit; destruction prevents decryption, removes identity ciphertext from the persisted row, retains pseudonymous transaction facts, sets the retention conflict review flag and appends a lifecycle audit. Key deletion failure does not record success and retries are idempotent. Unrelated retention keys remain usable. Restoring pre-shred database ciphertext while the OpenBao destruction marker remains does not restore decryption.",
+    "path_proved": "Live BDD-PRV-007 executes against PostgreSQL migrations/repository under the restricted application role and an actual temporary OpenBao Transit server. Unit and database tests exercise provider failure handling, hold/eligibility rules, persistence, tenant scoping, audit and retained facts.",
+    "configuration_proved": "Only synthetic test data and disposable isolated PostgreSQL/OpenBao dev services were used. The provider is marked not_for_production. No production startup, custody, backup restoration or legal compliance claim is made.",
+    "coverage_limitations": [
+      "One pre-existing domain test is skipped; none of the WP3.4 focused tests or mapped BDD steps are skipped.",
+      "OpenBao tombstone deletion protection depends on deployment ACLs and is not proven against a production policy in this local test/dev run.",
+      "The simulated database restore keeps the test OpenBao state available; restoration/expiry of OpenBao's own backups and replicas is not certified.",
+      "Record-specific retention basis and timestamps are persisted, but this task does not set universal durations or decide controller-specific legal schedules.",
+      "The aggregate Phase 1 BDD gate remains open for separate WP1.6 fixture authorization and WP5.5/WP6.1 OpenBao configuration/acceptance failures recorded in the pre-commit diagnostic note."
+    ]
+  },
+  "limitations": [
+    "The standalone repository-wide predecessor verifier currently fails on stale WP2.2 proof/evidence SHA mismatch; WP3.4's own WP0.11 and WP3.2 graph predecessor evidence passed and is retained separately.",
+    "This acceptance closes REM-WP3.4 only for the explicitly bounded test/dev implementation; it does not close REM-WP3.5 or the integrated Phase 1 gate.",
+    "Independent review is not performed by this self-verification record."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation self-verification on clean candidate e8795a07d1b75c46925d6af48167212341e235ea; independent review not performed."
+}
