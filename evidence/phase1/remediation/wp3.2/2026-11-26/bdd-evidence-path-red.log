@@ -1,0 +1,20 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a
+
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/tooling/wp3_2_privacy_bdd_runner.test.ts [ tests/tooling/wp3_2_privacy_bdd_runner.test.ts ]
+Error: Failed to load url ../../tools/wp3_2_bdd_evidence_path.mjs (resolved id: ../../tools/wp3_2_bdd_evidence_path.mjs) in C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/tests/tooling/wp3_2_privacy_bdd_runner.test.ts. Does the file exist?
+ ❯ loadAndTransform ../../../node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:12:06
+   Duration  633ms (transform 52ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 196ms)
+

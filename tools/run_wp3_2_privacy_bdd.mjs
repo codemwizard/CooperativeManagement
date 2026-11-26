@@ -2,13 +2,16 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { wp32EvidenceDirectory } from './wp3_2_bdd_evidence_path.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const evidence = resolve(root, 'evidence/phase1/remediation/wp3.2/live-bdd');
-mkdirSync(evidence, { recursive: true });
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' });
+if (head.status !== 0) throw new Error('Could not identify the WP3.2 BDD candidate SHA');
+const candidateSha = head.stdout.trim();
 const status = spawnSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' });
 const startedAt = new Date().toISOString();
+const evidence = wp32EvidenceDirectory(root, candidateSha, startedAt);
+mkdirSync(evidence, { recursive: true });
 const reportPath = resolve(evidence, 'cucumber-report.json');
 const child = spawnSync(process.execPath, [
   '--import=tsx',
@@ -37,7 +40,8 @@ const summary = {
   started_at: startedAt,
   finished_at: finishedAt,
   exit_code: child.status ?? (child.error ? 1 : 0),
-  candidate_head_sha: head.stdout?.trim() ?? null,
+  candidate_head_sha: candidateSha,
+  evidence_directory: relative(root, evidence).split(sep).join('/'),
   worktree_dirty_at_start: Boolean(status.stdout?.trim()),
   output_error: child.error?.message ?? null,
   cucumber_report_present: (() => { try { readFileSync(reportPath); return true; } catch { return false; } })(),

@@ -7,7 +7,7 @@
 
 This dated update controls where older numbered task sections below conflict. The current clean exact candidate is `2c32c298b354a80d8c8ce5e73e6bd1853af0008c`; WP3.1 implementation acceptance is pinned to `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`, with its evidence-only commit recorded at current HEAD. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition.
 
-REM-WP3.3 is accepted on implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`; canonical task evidence and command logs are recorded under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`. The consent field/authority/transition/test map is now explicit. REM-WP3.2 remains not accepted and is next in graph order; BDD-PRV-001/002's full member-operation proof remains WP3.2 acceptance.
+REM-WP3.3 is accepted on implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`; canonical task evidence and command logs are recorded under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`. The active task is now REM-WP3.2 on clean starting candidate `b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b`. Re-audit and rerun all required checks against this candidate; older WP3.2 green logs are historical only. BDD-PRV-001/002's member-operation proof remains WP3.2 acceptance.
 
 WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. Its evidence JSON says `gate_verified: passed` but also retains a limitation saying the gate remains pending. The exact-candidate verifier fails against current HEAD `2c32c298b354a80d8c8ce5e73e6bd1853af0008c` because the WP1.7 evidence and BDD summary are pinned to `35dcd3…`. Historical implementation acceptance is recorded; current-candidate acceptance is not established. Rebind/rerun the verifier and required evidence on an eligible clean candidate before WP7.2.
 
@@ -19,7 +19,7 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | Work package | Starting classification | Required treatment |
 | --- | --- | --- |
 | REM-WP3.1 | Accepted on implementation candidate `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`; evidence commit is current HEAD | Evidence update is committed and worktree clean; continue serially. |
-| REM-WP3.2 | Historical focused checks reported; not accepted on current candidate | Re-run required red/green and integration/BDD gates, then create canonical candidate-bound task evidence. |
+| REM-WP3.2 | IN PROGRESS — carried implementation being audited on candidate `b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b` | Establish test-first coverage for any gap, then run the full WP3.2 acceptance gate and create canonical candidate-bound evidence. |
 | REM-WP3.3 | Accepted on exact implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd` | Focused consent unit/API/PostgreSQL tests, full API/DB suites, typecheck, architecture, traceability and Phase 1 contract gates passed; evidence and raw logs retained. |
 | REM-WP3.4 / REM-WP3.5 | NOT STARTED | Verify graph predecessors and implement only after WP3.2 is accepted. |
 | REM-WP4.1 | Existing partial work — untrusted | Re-audit preflight helper with red tests; live dedicated-role/target proof is still required. |

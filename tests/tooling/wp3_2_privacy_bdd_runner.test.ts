@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { wp32EvidenceDirectory } from '../../tools/wp3_2_bdd_evidence_path.mjs';
+import { posix } from 'node:path';
+
+describe('WP3.2 BDD evidence path', () => {
+  const root = 'C:/candidate';
+  const candidate = 'b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b';
+
+  it('keeps each candidate run in a unique path instead of replacing historical live-BDD output', () => {
+    const first = posix.normalize(wp32EvidenceDirectory(root, candidate, '2026-11-26T07:00:00.123Z').replaceAll('\\', '/'));
+    const second = posix.normalize(wp32EvidenceDirectory(root, candidate, '2026-11-26T07:00:01.456Z').replaceAll('\\', '/'));
+
+    expect(first).toContain(`wp3.2/candidates/${candidate}/runs/20261126T070000123Z/live-bdd`);
+    expect(second).toContain(`wp3.2/candidates/${candidate}/runs/20261126T070001456Z/live-bdd`);
+    expect(first).not.toBe(second);
+  });
+
+  it('rejects missing or malformed candidate evidence identity', () => {
+    expect(() => wp32EvidenceDirectory(root, 'not-a-sha', '2026-11-26T07:00:00.123Z')).toThrow(/candidate SHA/i);
+    expect(() => wp32EvidenceDirectory(root, candidate, 'not-a-timestamp')).toThrow(/timestamp/i);
+  });
+});
