@@ -21,11 +21,13 @@
 
 ---
 
-## Current execution order and status — 2026-11-25
+## Current execution order and status — 2026-11-26
 
-This dated update controls where older numbered task sections below conflict. The serial order has reached REM-WP3.1 after revalidating WP3.6, WP3.3 and WP3.2. WP3.1 implements D-24's minimum authenticated member add/edit path with pending-only membership persistence, trusted session actor/tenant, test-mode identifier validation, encrypted identifier/name storage, pseudonymous events and non-disclosing logs/responses. BDD-PRV-006 “verify” is an integration read-after-write membership assertion, not a member verify endpoint or lifecycle transition. BDD-PRV-006 and BDD-PRV-009 plus API, DB, typecheck, contracts, architecture and trace gates passed on exact implementation SHA `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`; candidate-bound task evidence is retained in `evidence/phase1/wp3.1/task-evidence.json`. No member-list/read/verify endpoint or extra register fields were added.
+The current clean exact candidate is `2c32c298b354a80d8c8ce5e73e6bd1853af0008c`. REM-WP3.1 implementation acceptance is pinned to `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`; the evidence-only update is the current HEAD. D-24 remains the bounded authenticated member add/edit path; BDD-PRV-006 is a tenant-scoped read-after-write assertion, not a verify endpoint or lifecycle transition. WP2.2 remains the read-only tenant-scoped authority resolver.
 
-REM-WP2.2 remains implemented as planned: a read-only tenant-scoped identity/membership authority resolver. It did not implement member lifecycle writes because its accepted scope explicitly excludes them; D-24 assigns the bounded member add/edit path to WP3.1. REM-WP3.6 and REM-WP3.3 have local verification records. REM-WP3.2 passed its bounded privacy gate on candidate `ca0630be7c4f124ee805191a44acead94dea2fdd`. A WP5.3 isolated-migration fixture omission was repaired by temporarily granting and revoking migration-role `SET` membership; the complete API package passes. WP3.1 passed its exact implementation-candidate gate on `529fa9a2dfe5bed9feaabdf24e37388834cb24d4`; see `evidence/phase1/wp3.1/task-evidence.json`. Retain WP2.2's read-only grant model. No approved member collection route exists, so record-level collection filtering remains inapplicable and no new read route is authorized.
+WP3.2 and WP3.3 are not accepted on the current candidate. Prior bounded/local claims lack canonical candidate-bound task evidence here; BDD-PRV-001/002 still require the real privacy API/PostgreSQL path and candidate-bound proof. Follow the graph and this plan's red/green process before acceptance.
+
+WP1.7 implementation and BDD-AUD-004 checks passed historically on `35dcd309e72e2a6c410745c6b77e33dfca6c676d`; its evidence JSON contradicts itself (`gate_verified: passed` and a pending limitation). Running `node tools/verify_wp1_7_closure.mjs 2c32c298b354a80d8c8ce5e73e6bd1853af0008c` fails because the evidence is pinned to `35dcd3…`. Rebind and rerun exact-candidate verification on an eligible clean candidate before WP7.2. Phase 1 remains open pending all graph predecessors, the integrated gate, and independent review.
 
 ---
 ## 1. Completion standard and status vocabulary
@@ -107,7 +109,7 @@ Do not infer that a predecessor is complete from a summary or an old CI run. Ver
 ### B0.4 Carry forward prior gate status without overstating it
 
 - WP1.6 and WP2.5 have prior evidence marked passed for candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`; inspect their evidence and rerun any checks invalidated by changes before reusing that status.
-- WP1.7 is recorded as passed for that same exact candidate. The old “gate remains pending” text is stale for that candidate and must not be reintroduced. Its verifier requires an explicit candidate SHA (`node tools/verify_wp1_7_closure.mjs <candidate-sha>`); the aggregate `verify:phase1` script does not replace that exact-candidate check.
+- WP1.7 implementation/BDD evidence is recorded for historical candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. The task record's `gate_verified: passed` conflicts with its pending limitation. The explicit verifier (`node tools/verify_wp1_7_closure.mjs <candidate-sha>`) passed on the historical candidate but fails when pointed at current HEAD `2c32c298b354a80d8c8ce5e73e6bd1853af0008c`, because the WP1.7 record remains bound to the earlier SHA. Resolve this evidence/current-candidate mismatch before claiming WP1.7 accepted for WP7.2; `verify:phase1` does not replace the explicit verifier.
 - None of those prior passes automatically certifies the dirty/current remediation candidate. Revalidate as required after the new candidate is assembled. Preserve the original records as historical evidence rather than editing their SHA to match new work.
 - Mark every pre-existing remediation change as untrusted pending its task's red/green test cycle. The previous partial WP3.1, WP3.2, WP4.1, WP6.2, WP6.3 and WP7.1 code/tests are audit inputs, not accepted work.
 
