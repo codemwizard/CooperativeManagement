@@ -150,11 +150,12 @@
       ],
       "behavior": "After configured retention, personal fields become undecryptable while pseudonymous transaction facts remain and conflict review is visible.",
       "current_entity_fields": [
-        "retention_policies.data_category",
-        "hold_duration_months",
-        "retention_conflict_review_required",
-        "person_pii_vault.key_ref",
-        "persons.pseudonym_id"
+        "cooperative_transaction_evidence.subject_ref",
+        "cooperative_transaction_evidence.transaction_type / occurred_at / amount / currency",
+        "cooperative_transaction_evidence.source_reference / evidence_version / evidence_hash",
+        "cooperative_transaction_evidence.encrypted_identity_link / identity_key_ref",
+        "cooperative_transaction_evidence.retention_basis / retention_start_at / retention_until / legal_hold / disposition / shredded_at / retention_conflict_review_required",
+        "transaction_evidence_lifecycle_audit.event_type / outcome / actor_user_id / occurred_at / detail_code"
       ],
       "command_or_transition": [
         "retention expiry evaluation",
@@ -166,7 +167,7 @@
       ],
       "lawful_basis": "No legal outcome is inferred; preserve source-scoped needs_legal_validation on unresolved exceptions.",
       "retention": "Per-category policy; numeric durations and exception outcomes must come from approved source/policy, not test fixture.",
-      "status": "policy/evidence map; provider lifecycle belongs to REM-WP3.4; current local provider is not durable shred proof",
+      "status": "implemented and tested for test/dev OpenBao key destruction and PostgreSQL persistence; production key custody, controller-approved retention schedules and OpenBao backup recovery remain outside WP3.4 acceptance",
       "requirements": [
         "REQ-PRV-005",
         "REQ-PRV-008"

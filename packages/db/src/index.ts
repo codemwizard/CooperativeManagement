@@ -26,6 +26,8 @@ export type { WorkspaceAuthorityFact, WorkspaceContextFacts } from './repositori
 export { ConsentTransitionError, PostgresConsentRepository } from './repositories/postgres-consent-repository.js';
 export type { ConsentGrantInput, ConsentScope, ConsentWithdrawalInput, PersistedLawfulBasis } from './repositories/postgres-consent-repository.js';
 export { IdentifierPersistenceError, PostgresIdentifierRepository } from './repositories/postgres-identifier-repository.js';
+export { PostgresTransactionEvidenceRepository, TransactionEvidenceError } from './repositories/postgres-transaction-evidence-repository.js';
+export type { CreateTransactionEvidenceInput, TransactionEvidenceRow } from './repositories/postgres-transaction-evidence-repository.js';
 export type { DuplicateCandidate, IdentifierInput, IdentifierKeyRing } from './repositories/postgres-identifier-repository.js';
 
 // DB types (Phase 1 — WP-1.3)

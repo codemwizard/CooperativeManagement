@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Root migrations 0001-0039; includes current WP3.2 identifier key-version and durable rotation-audit tables. WP1.5 restricted-role evidence for post-0035 additions remains candidate-specific and pending.",
+  "source": "Root migrations 0001-0041; includes current WP3.2 identifier key-version and durable rotation-audit tables. WP1.5 restricted-role evidence for post-0035 additions remains candidate-specific and pending.",
   "tables": [
     {
       "table": "acceptance_policies",
@@ -85,6 +85,12 @@
       "classification": "tenant_scoped",
       "scope_basis": "Tenant scope inherited through person_id; consent and lawful-basis facts.",
       "rls_current": false
+    },
+    {
+      "table": "cooperative_transaction_evidence",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id plus composite cooperative/tenant parent; transaction facts and encrypted identity link are a bounded evidentiary copy.",
+      "rls_current": true
     },
     {
       "table": "delegations",
@@ -175,6 +181,12 @@
       "classification": "tenant_scoped",
       "scope_basis": "Tenant inherited through evidence item; immutable content versions.",
       "rls_current": false
+    },
+    {
+      "table": "identifier_index_rotation_audit",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct immutable tenant_id scopes append-only blind-index rotation completion evidence; tenant_fk is nulled on tenant deletion so the audit remains non-identifying and durable.",
+      "rls_current": true
     },
     {
       "table": "identity_check_methods",
@@ -357,6 +369,12 @@
       "rls_current": false
     },
     {
+      "table": "transaction_evidence_lifecycle_audit",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id retained as non-identifying audit scope; tenant_fk is nullable and released on tenant deletion.",
+      "rls_current": true
+    },
+    {
       "table": "user_person_links",
       "classification": "tenant_scoped",
       "scope_basis": "Tenant-scoped account/person identity link with same-tenant account, person and link-author foreign keys.",
@@ -391,12 +409,6 @@
       "classification": "tenant_scoped",
       "scope_basis": "Tenant inherited through assignment/evidence; immutable findings.",
       "rls_current": false
-    },
-    {
-      "table": "identifier_index_rotation_audit",
-      "classification": "tenant_scoped",
-      "scope_basis": "Direct immutable tenant_id scopes append-only blind-index rotation completion evidence; tenant_fk is nulled on tenant deletion so the audit remains non-identifying and durable.",
-      "rls_current": true
     }
   ],
   "planned_phase1_tables": [

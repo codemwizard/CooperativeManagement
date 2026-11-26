@@ -2,7 +2,7 @@
   "version": 1,
   "status": "candidate_frozen_pending_restricted_role_integration_and_review",
   "source": "Migration inventory through 0039; WP3.2 adds identifier versioning and append-only rotation audit. Effective restricted-role verification for this addition is tied to the WP3.2 candidate evidence.",
-  "table_count": 50,
+  "table_count": 52,
   "policy_entries": [
     {
       "table": "acting_officer_appointment_endings",
@@ -177,6 +177,21 @@
       "missing_parent_fixture": "wp15-consent_records-missing-parent"
     },
     {
+      "table": "cooperative_transaction_evidence",
+      "parent_tables": [
+        "organizations",
+        "users"
+      ],
+      "tenant_resolution_sql": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "missing_parent_behavior": "A missing cooperative/evidence parent or absent app.tenant_id makes the policy false.",
+      "cross_tenant_parent_behavior": "A cross-tenant organization/evidence parent makes the policy false; tenant composite foreign keys also reject mismatched records.",
+      "insert_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_using": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "mismatch_fixture": "wp34-cooperative_transaction_evidence-cross-tenant-parent",
+      "missing_parent_fixture": "wp34-cooperative_transaction_evidence-missing-parent"
+    },
+    {
       "table": "delegations",
       "parent_tables": [
         "organizations",
@@ -344,6 +359,18 @@
       "update_with_check": "EXISTS (SELECT 1 FROM symphony.evidence_items i JOIN symphony.organizations o ON o.id = i.organization_id WHERE i.id = evidence_item_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = supplier_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND (collector_user_id IS NULL OR EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = collector_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')))",
       "mismatch_fixture": "wp15-evidence_versions-cross-tenant-parent",
       "missing_parent_fixture": "wp15-evidence_versions-missing-parent"
+    },
+    {
+      "table": "identifier_index_rotation_audit",
+      "parent_tables": [],
+      "tenant_resolution_sql": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "missing_parent_behavior": "The immutable tenant UUID remains present after tenant deletion; absent tenant context makes the direct predicate false.",
+      "cross_tenant_parent_behavior": "A different transaction-local tenant makes the direct tenant predicate false.",
+      "insert_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_using": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "mismatch_fixture": "wp32-rotation-audit-cross-tenant-insert",
+      "missing_parent_fixture": "wp32-rotation-audit-missing-tenant-context"
     },
     {
       "table": "institutional_role_assignments",
@@ -612,6 +639,18 @@
       "missing_parent_fixture": "wp52-temporary_credentials-missing-user"
     },
     {
+      "table": "transaction_evidence_lifecycle_audit",
+      "parent_tables": [],
+      "tenant_resolution_sql": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "missing_parent_behavior": "A missing cooperative/evidence parent or absent app.tenant_id makes the policy false.",
+      "cross_tenant_parent_behavior": "A cross-tenant organization/evidence parent makes the policy false; tenant composite foreign keys also reject mismatched records.",
+      "insert_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_using": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "mismatch_fixture": "wp34-transaction_evidence_lifecycle_audit-cross-tenant-parent",
+      "missing_parent_fixture": "wp34-transaction_evidence_lifecycle_audit-missing-parent"
+    },
+    {
       "table": "user_person_links",
       "parent_tables": [],
       "tenant_resolution_sql": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
@@ -698,18 +737,6 @@
       "update_with_check": "EXISTS (SELECT 1 FROM symphony.verification_assignments a JOIN symphony.evidence_items i ON i.id = a.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE a.id = assignment_id AND a.evidence_version_id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))",
       "mismatch_fixture": "wp15-verification_findings-cross-tenant-parent",
       "missing_parent_fixture": "wp15-verification_findings-missing-parent"
-    },
-    {
-      "table": "identifier_index_rotation_audit",
-      "parent_tables": [],
-      "tenant_resolution_sql": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
-      "missing_parent_behavior": "The immutable tenant UUID remains present after tenant deletion; absent tenant context makes the direct predicate false.",
-      "cross_tenant_parent_behavior": "A different transaction-local tenant makes the direct tenant predicate false.",
-      "insert_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
-      "update_using": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
-      "update_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
-      "mismatch_fixture": "wp32-rotation-audit-cross-tenant-insert",
-      "missing_parent_fixture": "wp32-rotation-audit-missing-tenant-context"
     }
   ],
   "outbox_policy": {
@@ -733,5 +760,5 @@
       "app_execute": true
     }
   },
-  "required_tenant_scoped_count": 50
+  "required_tenant_scoped_count": 52
 }

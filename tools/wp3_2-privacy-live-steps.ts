@@ -43,6 +43,9 @@ type LiveState = {
   consentMemberCookie?: string;
   consentMemberCsrf?: string;
   consentRetentionStartedAt?: string;
+  openBaoAddress: string;
+  openBaoToken: string;
+  transactionEvidenceIds: string[];
 };
 type W = SymphonyWorld & { _wp32?: LiveState };
 
@@ -155,6 +158,7 @@ Before(async function (this: W) {
     admin, appPool, app, provider, tenantId, organizationId, actorId, authCookie,
     csrfToken: sessionResponse.json<{ csrfToken: string }>().csrfToken,
     personIds: [], identifiers: new Map(), startedAt: new Date(), logLines,
+    openBaoAddress: address, openBaoToken: token, transactionEvidenceIds: [],
   };
 });
 
@@ -169,6 +173,9 @@ After(async function (this: W) {
       'openbao-hmac-v1',
     );
     await state.admin.query("DELETE FROM symphony.auth_attempt_events WHERE dimension='identifier_review' AND identity_hmac=$1", [identityHmac]);
+    if (state.transactionEvidenceIds.length) {
+      await state.admin.query('DELETE FROM symphony.cooperative_transaction_evidence WHERE id=ANY($1::uuid[])', [state.transactionEvidenceIds]);
+    }
     if (state.personIds.length) {
       await state.admin.query('DELETE FROM symphony.organization_memberships WHERE tenant_id=$1 AND person_id=ANY($2::uuid[])', [state.tenantId, state.personIds]);
       await state.admin.query('DELETE FROM symphony.person_pii_vault WHERE person_id=ANY($1::uuid[])', [state.personIds]);

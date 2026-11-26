@@ -6,9 +6,8 @@
  *   BDD-PRV-004 — Fallback identifiers for members without an NRC
  *   BDD-PRV-005 — Role-based masking of member identifiers (outline, 5 examples)
  *   BDD-PRV-006 — Events and logs carry no personal data
- *   BDD-PRV-007 — Retention crypto-shreds PII but keeps pseudonymised transaction facts
  *
- * Uses in-memory KeyProvider, ConsentService, RetentionPolicy — no DB needed.
+ * The WP3.4-owned PRV-007 scenario is implemented by the live persistence profile.
  *
  * Step text conventions:
  *   Named values (NRC strings, role names) are parameterised via {string}.
@@ -20,8 +19,6 @@ import { Given, When, Then } from '@cucumber/cucumber';
 import type { SymphonyWorld } from './world.js';
 import { LocalDevKeyProvider } from '@symphony/domain/privacy/key-provider';
 import type { KeyProvider } from '@symphony/domain/privacy/key-provider';
-import { RetentionPolicy } from '@symphony/domain/privacy/retention-policy';
-import type { TransactionFact } from '@symphony/domain/privacy/retention-policy';
 
 // ─── Inline masking helpers (avoid cross-layer dependency on @symphony/api) ───
 
@@ -237,111 +234,4 @@ Then('events reference persons by pseudonymous id only', function (this: Symphon
   }
 });
 
-// ─── BDD-PRV-007: Retention crypto-shreds PII but keeps pseudonymised facts ───
-
-Given('a former member whose retention period has ended', function (this: SymphonyWorld) {
-  const keyProvider = makeKeyProvider();
-  const personId = 'former-member-001';
-  const keyRef = `pii-${personId}`;
-
-  // Ceased 3 years ago — past the 2-year floor
-  const cessationDate = '2023-11-05T00:00:00.000Z';
-
-  const policy = new RetentionPolicy();
-  const evaluation = policy.evaluate({ personId, cessationDate, evaluatedAt: NOW });
-
-  assert.ok(evaluation.canShred, 'Expected retention period to have ended');
-
-  w(this)['_retPersonId'] = personId;
-  w(this)['_retKeyRef'] = keyRef;
-  w(this)['_retKeyProvider'] = keyProvider;
-  w(this)['_retCessationDate'] = cessationDate;
-});
-
-Given('a recorded contribution transaction for that member', async function (this: SymphonyWorld) {
-  const personId = w(this)['_retPersonId'] as string;
-  const keyProvider = w(this)['_retKeyProvider'] as KeyProvider;
-  const keyRef = w(this)['_retKeyRef'] as string;
-
-  // Encrypt PII before the shred
-  const plaintext = Buffer.from('Former Member Name');
-  const ciphertext = await keyProvider.encrypt(plaintext, keyRef);
-  w(this)['_retCiphertext'] = ciphertext;
-
-  // Pseudonymous transaction fact — no PII fields
-  const transaction: TransactionFact = {
-    transactionId: 'tx-100',
-    personId,              // pseudonymous reference
-    amount: 1000,
-    currency: 'ZMW',
-    type: 'contribution',
-    recordedAt: '2023-05-01T10:00:00.000Z',
-  };
-  w(this)['_retTransaction'] = transaction;
-});
-
-When('the retention job runs', function (this: SymphonyWorld) {
-  const personId = w(this)['_retPersonId'] as string;
-  const keyRef = w(this)['_retKeyRef'] as string;
-  const keyProvider = w(this)['_retKeyProvider'] as LocalDevKeyProvider;
-  const transaction = w(this)['_retTransaction'] as TransactionFact;
-
-  // Crypto shred: delete the key
-  keyProvider.deleteKey(keyRef);
-
-  // Run retention policy shred
-  const policy = new RetentionPolicy();
-  const shredResult = policy.shred({
-    personId,
-    keyRefs: [keyRef],
-    transactions: [transaction],
-  });
-
-  w(this)['_retShredResult'] = shredResult;
-  w(this)['_retJobRan'] = true;
-});
-
-Then("the member's personal fields cannot be decrypted", async function (this: SymphonyWorld) {
-  const keyProvider = w(this)['_retKeyProvider'] as KeyProvider;
-  const keyRef = w(this)['_retKeyRef'] as string;
-  const ciphertext = w(this)['_retCiphertext'] as Buffer;
-
-  // Decryption must throw KEY_DELETED
-  let threw = false;
-  try {
-    await keyProvider.decrypt(ciphertext, keyRef);
-  } catch (err: unknown) {
-    if (typeof err === 'object' && err !== null && 'code' in err) {
-      assert.strictEqual((err as { code: string }).code, 'KEY_DELETED');
-      threw = true;
-    }
-  }
-  assert.ok(threw, 'Expected decryption to throw KEY_DELETED after crypto shred');
-});
-
-Then('the contribution transaction remains under the pseudonymous id', function (this: SymphonyWorld) {
-  const shredResult = w(this)['_retShredResult'] as { transactionsRetained: number; retainedTransactions: TransactionFact[] };
-  assert.ok(shredResult, 'Expected shred result to be recorded');
-  assert.strictEqual(shredResult.transactionsRetained, 1, 'Expected 1 transaction to be retained');
-  const personId = w(this)['_retPersonId'] as string;
-  assert.strictEqual(
-    shredResult.retainedTransactions[0]?.personId,
-    personId,
-    'Expected transaction to reference the pseudonymous personId',
-  );
-});
-
-Then(
-  'the policy shows {string}',
-  function (this: SymphonyWorld, _expectedPolicy: string) {
-    // In Phase 1 we model this as the retention policy signalling that
-    // a conflict review is needed when retained transactions exist post-shred.
-    // The shred result captures this — the transaction facts remain.
-    const shredResult = w(this)['_retShredResult'] as { transactionsRetained: number };
-    assert.ok(shredResult.transactionsRetained > 0,
-      'Expected retained transactions to trigger conflict review notice');
-    // Phase 1 note: the actual "retention_conflict_review_required" label is a Phase 2 UI feature;
-    // at the domain level the invariant is: transactions survive the shred.
-  },
-);
 

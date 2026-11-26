@@ -65,6 +65,7 @@ Feature: Identity, privacy and access
     When the retention job runs
     Then the member's personal fields cannot be decrypted
     And the contribution transaction remains under the pseudonymous id
+    And restoring the pre-shred database backup does not restore decryption
     And the policy shows "retention_conflict_review_required"
 
   @REQ-PRV-006 @BDD-PRV-008 @wip
