@@ -20,6 +20,7 @@ export interface PurgeRoleCapabilities {
   ownsTables: boolean;
   hasDdl: boolean;
   hasForbiddenTablePrivileges: boolean;
+  hasScopedSessionUnlinkFunction: boolean;
   hasMissingAllowlistDeletePrivileges: boolean;
   hasRequiredTargetReadPrivileges: boolean;
   canDeleteOutsideAllowlist: boolean;
@@ -116,6 +117,7 @@ export function validatePurgeRoleCapabilities(role: PurgeRoleCapabilities): stri
   if (role.ownsDatabase || role.ownsSchema || role.ownsTables) failures.push('role_owns_protected_objects');
   if (role.hasDdl) failures.push('role_has_ddl_privileges');
   if (role.hasForbiddenTablePrivileges) failures.push('role_has_forbidden_table_privileges');
+  if (!role.hasScopedSessionUnlinkFunction) failures.push('role_missing_or_unsafe_session_unlink_function');
   if (role.hasMissingAllowlistDeletePrivileges) failures.push('role_missing_allowlist_delete_privilege');
   if (!role.hasRequiredTargetReadPrivileges) failures.push('role_missing_target_read_privilege');
   if (role.canDeleteOutsideAllowlist) failures.push('role_can_delete_outside_allowlist');
@@ -192,7 +194,8 @@ export async function inspectPurgeTarget(client: PurgeInspectionClient, deleteAl
     ),
     client.query<{
       owns_database: boolean; owns_schema: boolean; owns_tables: boolean; has_ddl: boolean;
-      has_forbidden_table_privileges: boolean; has_missing_allowlist_delete_privileges: boolean;
+      has_forbidden_table_privileges: boolean; has_scoped_session_unlink_function: boolean;
+      has_missing_allowlist_delete_privileges: boolean;
       has_required_target_read_privileges: boolean; can_delete_outside_allowlist: boolean; can_connect_production: boolean;
     }>(
       `SELECT EXISTS (SELECT 1 FROM pg_database WHERE datdba = (SELECT oid FROM pg_roles WHERE rolname = current_user)) AS owns_database,
@@ -208,7 +211,35 @@ export async function inspectPurgeTarget(client: PurgeInspectionClient, deleteAl
                       OR has_table_privilege(current_user, c.oid, 'REFERENCES')))) AS has_ddl,
               EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
                        WHERE n.nspname = 'symphony' AND c.relkind IN ('r','p')
-                         AND has_table_privilege(current_user, c.oid, 'UPDATE')) AS has_forbidden_table_privileges,
+                         AND has_table_privilege(current_user, c.oid, 'UPDATE'))
+                OR EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+                           JOIN pg_attribute a ON a.attrelid=c.oid AND a.attnum>0 AND NOT a.attisdropped
+                          WHERE n.nspname='symphony'
+                            AND has_column_privilege(current_user, c.oid, a.attname, 'UPDATE')) AS has_forbidden_table_privileges,
+              EXISTS (
+                SELECT 1 FROM pg_catalog.pg_proc AS function_row
+                JOIN pg_catalog.pg_namespace AS function_schema ON function_schema.oid=function_row.pronamespace
+                WHERE function_schema.nspname='symphony'
+                  AND function_row.proname='revoke_unlink_test_tenant_sessions'
+                  AND function_row.pronargs=0
+                  AND function_row.prosecdef
+                  AND pg_catalog.pg_get_userbyid(function_row.proowner)='symphony_migrator'
+                  AND function_row.proconfig @> ARRAY['search_path=pg_catalog, symphony']
+                  AND has_function_privilege(current_user, function_row.oid, 'EXECUTE')
+                  AND function_row.prosrc LIKE '%session_user <> ''symphony_phase1_purger''%'
+                  AND function_row.prosrc LIKE '%a1000000-0000-4000-8000-000000000001%'
+                  AND function_row.prosrc LIKE '%UPDATE symphony.auth_sessions%'
+                  AND EXISTS (
+                    SELECT 1 FROM pg_catalog.pg_class session_table
+                    JOIN pg_catalog.pg_namespace session_schema ON session_schema.oid=session_table.relnamespace
+                    WHERE session_schema.nspname='symphony' AND session_table.relname='auth_sessions'
+                      AND session_table.relrowsecurity AND session_table.relforcerowsecurity
+                  )
+                  AND NOT EXISTS (
+                    SELECT 1 FROM pg_catalog.aclexplode(COALESCE(function_row.proacl, pg_catalog.acldefault('f', function_row.proowner))) AS privilege
+                    WHERE privilege.grantee=0 AND privilege.privilege_type='EXECUTE'
+                  )
+              ) AS has_scoped_session_unlink_function,
               EXISTS (SELECT 1 FROM unnest($1::text[]) AS expected(table_name)
                        WHERE NOT EXISTS (
                          SELECT 1 FROM pg_catalog.pg_class AS relation
@@ -274,6 +305,7 @@ export async function inspectPurgeTarget(client: PurgeInspectionClient, deleteAl
       ownsTables: objectRow.owns_tables,
       hasDdl: objectRow.has_ddl,
       hasForbiddenTablePrivileges: objectRow.has_forbidden_table_privileges,
+      hasScopedSessionUnlinkFunction: objectRow.has_scoped_session_unlink_function,
       hasMissingAllowlistDeletePrivileges: objectRow.has_missing_allowlist_delete_privileges,
       hasRequiredTargetReadPrivileges: objectRow.has_required_target_read_privileges,
       canDeleteOutsideAllowlist: objectRow.can_delete_outside_allowlist,

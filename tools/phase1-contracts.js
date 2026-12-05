@@ -508,13 +508,22 @@ export function validatePurgeTablePolicyMatrix(matrix, inventory) {
   const plannedPreserve = new Set(plannedPreserveRows.map((entry) => entry.table));
   const inventoryTables = [...(inventory?.tables ?? []), ...(inventory?.planned_phase1_tables ?? [])];
   const expectedDelete = new Set(inventoryTables.filter((entry) => entry.classification === 'tenant_scoped' && !plannedPreserve.has(entry.table)).map((entry) => entry.table));
-  for (const name of ['tenants', 'event_outbox', 'enroller_assignments', 'requirement_definitions', 'enforcement_policies', 'duty_matrix_rows', 'precedence_policies', 'membership_rules', 'acceptance_policies', 'meeting_rules', 'resolution_class_rules']) expectedDelete.add(name);
+  for (const name of ['event_outbox', 'enroller_assignments', 'requirement_definitions', 'enforcement_policies', 'duty_matrix_rows', 'precedence_policies', 'membership_rules', 'acceptance_policies', 'meeting_rules', 'resolution_class_rules']) expectedDelete.add(name);
   const expectedPreserve = new Set(inventoryTables.filter((entry) => entry.classification === 'global_catalogue_read_only').map((entry) => entry.table));
   for (const entry of plannedPreserveRows) {
     if (!entry.disposition?.includes('preserve')) errors.push(`${entry.table} lacks a preserve disposition`);
     if (typeof entry.reason !== 'string' || entry.reason.trim().length < 20) errors.push(`${entry.table} lacks a preserve rationale`);
     if (plannedPreserve.has(entry.table) && !inventoryTables.some((table) => table.table === entry.table)) errors.push(`${entry.table} is absent from migration inventory`);
     expectedPreserve.add(entry.table);
+  }
+  const preservedOperations = matrix?.preserve_table_operations ?? [];
+  const sessionOperation = preservedOperations.filter((entry) => entry.table === 'auth_sessions');
+  if (sessionOperation.length !== 1 || !/revoke and unlink only rows for the fixed synthetic tenant/i.test(sessionOperation[0]?.operation ?? '') || !/retain hashes and timestamps/i.test(sessionOperation[0]?.operation ?? '')) {
+    errors.push('auth_sessions must remain preserved and have one fixed-tenant revoke/unlink operation retaining history');
+  }
+  const tenantAnchorOperation = preservedOperations.filter((entry) => entry.table === 'tenants');
+  if (tenantAnchorOperation.length !== 1 || !/fixed synthetic tenant anchor/i.test(tenantAnchorOperation[0]?.operation ?? '') || !/cannot update or delete tenant rows/i.test(tenantAnchorOperation[0]?.operation ?? '')) {
+    errors.push('tenants must retain the fixed synthetic scope anchor without purge-role update/delete');
   }
   for (const name of ['legal_sources', 'position_combination_rules', 'retention_policies', 'requirement_sources']) expectedPreserve.add(name);
   const deleteRows = matrix?.delete_tables ?? [];

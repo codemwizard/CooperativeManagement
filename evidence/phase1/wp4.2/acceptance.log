@@ -1,0 +1,18 @@
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/packages/db
+
+ ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > deletes only the fixed synthetic tenant, restores its deterministic baseline, preserves unrelated rows and catalogues, and audits success 2090ms
+ ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > rolls back deletion, deterministic reseed, and success audit together after injected failure 2079ms
+ ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > is repeatable: a second run leaves one deterministic fixture and commits a second audit record 1842ms
+ ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > refuses a conflicting tenant anchor before deleting data or writing success audit
+ ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > cannot mutate or erase the successful purge audit ledger
+ ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > fails closed for unset or mismatched tenant context at the database policy boundary
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  20:00:54
+   Duration  7.93s (transform 317ms, setup 0ms, collect 542ms, tests 6.39s, environment 0ms, prepare 320ms)
+
+
+(node:13692) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

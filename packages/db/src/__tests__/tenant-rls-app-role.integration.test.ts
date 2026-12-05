@@ -219,7 +219,15 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
        JOIN pg_namespace n ON n.oid=c.relnamespace
        WHERE n.nspname='symphony' ORDER BY c.relname, p.polname`,
     );
-    const actualTenantPolicies = policyCatalog.rows.filter((row) => policies.get(row.tablename)?.classification === 'tenant_scoped');
+    const tenantTableNames = new Set(tenantRows.map((row) => row.table));
+    const manifestPolicyNames = new Set(manifest.policy_entries.flatMap((entry) => [
+      `${entry.table}_tenant_admission`, `${entry.table}_tenant_scope`,
+    ]));
+    const allTenantTablePolicies = policyCatalog.rows.filter((row) => tenantTableNames.has(row.tablename));
+    const additionalTenantPolicies = allTenantTablePolicies.filter((row) => !manifestPolicyNames.has(row.policyname));
+    expect(additionalTenantPolicies.every((row) => row.policyname.startsWith('wp4_2_')))
+      .toBe(true);
+    const actualTenantPolicies = allTenantTablePolicies.filter((row) => manifestPolicyNames.has(row.policyname));
     expect(actualTenantPolicies).toHaveLength(tenantRows.length * 2);
 
     // PostgreSQL parses each frozen manifest expression on a transaction-only
@@ -294,6 +302,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
     const outboxPolicies = policyCatalog.rows.filter((row) => row.tablename === outboxSpec.table);
     expect(outboxPolicies.map((row) => row.policyname).sort()).toEqual([
       outboxSpec.name, 'wp1_5_test_admin_outbox_inspection',
+      'wp4_2_purger_tenant_read', 'wp4_2_purger_tenant_scope',
     ].sort());
     const writerPolicy = outboxPolicies.find((row) => row.policyname === outboxSpec.name);
     expect(writerPolicy, 'the approved writer policy must be installed').toMatchObject({
@@ -303,6 +312,12 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       qual: outboxSpec.using,
     });
     expect(writerPolicy?.with_check).not.toBeNull();
+    expect(outboxPolicies.find((row) => row.policyname === 'wp4_2_purger_tenant_read')).toMatchObject({
+      roles: ['symphony_phase1_purger'], cmd: 'SELECT', permissive: 'PERMISSIVE',
+    });
+    expect(outboxPolicies.find((row) => row.policyname === 'wp4_2_purger_tenant_scope')).toMatchObject({
+      roles: ['symphony_phase1_purger'], cmd: 'DELETE', permissive: 'PERMISSIVE',
+    });
 
     const outboxOracleSchema = `wp15_outbox_oracle_${randomUUID().replaceAll('-', '')}`;
     const outboxOracleClient = await admin.connect();

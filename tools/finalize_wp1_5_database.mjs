@@ -16,15 +16,19 @@ try {
     `SELECT r.rolname, r.rolcanlogin, r.rolsuper, r.rolcreatedb, r.rolcreaterole, r.rolinherit, r.rolbypassrls,
             EXISTS (SELECT 1 FROM pg_auth_members m WHERE m.member = r.oid) AS inherits_role,
             EXISTS (SELECT 1 FROM pg_auth_members m WHERE m.roleid = r.oid) AS has_members
-     FROM pg_roles r WHERE r.rolname IN ('symphony_app','symphony_outbox_writer') ORDER BY r.rolname`,
+     FROM pg_roles r WHERE r.rolname IN ('symphony_app','symphony_outbox_writer','symphony_phase1_purger') ORDER BY r.rolname`,
   );
   const app = result.rows.find((row) => row.rolname === 'symphony_app');
   const writer = result.rows.find((row) => row.rolname === 'symphony_outbox_writer');
+  const purger = result.rows.find((row) => row.rolname === 'symphony_phase1_purger');
   if (!app || !app.rolcanlogin || app.rolsuper || app.rolcreatedb || app.rolcreaterole || app.rolinherit || app.rolbypassrls || app.inherits_role || app.has_members) {
     throw new Error('symphony_app final role attributes or memberships violate the WP1.5 contract.');
   }
   if (!writer || writer.rolcanlogin || writer.rolsuper || writer.rolcreatedb || writer.rolcreaterole || writer.rolinherit || writer.rolbypassrls || writer.inherits_role || writer.has_members) {
     throw new Error('symphony_outbox_writer final role attributes or memberships violate the WP1.5 contract.');
+  }
+  if (!purger || !purger.rolcanlogin || purger.rolsuper || purger.rolcreatedb || purger.rolcreaterole || purger.rolinherit || purger.rolbypassrls || purger.inherits_role || purger.has_members) {
+    throw new Error('symphony_phase1_purger final role attributes or memberships violate the WP4.2 contract.');
   }
   console.log(`WP1.5 role finalization verified for ${databaseName}; migrator membership was revoked.`);
 } finally {

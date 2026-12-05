@@ -28,7 +28,7 @@ try {
   }
   const existing = await db.query(
     "SELECT rolname FROM pg_roles WHERE rolname = ANY($1::text[])",
-    [['symphony_migrator', 'symphony_app', 'symphony_outbox_writer']],
+    [['symphony_migrator', 'symphony_app', 'symphony_outbox_writer', 'symphony_phase1_purger']],
   );
   if (existing.rowCount) {
     throw new Error(`WP1.5 bootstrap found pre-existing role(s): ${existing.rows.map((row) => row.rolname).join(', ')}.`);
@@ -39,6 +39,7 @@ try {
   await db.query(`CREATE ROLE symphony_migrator LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(migratorPassword)}`);
   await db.query(`CREATE ROLE symphony_app LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(appPassword)}`);
   await db.query('CREATE ROLE symphony_outbox_writer NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS');
+  await db.query(`CREATE ROLE symphony_phase1_purger LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(password())}`);
   await db.query(`GRANT CONNECT, CREATE ON DATABASE ${quoteIdentifier(databaseName)} TO symphony_migrator`);
   await db.query(`GRANT CONNECT ON DATABASE ${quoteIdentifier(databaseName)} TO symphony_app`);
   // PostgreSQL requires temporary membership for ALTER FUNCTION OWNER. The CI finalizer revokes it before the gate is recorded.

@@ -10,6 +10,7 @@ import {
 
 const { Client } = pg;
 const roleNames = ['symphony_migrator', 'symphony_app', 'symphony_outbox_writer'];
+const purgeRoleName = 'symphony_phase1_purger';
 const fullDatabaseSuite = process.argv.includes('--full-db');
 const env = { ...process.env };
 const adminUrl = env.PHASE1_TEST_ADMIN_DATABASE_URL;
@@ -76,6 +77,20 @@ try {
       const errors = roleContractErrors(name, role);
       if (errors.length) throw new Error(`Existing database role contract is invalid: ${errors.join('; ')}.`);
     }
+  }
+
+  const purgeRoleResult = await admin.query(
+    `SELECT rolcanlogin, rolinherit, rolsuper, rolcreatedb, rolcreaterole, rolbypassrls
+     FROM pg_catalog.pg_roles WHERE rolname = $1`,
+    [purgeRoleName],
+  );
+  const purgeRole = purgeRoleResult.rows[0];
+  if (purgeRole && (purgeRole.rolcanlogin !== true || purgeRole.rolinherit !== false || purgeRole.rolsuper !== false
+      || purgeRole.rolcreatedb !== false || purgeRole.rolcreaterole !== false || purgeRole.rolbypassrls !== false)) {
+    throw new Error('Existing database role contract is invalid: symphony_phase1_purger must be a restricted, non-inheriting LOGIN role.');
+  }
+  if (!purgeRole) {
+    await admin.query(`CREATE ROLE ${purgeRoleName} LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(safePassword())}`);
   }
 
   const migratorRole = rolesByName.get('symphony_migrator');

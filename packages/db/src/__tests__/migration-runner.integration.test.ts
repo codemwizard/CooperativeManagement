@@ -1357,14 +1357,28 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
         await repoOne.createPreAuthSession(preAuthD,csrfD);
         await repoOne.createAuthenticatedSession({preAuthTokenHash:preAuthD,tokenHash:tokenD,csrfHash:csrfD,tenantId,userId,deviceId:'device-d',temporaryCredentialId:tempId,forcedChangeRequired:true});
 
-        await pool.query(
-          `WITH instant AS (SELECT clock_timestamp() AS t)
-           UPDATE symphony.auth_sessions s SET issued_at=instant.t-INTERVAL '12 hours',
-             last_activity_at=instant.t,absolute_expires_at=instant.t
-           FROM instant WHERE s.token_hash=$1`,[tokenC],
-        );
+        const sessionFixtureClient = await repoOnePool.connect();
+        try {
+          await sessionFixtureClient.query('BEGIN');
+          await sessionFixtureClient.query("SELECT set_config('app.tenant_id',$1,true)", [tenantId]);
+          await sessionFixtureClient.query(
+            `WITH instant AS (SELECT clock_timestamp() AS t)
+             UPDATE symphony.auth_sessions s SET issued_at=instant.t-INTERVAL '12 hours',
+               last_activity_at=instant.t,absolute_expires_at=instant.t
+             FROM instant WHERE s.token_hash=$1`, [tokenC],
+          );
+          await sessionFixtureClient.query(
+            `UPDATE symphony.auth_sessions SET last_activity_at=clock_timestamp()-INTERVAL '30 minutes' WHERE token_hash=$1`,
+            [tokenD],
+          );
+          await sessionFixtureClient.query('COMMIT');
+        } catch (error) {
+          await sessionFixtureClient.query('ROLLBACK').catch(() => undefined);
+          throw error;
+        } finally {
+          sessionFixtureClient.release();
+        }
         expect(await repoTwo.touchSession(tokenC,tenantId)).toBe(false);
-        await pool.query('UPDATE symphony.auth_sessions SET last_activity_at=clock_timestamp()-INTERVAL \'30 minutes\' WHERE token_hash=$1',[tokenD]);
         expect(await repoOne.touchSession(tokenD,tenantId)).toBe(false);
 
         await repoOne.establishPasswordAndRevokeSessions({tenantId,userId,temporaryCredentialId:tempId,passwordHash});

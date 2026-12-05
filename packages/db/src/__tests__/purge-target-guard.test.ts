@@ -32,6 +32,7 @@ const role = {
   ownsTables: false,
   hasDdl: false,
   hasForbiddenTablePrivileges: false,
+  hasScopedSessionUnlinkFunction: true,
   hasMissingAllowlistDeletePrivileges: false,
   hasRequiredTargetReadPrivileges: true,
   canDeleteOutsideAllowlist: false,
@@ -79,6 +80,14 @@ describe('purge target guard', () => {
       .toContain('role_missing_allowlist_delete_privilege');
     expect(validatePurgeRoleCapabilities({ ...role, hasRequiredTargetReadPrivileges: false }))
       .toContain('role_missing_target_read_privilege');
+  });
+
+  it('requires the dedicated fixed-scope session revocation procedure while rejecting direct table updates', () => {
+    expect(validatePurgeRoleCapabilities(role)).toEqual([]);
+    expect(validatePurgeRoleCapabilities({ ...role, hasScopedSessionUnlinkFunction: false }))
+      .toContain('role_missing_or_unsafe_session_unlink_function');
+    expect(validatePurgeRoleCapabilities({ ...role, hasForbiddenTablePrivileges: true }))
+      .toContain('role_has_forbidden_table_privileges');
   });
 
   it('requires exact migration inventory and keeps audit outside the delete set', () => {
