@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "source": "Migration inventory through 0045; includes WP3.2 durable identifier rotation audit, WP3.4 lifecycle audit, and the WP4.1 protected purge success ledger. The purge audit table is classified separately and never enters the deletion allowlist.",
-  "status": "REM-WP4.1 preflight passed on isolated PostgreSQL 18; the configured shared database remains unmarked; no destructive statements executed",
+  "source": "Migration inventory through 0045; includes WP3.2 durable identifier rotation audit, WP3.4 lifecycle audit, and the WP4.1 protected purge success ledger. The purge audit table is classified separately and never enters the deletion allowlist. WP4.2 assigns explicit tenant-row scope to every deletion entry; database-wide delete dispositions were removed. WP4.2 treats only sessions bound to the fixed synthetic tenant as resettable; NULL-tenant anonymous sessions and all other tenants remain preserved. The fixed synthetic tenant anchor is preserved to keep append-only security-attempt references valid.",
+  "status": "WP4.1 read-only preflight passed; WP4.2 targets one deterministic synthetic tenant with auth-session history preserved by scoped revocation/unlink",
   "target": {
     "database": "symphony_phase1_test",
     "schema": "symphony",
@@ -38,13 +38,13 @@
     "command_receipts",
     "consent_records",
     "delegations",
+    "event_outbox",
     "domain_events",
     "duty_matrix_rows",
     "enforcement_policies",
     "enroller_assignments",
     "enrolment_handovers",
     "enrolment_sessions",
-    "event_outbox",
     "evidence_admissions",
     "evidence_disputes",
     "evidence_items",
@@ -77,7 +77,6 @@
     "ta_scope_delegations",
     "temporary_credentials",
     "cooperative_transaction_evidence",
-    "tenants",
     "user_person_links",
     "user_role_assignments",
     "users",
@@ -89,302 +88,297 @@
     {
       "table": "acceptance_policies",
       "disposition": "delete_test_tenant_rows_only",
-      "predicate": "organization_id IN captured_test_tenant_organization_ids"
+      "predicate": "organization_id = ANY(captured_test_tenant_organization_ids)"
     },
     {
       "table": "acting_officer_appointment_endings",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes; delete before referenced acting appointment and event in the dedicated disposable-test purge transaction"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "acting_officer_appointment_endings.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '') AND EXISTS (SELECT 1 FROM symphony.organizations o JOIN symphony.acting_officer_appointments a ON a.id = acting_officer_appointment_endings.appointment_id AND a.organization_id = acting_officer_appointment_endings.organization_id AND a.tenant_id = acting_officer_appointment_endings.tenant_id WHERE o.id = acting_officer_appointment_endings.organization_id AND o.tenant_id = acting_officer_appointment_endings.tenant_id)"
     },
     {
       "table": "acting_officer_appointments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes; remove immutable source rows only in the dedicated disposable-test purge transaction"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "acting_officer_appointments.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '') AND EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = acting_officer_appointments.organization_id AND o.tenant_id = acting_officer_appointments.tenant_id)"
     },
     {
       "table": "aggregate_states",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "appointments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.persons p WHERE p.id = person_id AND p.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "approval_policies",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "authentication_events",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "bylaw_documents",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "bylaw_provisions",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.bylaw_versions v JOIN symphony.bylaw_documents d ON d.id = v.bylaw_document_id JOIN symphony.organizations o ON o.id = d.organization_id WHERE v.id = bylaw_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND (confirmed_by_user_id IS NULL OR EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = confirmed_by_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')))"
     },
     {
       "table": "bylaw_versions",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.bylaw_documents d JOIN symphony.organizations o ON o.id = d.organization_id WHERE d.id = bylaw_document_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "capacity_grants",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users g WHERE g.id = granted_by_user_id AND g.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND (source_event_id IS NULL OR EXISTS (SELECT 1 FROM symphony.domain_events e WHERE e.id = source_event_id AND e.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')))"
     },
     {
       "table": "command_receipts",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "consent_records",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.persons p WHERE p.id = person_id AND p.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "delegations",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = delegator_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = delegatee_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
+    },
+    {
+      "table": "event_outbox",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.domain_events e WHERE e.id = event_id AND e.tenant_id = captured_test_tenant_id)"
     },
     {
       "table": "domain_events",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "duty_matrix_rows",
       "disposition": "delete_test_tenant_rows_only",
-      "predicate": "organization_id IN captured_test_tenant_organization_ids"
+      "predicate": "organization_id = ANY(captured_test_tenant_organization_ids)"
     },
     {
       "table": "enforcement_policies",
       "disposition": "delete_test_tenant_rows_only",
-      "predicate": "organization_id IN captured_test_tenant_organization_ids"
+      "predicate": "organization_id = ANY(captured_test_tenant_organization_ids)"
     },
     {
       "table": "enroller_assignments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = enroller_user_id AND u.tenant_id = captured_test_tenant_id)"
     },
     {
       "table": "enrolment_handovers",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = outgoing_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = incoming_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "enrolment_sessions",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
-      "table": "event_outbox",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '') AND EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = enroller_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND (representative_person_id IS NULL OR EXISTS (SELECT 1 FROM symphony.persons p WHERE p.id = representative_person_id AND p.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')))"
     },
     {
       "table": "evidence_admissions",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_versions v JOIN symphony.evidence_items i ON i.id = v.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE v.id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = admitted_by_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "evidence_disputes",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_versions v JOIN symphony.evidence_items i ON i.id = v.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE v.id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = raised_by_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "evidence_items",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "evidence_relationships",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_versions v JOIN symphony.evidence_items i ON i.id = v.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE v.id = source_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.evidence_versions v JOIN symphony.evidence_items i ON i.id = v.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE v.id = target_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "evidence_requirement_links",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_items i JOIN symphony.organizations o ON o.id = i.organization_id WHERE i.id = evidence_item_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "evidence_support_items",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_versions v JOIN symphony.evidence_items i ON i.id = v.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE v.id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "evidence_versions",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_items i JOIN symphony.organizations o ON o.id = i.organization_id WHERE i.id = evidence_item_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = supplier_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND (collector_user_id IS NULL OR EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = collector_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')))"
     },
     {
       "table": "institutional_role_assignments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "meeting_rules",
       "disposition": "delete_test_tenant_rows_only",
-      "predicate": "organization_id IN captured_test_tenant_organization_ids"
+      "predicate": "organization_id = ANY(captured_test_tenant_organization_ids)"
     },
     {
       "table": "membership_rules",
       "disposition": "delete_test_tenant_rows_only",
-      "predicate": "organization_id IN captured_test_tenant_organization_ids"
+      "predicate": "organization_id = ANY(captured_test_tenant_organization_ids)"
     },
     {
       "table": "observation_attestations",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_versions v JOIN symphony.evidence_items i ON i.id = v.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE v.id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = attested_by_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "organization_enrollment",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = initiator_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "organization_identifiers",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "organization_memberships",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "organization_requirements",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "organizations",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "password_credentials",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "person_identifiers",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.persons p WHERE p.id = person_id AND p.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "person_pii_vault",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.persons p WHERE p.id = person_id AND p.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "persons",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "platform_checks",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_versions v JOIN symphony.evidence_items i ON i.id = v.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE v.id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = checked_by_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "precedence_policies",
       "disposition": "delete_test_tenant_rows_only",
-      "predicate": "organization_id IN captured_test_tenant_organization_ids"
+      "predicate": "organization_id = ANY(captured_test_tenant_organization_ids)"
     },
     {
       "table": "programme_manager_scopes",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "reconciliation_inbox",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes; encrypted payload follows REM-WP1.4 lifecycle expiry before purge"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "reconciliation_inbox_access_audit",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes; tenant-bound audit and takeover rows are removed only within the approved synthetic test database"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "reconciliation_takeover_assignments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes; tenant-bound audit and takeover rows are removed only within the approved synthetic test database"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "record_approvals",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_versions v JOIN symphony.evidence_items i ON i.id = v.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE v.id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = approved_by_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "requirement_definitions",
       "disposition": "delete_test_tenant_rows_only",
-      "predicate": "cooperative_id IN captured_test_tenant_organization_ids"
+      "predicate": "cooperative_id = ANY(captured_test_tenant_organization_ids)"
     },
     {
       "table": "resolution_class_rules",
       "disposition": "delete_test_tenant_rows_only",
-      "predicate": "organization_id IN captured_test_tenant_organization_ids"
+      "predicate": "organization_id = ANY(captured_test_tenant_organization_ids)"
     },
     {
       "table": "ta_scope_delegations",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "temporary_credentials",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "cooperative_transaction_evidence",
       "disposition": "delete_test_tenant_rows_only",
-      "predicate": "tenant_id = captured_test_tenant_id; retain only rows for the marked disposable test tenant"
-    },
-    {
-      "table": "tenants",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "user_person_links",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "user_role_assignments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '') AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "users",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
       "table": "verification_assignments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_items i JOIN symphony.organizations o ON o.id = i.organization_id WHERE i.id = evidence_item_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.evidence_versions v JOIN symphony.evidence_items vi ON vi.id = v.evidence_item_id JOIN symphony.organizations vo ON vo.id = vi.organization_id WHERE v.id = evidence_version_id AND vo.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = assigned_to_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "verification_finding_attributions",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.verification_findings f JOIN symphony.verification_assignments a ON a.id=f.assignment_id AND a.evidence_version_id=f.evidence_version_id JOIN symphony.evidence_items i ON i.id=a.evidence_item_id JOIN symphony.organizations o ON o.id=i.organization_id WHERE f.id=finding_id AND o.tenant_id=captured_test_tenant_id)"
     },
     {
       "table": "verification_findings",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.verification_assignments a JOIN symphony.evidence_items i ON i.id = a.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE a.id = assignment_id AND a.evidence_version_id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     }
   ],
   "preserve_tables": [
@@ -401,11 +395,6 @@
       "table": "auth_attempt_events",
       "disposition": "preserve_short_lived_authentication_security_history",
       "reason": "HMAC-keyed account/source attempt history is cross-tenant security control state with a fixed 15-minute retention window and remains outside the purge allowlist."
-    },
-    {
-      "table": "auth_sessions",
-      "disposition": "preserve_authentication_session_store_outside_purge_allowlist",
-      "reason": "Authentication sessions are security state and are not tenant business data; session expiration/revocation is owned by REM-WP5.3, not the test-data purge operation."
     },
     {
       "table": "auth_user_tenant_index",
@@ -436,6 +425,16 @@
       "table": "transaction_evidence_lifecycle_audit",
       "disposition": "preserve_append_only_lifecycle_audit_outside_purge_allowlist",
       "reason": "WP3.4 retention and key-destruction outcomes are append-only privacy audit evidence; tenant_fk becomes NULL on tenant purge while the non-identifying tenant_id and detail code remain."
+    },
+    {
+      "table": "auth_sessions",
+      "disposition": "preserve_authentication_session_history_with_scoped_unlink",
+      "reason": "Session rows remain outside the purge allowlist. During reset only rows for the fixed synthetic tenant are revoked and unlinked (tenant/user/device/temporary-credential references cleared); token and CSRF hashes and timestamps remain as history. Other tenants and anonymous sessions are untouched."
+    },
+    {
+      "table": "tenants",
+      "disposition": "preserve_fixed_synthetic_tenant_anchor",
+      "reason": "Keep the fixed synthetic tenant row as the stable purge scope anchor so preserved append-only security attempts and other retained control-plane evidence keep valid tenant references. Fail closed if its name conflicts; create it only when absent."
     }
   ],
   "audit_ledger": {
@@ -448,7 +447,8 @@
     "Require exact migration inventory match; any new table without an explicit preserve/delete row policy fails before SQL.",
     "Write successful audit row in the same transaction as purge and deterministic reseed.",
     "Refusal audit must not mutate the target before the target is independently verified.",
-    "This candidate list must be reviewed against current migration SQL and foreign-key graph before REM-WP0.5 can pass."
+    "This candidate list must be reviewed against current migration SQL and foreign-key graph before REM-WP0.5 can pass.",
+    "Preserve auth_sessions history: revoke and unlink only rows for the fixed synthetic tenant, retaining token/CSRF hashes and timestamps; do not delete sessions or touch other tenants."
   ],
   "purge_role_contract": {
     "name": "symphony_phase1_purger",
@@ -459,8 +459,18 @@
     "bypassrls": false,
     "database_connect": "symphony_phase1_test only",
     "ownership": "not owner of schema, tenant tables, or audit ledger",
-    "sql_grants": "DELETE only for explicit allowlist; narrowly scoped SELECT required to verify target/marker/organization IDs; INSERT only for deterministic seed and success audit",
+    "sql_grants": "Scoped SELECT on the target tenant/policy parents; DELETE only for the explicit tenant row allowlist; EXECUTE only on the fixed synthetic tenant session revoke/unlink function; INSERT only into the fixed synthetic tenant/organization seed and protected success audit; no direct UPDATE privileges.",
     "forbidden": "No DDL, no unrestricted DELETE, no UPDATE/DELETE on audit ledger, no production endpoint/credential, no app-role inheritance",
     "status": "capability contract proposed; role not provisioned"
-  }
+  },
+  "preserve_table_operations": [
+    {
+      "table": "auth_sessions",
+      "operation": "Revoke and unlink only rows for the fixed synthetic tenant by setting revoked_at if absent and nulling tenant_id, user_id, device_id, temporary_credential_id; set forced_change_required=false; retain hashes and timestamps. The purger has EXECUTE only on a SECURITY DEFINER function owned by symphony_migrator, guarded by session_user and fixed app.tenant_id; auth_sessions has FORCE RLS and the function runs subject to its tenant policy."
+    },
+    {
+      "table": "tenants",
+      "operation": "Retain the fixed synthetic tenant anchor. If absent, insert the exact fixed ID/name; if present with another name, fail before deletion. The purger cannot update or delete tenant rows."
+    }
+  ]
 }

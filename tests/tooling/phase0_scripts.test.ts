@@ -175,7 +175,19 @@ describe('Phase 0 script contracts', () => {
     expect(gate).toContain("spawnSync(command, args");
     expect(gate).toContain("process.argv.includes('--full-db')");
     expect(gate).toContain("const packageScript = fullDatabaseSuite ? 'test:db' : 'test:migrations'");
+    expect(gate).toContain("'symphony_phase1_purger'");
+    expect(gate).toContain('LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD');
     expect(gate).not.toMatch(/console\.(log|error)\([^\n]*(adminUrl|migrationUrl|temporaryPassword)/);
+  });
+
+  it('provisions the restricted purge role before WP1.5 bootstrap migrations', () => {
+    const bootstrap = readFileSync(path.join(root, 'tools/bootstrap_wp1_5_database.mjs'), 'utf8');
+    const finalizer = readFileSync(path.join(root, 'tools/finalize_wp1_5_database.mjs'), 'utf8');
+    expect(bootstrap).toContain("'symphony_phase1_purger'");
+    expect(bootstrap).toContain('CREATE ROLE symphony_phase1_purger LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS');
+    expect(bootstrap).not.toContain('TO symphony_phase1_purger');
+    expect(finalizer).toContain("'symphony_phase1_purger'");
+    expect(finalizer).toContain('symphony_phase1_purger final role attributes or memberships violate');
   });
 
   it('proves failure in a mandatory command stops later commands', () => {

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "database": "symphony_phase1_test",
+  "schema": "symphony",
+  "role": "symphony_phase1_purger",
+  "postgresVersion": "18",
+  "migrationCount": 47,
+  "discoveredBusinessTables": 75,
+  "deleteAllowlistTables": 59,
+  "preserveTables": 16,
+  "auditLedger": "purge_audit",
+  "readOnlyCatalogQueries": 6,
+  "destructiveStatements": 0,
+  "temporaryCluster": true
+}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "postgres": "18",
+  "migrationCount": 47,
+  "disposableCluster": true,
+  "target": "symphony_phase1_test.symphony",
+  "role": "symphony_phase1_purger",
+  "scenarios": 6,
+  "destructiveStatementsOutsideDisposableCluster": 0
+}

@@ -74,7 +74,7 @@
     {
       "table": "auth_sessions",
       "classification": "shared_security_store",
-      "scope_basis": "Opaque digest-keyed pre-auth and user sessions; user sessions are tenant-bound and pre-auth rows have no identity.",
+      "scope_basis": "Opaque digest-keyed pre-auth and user sessions; forced RLS permits anonymous pre-auth rows and tenant-context-bound user sessions, with WP4.2 history-preserving revocation for the fixed synthetic tenant.",
       "scope_resolution": "Session reads use the hash-only SECURITY DEFINER lookup; tenant-bound mutations execute with transaction-local app.tenant_id and explicit tenant predicates.",
       "ordinary_runtime_role": "symphony_app",
       "permitted_sql_operations": [
@@ -84,12 +84,12 @@
         "DELETE"
       ],
       "delete_grant": false,
-      "required_rls": "ENABLED tenant predicates; FORCE not used because pre-auth rows have no tenant context",
-      "current_rls_enabled_and_forced": false,
+      "required_rls": "ENABLED and FORCE; anonymous pre-auth rows remain permitted by user_id IS NULL, authenticated sessions require tenant context.",
+      "current_rls_enabled_and_forced": true,
       "explicit_tenant_predicate": true,
-      "tenant_context": "Authenticated tenant is set locally for user-session writes; pre-auth rows are opaque token-hash keyed and have no user identity.",
-      "access_policy": "The session store contains only random token and CSRF digests plus opaque identity/lifecycle metadata. Application access is limited to the session repository and bounded by explicit tenant predicates for authenticated sessions.",
-      "status": "REM-WP5.3 migration 0015; restricted-role and session-path verification passed on candidate 6ba1885035b330122570bf4602d88bcd19f73fc1; see evidence/phase1/wp5.3/task-evidence.json."
+      "tenant_context": "Authenticated session changes set app.tenant_id locally; WP4.2 session unlink function also requires the fixed synthetic tenant context.",
+      "access_policy": "Application session repository access remains tenant-context bounded. The purger has no table SELECT/UPDATE grant and may EXECUTE only the fixed tenant revocation/unlink function; hashes and timestamps remain.",
+      "status": "WP4.2 migration 0046 forces RLS and defines the fixed synthetic tenant unlink boundary; isolated acceptance pending."
     },
     {
       "table": "auth_user_tenant_index",
@@ -1238,17 +1238,17 @@
     {
       "table": "tenants",
       "classification": "control_plane_restricted",
-      "scope_basis": "Top-level tenant registry; tenant creation/maintenance is privileged.",
+      "scope_basis": "Fixed synthetic test tenant anchor retained as a restricted control-plane row; forced RLS scopes purger reads and seed insert, and preserves audit foreign-key references.",
       "scope_resolution": "not_applicable",
       "ordinary_runtime_role": "no ordinary application grant",
       "permitted_sql_operations": [],
       "delete_grant": false,
       "required_rls": "review_based_on_scope",
-      "current_rls_enabled_and_forced": false,
-      "explicit_tenant_predicate": false,
-      "tenant_context": "SET LOCAL app.tenant_id from authenticated server context; never accept client-provided setting",
-      "access_policy": "No ordinary runtime-role access. A separately named operation-specific service grant and audit contract must be mapped before implementation.",
-      "status": "REM-WP1.5 applied and verified this approved table grant/policy row under the actual restricted symphony_app role in CI run 43683206104; the raw full-suite result is retained in the candidate evidence directory."
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "WP4.2 fixed synthetic tenant ID set transaction-locally; purger may SELECT and INSERT only the fixed anchor, with no UPDATE or DELETE grant.",
+      "access_policy": "Forced RLS preserves existing app/migrator behavior. The dedicated purger may read the fixed tenant anchor and insert it only when absent; it cannot update or delete tenant rows.",
+      "status": "WP4.2 migration 0046 applies forced RLS to the retained tenant anchor; isolated purger acceptance pending."
     },
     {
       "table": "transaction_evidence_lifecycle_audit",

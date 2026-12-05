@@ -11,7 +11,7 @@ describe('purge target inspection', () => {
         if (sql.includes('current_database() AS database_name')) return rows([{ database_name: 'symphony_phase1_test', schema_name: 'symphony', role_name: 'symphony_phase1_purger', database_marker: 'symphony-disposable-test:v1' }]);
         if (sql.includes('FROM pg_roles r CROSS JOIN pg_roles app')) return rows([{ role_name: 'symphony_phase1_purger', is_superuser: false, can_create_database: false, can_create_role: false, bypasses_rls: false, inherits_application_role: false }]);
         if (sql.includes('has_database_privilege(current_user, database.oid')) return rows([{ database_name: 'symphony_phase1_test' }]);
-        if (sql.includes('owns_database')) return rows([{ owns_database: false, owns_schema: false, owns_tables: false, has_ddl: false, has_forbidden_table_privileges: false, has_missing_allowlist_delete_privileges: false, has_required_target_read_privileges: true, can_delete_outside_allowlist: false, can_connect_production: false }]);
+        if (sql.includes('owns_database')) return rows([{ owns_database: false, owns_schema: false, owns_tables: false, has_ddl: false, has_forbidden_table_privileges: false, has_scoped_session_unlink_function: true, has_missing_allowlist_delete_privileges: false, has_required_target_read_privileges: true, can_delete_outside_allowlist: false, can_connect_production: false }]);
         if (sql.includes('pg_catalog.pg_class AS relation')) return rows([{ table_name: 'tenants' }]);
         if (sql.includes('to_regclass')) return rows([{ exists: false, can_update: false, can_delete: false }]);
         throw new Error('Unexpected catalog query');

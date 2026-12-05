@@ -365,8 +365,8 @@
     {
       "table": "tenants",
       "classification": "control_plane_restricted",
-      "scope_basis": "Top-level tenant registry; tenant creation/maintenance is privileged.",
-      "rls_current": false
+      "scope_basis": "Fixed synthetic test tenant anchor retained as a restricted control-plane row; forced RLS scopes purger reads and seed insert, and preserves audit foreign-key references.",
+      "rls_current": true
     },
     {
       "table": "transaction_evidence_lifecycle_audit",
@@ -433,8 +433,8 @@
     {
       "table": "auth_sessions",
       "classification": "shared_security_store",
-      "scope_basis": "Opaque digest-keyed pre-auth and user sessions; tenant rows are context-bound by RLS, while pre-auth rows have no tenant identity.",
-      "rls_current": false,
+      "scope_basis": "Opaque digest-keyed pre-auth and user sessions; forced RLS permits anonymous pre-auth rows and tenant-context-bound user sessions, with WP4.2 history-preserving revocation for the fixed synthetic tenant.",
+      "rls_current": true,
       "permitted_sql_operations": [
         "SELECT",
         "INSERT",
