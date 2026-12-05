@@ -167,13 +167,16 @@ describe.sequential('real-data startup policy', () => {
       RUNTIME_PROFILE: 'real-data-staging', APP_ENV: 'staging', DATA_MODE: 'real',
       DATA_RESIDENCY_REGION: 'ZM', APPROVED_RESIDENCY_REGIONS: 'ZM', RESIDENCY_POLICY_VERSION: 'test-policy-v1',
       IDENTIFIER_KEY_PROVIDER_CLASS: 'approved-managed',
+      OPENBAO_ADDR: 'https://bao.example.invalid', OPENBAO_TOKEN: 'synthetic-acceptance-token',
+      OPENBAO_TRANSIT_ENCRYPTION_KEY: 'encryption', OPENBAO_TRANSIT_HMAC_KEY: 'hmac',
+      OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION: '1', OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS: '1',
       PORT: String(await freePort()),
     });
 
     expect(result.code).not.toBe(0);
     expect(result.output).not.toContain('RESIDENCY_REGION_NOT_APPROVED');
     expect(result.output).not.toContain('RESIDENCY_POLICY_NOT_CONFIGURED');
-    expect(result.output).toContain('KEY_PROVIDER_NOT_APPROVED');
+    expect(result.output).toContain('DATABASE_URL is required');
   });
 });
 

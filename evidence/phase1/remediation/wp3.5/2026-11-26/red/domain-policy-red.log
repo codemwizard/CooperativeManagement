@@ -1,0 +1,56 @@
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/packages/domain
+
+ ✓ src/privacy/__tests__/test-data-mode.test.ts > DataModeGuard > testMode_rejectsRealNRC
+ ✓ src/privacy/__tests__/test-data-mode.test.ts > DataModeGuard > testMode_acceptsSyntheticNRC
+ ✓ src/privacy/__tests__/test-data-mode.test.ts > DataModeGuard > testMode_rejectsRealCoopRegNumber
+ ✓ src/privacy/__tests__/test-data-mode.test.ts > DataModeGuard > testMode_acceptsSyntheticCoopRegNumber
+ ✓ src/privacy/__tests__/test-data-mode.test.ts > DataModeGuard > realMode_outsideApprovedRegion_refusesToStart
+ × src/privacy/__tests__/test-data-mode.test.ts > DataModeGuard > realMode_approvedRegion_starts
+   → expected [Function] to not throw an error but 'Error: RESIDENCY_REGION_NOT_APPROVED:…' was thrown
+ × src/privacy/__tests__/test-data-mode.test.ts > DataModeGuard > realMode_withoutApprovedResidencyPolicy_failsClosed
+   → expected [Function] to throw error including 'RESIDENCY_POLICY_NOT_CONFIGURED' but got 'RESIDENCY_REGION_NOT_APPROVED: region…'
+ ✓ src/privacy/__tests__/test-data-mode.test.ts > PurgeSeedService > purgeToSeed_removesAllTenantData
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/privacy/__tests__/test-data-mode.test.ts > DataModeGuard > realMode_approvedRegion_starts
+AssertionError: expected [Function] to not throw an error but 'Error: RESIDENCY_REGION_NOT_APPROVED:…' was thrown
+
+- Expected: 
+undefined
+
++ Received: 
+"Error: RESIDENCY_REGION_NOT_APPROVED: region \"test-region\" is not on the approved list. Approved: ZM"
+
+ ❯ src/privacy/__tests__/test-data-mode.test.ts:64:61
+     62|   it('realMode_approvedRegion_starts', () => {
+     63|     const guard = new DataModeGuard({ mode: 'real', approvedResidencyR…
+     64|     expect(() => guard.enforceResidency('test-region')).not.toThrow();
+       |                                                             ^
+     65|   });
+     66| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/privacy/__tests__/test-data-mode.test.ts > DataModeGuard > realMode_withoutApprovedResidencyPolicy_failsClosed
+AssertionError: expected [Function] to throw error including 'RESIDENCY_POLICY_NOT_CONFIGURED' but got 'RESIDENCY_REGION_NOT_APPROVED: region…'
+
+Expected: "RESIDENCY_POLICY_NOT_CONFIGURED"
+Received: "RESIDENCY_REGION_NOT_APPROVED: region "test-region" is not on the approved list. Approved: ZM"
+
+ ❯ src/privacy/__tests__/test-data-mode.test.ts:69:57
+     67|   it('realMode_withoutApprovedResidencyPolicy_failsClosed', () => {
+     68|     const guard = new DataModeGuard({ mode: 'real' });
+     69|     expect(() => guard.enforceResidency('test-region')).toThrow('RESID…
+       |                                                         ^
+     70|   });
+     71| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  21:11:46
+   Duration  1.22s (transform 187ms, setup 0ms, collect 182ms, tests 48ms, environment 2ms, prepare 486ms)
+

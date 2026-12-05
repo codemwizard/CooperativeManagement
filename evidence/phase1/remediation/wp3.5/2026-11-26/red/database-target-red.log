@@ -1,0 +1,46 @@
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/apps/api
+
+ ❯ src/__tests__/residency-startup.integration.test.ts (9 tests | 1 failed | 8 skipped) 2998ms
+   × real-data startup policy > rejects a real-data database target in the test profile before pool creation 2996ms
+     → expected 'C:\Workspace\GitHub\Prototype\artifac…' to contain 'DATABASE_PROFILE_MISMATCH'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a real-data database target in the test profile before pool creation
+AssertionError: expected 'C:\Workspace\GitHub\Prototype\artifac…' to contain 'DATABASE_PROFILE_MISMATCH'
+
+- Expected
++ Received
+
+- DATABASE_PROFILE_MISMATCH
++ C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\command-composition.ts:64
++   if (!digestKey) throw new Error('COMMAND_DIGEST_HMAC_KEY is required for the command API.');
++                         ^
++ 
++ Error: COMMAND_DIGEST_HMAC_KEY is required for the command API.
++     at createPostgresCommandComposition (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\command-composition.ts:64:25)
++     at startApi (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\main.ts:47:40)
++     at <anonymous> (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\main.ts:105:9)
++     at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
++     at async node:internal/modules/esm/loader:650:26
++     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
++ 
++ Node.js v26.7.0
++
+
+ ❯ src/__tests__/residency-startup.integration.test.ts:161:27
+    159| 
+    160|     expect(result.code).not.toBe(0);
+    161|     expect(result.output).toContain('DATABASE_PROFILE_MISMATCH');
+       |                           ^
+    162|     expect(await canConnect(apiPort)).toBe(false);
+    163|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  21:27:09
+   Duration  3.87s (transform 93ms, setup 0ms, collect 85ms, tests 3.00s, environment 0ms, prepare 313ms)
+

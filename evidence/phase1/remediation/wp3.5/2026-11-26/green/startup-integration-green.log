@@ -1,0 +1,22 @@
+npm notice run symphony-prototype@1.0.0 test:wp3.5:startup
+npm notice run cd apps/api && npx vitest run src/__tests__/residency-startup.integration.test.ts --reporter=verbose
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run src/__tests__/residency-startup.integration.test.ts --reporter=verbose
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/apps/api
+
+ ✓ src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects an unapproved region before listener bind or database connection 11551ms
+ ✓ src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a missing residency policy before listener bind or database connection 2448ms
+ ✓ src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a missing selected region even when the versioned policy exists 2464ms
+ ✓ src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a test key provider when real-data mode is selected even for an approved region 2235ms
+ ✓ src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a loopback development OpenBao endpoint even when marked managed 2949ms
+ ✓ src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a conflicting profile tuple before listener bind 2657ms
+ ✓ src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a real-data provider class in the test profile before listener bind 3363ms
+ ✓ src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a real-data database target in the test profile before pool creation 2850ms
+ ✓ src/__tests__/residency-startup.integration.test.ts > real-data startup policy > accepts an explicitly configured region in the residency policy before later composition checks 2310ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:51:15
+   Duration  34.98s (transform 168ms, setup 0ms, collect 174ms, tests 32.83s, environment 1ms, prepare 1.22s)
+

@@ -1,0 +1,21 @@
+...F.
+
+Failed scenarios:
+  1) Real mode refuses to start outside an approved residency region # features\02_identity_privacy_and_access.feature:113
+       Then startup fails with reason "RESIDENCY_REGION_NOT_APPROVED" # packages\testkit\src\step-definitions\data-mode-steps.ts:110
+           AssertionError [ERR_ASSERTION]: Expected startup failure reason "RESIDENCY_REGION_NOT_APPROVED", got "STARTUP_FAILED"
+           + actual - expected
+           
+           + 'STARTUP_FAILED'
+           - 'RESIDENCY_REGION_NOT_APPROVED'
+           
+               + expected - actual
+           
+               -STARTUP_FAILED
+               +RESIDENCY_REGION_NOT_APPROVED
+           
+               at SymphonyWorld.<anonymous> (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\packages\testkit\src\step-definitions\data-mode-steps.ts:115:12)
+
+1 scenario (1 failed)
+5 steps (4 passed, 1 failed)
+0m 2.216s (0m 2.181s executing your code)

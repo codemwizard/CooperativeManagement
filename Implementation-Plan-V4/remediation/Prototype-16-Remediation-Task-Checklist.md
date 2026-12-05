@@ -169,20 +169,20 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 
 ## Task 6 — REM-WP3.5 Residency and startup enforcement
 
-- [ ] Verified WP0.11, WP3.2 and WP3.4 predecessors.
-- [ ] Wrote failing startup-composition acceptance tests before changing implementation and retained the red result.
-- [ ] Implemented real-data residency refusal before readiness.
-- [ ] Implemented refusal for unapproved key provider before readiness/DB mutation.
-- [ ] Confirmed test/demo profiles cannot select real-data credentials/providers accidentally.
-- [ ] Added approved/unapproved/missing/unknown/conflicting configuration tests.
-- [ ] Proved rejected startup performs no forbidden DB access/mutation.
-- [ ] Executed BDD-PRV-010 against actual application startup composition.
-- [ ] Retained startup logs and candidate SHA.
+- [x] Verified WP0.11, WP3.2 and WP3.4 predecessors are gate-passed ancestor commits; see `evidence/phase1/remediation/wp3.5/2026-11-26/green/predecessors.log`.
+- [x] Wrote failing startup-composition acceptance tests before changing implementation and retained the red result in `.../red/startup-integration-red.log` and `.../red/bdd-prv-010-red.log`.
+- [x] Implemented real-data residency refusal before readiness and listener binding.
+- [x] Implemented refusal for unapproved key provider before listener/database pool creation.
+- [x] Confirmed test/demo profiles reject real-data credentials/providers and the test profile requires synthetic-only local `_test` PostgreSQL targets.
+- [x] Added approved/unapproved/missing/unknown/conflicting configuration cases; provider-positive configuration proceeds to the next required startup check without a residency refusal.
+- [x] Proved rejected startup does not bind a listener or connect to the probe database in all refusal integration cases.
+- [x] Executed BDD-PRV-010 against the actual API startup entry point; `When the application starts` now spawns `apps/api/src/main.ts` instead of calling the in-memory guard.
+- [x] Retained red/green startup logs and implementation candidate SHA `97773d99a31dd58247a2d6b5a2ee7dda79458be4` in `evidence/phase1/remediation/wp3.5/2026-11-26/`.
 - [ ] WP3.5 formally accepted before starting Task 7.
 
-**Task status:** `NOT STARTED`
-**Candidate SHA:** `________________`
-**Evidence path(s):** `________________`
+**Task status:** `IMPLEMENTED — candidate-bound test suite green; exact clean-candidate closure and evidence commit pending`
+**Implementation candidate SHA:** `97773d99a31dd58247a2d6b5a2ee7dda79458be4`
+**Evidence path(s):** `evidence/phase1/remediation/wp3.5/2026-11-26/`
 
 ## Task 7 — REM-WP4.1 Purge target guard and inventory
 
