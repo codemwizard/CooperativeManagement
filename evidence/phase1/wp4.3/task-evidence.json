@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP4.3",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "passed",
+    "gate_verified": "passed"
+  },
+  "commit": "512110c5d1591d4f88e9708320144f19f0d91602",
+  "candidate": {
+    "status": "immutable implementation candidate",
+    "head_commit_before_implementation": "a4b6c232cc858f0bb95721a949736761b1ab692a",
+    "implementation_commit": "512110c5d1591d4f88e9708320144f19f0d91602"
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18.0; temporary isolated cluster initialized and removed by verifier",
+    "database_role": "symphony_phase1_purger: restricted LOGIN on marked disposable DB; no app-role membership or RLS bypass",
+    "data_mode": "test",
+    "key_provider": "unknown"
+  },
+  "commands": [
+    {
+      "command": "npx vitest run src/__tests__/purge-seed-cli.test.ts --reporter=verbose",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.3/cli-config-tests.log"
+    },
+    {
+      "command": "npx vitest run tests/tooling/wp4_3_contracts.test.ts --reporter=verbose",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.3/wp4.3-contract-tests.log"
+    },
+    {
+      "command": "npm run typecheck --workspace @symphony/db",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.3/db-typecheck.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.3/phase1-contracts.log"
+    },
+    {
+      "command": "npm run verify:wp4.2 regression on exact candidate 512110c5d1591d4f88e9708320144f19f0d91602",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.3/wp4.2-regression.log"
+    },
+    {
+      "command": "npm run test:bdd:wp4.3 on exact candidate 512110c5d1591d4f88e9708320144f19f0d91602 (BDD-PRV-011)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.3/cucumber-report.json"
+    },
+    {
+      "command": "npm run verify:trace",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.3/traceability.log"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The root purge:seed script refuses incomplete, non-test, wrong-host/port, wrong-database or wrong-role configuration before opening a pool. On the approved target it invokes the existing transactional tenant-scoped purge/reseed operation. The live BDD creates an enrolled cooperative, synthetic user, evidence item/version and domain event; runs the CLI; then separately queries PostgreSQL to prove target business rows are gone, the exact deterministic tenant and demo cooperative remain, seeded capability and position catalogues are unchanged, the purger role remains unprivileged, and a durable success audit with affected-row counts exists.",
+    "path_proved": "On exact clean implementation candidate 512110c5d1591d4f88e9708320144f19f0d91602, npm run verify:wp4.3 created an isolated PostgreSQL 18 cluster, applied 48 migrations, ran the repository capability seed command against that temporary target, and executed BDD-PRV-011 through the actual root purge:seed CLI. The scenario passed 1/1 scenarios and 7/7 steps; the Cucumber report, validator summary, candidate metadata and stdout were retained. The temporary cluster was stopped and removed. WP4.2's six-scenario regression, tenant RLS integration, and migration suite also passed against this exact code candidate.",
+    "configuration_proved": "Node 26.7.0, npm 12.2.0, PostgreSQL 18.0, DATA_MODE=test, RUNTIME_PROFILE=test and SYNTHETIC_ONLY=true. Existing root .env/.env.local credentials were used only to bootstrap isolated temporary roles and clusters; no credential values are present in evidence. The shared configured database was not used or modified.",
+    "coverage_limitations": [
+      "BDD-PRV-011 verifies the CLI and persisted PostgreSQL state; it is not a browser/UI scenario.",
+      "The WP4.2 regression verifies its established six scenarios; its prior canonical WP4.2 evidence remains bound to candidate 41f69be1367958beebe8b275dea36f1591e4f81e.",
+      "WP6.2, WP6.3, WP7.1, candidate-bound predecessor refresh, WP7.2 and the independent WP8 closure review remain outstanding; Phase 1 is still open."
+    ],
+    "predecessors": {
+      "REM-WP4.2": {
+        "result": "passed; predecessor candidate is an ancestor; regression rerun passed on this WP4.3 candidate",
+        "artifact": "evidence/phase1/wp4.2/task-evidence.json"
+      },
+      "REM-WP0.9": {
+        "result": "passed; dependency contract covered by current 113-test Phase 1 contract run",
+        "artifact": "evidence/phase1/wp0-closure-readiness.json"
+      }
+    }
+  },
+  "limitations": [
+    "The acceptance database is a temporary isolated cluster matching the approved name, schema and marker. No destructive SQL was executed against the shared local or production database.",
+    "WP4.3 adds command and database-backed BDD coverage; independent Phase 1 closure review is not claimed."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation self-verification on exact clean candidate 512110c5d1591d4f88e9708320144f19f0d91602; independent review not performed."
+}

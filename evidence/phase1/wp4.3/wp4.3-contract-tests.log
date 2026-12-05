@@ -1,0 +1,15 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/wp4_3_contracts.test.ts --reporter=verbose
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype
+
+ ✓ tests/tooling/wp4_3_contracts.test.ts > REM-WP4.3 purge CLI and live BDD contracts > exposes the real CLI and work-package acceptance commands
+ ✓ tests/tooling/wp4_3_contracts.test.ts > REM-WP4.3 purge CLI and live BDD contracts > maps PRV-011 to WP4.3 and requires observable database assertions
+ ✓ tests/tooling/wp4_3_contracts.test.ts > REM-WP4.3 purge CLI and live BDD contracts > deletes evidence versions before their referenced evidence items
+ ✓ tests/tooling/wp4_3_contracts.test.ts > REM-WP4.3 purge CLI and live BDD contracts > uses a dedicated Cucumber profile and routes the canonical phase-one runner to live purge acceptance
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  23:46:15
+   Duration  1.45s (transform 107ms, setup 0ms, collect 102ms, tests 11ms, environment 0ms, prepare 524ms)
+
