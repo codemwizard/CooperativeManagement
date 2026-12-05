@@ -68,6 +68,12 @@ try {
   const migrationUrl = localUrl(migrationBase, port, 'symphony_phase1_test'); migrationUrl.username = 'symphony_migrator';
   const migration = run(process.execPath, ['--import', 'tsx', 'packages/db/src/migrate.ts'], { cwd: root, env: { ...process.env, DATABASE_URL: migrationUrl.toString(), DATABASE_SCHEMA: 'symphony' } });
   if (migration.stdout.includes('Migration runner failed:')) throw new Error('WP4.3 migration runner reported failure.');
+  const seedAdminUrl = localUrl(adminBase, port, 'symphony_phase1_test').toString();
+  if (!process.env.npm_execpath) throw new Error('WP4.3 verifier must run through npm so it can execute the reviewed seed command.');
+  run(process.execPath, [process.env.npm_execpath, 'run', 'db:seed:capabilities'], {
+    cwd: root,
+    env: { ...process.env, DATABASE_URL: seedAdminUrl, DATABASE_SCHEMA: 'symphony', RUNTIME_PROFILE: 'test', DATA_MODE: 'test', SYNTHETIC_ONLY: 'true' },
+  });
   const policy = JSON.parse(await (await import('node:fs/promises')).readFile(path.join(root, 'evidence/phase1/wp1.5-tenant-policy-manifest.json'), 'utf8'));
   const matrix = JSON.parse(await (await import('node:fs/promises')).readFile(path.join(root, 'evidence/phase1/purge-table-policy-matrix.json'), 'utf8'));
   const parents = policy.policy_entries.flatMap((entry) => entry.parent_tables);

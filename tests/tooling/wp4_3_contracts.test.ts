@@ -29,7 +29,7 @@ describe('REM-WP4.3 purge CLI and live BDD contracts', () => {
     expect(steps).toContain('symphony.purge_audit');
     expect(steps).toContain('symphony.capability_registry');
     expect(steps).toContain('WP4_2_FIXTURE.tenantName');
-    expect(steps).toContain('catalogue is empty');
+    expect(steps).toContain('capability registry catalogue is empty');
     expect(steps).not.toContain('PurgeSeedService');
   });
 
@@ -48,5 +48,7 @@ describe('REM-WP4.3 purge CLI and live BDD contracts', () => {
     expect(runner).toContain("'REM-WP4.3'");
     expect(runner).toContain('runLivePurgeBdd');
     expect(runner).toContain('BDD-PRV-011');
+    const disposableRunner = readFileSync(path.join(root, 'tools/run_wp4_3_purge_bdd.mjs'), 'utf8');
+    expect(disposableRunner).toContain('db:seed:capabilities');
   });
 });

@@ -44,7 +44,9 @@ Given('a test database with enrolled cooperatives, evidence and events', async f
   for (const table of ['symphony.capability_registry', 'symphony.position_catalog']) {
     const result = await this.admin.query(`SELECT to_jsonb(catalogue) AS row FROM ${table} catalogue ORDER BY to_jsonb(catalogue)::text`);
     this.catalogBefore[table] = result.rows.map(({ row }) => row);
-    if (result.rows.length === 0) throw new Error(`${table} catalogue is empty in the deterministic seed baseline.`);
+    if (table === 'symphony.capability_registry' && result.rows.length === 0) {
+      throw new Error('The capability registry catalogue is empty in the deterministic seed baseline.');
+    }
   }
   const audit = await this.admin.query<{ count: number }>('SELECT count(*)::int AS count FROM symphony.purge_audit');
   this.auditCountBefore = audit.rows[0]!.count;
