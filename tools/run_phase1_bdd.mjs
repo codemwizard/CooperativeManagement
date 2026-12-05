@@ -35,6 +35,7 @@ const selectedScenarios = workPackage === 'REM-WP1.6'
   : workPackage === 'REM-WP1'
     ? manifest.scenarios.filter((scenario) => wp1CumulativeIds.has(scenario.id))
     : manifest.scenarios;
+const needsWp32PrivacyFixture = selectedScenarios.some((scenario) => ['BDD-PRV-003', 'BDD-PRV-004'].includes(scenario.id));
 if (workPackage && selectedScenarios.length === 0) throw new Error(`${workPackage} has no scenarios in the frozen Phase 1 manifest`);
 const runId = new Date().toISOString().replaceAll(':', '').replaceAll('.', '');
 const candidate = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
@@ -165,7 +166,8 @@ function runLiveTelemetryBdd() {
 const validatorSummary = { ...runMetadata, profile_exit_codes: {}, validation_errors: [], passed: false };
 try {
   if (workPackage) console.log(`Running ${workPackage}: ${selectedScenarios.length} mapped scenarios [${selectedScenarios.map((scenario) => scenario.id).join(', ')}]. Artifacts: ${artifactDirectory}`);
-  const defaultStatus = runCucumber(workPackage === 'REM-WP2.5' ? 'wp25' : 'default', defaultReportPath, defaultTagExpression);
+  const profile = workPackage === 'REM-WP2.5' ? 'wp25' : needsWp32PrivacyFixture ? 'phase1' : 'default';
+  const defaultStatus = runCucumber(profile, defaultReportPath, defaultTagExpression);
   const authStatus = workPackage ? 0 : runLiveAuthBdd();
   const workspaceStatus = workPackage ? 0 : runLiveWorkspaceBdd();
   const telemetryStatus = workPackage ? 0 : runLiveTelemetryBdd();
