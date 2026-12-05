@@ -106,10 +106,36 @@ try {
   await admin.end();
   admin = undefined;
 
+  const isolatedAdminUrl = localUrl(adminBase, port, 'symphony_phase1_test').toString();
+  const isolatedAppUrl = localUrl(appBase, port, 'symphony_phase1_test').toString();
+  const migrationIntegrationEnv = {
+    ...process.env,
+    PHASE1_TEST_ADMIN_DATABASE_URL: isolatedAdminUrl,
+    MIGRATION_TEST_DATABASE_URL: migrationUrl.toString(),
+    PHASE1_TEST_APP_DATABASE_URL: isolatedAppUrl,
+    DATA_MODE: 'test',
+  };
+  const vitest = path.join(root, 'node_modules/vitest/vitest.mjs');
+  const rlsIntegration = run(process.execPath, [vitest, 'run', 'src/__tests__/tenant-rls-app-role.integration.test.ts', '--reporter=verbose'], {
+    cwd: path.join(root, 'packages/db'),
+    env: migrationIntegrationEnv,
+  });
+  await writeFile(path.join(evidenceRoot, 'tenant-rls-integration.log'), `${rlsIntegration.stdout}\n${rlsIntegration.stderr}`);
+  const migrationSuite = run(process.execPath, [vitest, 'run',
+    'src/__tests__/migration-runner-config.test.ts',
+    'src/__tests__/migration-executor.test.ts',
+    'src/__tests__/migration-runner.integration.test.ts',
+    '--reporter=verbose',
+  ], {
+    cwd: path.join(root, 'packages/db'),
+    env: migrationIntegrationEnv,
+  });
+  await writeFile(path.join(evidenceRoot, 'migration-suite.log'), `${migrationSuite.stdout}\n${migrationSuite.stderr}`);
+
   const purgerUrl = localUrl(adminBase, port, 'symphony_phase1_test');
   purgerUrl.username = 'symphony_phase1_purger';
   purgerUrl.password = purgerPassword;
-  const test = run(process.execPath, [path.join(root, 'node_modules/vitest/vitest.mjs'), 'run', 'src/__tests__/purge-seed.integration.test.ts', '--reporter=verbose'], {
+  const test = run(process.execPath, [vitest, 'run', 'src/__tests__/purge-seed.integration.test.ts', '--reporter=verbose'], {
     cwd: path.join(root, 'packages/db'),
     env: {
       ...process.env,
@@ -130,6 +156,8 @@ try {
     target: 'symphony_phase1_test.symphony',
     role: 'symphony_phase1_purger',
     scenarios: 6,
+    tenantRlsIntegration: 'passed',
+    migrationSuite: 'passed',
     destructiveStatementsOutsideDisposableCluster: 0,
   };
   await writeFile(path.join(evidenceRoot, 'acceptance.json'), `${JSON.stringify(summary, null, 2)}\n`);

@@ -190,6 +190,22 @@ describe('Phase 0 script contracts', () => {
     expect(finalizer).toContain('symphony_phase1_purger final role attributes or memberships violate');
   });
 
+  it('keeps opaque session lookup available under forced RLS without opening session mutations', () => {
+    const migration = readFileSync(path.join(root, 'migrations/0047_auth_session_lookup_rls.sql'), 'utf8');
+    expect(migration).toContain('CREATE POLICY auth_sessions_migrator_token_lookup');
+    expect(migration).toContain('FOR SELECT TO symphony_migrator');
+    expect(migration).toContain('CREATE POLICY auth_sessions_tenant_select_scope');
+    expect(migration).toContain("OR current_user = 'symphony_migrator'");
+    expect(migration).toContain('CREATE POLICY auth_sessions_tenant_insert_scope');
+    expect(migration).toContain('CREATE POLICY auth_sessions_tenant_update_scope');
+    expect(migration).toContain('CREATE POLICY auth_sessions_tenant_delete_scope');
+    const exceptionPosition = migration.indexOf("OR current_user = 'symphony_migrator'");
+    const insertPolicyPosition = migration.indexOf('CREATE POLICY auth_sessions_tenant_insert_scope');
+    expect(exceptionPosition).toBeGreaterThanOrEqual(0);
+    expect(exceptionPosition).toBeLessThan(insertPolicyPosition);
+    expect(migration.slice(insertPolicyPosition)).not.toContain("current_user = 'symphony_migrator'");
+  });
+
   it('proves failure in a mandatory command stops later commands', () => {
     const directory = mkdtempSync(path.join(os.tmpdir(), 'phase0-script-contract-'));
     tempDirectories.push(directory);
