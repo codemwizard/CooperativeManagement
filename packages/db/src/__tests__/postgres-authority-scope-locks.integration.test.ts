@@ -178,7 +178,7 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.6 PostgreSQL authority scope infr
       expect(truncatePrivilege.rows[0]?.privilege, `${table} TRUNCATE`).toBe(false);
       await expect(app.query(`TRUNCATE symphony.${table}`), `${table} actual TRUNCATE`).rejects.toMatchObject({ code: '42501' });
     }
-    for (const table of ['capacity_grants', 'ta_scope_delegations']) {
+    for (const table of ['capacity_grants', 'ta_scope_delegations', 'reconciliation_takeover_assignments']) {
       for (const privilege of ['INSERT', 'UPDATE']) {
         const tablePrivilege = await app.query<{ privilege: boolean }>(
           'SELECT has_table_privilege(current_user,$1,$2) AS privilege', [`symphony.${table}`, privilege],
@@ -188,7 +188,9 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.6 PostgreSQL authority scope infr
       for (const [privilege, allowedColumns] of [
         ['INSERT', table === 'capacity_grants'
           ? ['id', 'user_id', 'organization_id', 'capacity_type', 'granted_by_user_id', 'active_from', 'expires_at', 'source_ref', 'source_event_id', 'assisted_session_id', 'representative_person_id', 'representative_decision']
-          : ['id', 'tenant_id', 'programme_manager_user_id', 'union_organization_id', 'delegatee_user_id', 'target_organization_id', 'active_from', 'expires_at', 'agreement_ref', 'source_event_id']],
+          : table === 'ta_scope_delegations'
+            ? ['id', 'tenant_id', 'programme_manager_user_id', 'union_organization_id', 'delegatee_user_id', 'target_organization_id', 'active_from', 'expires_at', 'agreement_ref', 'source_event_id']
+            : ['id', 'tenant_id', 'organization_id', 'user_id', 'granted_by_user_id', 'source_ref', 'active_from', 'active_to', 'source_event_id']],
         ['UPDATE', ['revoked_at', 'revoked_event_id', 'source_event_id']],
       ] as const) {
         for (const column of allowedColumns) {
@@ -205,6 +207,14 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.6 PostgreSQL authority scope infr
         expect(result.rows[0]?.privilege).toBe(false);
       }
     }
+    const auditPrivileges = await app.query<{ select_ok: boolean; insert_ok: boolean; update_ok: boolean; delete_ok: boolean; truncate_ok: boolean }>(
+      `SELECT has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','SELECT') AS select_ok,
+              has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','INSERT') AS insert_ok,
+              has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','UPDATE') AS update_ok,
+              has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','DELETE') AS delete_ok,
+              has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','TRUNCATE') AS truncate_ok`,
+    );
+    expect(auditPrivileges.rows[0]).toEqual({ select_ok: false, insert_ok: true, update_ok: false, delete_ok: false, truncate_ok: false });
     const scopePrivileges = await app.query<{ select_ok: boolean; insert_ok: boolean; update_ok: boolean; delete_ok: boolean; truncate_ok: boolean }>(
       `SELECT has_table_privilege(current_user,'symphony.authority_scope_versions','SELECT') AS select_ok,
               has_table_privilege(current_user,'symphony.authority_scope_versions','INSERT') AS insert_ok,

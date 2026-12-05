@@ -4,7 +4,7 @@ import type { SymphonyDatabase } from '../types/database.js';
 
 export type AuthorityScopeType = 'global_policy' | 'organization' | 'tenant' | 'actor_tenant' | 'actor';
 export type AuthorityLockMode = 'protected_read' | 'authority_mutation';
-export type Phase1AuthorityAction = 'capacity.grant' | 'capacity.revoke' | 'ta_scope.grant' | 'ta_scope.revoke';
+export type Phase1AuthorityAction = 'capacity.grant' | 'capacity.revoke' | 'ta_scope.grant' | 'ta_scope.revoke' | 'reconciliation.takeover.grant' | 'reconciliation.takeover.revoke';
 
 export interface AuthorityScopeKey {
   readonly scopeType: AuthorityScopeType;
@@ -20,7 +20,7 @@ export interface AuthorityScopeLockRequest {
   readonly organizationIds: readonly string[];
   /** Affected actors are resolved from persisted grant/delegation source rows. */
   readonly affectedActorUserIds: readonly string[];
-  /** Frozen WP2.1 action identity; all four actions consume global policy and actor role facts. */
+  /** Frozen WP2.1 action identity; registered mutations consume global policy and actor role facts. */
   readonly actionId: Phase1AuthorityAction;
   readonly mode: AuthorityLockMode;
   /** The command target lock is always acquired before authority-scope rows. */
@@ -38,6 +38,7 @@ const GLOBAL_POLICY_SENTINEL = '00000000-0000-0000-0000-000000000001';
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PHASE1_AUTHORITY_ACTIONS = new Set<Phase1AuthorityAction>([
   'capacity.grant', 'capacity.revoke', 'ta_scope.grant', 'ta_scope.revoke',
+  'reconciliation.takeover.grant', 'reconciliation.takeover.revoke',
 ]);
 const SCOPE_RANK: Readonly<Record<AuthorityScopeType, number>> = {
   global_policy: 0,

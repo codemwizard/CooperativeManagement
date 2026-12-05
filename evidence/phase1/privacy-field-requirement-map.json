@@ -69,7 +69,9 @@
         "identifier_encrypted",
         "blind_index",
         "is_primary",
-        "previous_identifier_id"
+        "previous_identifier_id",
+        "person_identifiers.encryption_key_version",
+        "person_identifiers.blind_index_key_version"
       ],
       "command_or_transition": [
         "identifier add/replace/link",

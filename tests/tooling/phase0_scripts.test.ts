@@ -10,6 +10,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const scripts = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).scripts;
 const compose = readFileSync(path.join(root, 'docker-compose.yml'), 'utf8');
 const workflow = readFileSync(path.join(root, '.github/workflows/ci.yml'), 'utf8').replace(/\r\n/g, '\n');
+const cucumber = readFileSync(path.join(root, 'cucumber.cjs'), 'utf8').replace(/\r\n/g, '\n');
+const phase1BddRunner = readFileSync(path.join(root, 'tools/run_phase1_bdd.mjs'), 'utf8');
 const tempDirectories: string[] = [];
 
 afterEach(() => {
@@ -50,8 +52,20 @@ describe('Phase 0 script contracts', () => {
     }
     expect(scripts['test:db:migrations']).toContain('tools/run_migration_test_gate.mjs');
     expect(scripts['test:db:migrations']).toContain('--env-file-if-exists=.env.local');
+    expect(scripts['test:db:isolated']).toContain('tools/run_migration_test_gate.mjs --full-db');
     expect(scripts['verify:legacy-floor']).toContain('npm run test');
     expect(scripts['verify:all']).toContain('npm run test:e2e');
+  });
+
+  it('keeps OpenBao-backed WP3.2 hooks out of unrelated BDD profiles', () => {
+    const defaultProfile = cucumber.split(/^  phase1:/m, 1)[0] ?? '';
+    const phase1Profile = cucumber.split(/^  phase1:/m, 2)[1]?.split(/^  wp61:/m, 1)[0] ?? '';
+    expect(defaultProfile).not.toContain('tools/wp3_2-privacy-live-steps.ts');
+    expect(phase1Profile).toContain('tools/wp3_2-privacy-live-steps.ts');
+    expect(scripts['test:bdd']).toContain('--profile phase1');
+    expect(phase1BddRunner).toContain("needsWp32PrivacyFixture ? 'phase1' : 'default'");
+    expect(scripts['test:bdd:phase0']).toContain('--profile default');
+    expect(scripts['test:bdd:wp1.5']).toContain('--profile default');
   });
 
   it('preserves the Phase 0 gate exit code when tee captures its log', () => {
@@ -97,6 +111,18 @@ describe('Phase 0 script contracts', () => {
     expect(workflow).toContain('artifacts/verify-all.raw.log');
     expect(workflow).toContain("SYNTHETIC_ONLY: 'true'");
     expect(workflow).toContain('NODE_ENV: test');
+  });
+
+  it('provides an isolated OpenBao Transit service to live API acceptance in CI', () => {
+    const databaseJob = workflow.split(/^  db-integration:/m, 2)[1]?.split(/^  legacy-e2e:/m, 1)[0] ?? '';
+    expect(databaseJob).toContain('image: ghcr.io/openbao/openbao:2.7.3');
+    expect(databaseJob).toContain('OPENBAO_ADDR: http://127.0.0.1:8200');
+    expect(databaseJob).toContain('OPENBAO_TOKEN: phase1-ci-openbao-token');
+    expect(databaseJob).toContain('OPENBAO_TRANSIT_ENCRYPTION_KEY');
+    expect(databaseJob).toContain('OPENBAO_TRANSIT_HMAC_KEY');
+    expect(databaseJob).toContain('/v1/sys/mounts/transit');
+    expect(databaseJob).toContain('/v1/transit/keys/$OPENBAO_TRANSIT_ENCRYPTION_KEY');
+    expect(databaseJob).toContain('/v1/transit/keys/$OPENBAO_TRANSIT_HMAC_KEY');
   });
 
   it('leaves schema changes to the ordered migration runner, not PostgreSQL init hooks', () => {
@@ -147,6 +173,8 @@ describe('Phase 0 script contracts', () => {
     expect(gate).toContain("'REVOKE symphony_outbox_writer FROM symphony_migrator'");
     expect(gate).toContain('DROP ROLE IF EXISTS');
     expect(gate).toContain("spawnSync(command, args");
+    expect(gate).toContain("process.argv.includes('--full-db')");
+    expect(gate).toContain("const packageScript = fullDatabaseSuite ? 'test:db' : 'test:migrations'");
     expect(gate).not.toMatch(/console\.(log|error)\([^\n]*(adminUrl|migrationUrl|temporaryPassword)/);
   });
 

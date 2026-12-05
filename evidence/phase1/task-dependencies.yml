@@ -198,12 +198,16 @@
       "depends_on": [
         "REM-WP1.4",
         "REM-WP1.5",
-        "REM-WP2.2"
+        "REM-WP2.2",
+        "REM-WP2.3",
+        "REM-WP2.6"
       ],
       "edge_reasons": {
         "REM-WP1.4": "Authorization is applied to persisted inbox lifecycle and records.",
         "REM-WP1.5": "Inbox authorization and cross-tenant non-disclosure require the complete restricted-role RLS and grant boundary.",
-        "REM-WP2.2": "Original-actor checks and officer takeover require current persisted membership and trusted authority loading."
+        "REM-WP2.2": "Original-actor checks and officer takeover require current persisted membership and trusted authority loading.",
+        "REM-WP2.3": "The current-permission inbox path consumes persisted takeover assignments created by the registered WP2.3 command.",
+        "REM-WP2.6": "Takeover mutations and protected inbox reads share the D-16 canonical locks and scope-version boundary."
       }
     },
     "REM-WP1.5": {
@@ -233,7 +237,9 @@
         "REM-WP1.5",
         "REM-WP2.2",
         "REM-WP2.3",
+        "REM-WP2.4",
         "REM-WP2.6",
+        "REM-WP1.7",
         "REM-WP5.3"
       ],
       "edge_reasons": {
@@ -245,7 +251,9 @@
         "REM-WP2.2": "The facade must use verified actor and tenant authorization context.",
         "REM-WP2.3": "The HTTP facade must compose an approved, registered Phase 1 product command with its strict command-specific schema and persisted mutation path.",
         "REM-WP2.6": "The supported authority command path requires the D-16 scope-version infrastructure and canonical lock service before HTTP composition is accepted.",
-        "REM-WP5.3": "The HTTP command route must authenticate through persisted-session middleware; a caller-provided or test-only principal would bypass the production boundary."
+        "REM-WP5.3": "The HTTP command route must authenticate through persisted-session middleware; a caller-provided or test-only principal would bypass the production boundary.",
+        "REM-WP2.4": "Registered command HTTP composition includes cooperative takeover and requires both serial orders for protected inbox reads and grant/revoke.",
+        "REM-WP1.7": "BDD-AUD-004 is jointly owned by WP1.4 and WP1.7; its current-authorization, takeover and retention acceptance must close before WP1.6."
       }
     },
     "REM-WP2.1": {
@@ -348,11 +356,15 @@
       "source": "Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md",
       "depends_on": [
         "REM-WP0.7",
-        "REM-WP0.9"
+        "REM-WP0.9",
+        "REM-WP3.2",
+        "REM-WP3.3"
       ],
       "edge_reasons": {
         "REM-WP0.7": "Audience serializers are limited to the mapped privacy requirements.",
-        "REM-WP0.9": "Canary tests use the frozen privacy scenario and API contract IDs."
+        "REM-WP0.9": "Canary tests use the frozen privacy scenario and API contract IDs.",
+        "REM-WP3.2": "The owner-authorized BDD-PRV-006 member mutation path persists identifiers only through the accepted encrypted identifier and review-only matching boundary.",
+        "REM-WP3.3": "The owner-authorized member mutation path must require persisted consent before identifier PII entry."
       }
     },
     "REM-WP3.6": {
@@ -372,6 +384,7 @@
       "source": "Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md",
       "depends_on": [
         "REM-WP3.6",
+        "REM-WP3.3",
         "REM-WP0.7",
         "REM-WP1.2",
         "REM-WP1.5"
@@ -380,7 +393,8 @@
         "REM-WP3.6": "Identifier persistence reuses the generic encryption operation and does not redefine it.",
         "REM-WP0.7": "Identifier persistence and matching are limited to mapped privacy requirements.",
         "REM-WP1.2": "Encrypted identifier storage uses the established PostgreSQL transaction boundary.",
-        "REM-WP1.5": "Identifier reads and writes must be isolated by tenant RLS."
+        "REM-WP1.5": "Identifier reads and writes must be isolated by tenant RLS.",
+        "REM-WP3.3": "The approved member add/edit path must persist consent before storing identifier PII."
       }
     },
     "REM-WP3.3": {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Original migration inventory plus REM-WP1.2 security_attempts, REM-WP1.4 reconciliation_inbox, REM-WP5.2 credential tables, and REM-WP5.3 auth stores; PostgreSQL 18.0 pg_constraint foreign-key catalog requires candidate refresh; REM-WP2.6 D-16 control-plane scope versions",
+  "source": "Migration inventory through 0039; includes WP3.2 durable identifier rotation audit. The new audit table is retained outside the deletion allowlist.",
   "status": "REM-WP0 proposed, reviewable table/row allowlist; no destructive statements executed",
   "target": {
     "database": "symphony_phase1_test",
@@ -25,68 +25,80 @@
   ],
   "delete_dependency_order": [
     "acceptance_policies",
+    "acting_officer_appointment_endings",
+    "acting_officer_appointments",
     "aggregate_states",
     "appointments",
-    "acting_officer_appointments",
-    "acting_officer_appointment_endings",
     "approval_policies",
     "authentication_events",
+    "bylaw_documents",
     "bylaw_provisions",
     "bylaw_versions",
-    "bylaw_documents",
     "capacity_grants",
     "command_receipts",
-    "reconciliation_inbox",
     "consent_records",
     "delegations",
+    "domain_events",
     "duty_matrix_rows",
     "enforcement_policies",
     "enroller_assignments",
     "enrolment_handovers",
     "enrolment_sessions",
     "event_outbox",
-    "domain_events",
     "evidence_admissions",
     "evidence_disputes",
+    "evidence_items",
     "evidence_relationships",
     "evidence_requirement_links",
     "evidence_support_items",
+    "evidence_versions",
+    "institutional_role_assignments",
     "meeting_rules",
     "membership_rules",
     "observation_attestations",
     "organization_enrollment",
     "organization_identifiers",
-    "organization_requirements",
-    "institutional_role_assignments",
     "organization_memberships",
-    "programme_manager_scopes",
-    "ta_scope_delegations",
-    "user_person_links",
+    "organization_requirements",
+    "organizations",
+    "password_credentials",
     "person_identifiers",
     "person_pii_vault",
     "persons",
     "platform_checks",
     "precedence_policies",
+    "programme_manager_scopes",
+    "reconciliation_inbox",
+    "reconciliation_inbox_access_audit",
+    "reconciliation_takeover_assignments",
     "record_approvals",
     "requirement_definitions",
     "resolution_class_rules",
-    "password_credentials",
+    "ta_scope_delegations",
     "temporary_credentials",
+    "tenants",
+    "user_person_links",
     "user_role_assignments",
-    "verification_finding_attributions",
-    "verification_findings",
-    "verification_assignments",
-    "evidence_versions",
-    "evidence_items",
-    "organizations",
     "users",
-    "tenants"
+    "verification_assignments",
+    "verification_finding_attributions",
+    "verification_findings"
   ],
   "delete_tables": [
     {
       "table": "acceptance_policies",
       "disposition": "delete_test_tenant_rows_only",
       "predicate": "organization_id IN captured_test_tenant_organization_ids"
+    },
+    {
+      "table": "acting_officer_appointment_endings",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes; delete before referenced acting appointment and event in the dedicated disposable-test purge transaction"
+    },
+    {
+      "table": "acting_officer_appointments",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes; remove immutable source rows only in the dedicated disposable-test purge transaction"
     },
     {
       "table": "aggregate_states",
@@ -99,22 +111,17 @@
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
-      "table": "acting_officer_appointments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes; remove immutable source rows only in the dedicated disposable-test purge transaction"
-    },
-    {
-      "table": "acting_officer_appointment_endings",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes; delete before referenced acting appointment and event in the dedicated disposable-test purge transaction"
-    },
-    {
       "table": "approval_policies",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
       "table": "authentication_events",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
+      "table": "bylaw_documents",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
@@ -129,11 +136,6 @@
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
-      "table": "bylaw_documents",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
       "table": "capacity_grants",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
@@ -144,17 +146,17 @@
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
-      "table": "reconciliation_inbox",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes; encrypted payload follows REM-WP1.4 lifecycle expiry before purge"
-    },
-    {
       "table": "consent_records",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
       "table": "delegations",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
+      "table": "domain_events",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
@@ -189,17 +191,17 @@
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
-      "table": "domain_events",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
       "table": "evidence_admissions",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
       "table": "evidence_disputes",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
+      "table": "evidence_items",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
@@ -215,6 +217,16 @@
     },
     {
       "table": "evidence_support_items",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
+      "table": "evidence_versions",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
+      "table": "institutional_role_assignments",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
@@ -244,32 +256,22 @@
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
-      "table": "organization_requirements",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
-      "table": "institutional_role_assignments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
       "table": "organization_memberships",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
-      "table": "programme_manager_scopes",
+      "table": "organization_requirements",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
-      "table": "ta_scope_delegations",
+      "table": "organizations",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
-      "table": "user_person_links",
+      "table": "password_credentials",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
@@ -299,6 +301,26 @@
       "predicate": "organization_id IN captured_test_tenant_organization_ids"
     },
     {
+      "table": "programme_manager_scopes",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
+      "table": "reconciliation_inbox",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes; encrypted payload follows REM-WP1.4 lifecycle expiry before purge"
+    },
+    {
+      "table": "reconciliation_inbox_access_audit",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes; tenant-bound audit and takeover rows are removed only within the approved synthetic test database"
+    },
+    {
+      "table": "reconciliation_takeover_assignments",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes; tenant-bound audit and takeover rows are removed only within the approved synthetic test database"
+    },
+    {
       "table": "record_approvals",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
@@ -314,7 +336,7 @@
       "predicate": "organization_id IN captured_test_tenant_organization_ids"
     },
     {
-      "table": "password_credentials",
+      "table": "ta_scope_delegations",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
@@ -324,7 +346,27 @@
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
+      "table": "tenants",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
+      "table": "user_person_links",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
       "table": "user_role_assignments",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
+      "table": "users",
+      "disposition": "delete_all_rows_in_marked_isolated_test_database",
+      "predicate": "TRUE only after DB marker/profile/role guard passes"
+    },
+    {
+      "table": "verification_assignments",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
@@ -335,36 +377,6 @@
     },
     {
       "table": "verification_findings",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
-      "table": "verification_assignments",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
-      "table": "evidence_versions",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
-      "table": "evidence_items",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
-      "table": "organizations",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
-      "table": "users",
-      "disposition": "delete_all_rows_in_marked_isolated_test_database",
-      "predicate": "TRUE only after DB marker/profile/role guard passes"
-    },
-    {
-      "table": "tenants",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     }
@@ -408,6 +420,11 @@
       "table": "authority_scope_versions",
       "disposition": "preserve_authority_scope_serialization_control_plane",
       "reason": "D-16 authority serialization rows are policy/concurrency metadata, not disposable business data. The table is read/updated only through the registered authority transaction path; purge does not delete scope rows or reset their versions."
+    },
+    {
+      "table": "identifier_index_rotation_audit",
+      "disposition": "preserve_append_only_identifier_rotation_audit_outside_purge_allowlist",
+      "reason": "Blind-index rotation completion evidence is an immutable security/privacy audit record and is retained outside test-data purge. Migration 0039 sets tenant_fk NULL on tenant deletion while preserving tenant_id as a non-identifying audit reference."
     }
   ],
   "audit_ledger": {

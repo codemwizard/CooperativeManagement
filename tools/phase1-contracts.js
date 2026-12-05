@@ -344,7 +344,12 @@ export function validateTenantPolicyMatrix(matrix, inventory) {
       if (name === 'security_attempts') {
         if (JSON.stringify(entry.permitted_sql_operations) !== '["INSERT"]') errors.push(`${name} must be INSERT-only for the ordinary application role`);
         if (!String(entry.access_policy ?? '').includes('No SELECT')) errors.push(`${name} must explicitly prohibit ordinary application reads`);
-      } else if (!(entry.permitted_sql_operations ?? []).includes('SELECT')) errors.push(`${name} lacks an explicit tenant read grant`);
+      } else if (!(entry.permitted_sql_operations ?? []).includes('SELECT')
+        && !((entry.permitted_sql_operations ?? []).length === 1
+          && entry.permitted_sql_operations[0] === 'INSERT'
+          && String(entry.access_policy ?? '').includes('No SELECT'))) {
+        errors.push(`${name} lacks an explicit tenant read grant`);
+      }
     } else if (sourceEntry.classification === 'global_catalogue_read_only') {
       if (JSON.stringify(entry.permitted_sql_operations) !== '["SELECT"]') errors.push(`${name} global catalogue must be SELECT-only`);
     } else if (sourceEntry.classification === 'shared_security_store') {
@@ -416,7 +421,7 @@ export function validateTenantPolicyManifest(manifest, matrix) {
 export function validateAuthorityDependencyInventory(inventory, migrationInventory) {
   const required = new Set([
     'tenant-membership', 'platform-role-assignment', 'appointment-and-source-status',
-    'capacity-grant-and-revocation', 'ta-scope-delegation-and-revocation', 'organization-and-cohort-scope',
+    'capacity-grant-and-revocation', 'ta-scope-delegation-and-revocation', 'reconciliation-inbox-takeover', 'organization-and-cohort-scope',
     'identity-conflict-and-ineligibility-facts', 'policy-and-configuration-version',
   ]);
   const errors = [];
@@ -551,6 +556,24 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
   }
   if (!aggregate.includes('&&')) errors.push('verify:phase1 must stop on the first failed mandatory check');
   if (!aggregate.trim().startsWith('npm run verify:phase0 &&')) errors.push('verify:phase1 must begin with the complete Phase 0 gate');
+  const contractGate = scripts['verify:phase1:contracts'] ?? '';
+  const contractSteps = [
+    'npm run test:phase1:contracts',
+    'node tools/verify_phase1_feature_sync.mjs',
+    'node tools/phase1-contracts.js',
+  ];
+  let previousContractStep = -1;
+  for (const step of contractSteps) {
+    const index = contractGate.indexOf(step);
+    if (index <= previousContractStep) errors.push(`verify:phase1:contracts must run ${step} in failure-propagating order`);
+    previousContractStep = index;
+  }
+  if (!contractGate.includes('&&')) {
+    errors.push('verify:phase1:contracts must run the script/feature contract suite, feature sync and contract validator in failure-propagating order');
+  }
+  if (!String(scripts['test:phase1:contracts']).includes('tests/tooling/phase1_contracts.test.ts')) {
+    errors.push('test:phase1:contracts must execute the Phase 1 contract tests');
+  }
   const mustHaveScripts = ['verify:phase1:contracts', 'verify:phase1:predecessors', 'verify:wp2.2', 'verify:wp5.3', 'test:api', 'test:workspace', 'test:wp6.1', 'test:bdd:phase1', 'test:login:api', 'test:wp5.5'];
   for (const name of mustHaveScripts) if (!scripts[name]) errors.push(`mandatory npm script ${name} is missing`);
   const targetFiles = [

@@ -1,0 +1,2 @@
+PASS REM-WP2.4 implementation candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d; evidence HEAD ba967edfb01f30d91c190b9d07a3ff5044929c13.
+PASS exact predecessor candidates, PostgreSQL serial orders, immutable history, expiry/version behavior, and D-16 infrastructure evidence.

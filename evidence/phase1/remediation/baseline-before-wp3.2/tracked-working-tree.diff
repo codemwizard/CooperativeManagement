@@ -1,0 +1,857 @@
+diff --git a/Implementation-Plan-V4/02-decision-register.md b/Implementation-Plan-V4/02-decision-register.md
+index e545282..0ad1771 100644
+--- a/Implementation-Plan-V4/02-decision-register.md
++++ b/Implementation-Plan-V4/02-decision-register.md
+@@ -362,3 +362,5 @@ The verifier attribution is an immutable finding-time snapshot containing the ap
+ 
+ The corrected dependency graph and ordered execution roadmap are maintained in [`evidence/phase1/task-dependencies.yml`](../evidence/phase1/task-dependencies.yml), [`implementation/PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md`](implementation/PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md), and [`implementation/WP1.6-REMEDIATION-IMPLEMENTATION-PLAN.md`](implementation/WP1.6-REMEDIATION-IMPLEMENTATION-PLAN.md). Phase 6 BDD ownership is recorded in `evidence/phase6/` and indexed for independent review.
+ 
++
++**D-24 — BDD-PRV-006 member mutation path: APPROVED (owner authorization, 23 November 2026).** The minimum authenticated member API path needed to exercise the frozen BDD-PRV-006 add/edit/verify sequence is in scope. This supersedes only D-23's exclusion of a member-register workflow for this acceptance path; it does not authorize member-list/read endpoints, broad officer visibility, new statutory-register fields, or new lifecycle behavior beyond the existing accepted contracts. The API must derive actor and tenant from trusted server context, use the accepted tenant-scoped identity/membership model, persist identifiers only through the accepted WP3.2 encrypted identifier boundary, and emit domain events/logs containing pseudonymous person references only. Identifier matching remains review-only and must not automatically merge or deny membership. BDD-PRV-006's ID, tags and assertions remain frozen. WP3.1's API implementation therefore depends on accepted REM-WP3.2; update the task graph and execution sequence before implementation resumes. Any requirement for additional member fields, statutory-register behavior, or a broader membership workflow requires separate authorization.
+diff --git a/Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md b/Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md
+index dfb401c..5a32942 100644
+--- a/Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md
++++ b/Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md
+@@ -1,6 +1,6 @@
+ # Phase 1 Remediation Implementation Plan — v2.1.14 REM-WP1.6 review amendments
+ 
+-**Status:** REM-WP0 is closed. REM-WP1.1–REM-WP1.5 and REM-WP3.6 have passing task records for their cited candidates; REM-WP1.5 historical CI run `43683206104` applies only to `d7fbf5851b11b07b65bde36f062db7b21f487947`. The current repository task record is the status authority for REM-WP1.5; candidate-specific CI evidence is not transferable. REM-WP1.6 prerequisites are graph-defined and now include the registered command path REM-WP2.3 and serialization infrastructure REM-WP2.6, neither of which has a completed evidence package. REM-WP1.7 is downstream inbox authorization and is not a REM-WP1.6 predecessor. Each task produces its completion record when implemented and its own gate passes; no record is expected before that work is scheduled and performed. See [`PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md`](./PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md) for the corrected schedule and [`WP1.6-REMEDIATION-IMPLEMENTATION-PLAN.md`](./WP1.6-REMEDIATION-IMPLEMENTATION-PLAN.md) for specification/test gates. Phase 1 remains open; independent review is a separate governance gate.
++**Current status (2026-11-23):** Phase 1 remediation remains open pending the integrated gate and independent review. REM-WP1.6, REM-WP1.7, REM-WP2.5 and the D-23-updated WP2.1–WP2.4/WP2.6 records are gate-passed on candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`; consult each task record for its full evidence and limitations. The current graph includes WP1.7 as a WP1.6 acceptance predecessor because BDD-AUD-004 is jointly owned, while inbox authorization remains outside the WP1.6 command endpoint. WP1.7 implementation may proceed in parallel after its own predecessors pass, but its acceptance evidence must be closed before WP1.6. Older status and sequencing statements below are historical snapshots where they differ from the current graph or task records. Candidate-specific CI evidence remains bound to its cited SHA; the historical WP1.5 CI run `43683206104` applies only to `d7fbf5851b11b07b65bde36f062db7b21f487947`. See [`PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md`](./PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md) for sequencing and [`WP1.6-REMEDIATION-IMPLEMENTATION-PLAN.md`](./WP1.6-REMEDIATION-IMPLEMENTATION-PLAN.md) for its acceptance contract. Phase 1 remains open; independent review is a separate governance gate.
+ **Scope:** Remediate and prove Phase 1 only: kernel, identity, default roles/capacities, privacy/test-data controls, and workspace shell.  
+ **Authority:** `06-phased-plan.md` WP-1.1–1.9; `03-specification-delta.md`; `03b-evidence-standing-model.md`; `04-architecture.md`; `05-tdd-strategy.md`; `02-decision-register.md`; `AI-Secure-Coding-Policy.md`; Phase 1 features and traceability matrix.  
+ **Review inputs:** `remediation/Prototype_V4_Phase0_Phase1_Review_and_Remediation_Plan.md` P1-01–P1-12; `docs/PHASE0_VERIFICATION_REPORT.md`; `docs/PHASE0_COMMAND_MAP.md`.  
+diff --git a/Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md b/Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md
+index 3cdd659..52330ee 100644
+--- a/Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md
++++ b/Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md
+@@ -1,6 +1,6 @@
+ # Phase 1 Remediation Roadmap from REM-WP1.6
+ 
+-**Status:** Historical sequencing snapshot; the corrected dependency graph remains normative, but the “next,” “schedulable,” and “not started” statements below describe the earlier planning point. As of 2026-11-22, WP2.1–WP2.4 and WP2.6 are gate-passed; WP2.5 is implemented with its gate pending exact-candidate verification. See current per-task evidence and the readiness-plan status index.
++**Status (2026-11-23):** Historical sequencing snapshot. Its earlier “next,” “schedulable,” and “not started” statements describe prior planning points; use the current dependency graph and task records for scheduling. WP1.6, WP1.7 and WP2.5 are now gate-passed on exact candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. Current evidence also covers the D-23 takeover extension and revised BDD-AUD-004 acceptance. The older pending-state paragraphs below are historical and superseded.
+ **Authority:** This document resolves the sequencing conflicts between `06-phased-plan.md`, `remediation/Prototype_V4_Phase0_Phase1_Review_and_Remediation_Plan.md`, `PHASE-1-REMEDIATION-PLAN-v2.md`, the task dependency graph, and the REM-WP1.6 implementation plan. It does not change the product requirements or claim any task complete.
+ 
+ ## 1. Roadmap interpretation
+@@ -35,7 +35,7 @@ The passing records through REM-WP1.5 make the following work eligible to be sch
+ | May proceed in parallel by their own predecessors | REM-WP3.1 audience serialization; REM-WP3.2 identifier vault; REM-WP3.3 consent/retention; REM-WP4.1 purge target guard; REM-WP6.1 workspace shell; REM-WP7.1 CI gate command contract | Their graph predecessors are among the closed REM-WP0 and REM-WP1.1–REM-WP1.5 records. | Each enables its own downstream work only after its task record passes. |
+ | Already completed | REM-WP3.6 generic field encryption | Its candidate-bound task record passes. | Satisfies the encryption prerequisite of REM-WP1.4 and REM-WP3.2. |
+ 
+-Then follow the graph: complete REM-WP2.2 after REM-WP1.1, REM-WP1.2, REM-WP1.5 and REM-WP2.1 pass; complete REM-WP5.2 after REM-WP5.1 and REM-WP1.2; complete REM-WP5.3 after REM-WP0.10 and REM-WP5.2. REM-WP5.3 derives account and tenant from the authenticated session and does not wait for cooperative authority loading in REM-WP2.2. Complete the D-16 infrastructure task REM-WP2.6 after WP0.4/WP2.1/WP2.2, then WP2.3 command implementation, then WP2.4 race/history proof. REM-WP1.6 is scheduled only after every graph-defined predecessor, including WP2.3/WP2.6, and its explicit API contract dispositions are satisfied. REM-WP1.7 may proceed after REM-WP1.4, REM-WP1.5 and REM-WP2.2 pass; it is not a REM-WP1.6 predecessor. These are scheduled work packages; task evidence is recorded only after implementation and gates actually complete.
++Then follow the graph: complete REM-WP2.2 after REM-WP1.1, REM-WP1.2, REM-WP1.5 and REM-WP2.1 pass; complete REM-WP5.2 after REM-WP5.1 and REM-WP1.2; complete REM-WP5.3 after REM-WP0.10 and REM-WP5.2. REM-WP5.3 derives account and tenant from the authenticated session and does not wait for cooperative authority loading in REM-WP2.2. Complete the D-16 infrastructure task REM-WP2.6 after WP0.4/WP2.1/WP2.2, then WP2.3 command implementation, then WP2.4 race/history proof. REM-WP1.7 may proceed in parallel after REM-WP1.4, REM-WP1.5 and REM-WP2.2 pass. The current graph also makes WP1.7 a WP1.6 acceptance predecessor because BDD-AUD-004 is jointly owned; this is an acceptance/evidence dependency, even though inbox authorization is not needed to submit a command at `POST /commands`. REM-WP1.6 closes only after every graph-defined predecessor, including WP1.7, WP2.3 and WP2.6, passes and its explicit API contract dispositions are satisfied. These are scheduled work packages; task evidence is recorded only after implementation and gates actually complete.
+ 
+ ### 2.2 Readiness of the next implementation plan
+ 
+@@ -51,12 +51,12 @@ Before changing production policy code, prepare and approve the bounded `REM-WP2
+ | 4 | REM-WP5.3 persisted sessions and forced-change authorization | REM-WP0.10, REM-WP5.2 | Uses authenticated account/tenant from the persisted session. No cooperative authority dependency is required. |
+ | 5 | REM-WP2.3 registered capacity/delegation commands | REM-WP2.2, REM-WP2.6 and the approved command contract | Implement all in-scope action families through the real transaction adapter; no HTTP registration is inferred from policy IDs. |
+ | 6 | REM-WP2.4 race/history proof, then REM-WP1.6 command API composition | REM-WP2.4: WP0.4/WP2.1/WP2.2/WP2.3/WP2.6. WP1.6: every graph predecessor, including WP2.3/WP2.6 and WP5.3; plus accepted API contract dispositions | WP2.4 proves both lock serial orders after infrastructure and mutation paths exist. WP1.6 then composes the registered command through persisted sessions, trusted authority, PostgreSQL and the restricted application role. AUD-014 is included in the WP1.6 focused acceptance. |
+-| Parallel after REM-WP1.4, REM-WP1.5 and REM-WP2.2 | REM-WP1.7 reconciliation-inbox authorization | REM-WP1.4, REM-WP1.5, REM-WP2.2 | It may proceed independently of REM-WP1.6. It consumes persisted inbox records and current authority, but is not needed to accept/record a command at `POST /commands`; no inbox read/takeover endpoint is part of REM-WP1.6. |
++| Parallel after REM-WP1.4, REM-WP1.5 and REM-WP2.2 | REM-WP1.7 reconciliation-inbox authorization | REM-WP1.4, REM-WP1.5, REM-WP2.2 | Its implementation may proceed independently of the WP1.6 command endpoint, but its passing evidence is a WP1.6 acceptance predecessor in the current graph because BDD-AUD-004 is jointly owned. No inbox read/takeover endpoint is part of the WP1.6 command composition. |
+ | Parallel by own predecessors | REM-WP3.1–REM-WP3.6, REM-WP4.1–REM-WP4.3, REM-WP5.4–REM-WP5.5, REM-WP6.1–REM-WP6.3 and REM-WP7.1 | Their graph predecessors | These finish privacy, purge, browser auth, workspace and CI setup. Do not serialize them behind REM-WP1.6 unless a real graph edge requires it. |
+ | 7 | REM-WP7.2 integrated Phase 1 CI gate | REM-WP1.6, REM-WP1.7, REM-WP2.5, REM-WP3.5, REM-WP4.3, REM-WP5.5, REM-WP6.3, REM-WP7.1 | Runs the complete 41-scenario Phase 1 acceptance gate on one exact candidate, including inbox authorization. BDD-AUD-016 is excluded by D-13 Option A and remains assigned to original Phase 6 WP6.2. |
+ | 8 | REM-WP8 independent Phase 1 closure review | REM-WP0.13 and REM-WP7.2 | Independent reviewer checks retained evidence for the exact integrated candidate. Only then is the Phase 1 remediation gate closed and the original Phase 2 landmark eligible to start. |
+ 
+-This sequence is a topological schedule, not a requirement that every numbered task be run serially. REM-WP5.1–REM-WP5.3 and the graph-ready portions of REM-WP2.1–REM-WP2.6 can advance independently where their graph edges permit. REM-WP1.6 requires the persisted cooperative authority from REM-WP2.2, the command and serialization prerequisites REM-WP2.3/REM-WP2.6, and the authenticated session boundary from REM-WP5.3. REM-WP5.3 itself does not depend on REM-WP2.2. REM-WP1.7 may proceed after REM-WP1.4, REM-WP1.5 and REM-WP2.2 pass; the command submission endpoint does not perform inbox authorization or expose inbox operations. REM-WP7.2 waits for both REM-WP1.6 and REM-WP1.7.
++This sequence is a topological schedule, not a requirement that every numbered task be run serially. REM-WP5.1–REM-WP5.3 and the graph-ready portions of REM-WP2.1–REM-WP2.6 can advance independently where their graph edges permit. REM-WP1.6 requires the persisted cooperative authority from REM-WP2.2, the command and serialization prerequisites REM-WP2.3/REM-WP2.6, the authenticated session boundary from REM-WP5.3, and WP1.7 acceptance evidence for jointly-owned BDD-AUD-004. REM-WP5.3 itself does not depend on REM-WP2.2. WP1.7 implementation may proceed in parallel after its own predecessors pass; the command submission endpoint does not perform inbox authorization or expose inbox operations. REM-WP7.2 waits for both REM-WP1.6 and REM-WP1.7.
+ 
+ ## 3. REM-WP1.6 boundary and predecessor decision
+ 
+@@ -65,7 +65,7 @@ REM-WP1.6's direct predecessor set is defined by `evidence/phase1/task-dependenc
+ - Keep REM-WP1.4 as a predecessor because a stale accepted command must return the already-persisted safe terminal result and opaque reconciliation reference.
+ - Keep REM-WP1.5 because the route must execute through the restricted app role and actual tenant RLS boundary.
+ - Keep REM-WP2.2 and REM-WP5.3 because removing either would force an untrusted/caller-supplied principal or a session bypass in the real API test.
+-- Remove REM-WP1.7 as a predecessor. REM-WP1.6 may return the safe conflict receipt/reference produced by REM-WP1.4, but must not read, mutate, resolve, supersede, or authorize access to the inbox. Those operations belong solely to REM-WP1.7.
++- Keep the graph's WP1.7 acceptance edge for jointly-owned BDD-AUD-004. REM-WP1.6 may return the safe conflict receipt/reference produced by REM-WP1.4, but must not read, mutate, resolve, supersede, or authorize access to the inbox. Those operations belong solely to REM-WP1.7. The edge requires WP1.7 evidence before WP1.6 closes; it does not move inbox behavior into the WP1.6 command endpoint.
+ 
+ REM-WP1.6's own BDD scope is limited to the product capabilities and scenarios assigned to it by the Phase 1 owner map. D-13 is resolved by the owner on 2026-11-17: Option A preserves the original product roadmap and assigns `BDD-AUD-016` to original Phase 6 WP6.2. The Phase 1 manifest v2 contains 41 scenarios; the Phase 1 owner map no longer assigns BDD-AUD-016, and `evidence/phase6/` retains its separate manifest and owner path. The scenario remains tagged `@phase6`, keeps REQ-AUD-007/INV-017 traceability, and is not deleted, stubbed, or claimed passed. The Phase 1 runner is manifest-driven and excludes `@phase6`; the original Phase 6 gate will execute the Phase 6 manifest through the real validation-run and rule-update path when IMP-P6-WP6.2 is implemented.
+ 
+diff --git a/Implementation-Plan-V4/implementation/WP2-WP5-IMPLEMENTATION-READINESS-PLAN.md b/Implementation-Plan-V4/implementation/WP2-WP5-IMPLEMENTATION-READINESS-PLAN.md
+index 60dde68..b0d3be3 100644
+--- a/Implementation-Plan-V4/implementation/WP2-WP5-IMPLEMENTATION-READINESS-PLAN.md
++++ b/Implementation-Plan-V4/implementation/WP2-WP5-IMPLEMENTATION-READINESS-PLAN.md
+@@ -1,6 +1,6 @@
+ # WP2/WP5 Implementation Readiness and Execution Gates
+ 
+-**Current status (2026-11-22; task records are authoritative):** REM-WP2.1, WP2.2, WP2.3, WP2.4 and WP2.6 are gate-passed. REM-WP1.6 has a candidate-bound standalone mapped BDD pass, but its gate remains pending because cumulative REM-WP1 acceptance fails while mandatory BDD-AUD-004 remains `@wip`; missing contemporaneous red evidence is also recorded as a limitation. REM-WP2.5's mapped implementation and BDD evidence pass on candidate `c18e634281a0c9d552be34c507fe766d9639bfa0`, but its gate remains pending because WP1.6 is a graph predecessor whose gate is not passed; its candidate-bound preflight and scope audit now reach and report that predecessor blocker. REM-WP5.2 and WP5.3 are gate-passed; REM-WP5.4 and WP5.5 are gate-passed on candidate `c18e634281a0c9d552be34c507fe766d9639bfa0`, with final exact-candidate verifier outputs retained in their task evidence directories. REM-WP6.1 is gate-passed, including the mapped live acceptance for BDD-UXW-001–004. See the individual records in `evidence/phase1/wp1.6/`, `wp2.1/`–`wp2.6/`, `wp5.2/`–`wp5.5/`, and `wp6.1/`; this paragraph is a dated index, not a substitute for them. The older readiness and sequence paragraphs below preserve their planning context and must not be read as current gate status.
++**Current status (2026-11-23; task records are authoritative):** REM-WP1.6, WP1.7, WP2.1–WP2.6, WP5.2–WP5.5 and WP6.1 have passing gate records. In particular, WP1.6 and WP2.5 passed exact-candidate verification on candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`; WP1.7's mapped BDD-AUD-004 and exact-candidate verifier also passed on that candidate. The older “pending” statements below describe the prior planning point and are superseded by these records. See `evidence/phase1/<task>/task-evidence.json` and the retained final-verifier artifacts for each current status.
+ 
+ **Owner direction recorded 2026-11-18 and 2026-11-19:** Every cooperative member has a stable `person_id` independent of login credentials; `userId` remains the authentication account, `tenantId` the security partition, and membership the relationship between a person and a cooperative organization. Chairperson, Vice-Chairperson and Treasurer each have a distinct workspace persona derived from a current persisted appointment. BDD-UXW-001 covers nine contexts: Cooperative member, Chairperson, Vice-Chairperson, Secretary, Treasurer, Internal verifier, Programme manager, Union TA, and Self-enroller. The office personas and exact navigation are defined in `evidence/phase1/wp6.1/workspace-persona-catalogue.md`; persona selection grants no authority. Universal programme-manager projection remains provisionally read-only and same-tenant, excluding member PII/sensitive data and all mutations. D-19 later aligned TA delegation commands to one persisted cooperative per command; the older cohort-target wording in D-17 is superseded for this Phase 1 command scope.
+ 
+@@ -142,6 +142,8 @@ Entry requires REM-WP5.2, REM-WP5.3 and REM-WP5.4. Derive the exact scenario lis
+ 
+ Evidence records distinguish implementation and focused test results from graph eligibility and gate closure. A provisional record may retain verified implementation/test evidence while graph predecessors, commit identity or mandatory acceptance artifacts remain pending; it must explicitly leave `gate_verified` pending and list the exact blockers. “Eligible to schedule” means only that graph predecessors are closed; it is not implementation readiness. For each task, retain its specification/matrix version, real red output, green output, candidate SHA when one exists, runtime/database role, exact test paths, and limitations in the common task-evidence schema.
+ 
++Historical snapshot (2026-11-22): the paragraph below records the then-current pending WP1.6/WP2.5 state and is superseded by the 2026-11-23 exact-candidate evidence listed above. It is retained as planning history; use current task evidence for scheduling.
++
+ REM-WP2.1's D-19 matrix and verifier, REM-WP2.2's read-only resolver, and REM-WP2.6's canonical scope locks have passing evidence whose commits are ancestors of the WP2.3 implementation candidate. D-20 resolves assisted-enrolment source provenance; D-21 and D-22 resolve source-backed acting-office facts, office-equivalent acting authority, the authorized appointment decision-maker, and distinct platform recorder attribution. REM-WP2.3 is gate-verified for implementation candidate `86feb09f334f8c6374ea364850631b8eccbafc5a`; its four registered mutation families are capacity grant/revoke and TA-scope grant/revoke. Acting appointment and termination writers remain outside those commands and must stay disabled until their own D-16 transaction path is specified and registered. The six WP1.6 mapped Cucumber IDs (BDD-AUD-002, 003, 005, 008, 009 and 014) ran through persisted sessions, the actual Fastify command endpoint and isolated PostgreSQL; eight expanded scenarios and all 69 steps passed. However, the standalone REM-WP1.6 gate remains pending because cumulative REM-WP1 acceptance still fails on mandatory BDD-AUD-004 (`@wip`); the missing contemporaneous red run is retained as an evidence limitation. REM-WP2.4 has passing PostgreSQL serial-order/history evidence at candidate `e9b9cf9249a5d533ce8e3a665762d3d1adcfcf1c`. REM-WP2.5's two direct-cooperative BDD scenarios pass on candidate `c18e634281a0c9d552be34c507fe766d9639bfa0`; candidate-bound BDD output and its validator summary share the same clean run metadata. Its exact-candidate preflight and scope audit pass the bounded-path checks and then correctly report WP1.6's pending graph gate as the sole closure blocker. Keep same-person finding-conflict behavior within the existing Phase 2 boundary unless separately approved. REM-WP5 tasks use the approved D-14 password and rate-limit inputs and retain their own technical dependencies and acceptance proofs.
+ 
+ The original planning-only statement is historical. D-13 Option A and D-14 remain recorded owner decisions; current implementation and gate status is summarized at the top of this document and in the per-task evidence.
+diff --git a/apps/api/src/__tests__/auth-session-postgres.integration.test.ts b/apps/api/src/__tests__/auth-session-postgres.integration.test.ts
+index 12488b1..31494d2 100644
+--- a/apps/api/src/__tests__/auth-session-postgres.integration.test.ts
++++ b/apps/api/src/__tests__/auth-session-postgres.integration.test.ts
+@@ -63,6 +63,7 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
+   let adminSecurityAttemptPolicyInstalled=false;
+   let adminActorScopePolicyInstalled=false;
+   let adminOutboxPolicyInstalled=false;
++  let migrationWriterMembershipAdded=false;
+   let tenantId:string|undefined;
+   let tenantB:string|undefined;
+   let userId:string|undefined;
+@@ -86,6 +87,13 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
+     await admin.query(`CREATE DATABASE ${quote}`);
+     const migrationRole=decodeURIComponent(new URL(migrationBaseUrl).username);
+     if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(migrationRole))throw new Error('Migration URL role name is not a valid PostgreSQL identifier.');
++    const migrationMembership=await admin.query<{can_set_writer:boolean}>(
++      "SELECT pg_catalog.pg_has_role($1::name,'symphony_outbox_writer','SET') AS can_set_writer",[migrationRole],
++    );
++    if(migrationMembership.rows[0]?.can_set_writer!==true){
++      await admin.query(`GRANT symphony_outbox_writer TO "${migrationRole.replaceAll('"','""')}"`);
++      migrationWriterMembershipAdded=true;
++    }
+     await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quote} TO "${migrationRole}"`);
+     await admin.query(`GRANT CONNECT ON DATABASE ${quote} TO symphony_app`);
+     const migrationUrl=new URL(migrationBaseUrl);migrationUrl.pathname=`/${isolatedDatabase}`;isolatedUrl=migrationUrl.toString();
+@@ -207,6 +215,10 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
+       await admin.query('SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=$1 AND pid<>pg_backend_pid()',[isolatedDatabase]).catch(()=>undefined);
+       await admin.query(`DROP DATABASE IF EXISTS "${isolatedDatabase.replaceAll('"','""')}"`).catch(()=>undefined);
+     }
++    if(admin&&migrationWriterMembershipAdded){
++      const migrationRole=decodeURIComponent(new URL(migrationBaseUrl!).username);
++      await admin.query(`REVOKE symphony_outbox_writer FROM "${migrationRole.replaceAll('"','""')}"`).catch(()=>undefined);
++    }
+     await admin?.end().catch(()=>undefined);
+   },30_000);
+ 
+diff --git a/apps/api/src/__tests__/masking-serialiser.test.ts b/apps/api/src/__tests__/masking-serialiser.test.ts
+index 941aa42..5200e02 100644
+--- a/apps/api/src/__tests__/masking-serialiser.test.ts
++++ b/apps/api/src/__tests__/masking-serialiser.test.ts
+@@ -11,7 +11,7 @@
+  */
+ 
+ import { describe, it, expect } from 'vitest';
+-import { maskMemberRecord, scrubNrcFromString, STATUTORY_FIELDS } from '../serialisers/masking-serialiser.js';
++import { maskMemberRecord, scrubNrcFromRecord, scrubNrcFromString, STATUTORY_FIELDS } from '../serialisers/masking-serialiser.js';
+ import type { MemberRecord } from '../serialisers/masking-serialiser.js';
+ 
+ const NRC_PATTERN = /\d{6}\/\d{2}\/\d/;
+@@ -59,6 +59,45 @@ describe('maskMemberRecord', () => {
+     expect(masked['phone']).toBeUndefined();
+   });
+ 
++  it('institutionalAudience_excludesUniquePersonalCanariesAndEveryMemberField', () => {
++    const canaryRecord: MemberRecord = {
++      person_id: 'member-canary-61d4',
++      name: 'PERSON_CANARY_61D4',
++      address: 'ADDRESS_CANARY_61D4',
++      occupation: 'OCCUPATION_CANARY_61D4',
++      email: 'EMAIL_CANARY_61D4@example.invalid',
++      phone: 'PHONE_CANARY_61D4',
++      nrc: '619614/04/1',
++      sensitive_notes: 'NOTE_CANARY_61D4',
++      filename: 'FILENAME_CANARY_61D4.pdf',
++    };
++    for (const role of ['union_ta', 'pfi_analyst', 'pfi_credit', 'external_verifier'] as const) {
++      const response = maskMemberRecord(canaryRecord, role);
++      const serialized = JSON.stringify(response);
++      for (const canary of Object.values(canaryRecord)) {
++        if (typeof canary === 'string') expect(serialized).not.toContain(canary);
++      }
++      expect(response).toEqual({});
++    }
++  });
++
++  it('unknownRuntimeRole_failsClosedWithoutReturningTheMemberRecord', () => {
++    const canaryRecord: MemberRecord = {
++      person_id: 'member-canary-UNKNOWN-1',
++      name: 'NAME_CANARY_UNKNOWN_1',
++      nrc: 'TSUNKNOWN1/01/1',
++      email: 'EMAIL_CANARY_UNKNOWN_1@example.invalid',
++    };
++
++    const response = maskMemberRecord(canaryRecord, 'member_of_other_coop' as never);
++
++    expect(response).toEqual({});
++    const serialized = JSON.stringify(response);
++    expect(serialized).not.toContain('NAME_CANARY_UNKNOWN_1');
++    expect(serialized).not.toContain('TSUNKNOWN1/01/1');
++    expect(serialized).not.toContain('EMAIL_CANARY_UNKNOWN_1');
++  });
++
+   it('cooperativeOfficer_response_containsOwnData', () => {
+     // Officer viewing their OWN record — sees full data
+     const secretary = { ...sampleMember, person_id: 'person-secretary' };
+@@ -102,5 +141,27 @@ describe('scrubNrcFromString', () => {
+     expect(NRC_PATTERN.test(scrubbed)).toBe(false);
+     expect(scrubbed).toContain('[REDACTED_NRC]');
+   });
++
++  it('removes every NRC occurrence from one log string', () => {
++    const first = '111111/11/1';
++    const second = '222222/22/2';
++    const scrubbed = scrubNrcFromString(`Member link ${first} with duplicate ${second}`);
++
++    expect(NRC_PATTERN.test(scrubbed)).toBe(false);
++    expect(scrubbed).not.toContain(first);
++    expect(scrubbed).not.toContain(second);
++    expect(scrubbed.match(/\[REDACTED_NRC\]/g)).toHaveLength(2);
++  });
++});
++
++describe('scrubNrcFromRecord', () => {
++  it('removes every NRC occurrence without mutating the source record', () => {
++    const original: MemberRecord = { notes: 'linked 333333/33/3 and 444444/44/4' };
++
++    const scrubbed = scrubNrcFromRecord(original);
++
++    expect(scrubbed['notes']).toBe('linked [REDACTED_NRC] and [REDACTED_NRC]');
++    expect(original['notes']).toBe('linked 333333/33/3 and 444444/44/4');
++  });
+ });
+ 
+diff --git a/apps/api/src/main.ts b/apps/api/src/main.ts
+index 3f06e4c..6a58939 100644
+--- a/apps/api/src/main.ts
++++ b/apps/api/src/main.ts
+@@ -5,8 +5,9 @@ import { pathToFileURL } from 'node:url';
+ import { randomBytes } from 'node:crypto';
+ import pg from 'pg';
+ import { createAuthComposition } from './authentication-composition.js';
+-import { checkAuthorityScopeReadiness, PostgresVerifiedFindingRepository, PostgresWorkspaceContextRepository } from '@symphony/db';
++import { checkAuthorityScopeReadiness, PostgresConsentRepository, PostgresVerifiedFindingRepository, PostgresWorkspaceContextRepository } from '@symphony/db';
+ import { createWorkspaceContextRoutes } from './routes/workspace-context.js';
++import { createConsentRoutes } from './routes/consent.js';
+ import { createWriteStream, type WriteStream } from 'node:fs';
+ import { createPostgresCommandComposition } from './command-composition.js';
+ import { createCommandRoutes } from './routes/commands.js';
+@@ -48,6 +49,7 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
+       ...(commands ? { commands: createCommandRoutes(commands) } : {}),
+       commandsEnabled: commandApiEnabled,
+       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
++      privacy: createConsentRoutes(new PostgresConsentRepository(pool)),
+     },
+     ...(authEvidenceLog ? { logStream: authEvidenceLog } : {}),
+     readinessChecks: [
+diff --git a/apps/api/src/serialisers/masking-serialiser.ts b/apps/api/src/serialisers/masking-serialiser.ts
+index 6d1a5ab..788345b 100644
+--- a/apps/api/src/serialisers/masking-serialiser.ts
++++ b/apps/api/src/serialisers/masking-serialiser.ts
+@@ -6,9 +6,9 @@
+  * Strips or masks PII fields from API responses based on the viewer's role.
+  *
+  * Rules (from PRV-003 and O-19):
+- *   union_ta | institution roles   → all person_identifier fields replaced with [MASKED]; all member PII removed
++ *   union_ta | institution roles   → no member-level fields; institutional projections must be aggregate-only
+  *   cooperative_officer            → sees own record; other members masked per PRV-003
+- *   public_inspection              → statutory fields only: name, address, occupation, date_registered (Act s.21, s.28)
++ *   public_inspection              → scenario-listed fields only; this is not a legal classification
+  *   internal roles                 → full access (platform-internal only, never exposed externally)
+  *
+  * Security requirements (AI-Secure-Coding-Policy.md):
+@@ -42,7 +42,7 @@ export type ViewerRole =
+   | 'platform_enroller'
+   | 'public_inspection';
+ 
+-/** Statutory register fields per Act s.28 — always shown on public inspection. */
++/** Scenario-listed public-inspection fields. Their legal classification remains source/configuration controlled. */
+ export const STATUTORY_FIELDS = new Set(['name', 'address', 'occupation', 'date_registered']);
+ 
+ /** Roles that are institutional read-only and must never see member PII. */
+@@ -55,6 +55,15 @@ const OFFICER_ROLES = new Set<ViewerRole>([
+   'secretary', 'chairperson', 'treasurer', 'vice_chairperson',
+ ]);
+ 
++/** Runtime allowlist: TypeScript types do not validate values crossing API boundaries. */
++const ALLOWED_VIEWER_ROLES = new Set<ViewerRole>([
++  'union_ta', 'pfi_analyst', 'pfi_credit', 'fund_manager', 'ta', 'external_verifier',
++  'secretary', 'chairperson', 'treasurer', 'vice_chairperson', 'internal_verifier',
++  'platform_admin', 'platform_enroller', 'public_inspection',
++]);
++
++const PLATFORM_INTERNAL_ROLES = new Set<ViewerRole>(['platform_admin', 'platform_enroller']);
++
+ /**
+  * A member record as the domain might produce it.
+  * Keys are snake_case field names.
+@@ -88,18 +97,23 @@ function maskField(key: string, value: string | number | boolean | null): string
+ // ─── Main serialiser ──────────────────────────────────────────────────────────
+ 
+ /**
+- * Mask a member record for the given viewer role and optionally the viewer's own userId.
++ * Project a member record for the given viewer role and optionally the viewer's own person ID.
+  *
+  * @param record      The raw member record from the domain.
+  * @param viewerRole  The role of the user viewing the record.
+  * @param viewerPersonId  The person ID of the viewer (for officer own-record checks).
+- * @returns The masked record.
++ * @returns A role-scoped record. Institutional callers receive no member-level fields;
++ * aggregate projections have a separate response contract and must not use this serializer.
+  */
+ export function maskMemberRecord(
+   record: MemberRecord,
+   viewerRole: ViewerRole,
+   viewerPersonId: string | null = null,
+ ): MaskedMemberRecord {
++  // Runtime callers can bypass the ViewerRole type (for example, parsed claims).
++  // Unknown roles must never fall through to the privileged projection.
++  if (!ALLOWED_VIEWER_ROLES.has(viewerRole)) return {};
++
+   // ── Public inspection: show only statutory fields ──
+   if (viewerRole === 'public_inspection') {
+     const result: Record<string, string | number | boolean | null> = {};
+@@ -109,17 +123,12 @@ export function maskMemberRecord(
+     return result;
+   }
+ 
+-  // ── Institutional roles: mask all PII, remove non-statutory fields ──
++  // ── Institutional roles: omit member-level records entirely ──
+   if (INSTITUTIONAL_ROLES.has(viewerRole)) {
+-    const result: Record<string, string | number | boolean | null> = {};
+-    for (const [key, value] of Object.entries(record)) {
+-      if (STATUTORY_FIELDS.has(key)) {
+-        // Statutory fields are shown but PII-pattern values are masked
+-        result[key] = typeof value === 'string' && looksLikePii(value) ? MASKED : value;
+-      }
+-      // All other fields (identifier, contact, etc.) are absent
+-    }
+-    return result;
++    // A person-level record is identifying even when individual fields do not
++    // match an NRC/email pattern. Institutional audiences receive aggregate
++    // projections through their own allowlisted response contracts.
++    return {};
+   }
+ 
+   // ── Cooperative officers: see own full record; other members masked ──
+@@ -140,8 +149,11 @@ export function maskMemberRecord(
+     return result;
+   }
+ 
+-  // ── Platform internal roles — full access ──
+-  return { ...record };
++  // ── Explicitly allowlisted platform internal roles — full access ──
++  if (PLATFORM_INTERNAL_ROLES.has(viewerRole)) return { ...record };
++
++  // Defensive fallback if the role taxonomy changes without a projection rule.
++  return {};
+ }
+ 
+ /**
+@@ -152,7 +164,7 @@ export function scrubNrcFromRecord(record: MemberRecord): MaskedMemberRecord {
+   const result: Record<string, string | number | boolean | null> = {};
+   for (const [key, value] of Object.entries(record)) {
+     if (typeof value === 'string') {
+-      result[key] = value.replace(NRC_PATTERN, '[REDACTED_NRC]');
++      result[key] = value.replace(new RegExp(NRC_PATTERN.source, 'g'), '[REDACTED_NRC]');
+     } else {
+       result[key] = value;
+     }
+@@ -164,6 +176,6 @@ export function scrubNrcFromRecord(record: MemberRecord): MaskedMemberRecord {
+  * Scrub NRC pattern from a JSON string (for log scrubbing).
+  */
+ export function scrubNrcFromString(input: string): string {
+-  return input.replace(NRC_PATTERN, '[REDACTED_NRC]');
++  return input.replace(new RegExp(NRC_PATTERN.source, 'g'), '[REDACTED_NRC]');
+ }
+ 
+diff --git a/apps/api/src/server.ts b/apps/api/src/server.ts
+index c13d0cb..77c8d31 100644
+--- a/apps/api/src/server.ts
++++ b/apps/api/src/server.ts
+@@ -8,6 +8,7 @@ export interface ApiRouteComposition {
+   /** False when the runtime deliberately has no approved command adapters. */
+   readonly commandsEnabled?: boolean;
+   readonly workspace?: FastifyPluginAsync;
++  readonly privacy?: FastifyPluginAsync;
+   /** Session/pre-auth-token validation is supplied by the authentication composition. */
+   verifyCsrf?(request: FastifyRequest): Promise<boolean>;
+   /** Enforces persisted-session authentication and forced-change route restrictions. */
+@@ -142,5 +143,6 @@ export function buildApiServer(options: ApiServerOptions): FastifyInstance {
+   if (options.routes?.authentication) app.register(options.routes.authentication);
+   if (options.routes?.commands) app.register(options.routes.commands);
+   if (options.routes?.workspace) app.register(options.routes.workspace);
++  if (options.routes?.privacy) app.register(options.routes.privacy);
+   return app;
+ }
+diff --git a/apps/workspace/src/demo/DemoPanel.tsx b/apps/workspace/src/demo/DemoPanel.tsx
+index e37431d..c27bba3 100644
+--- a/apps/workspace/src/demo/DemoPanel.tsx
++++ b/apps/workspace/src/demo/DemoPanel.tsx
+@@ -42,6 +42,7 @@ export function DemoPanel({
+   const [confirmReset, setConfirmReset] = useState(false);
+ 
+   if (!DEMO_ENABLED) return null;
++  const resetAvailable = typeof onReset === 'function';
+ 
+   function handlePersonaChange(e: React.ChangeEvent<HTMLSelectElement>): void {
+     const next = e.target.value as Persona;
+@@ -93,8 +94,10 @@ export function DemoPanel({
+ 
+       <div style={styles.row}>
+         {!confirmReset ? (
+-          <button type="button" onClick={handleResetClick} style={styles.resetBtn}>
+-            Reset data…
++          <button type="button" onClick={handleResetClick} style={styles.resetBtn}
++            disabled={!resetAvailable}
++            title={resetAvailable ? 'Reset the configured synthetic demo tenant' : 'Server demo scope and reset operation are not configured'}>
++            {resetAvailable ? 'Reset data…' : 'Reset unavailable'}
+           </button>
+         ) : (
+           <span style={styles.confirmRow}>
+diff --git a/apps/workspace/src/routes/EvidenceRegisterPage.tsx b/apps/workspace/src/routes/EvidenceRegisterPage.tsx
+index 4bac1bb..b9b85c5 100644
+--- a/apps/workspace/src/routes/EvidenceRegisterPage.tsx
++++ b/apps/workspace/src/routes/EvidenceRegisterPage.tsx
+@@ -1,5 +1,6 @@
+ import React, { useEffect, useState } from 'react';
+ import { verifiedFindingListSchema, type VerifiedFindingProjection } from '@symphony/contracts';
++import { EvidenceStandingChip } from '../components/EvidenceStandingChip.js';
+ 
+ export function EvidenceRegisterPage({ organizationId }: { readonly organizationId: string }): React.ReactElement {
+   const [findings, setFindings] = useState<readonly VerifiedFindingProjection[] | null>(null);
+@@ -43,9 +44,9 @@ export function EvidenceRegisterPage({ organizationId }: { readonly organization
+             <details>
+               <summary>
+                 Evidence item, version {finding.versionNumber}{' '}
+-                <span className={finding.verified ? 'finding-status finding-status-positive' : 'finding-status'}>
+-                  {finding.verified ? 'Cooperative-verified (internal)' : nonPositiveLabel(finding.outcome)}
+-                </span>
++                {finding.verified
++                  ? <EvidenceStandingChip standing="verified_internal" />
++                  : <span className="finding-status">{nonPositiveLabel(finding.outcome)}</span>}
+               </summary>
+               {finding.verified ? (
+                 <dl>
+diff --git a/apps/workspace/src/shell/AppShell.tsx b/apps/workspace/src/shell/AppShell.tsx
+index e45f8d7..c940f61 100644
+--- a/apps/workspace/src/shell/AppShell.tsx
++++ b/apps/workspace/src/shell/AppShell.tsx
+@@ -12,6 +12,7 @@ import { OrgHeader } from './OrgHeader.js';
+ import { ProvenanceDrawer } from './ProvenanceDrawer.js';
+ import { CapabilityGapPage } from './CapabilityGapPage.js';
+ import { EvidenceRegisterPage } from '../routes/EvidenceRegisterPage.js';
++import { DemoPanel } from '../demo/DemoPanel.js';
+ import { publishUiTelemetry } from '../telemetry/ui-telemetry.js';
+ import { readWorkspaceContext } from '../api/workspace-client.js';
+ import { isOrganizationInContext, presentWorkspaceContexts, selectWorkspaceContext } from '../presenters/present-workspace-context.js';
+@@ -143,6 +144,7 @@ export function AppShell(): React.ReactElement {
+           <ProvenanceDrawer onClose={closeProvenance} />
+         )}
+       </div>
++      <DemoPanel />
+     </div>
+   );
+ }
+diff --git a/apps/workspace/src/styles/workspace-accessibility.css b/apps/workspace/src/styles/workspace-accessibility.css
+index c0e1345..3652a27 100644
+--- a/apps/workspace/src/styles/workspace-accessibility.css
++++ b/apps/workspace/src/styles/workspace-accessibility.css
+@@ -37,3 +37,37 @@
+ .components-phase { background: #e8ecf5; color: #2c3e6b; }
+ .components-pending { background: #fff8e1; color: #634000; }
+ .components-swatch { display: inline-block; width: 1rem; height: 1rem; border: 1px solid #495057; border-radius: 0.2rem; vertical-align: -0.15rem; margin-right: 0.5rem; }
++
++.finding-status {
++  display: inline-flex;
++  align-items: center;
++  gap: 0.35rem;
++  border: 1px solid #52606d;
++  border-radius: 999px;
++  padding: 0.15rem 0.55rem;
++  color: #263238;
++  background: #f5f7f8;
++  font-size: 0.8125rem;
++  line-height: 1.4;
++  vertical-align: middle;
++}
++
++.finding-status[data-standing='verified_internal'] {
++  border-width: 2px;
++  border-radius: 0.25rem;
++  color: #174a31;
++  background: #edf7f0;
++}
++
++.finding-status-shape {
++  min-width: 1em;
++  font-size: 1rem;
++  font-weight: 700;
++  line-height: 1;
++  text-align: center;
++}
++
++@media (forced-colors: active) {
++  .finding-status { border: 1px solid CanvasText; color: CanvasText; background: Canvas; }
++  .finding-status[data-standing='verified_internal'] { border: 2px solid CanvasText; }
++}
+diff --git a/docs/phase1/PRIVACY_CONTROL_CONTRACT.md b/docs/phase1/PRIVACY_CONTROL_CONTRACT.md
+index 339b57b..600bfc2 100644
+--- a/docs/phase1/PRIVACY_CONTROL_CONTRACT.md
++++ b/docs/phase1/PRIVACY_CONTROL_CONTRACT.md
+@@ -10,8 +10,8 @@ Technical minimization, encryption, masking, no-PII events/logs, audience bounda
+ 
+ | Candidate state/transition | Source and scenario | What acceptance proves | REM-WP0 disposition |
+ |---|---|---|---|
+-| Consent exists before PII entry; purpose is `cooperative_record_keeping` | PRV-001; BDD-PRV-001 | Reject add-member without consent, accept after consent | A minimal consent fact may be needed; exact required evidence fields are not settled; map before migration |
+-| Consent withdrawal is recorded and triggers retention evaluation | PRV-001/005; BDD-PRV-002 | Withdrawal flag and retention evaluation start; identifier masking follows lawful-purpose policy | Minimal transition may be needed; retention duration and legal effect remain pending |
++| Consent exists before PII entry; purpose is `cooperative_record_keeping` | PRV-001; BDD-PRV-001 | Reject add-member without consent, accept after consent | Minimum persisted fact: person, purpose, `lawful_basis=consent`, grant time, and the scenario's evidence reference. Reuse `consent_records`; do not add a generic purpose catalogue or consent portal. |
++| Consent withdrawal is recorded and triggers retention evaluation | PRV-001/005; BDD-PRV-002 | Persist withdrawal time and make retention evaluation start from that time; stop consent-dependent identifier display unless another independently recorded purpose applies | Reuse `consent_records.withdrawn_at`; derive evaluation start from this timestamp. No scheduler, retention-duration field, or deletion job is authorized by this scenario. |
+ | Public inspection eligibility and fee policy | PRV-006; BDD-PRV-008 and BDD-PRV-018/019 | Read-only inspection and privacy-preserving audit; any fee value comes from reviewed policy | Keep policy configurable/`needs_legal_validation`; persist only version/reference if an accepted scenario requires it |
+ | Retention period, expiry and exceptions | PRV-005/008; BDD-PRV-007 | Personal fields become inaccessible while pseudonymous transaction facts remain; conflicts are surfaced | Two-year membership floor is cited in `03`; O-10 exceptions/legal advice open; no scheduler or broad legal rules engine |
+ | Legal source validation metadata | `03` §13 and decision register O-6; associated legal-catalogue scenarios | Source, version, status and reviewer are traceable; only source-backed validated entries may be treated as approved | Approval is assumed by owner instruction; source-level provenance and row-by-row trace still need evidence |
+@@ -19,4 +19,30 @@ Technical minimization, encryption, masking, no-PII events/logs, audience bounda
+ 
+ The completed REM-WP0 requirement-to-field/command/audience/basis/retention/BDD trace is `evidence/phase1/privacy-field-requirement-map.json`. It explicitly distinguishes existing candidate schema from missing member-register/inspection entities and identifies exact scenario-listed candidate fields where no current entity exists. This is not approval to create every candidate entity: each persisted field and transition must remain tied to the specified acceptance behavior and BDD ID and be the minimum representation needed to prove it. Any unmapped item is deferred. The `03` source states membership data has a two-year floor and transaction facts may remain pseudonymized; these remain source-referenced contract assumptions. The owner/legal approval assumption does not supply missing source pages or substitute for row-by-row trace evidence.
+ 
++### REM-WP3.3 minimum persistence decision (2026-11-23)
++
++BDD-PRV-001 and BDD-PRV-002 are the only active consent-state scenarios in this bounded task scope. Their minimum durable state is already represented by `consent_records.person_id`, `purpose`, `lawful_basis`, `granted_at`, `evidence_ref`, and nullable `withdrawn_at`; the member's person record supplies tenant association. BDD-PRV-001 requires the product boundary to reject the member-data operation when no active consent exists for the named purpose. BDD-PRV-002 requires the withdrawal timestamp to survive a fresh connection and initiate evaluation at that timestamp; it does not require a background scheduler or invent a numeric retention duration. A consent withdrawal alone must not erase fields whose separate legal-obligation basis remains active. The existing in-memory `ConsentService` and synthetic Cucumber state do not prove those persistence/API behaviors, so REM-WP3.3 still needs an actual application persistence path and candidate-bound evidence. Do not add migration fields unless implementation inspection proves the existing columns cannot satisfy these exact behaviors.
++
++## REM-WP3.2 identifier vault and blind-index threat model
++
++**Status:** Bounded implementation policy for the mapped duplicate-review scenarios BDD-PRV-003/004; test/local key material only. This does not authorize production key custody or a legal identity decision.
++
++### Normalization and indexed fields
++
++- `nrc`: validate against the existing data-mode rules first. For the equality key only, remove ASCII space, tab, CR and LF around the whole value and uppercase ASCII `a-z`; preserve `/` separators and all other characters. Do not apply Unicode normalization, transliteration, punctuation stripping or digit rewriting. Reject control characters; preserve any other Unicode bytes exactly so an advisory real-mode format mismatch does not become a storage rejection. Encrypt the original accepted value (after outer ASCII whitespace trim) so presentation and review preserve what was entered.
++- `community_attested`: trim ASCII space, tab, CR and LF at the ends and otherwise use the exact UTF-8 value; do not case-fold or normalize internal characters. It is an exact-token duplicate hint, not a globally unique identity. If no stable token is present, do not create an index.
++- `passport` and `birth_cert`: no normalization/index profile is approved by the mapped Phase 1 scenarios. Keep encrypted storage possible under the schema, but do not issue blind-index queries for these types until a versioned field-specific profile is approved and tested.
++- Index only the explicitly mapped `nrc` and present `community_attested` values. Never index names, addresses, contact details, occupation, free text, or every column by default.
++
++### Scope, keys, rotation and match behavior
++
++- Scope HMAC input to one tenant and one identifier type, using a versioned unambiguous encoding: `phase1-identifier-index-v1 || tenant_uuid_bytes || type_length || type_utf8 || normalized_value`. A lookup is always tenant-filtered and RLS-protected; cross-tenant matching is prohibited. Include no `person_id` so same-tenant duplicate candidates can be found.
++- AES field-encryption key material and blind-index HMAC pepper are separate secrets with separate configuration names and access controls. Reject startup/test composition if they are equal or if a required version is unavailable. Never store either secret or normalized plaintext in the database, events, receipts, outbox, or logs.
++- Store a blind-index key version with each index. Rotation is dual-read during a bounded re-index window: new writes use only the active version; duplicate review computes candidates under active and still-supported prior versions; a controlled tenant-scoped re-index decrypts and recomputes rows; old-version reads stop only after a completeness check proves zero rows remain. Missing key material fails closed; it must never be treated as “no duplicate.” Local/test provider rotation proves mechanics only and is not durable deletion or production custody.
++- A match returns a minimal duplicate-review candidate to an authorized identity-review path. It is advisory; it does not merge people, select a legal identity, block unrelated actions, or disclose a matched identifier. No match is not proof of uniqueness across tenants or of identity validity. Review authorization and all subsequent writes remain independently checked.
++
++### Threats and controls
++
++Blind indexes reveal equality within the tenant/type/version scope and may permit guessing for low-entropy identifiers if the HMAC key is exposed. Reduce this risk with high-entropy separately held peppers, least-privilege access, tenant/RLS filtering, rate-limited review requests, minimal candidate responses and no raw values in diagnostics. Encryption uses randomized authenticated encryption; ciphertext is not deterministic. Tests must cover equality leakage scope, cross-tenant isolation, key separation, key-version overlap/re-index completion, unavailable versions, tampering, normalization boundaries, unauthorized lookups and review-only outcomes. These controls do not eliminate equality leakage or establish that an identifier is legally valid.
++
+ Deferred unless a mapped accepted requirement requires otherwise: generalized consent management, broad lawful-basis histories, consent portal, scheduled retention platform, legal rules engine, and unmapped retention transitions. The complete REM-WP3.3 row-by-row entity/field/command/transition/test map is not yet accepted; no REM-WP3.3 migration is authorized.
+diff --git a/evidence/phase1/bdd-work-package-map.json b/evidence/phase1/bdd-work-package-map.json
+index 112810d..463d127 100644
+--- a/evidence/phase1/bdd-work-package-map.json
++++ b/evidence/phase1/bdd-work-package-map.json
+@@ -27,9 +27,9 @@
+       ],
+       "scenario": "Consent is required before personal data is entered",
+       "owner_tasks": [
+-        "REM-WP3.3"
++        "REM-WP3.2"
+       ],
+-      "required_path": "privacy persistence API plus PostgreSQL; demonstrate consent/retention state transitions",
++      "required_path": "authenticated member API plus PostgreSQL, using REM-WP3.3 consent persistence; demonstrate consent/retention state transitions",
+       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
+       "phase0_status": "mapped_and_deferred_to_owner_task"
+     },
+@@ -41,9 +41,9 @@
+       ],
+       "scenario": "Withdrawal of consent flags the record and starts the retention clock",
+       "owner_tasks": [
+-        "REM-WP3.3"
++        "REM-WP3.2"
+       ],
+-      "required_path": "privacy persistence API plus PostgreSQL; demonstrate consent/retention state transitions",
++      "required_path": "authenticated member API plus PostgreSQL, using REM-WP3.3 consent persistence; demonstrate consent/retention state transitions",
+       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
+       "phase0_status": "mapped_and_deferred_to_owner_task"
+     },
+@@ -101,7 +101,7 @@
+       "owner_tasks": [
+         "REM-WP3.1"
+       ],
+-      "required_path": "real event/log serialization path with NRC-shaped canaries",
++      "required_path": "owner-authorized authenticated member add/edit/verify API path using accepted REM-WP3.2 identifier persistence, observed real event/log serialization, and NRC-shaped canaries; no member-list/read endpoint",
+       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
+       "phase0_status": "mapped_and_deferred_to_owner_task"
+     },
+@@ -623,3 +623,4 @@
+     }
+   ]
+ }
++
+diff --git a/evidence/phase1/task-dependencies.yml b/evidence/phase1/task-dependencies.yml
+index da2a5b4..cbaaf09 100644
+--- a/evidence/phase1/task-dependencies.yml
++++ b/evidence/phase1/task-dependencies.yml
+@@ -356,11 +356,15 @@
+       "source": "Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md",
+       "depends_on": [
+         "REM-WP0.7",
+-        "REM-WP0.9"
++        "REM-WP0.9",
++        "REM-WP3.2",
++        "REM-WP3.3"
+       ],
+       "edge_reasons": {
+         "REM-WP0.7": "Audience serializers are limited to the mapped privacy requirements.",
+-        "REM-WP0.9": "Canary tests use the frozen privacy scenario and API contract IDs."
++        "REM-WP0.9": "Canary tests use the frozen privacy scenario and API contract IDs.",
++        "REM-WP3.2": "The owner-authorized BDD-PRV-006 member mutation path persists identifiers only through the accepted encrypted identifier and review-only matching boundary.",
++        "REM-WP3.3": "The owner-authorized member mutation path must require persisted consent before identifier PII entry."
+       }
+     },
+     "REM-WP3.6": {
+@@ -380,12 +384,14 @@
+       "source": "Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md",
+       "depends_on": [
+         "REM-WP3.6",
++        "REM-WP3.3",
+         "REM-WP0.7",
+         "REM-WP1.2",
+         "REM-WP1.5"
+       ],
+       "edge_reasons": {
+         "REM-WP3.6": "Identifier persistence reuses the generic encryption operation and does not redefine it.",
++        "REM-WP3.3": "The approved member add/edit path must persist consent before storing identifier PII.",
+         "REM-WP0.7": "Identifier persistence and matching are limited to mapped privacy requirements.",
+         "REM-WP1.2": "Encrypted identifier storage uses the established PostgreSQL transaction boundary.",
+         "REM-WP1.5": "Identifier reads and writes must be isolated by tenant RLS."
+@@ -634,3 +640,4 @@
+     }
+   }
+ }
++
+diff --git a/evidence/phase1/wp1.6/task-evidence.json b/evidence/phase1/wp1.6/task-evidence.json
+index 45f9f79..0217657 100644
+--- a/evidence/phase1/wp1.6/task-evidence.json
++++ b/evidence/phase1/wp1.6/task-evidence.json
+@@ -139,37 +139,37 @@
+     ],
+     "predecessors": {
+       "REM-WP1.5": {
+-        "result": "pending",
++        "result": "passed",
+         "artifact": "evidence/phase1/wp1.5/task-evidence.json"
+       },
+       "REM-WP2.1": {
+-        "result": "pending",
++        "result": "passed",
+         "artifact": "evidence/phase1/wp2.1/task-evidence.json"
+       },
+       "REM-WP2.2": {
+-        "result": "pending",
++        "result": "passed",
+         "artifact": "evidence/phase1/wp2.2/task-evidence.json"
+       },
+       "REM-WP2.3": {
+-        "result": "pending",
++        "result": "passed",
+         "artifact": "evidence/phase1/wp2.3/task-evidence.json"
+       },
+       "REM-WP2.4": {
+-        "result": "pending",
++        "result": "passed",
+         "artifact": "evidence/phase1/wp2.4/task-evidence.json"
+       },
+       "REM-WP2.6": {
+-        "result": "pending",
++        "result": "passed",
+         "artifact": "evidence/phase1/wp2.6/task-evidence.json"
+       },
+       "REM-WP1.7": {
+-        "result": "pending",
++        "result": "passed",
+         "artifact": "evidence/phase1/wp1.7/task-evidence.json"
+       }
+     }
+   },
+   "limitations": [
+-    "Gate verification remains pending until all graph-defined direct and transitive predecessors pass, preflight succeeds, status is set to passed, and the final exact-candidate WP1.6 verifier passes.",
++    "The exact-candidate WP1.6 gate passed. Its earlier pending-gate limitation is superseded by the retained predecessor gate, preflight and final-verifier artifacts.",
+     "The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
+   ],
+   "unresolved_decisions": [],
+diff --git a/evidence/phase1/wp1.7/task-evidence.json b/evidence/phase1/wp1.7/task-evidence.json
+index 948d388..5819908 100644
+--- a/evidence/phase1/wp1.7/task-evidence.json
++++ b/evidence/phase1/wp1.7/task-evidence.json
+@@ -59,7 +59,7 @@
+     ]
+   },
+   "limitations": [
+-    "WP1.7 gate remains pending until its exact-candidate verifier passes after WP1.4, WP1.5, WP2.2, WP2.3 and WP2.6 predecessor evidence is closed.",
++    "WP1.7 exact-candidate gate passed for candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d. The earlier pending-gate limitation was stale and is superseded by the passing final-verifier artifact.",
+     "The red-run deviation applies only to contemporaneous red evidence for revised AUD-004 wording; all green mapped acceptance and predecessor gates remain mandatory."
+   ],
+   "unresolved_decisions": [],
+diff --git a/evidence/phase1/wp2.3/README.md b/evidence/phase1/wp2.3/README.md
+index 0d28419..903d500 100644
+--- a/evidence/phase1/wp2.3/README.md
++++ b/evidence/phase1/wp2.3/README.md
+@@ -1,6 +1,6 @@
+ # REM-WP2.3 Capacity and delegation commands
+ 
+-**Status (2026-11-22): REOPENED by approved D-23 addendum; implementation and gate evidence pending.** D-19 and the amended WP2.1 matrix implement the four capacity/TA actions described below. Owner approval now adds a separate cooperative-scoped `reconciliation.inbox.takeover` grant/revoke capability, implemented as `SetReconciliationTakeover`. This reopens WP2.1 policy, WP2.2 trusted resolution, WP2.3 command persistence, WP2.4 race proof, WP2.6 lock coverage, and WP1.7 access acceptance. The new command uses the existing trusted source-backed acting Chair/Vice resolution and the canonical D-16 lock service. Migration `0035_reconciliation_takeover_assignments.sql` creates the assignment and append-only access-audit tables. The previous WP2.3 exact-candidate PASS is historical evidence for the prior contract and does not verify D-23.
++**Status (2026-11-23): D-23 implementation and exact-candidate gates passed.** D-23 added a separate cooperative-scoped `reconciliation.inbox.takeover` grant/revoke capability, implemented as `SetReconciliationTakeover`. The extension updated WP2.1 policy, WP2.2 trusted resolution, WP2.3 command persistence, WP2.4 race proof, WP2.6 lock coverage, and WP1.7 access acceptance. Candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d` and the current task records verify this extension; the prior WP2.3 pass remains historical evidence for the earlier contract only. The command uses source-backed acting Chair/Vice resolution and the canonical D-16 lock service. Migration `0035_reconciliation_takeover_assignments.sql` creates the assignment and append-only access-audit tables.
+ 
+ The six mapped WP1.6 scenarios execute through the real Fastify/PostgreSQL composition: BDD-AUD-002, 003, 005, 008, 009, and 014. The original implementation candidate `c2764c6a2f7bc684f49cc8ea877f14ccc9a341f4` and the status-reconciliation candidate `86feb09f334f8c6374ea364850631b8eccbafc5a` both passed all eight expanded scenarios and 69 steps. Exact-candidate WP2.3 closure and the WP1.6 predecessor dependency verifiers pass for the status-reconciliation candidate. The implementation candidate is distinct from the evidence commits that retain and verify its closure record.
+ **Entry:** REM-WP2.2 and REM-WP2.6 must have candidate-bound passing evidence.
+diff --git a/evidence/phase1/wp2.3/capacity-delegation-command-contract.json b/evidence/phase1/wp2.3/capacity-delegation-command-contract.json
+index 163cb16..13cb31e 100644
+--- a/evidence/phase1/wp2.3/capacity-delegation-command-contract.json
++++ b/evidence/phase1/wp2.3/capacity-delegation-command-contract.json
+@@ -94,5 +94,5 @@
+     "The assisted-enrolment session fact source is frozen for runtime writes; session-start and attestation production workflow is outside WP2.3.",
+     "The D-23 takeover extension reopens WP2.3 mutation and WP2.4 serial-order evidence; its implementation is not gate-verified."
+   ],
+-  "implementation_gate": "D-19 remains the capacity/TA baseline; D-23 adds bounded reconciliation takeover authority. Implementation and exact-candidate WP2.3/WP1.7 gate evidence remain pending."
++  "implementation_gate": "D-19 remains the capacity/TA baseline; D-23 adds bounded reconciliation takeover authority. Implementation and exact-candidate WP2.3/WP1.7 gate evidence passed on candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d; see the current task-evidence records."
+ }
+diff --git a/evidence/phase1/wp2.5/scope-closure.md b/evidence/phase1/wp2.5/scope-closure.md
+index 6b2b4eb..8cdf08e 100644
+--- a/evidence/phase1/wp2.5/scope-closure.md
++++ b/evidence/phase1/wp2.5/scope-closure.md
+@@ -1,9 +1,9 @@
+ # REM-WP2.5 scope and traceability closeout
+ 
+-**Review date:** 2026-11-21  
+-**Implementation base:** `4c60304c608052e67f978224a430286e33511ccc`  
++**Review date:** 2026-11-23
++**Implementation candidate:** `35dcd309e72e2a6c410745c6b77e33dfca6c676d`
+ **Working-tree verification:** Passed for mapped acceptance and scope reconciliation  
+-**Exact-candidate gate:** Pending a clean commit and candidate-bound verification
++**Exact-candidate gate:** Passed; see `evidence/phase1/wp2.5/task-evidence.json` and `local/2026-11-23/candidate-35dcd30/final-verifier.log`. The pending statements retained below describe the earlier review and are superseded.
+ 
+ ## Acceptance review
+ 
+@@ -16,7 +16,7 @@
+ | Required WP1.6 product-path predecessor is passing | `evidence/phase1/wp1.6/local/2026-11-21/wp2.3-candidate-86feb09.mapped-runner.log`; `evidence/phase1/wp2.3/task-evidence.json` | Pass. Six mapped IDs, eight expanded scenarios, and 69 steps passed on candidate `86feb09f334f8c6374ea364850631b8eccbafc5a`. |
+ | WP2.1–WP2.4 predecessors are passing ancestors with retained command evidence | Each predecessor `evidence/phase1/wp2.1` through `wp2.4/task-evidence.json`; `evidence/phase1/wp2.5-scope-audit.log` | Pass at current review base. WP2.1's documented test-first red artifact is recognized as expected development evidence, not failed acceptance. |
+ | Phase 2 Feature 05 scenarios remain outside WP2.5 acceptance | `Implementation-Plan-V4/implementation/WP2-WP5-IMPLEMENTATION-READINESS-PLAN.md` §6; `evidence/phase1/wp2.5/task-evidence.json` | Pass. No Phase 2 verification IDs are claimed. |
+-| Exact-candidate closure | `evidence/phase1/wp2.5/task-evidence.json`; `evidence/phase1/wp2.5-scope-audit.log` | Pending. The worktree contains uncommitted implementation and evidence changes; a clean exact candidate does not yet exist. |
++| Exact-candidate closure | `evidence/phase1/wp2.5/task-evidence.json`; `evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/final-verifier.log` | Pass. Exact-candidate verification passed on `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. |
+ 
+ ## Decision and scope reconciliation
+ 
+@@ -28,10 +28,10 @@ No cohort model was added. The recorded `agreement_ref` is provenance only; this
+ 
+ ## Remaining exact closeout action
+ 
+-Commit the reviewed implementation and evidence updates. On that clean worktree, run:
++Historical closeout action (completed 2026-11-23): the reviewed implementation was verified on the clean candidate, and the exact-candidate closure command passed:
+ 
+ ```powershell
+ npm run verify:wp2.5 -- <40-character-candidate-sha>
+ ```
+ 
+-The verifier must pass against the exact candidate. Until then, the local mapped acceptance has passed but the task gate remains pending. No remote CI result is claimed.
++The earlier pending-gate statement is superseded by the passing verifier output and task record. No remote CI result is claimed.
+diff --git a/packages/db/src/index.ts b/packages/db/src/index.ts
+index 237b1a6..6cce3ee 100644
+--- a/packages/db/src/index.ts
++++ b/packages/db/src/index.ts
+@@ -23,8 +23,12 @@ export { PostgresCapacityDelegationPolicyStore, createCapacityDelegationHandlers
+ export type { AuthorityMutationAggregate, CapacityDelegationMutationContext } from './repositories/postgres-capacity-delegation-policy-store.js';
+ export { PostgresVerifiedFindingRepository } from './repositories/postgres-verified-finding-repository.js';
+ export type { WorkspaceAuthorityFact, WorkspaceContextFacts } from './repositories/postgres-workspace-context-repository.js';
++export { ConsentTransitionError, PostgresConsentRepository } from './repositories/postgres-consent-repository.js';
++export type { ConsentGrantInput, ConsentScope, ConsentWithdrawalInput, PersistedLawfulBasis } from './repositories/postgres-consent-repository.js';
+ 
+ // DB types (Phase 1 — WP-1.3)
+ export type { SymphonyDatabase } from './types/database.js';
+ export { createDb } from './db/client.js';
++export { authorizePurgePreflight, inspectPurgeTarget, preflightPurgeTarget, PurgePreflightError, PURGE_TARGET } from './purge-target-guard.js';
++export type { PurgeConnectionTarget, PurgeEnvironment, PurgeInspectionClient, PurgeMigrationInventory, PurgeRoleCapabilities } from './purge-target-guard.js';
+ 
+diff --git a/packages/domain/package.json b/packages/domain/package.json
+index b7a1ef3..30e966d 100644
+--- a/packages/domain/package.json
++++ b/packages/domain/package.json
+@@ -12,6 +12,7 @@
+     "./authz/policy-engine": "./src/authz/policy-engine.ts",
+     "./authz/capacity-service": "./src/authz/capacity-service.ts",
+     "./privacy/key-provider": "./src/privacy/key-provider.ts",
++    "./privacy/identifier-blind-index": "./src/privacy/identifier-blind-index.ts",
+     "./privacy/consent-service": "./src/privacy/consent-service.ts",
+     "./privacy/retention-policy": "./src/privacy/retention-policy.ts",
+     "./privacy/data-mode-guard": "./src/privacy/data-mode-guard.ts"
+diff --git a/packages/domain/src/index.ts b/packages/domain/src/index.ts
+index bcafb53..8fa70a5 100644
+--- a/packages/domain/src/index.ts
++++ b/packages/domain/src/index.ts
+@@ -10,3 +10,4 @@ export * from './kernel/command-result.js';
+ export * from './kernel/ports.js';
+ export * from './kernel/command-bus.js';
+ export * from './kernel/command-digest.js';
++export * from './privacy/identifier-blind-index.js';
+diff --git a/packages/domain/src/privacy/consent-service.ts b/packages/domain/src/privacy/consent-service.ts
+index ba4db90..c75a93d 100644
+--- a/packages/domain/src/privacy/consent-service.ts
++++ b/packages/domain/src/privacy/consent-service.ts
+@@ -102,8 +102,8 @@ export type ConsentCheckResult = ConsentCheckSuccess | ConsentCheckFailure;
+ // ─── ConsentService ───────────────────────────────────────────────────────────
+ 
+ /**
+- * ConsentRecord — in-memory representation of a recorded consent.
+- * In production this is persisted in the consent_records table.
++ * ConsentRecord — in-memory representation used by domain unit tests and the
++ * synthetic Cucumber fixtures. Runtime API persistence uses PostgresConsentRepository.
+  */
+ interface ConsentRecord {
+   readonly personId: string;
+@@ -115,7 +115,7 @@ interface ConsentRecord {
+ }
+ 
+ export class ConsentService {
+-  /** In-memory consent store — replaced by DB persistence in production. */
++  /** Test-only state. Do not use this service as the runtime source of truth. */
+   private readonly store = new Map<string, ConsentRecord>();
+ 
+   private static key(personId: string, purpose: string): string {
+diff --git a/packages/domain/src/privacy/key-provider.ts b/packages/domain/src/privacy/key-provider.ts
+index eb29283..db7dba3 100644
+--- a/packages/domain/src/privacy/key-provider.ts
++++ b/packages/domain/src/privacy/key-provider.ts
+@@ -121,6 +121,11 @@ export class LocalDevKeyProvider implements KeyProvider {
+     }
+     this.rootKek = Buffer.from(options.rootKeyHex, 'hex');
+     this.defaultPepper = options.pepper;
++    const configuredRootKeyText = Buffer.from(options.rootKeyHex, 'utf8');
++    if ((this.defaultPepper.length === this.rootKek.length && this.defaultPepper.equals(this.rootKek))
++      || this.defaultPepper.equals(configuredRootKeyText)) {
++      throw new PiiVaultError('KEY_NOT_FOUND', 'Encryption and blind-index keys must be separate secrets');
++    }
+   }
+ 
+   /** Derive a per-person DEK from the root KEK using the keyRef. */
+diff --git a/set-env.ps1 b/set-env.ps1
+index 7839634..90b690e 100644
+--- a/set-env.ps1
++++ b/set-env.ps1
+@@ -1,3 +1,4 @@
++# To run this file: .\set-env.ps1
+ $env:DATABASE_URL = 'postgresql://symphony:symphony_dev@127.0.0.1:5432/symphony'
+ $env:DATABASE_SCHEMA = 'symphony'
+ $env:DATA_MODE = 'test'
+diff --git a/tools/phase1-contracts.js b/tools/phase1-contracts.js
+index c9d124c..748db54 100644
+--- a/tools/phase1-contracts.js
++++ b/tools/phase1-contracts.js
+@@ -556,6 +556,24 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
+   }
+   if (!aggregate.includes('&&')) errors.push('verify:phase1 must stop on the first failed mandatory check');
+   if (!aggregate.trim().startsWith('npm run verify:phase0 &&')) errors.push('verify:phase1 must begin with the complete Phase 0 gate');
++  const contractGate = scripts['verify:phase1:contracts'] ?? '';
++  const contractSteps = [
++    'npm run test:phase1:contracts',
++    'node tools/verify_phase1_feature_sync.mjs',
++    'node tools/phase1-contracts.js',
++  ];
++  let previousContractStep = -1;
++  for (const step of contractSteps) {
++    const index = contractGate.indexOf(step);
++    if (index <= previousContractStep) errors.push(`verify:phase1:contracts must run ${step} in failure-propagating order`);
++    previousContractStep = index;
++  }
++  if (!contractGate.includes('&&')) {
++    errors.push('verify:phase1:contracts must run the script/feature contract suite, feature sync and contract validator in failure-propagating order');
++  }
++  if (!String(scripts['test:phase1:contracts']).includes('tests/tooling/phase1_contracts.test.ts')) {
++    errors.push('test:phase1:contracts must execute the Phase 1 contract tests');
++  }
+   const mustHaveScripts = ['verify:phase1:contracts', 'verify:phase1:predecessors', 'verify:wp2.2', 'verify:wp5.3', 'test:api', 'test:workspace', 'test:wp6.1', 'test:bdd:phase1', 'test:login:api', 'test:wp5.5'];
+   for (const name of mustHaveScripts) if (!scripts[name]) errors.push(`mandatory npm script ${name} is missing`);
+   const targetFiles = [

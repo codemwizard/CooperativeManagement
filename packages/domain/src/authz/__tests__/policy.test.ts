@@ -63,6 +63,18 @@ describe('PolicyEngine', () => {
     expect(result).toBe('deny');
   });
 
+  it('permits only a current cooperative Chair/Vice authority to manage reconciliation takeover', () => {
+    const target = { id: 'assignment-1', type: 'reconciliation_takeover', tenantId: ORG_A, organizationId: ORG_A };
+    const grant = { type: 'reconciliation.takeover.grant', cooperativeOrganizationId: ORG_A, granteeUserId: 'user-2',
+      sourceRef: 'board-minutes-2026-11', activeFrom: NOW, activeTo: FUTURE };
+    const chair = makeActor({ appointments: [{ position: 'chairperson', tenantId: ORG_A, organizationId: ORG_A, activeFrom: PAST, activeTo: FUTURE }] });
+    expect(decide(grant, target, chair, { now: NOW })).toBe('allow');
+    const secretary = makeActor({ appointments: [{ position: 'secretary', tenantId: ORG_A, organizationId: ORG_A, activeFrom: PAST, activeTo: FUTURE }] });
+    expect(decide(grant, target, secretary, { now: NOW })).toBe('deny');
+    expect(decide({ ...grant, sourceRef: '' }, target, chair, { now: NOW })).toBe('deny');
+    expect(decide(grant, { ...target, organizationId: 'org-b' }, chair, { now: NOW })).toBe('deny');
+  });
+
   it('requires the organization named by the active capacity', () => {
     const actor = makeActor({ capacities: [{ type: 'field_agent', tenantId: ORG_A, organizationId: 'org-other', activeFrom: PAST, activeTo: FUTURE }] });
     expect(decide({ type: 'capacity.revoke', capacityType: 'field_agent', granteeUserId: 'field-1' }, makeTarget(), actor, { now: NOW })).toBe('deny');

@@ -1,0 +1,12 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run src/__tests__/postgres-identifier-repository.integration.test.ts --reporter=verbose
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/packages/db
+
+ ✓ src/__tests__/postgres-identifier-repository.integration.test.ts > REM-WP3.2 identifier persistence > requires consent and authorized enroller, persists ciphertext/index, and returns tenant scoped candidates only 1084ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:39:03
+   Duration  3.06s (transform 445ms, setup 0ms, collect 782ms, tests 1.42s, environment 0ms, prepare 350ms)
+

@@ -1,0 +1,2 @@
+PASS REM-WP2.5 exact implementation candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d; evidence HEAD f59eecaf62cf40d16a7f797cb006ef41217827c4.
+PASS clean-candidate direct-cooperative BDD (2 scenarios, 22 steps), scope/traceability audit, WP1.6 mapped HTTP evidence, and WP2.4 serialization evidence.

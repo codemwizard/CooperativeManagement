@@ -60,13 +60,6 @@ const APPROVED_REGIONS = new Set(['ZM']);
 const SYNTHETIC_NRC_PATTERN = /^TS[A-Z0-9]+\/\d{2}\/[1-2]$/;
 
 /**
- * Real NRC pattern (Zambia format):
- *   6 digits / 2 digits / 1 digit
- *   e.g. 123456/78/1
- */
-const REAL_NRC_PATTERN = /^\d{6}\/\d{2}\/\d$/;
-
-/**
  * Synthetic cooperative registration number range (test corpus):
  *   11-digit numbers in range 00000000001 – 00000099999
  */

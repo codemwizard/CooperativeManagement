@@ -110,10 +110,16 @@ describe('WP2.1 canonical matrix decisions', () => {
         ? { type: 'capacity.revoke' as const, capacityType: 'internal_verifier' as const, granteeUserId: 'grantee' }
         : actionRow.id === 'ta_scope.grant'
           ? { type: 'ta_scope.grant' as const, delegateeUserId: 'delegatee', cooperativeOrganizationId: 'coop-a', unionOrganizationId: 'union-a', agreementRef: 'agreement-a', activeFrom: NOW, activeTo: AFTER }
-          : { type: 'ta_scope.revoke' as const, delegationId: 'delegation-a', cooperativeOrganizationId: 'coop-a' };
+          : actionRow.id === 'ta_scope.revoke'
+            ? { type: 'ta_scope.revoke' as const, delegationId: 'delegation-a', cooperativeOrganizationId: 'coop-a' }
+            : actionRow.id === 'reconciliation.takeover.grant'
+              ? { type: 'reconciliation.takeover.grant' as const, cooperativeOrganizationId: 'org-a', granteeUserId: 'grantee', sourceRef: 'resolution-1', activeFrom: NOW, activeTo: AFTER }
+              : { type: 'reconciliation.takeover.revoke' as const, cooperativeOrganizationId: 'org-a', granteeUserId: 'grantee', sourceRef: 'resolution-1' };
     const resourceTarget: PolicyTarget = actionRow.resource === 'organization_capacity'
       ? target
-      : { id: 'delegation-a', type: 'cooperative_ta_delegation', tenantId: 'org-a', organizationId: 'coop-a' };
+      : actionRow.resource === 'reconciliation_takeover'
+        ? { id: 'assignment-a', type: 'reconciliation_takeover', tenantId: 'org-a', organizationId: 'org-a' }
+        : { id: 'delegation-a', type: 'cooperative_ta_delegation', tenantId: 'org-a', organizationId: 'coop-a' };
 
     for (const actorClass of matrix.actor_classes) {
       it(`${actionRow.id} decision row: ${actorClass.id}`, () => {

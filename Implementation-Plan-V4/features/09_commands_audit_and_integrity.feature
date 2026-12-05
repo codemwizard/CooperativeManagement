@@ -29,14 +29,19 @@ Feature: Commands, audit trail and integrity
     When a registered command reuses the id with a different payload
     Then the HTTP command result is "IDEMPOTENCY_KEY_REUSED"
 
-  @REQ-AUD-003 @BDD-AUD-004 @hard @SC-017
-  Scenario: A stale expected version is rejected and both inputs are preserved
-    Given the member register is at version 5
-    When two officers submit edits both expecting version 5
+  @REQ-AUD-003 @BDD-AUD-004 @hard @SC-017 @wp16-live
+  Scenario: A stale supported command is rejected and both inputs are preserved
+    Given a supported capacity aggregate has no prior version
+    When the Chairperson and Vice-Chairperson submit capacity grants both expecting version 0
     Then the first edit is applied
     And the second is rejected with reason "VERSION_CONFLICT"
     And the rejected input is stored for reconciliation
-
+    When the rejected-command submitter opens their reconciliation item
+    Then the current authorized submitter can read the item
+    When the Chairperson grants cooperative reconciliation takeover to a current member
+    Then the assigned member can read the item and the access is audited
+    When the Chairperson revokes that reconciliation takeover
+    Then the former assignee cannot read the item
   @REQ-AUD-004 @BDD-AUD-005 @hard @SC-015 @wp16-live
   Scenario: A command cannot touch another organisation
     When the Secretary in "Org A" submits GrantCapacity for "Org B"
@@ -117,3 +122,4 @@ Feature: Commands, audit trail and integrity
     When the rule is updated to version 4
     Then the earlier run is unchanged
     And a new run records rule version 4
+

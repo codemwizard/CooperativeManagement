@@ -23,8 +23,14 @@ export { PostgresCapacityDelegationPolicyStore, createCapacityDelegationHandlers
 export type { AuthorityMutationAggregate, CapacityDelegationMutationContext } from './repositories/postgres-capacity-delegation-policy-store.js';
 export { PostgresVerifiedFindingRepository } from './repositories/postgres-verified-finding-repository.js';
 export type { WorkspaceAuthorityFact, WorkspaceContextFacts } from './repositories/postgres-workspace-context-repository.js';
+export { ConsentTransitionError, PostgresConsentRepository } from './repositories/postgres-consent-repository.js';
+export type { ConsentGrantInput, ConsentScope, ConsentWithdrawalInput, PersistedLawfulBasis } from './repositories/postgres-consent-repository.js';
+export { IdentifierPersistenceError, PostgresIdentifierRepository } from './repositories/postgres-identifier-repository.js';
+export type { DuplicateCandidate, IdentifierInput, IdentifierKeyRing } from './repositories/postgres-identifier-repository.js';
 
 // DB types (Phase 1 — WP-1.3)
 export type { SymphonyDatabase } from './types/database.js';
 export { createDb } from './db/client.js';
+export { authorizePurgePreflight, inspectPurgeTarget, preflightPurgeTarget, PurgePreflightError, PURGE_TARGET } from './purge-target-guard.js';
+export type { PurgeConnectionTarget, PurgeEnvironment, PurgeInspectionClient, PurgeMigrationInventory, PurgeRoleCapabilities } from './purge-target-guard.js';
 

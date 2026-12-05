@@ -1,0 +1,13 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/phase0_scripts.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype
+
+ ✓ tests/tooling/phase0_scripts.test.ts (12 tests | 1 skipped) 6029ms
+   ✓ Phase 0 script contracts > proves failure in a mandatory command stops later commands 6016ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed | 1 skipped (12)
+   Start at  04:13:17
+   Duration  6.88s (transform 108ms, setup 0ms, collect 120ms, tests 6.03s, environment 0ms, prepare 253ms)
+

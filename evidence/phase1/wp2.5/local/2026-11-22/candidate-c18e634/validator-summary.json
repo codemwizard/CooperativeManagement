@@ -1,0 +1,21 @@
+{
+  "candidate": "c18e634281a0c9d552be34c507fe766d9639bfa0",
+  "work_package": "REM-WP2.5",
+  "selected_scenario_ids": [
+    "BDD-UNI-001",
+    "BDD-UNI-002"
+  ],
+  "branch": "",
+  "worktree_clean": true,
+  "started_at": "2026-11-22T09:38:36.441Z",
+  "profile_exit_codes": {
+    "default": 0,
+    "live_auth": 0,
+    "live_workspace": 0,
+    "live_telemetry": 0
+  },
+  "validation_errors": [],
+  "passed": true,
+  "finished_at": "2026-11-22T09:39:09.907Z",
+  "exit_code": 0
+}

@@ -8,6 +8,7 @@ export interface ApiRouteComposition {
   /** False when the runtime deliberately has no approved command adapters. */
   readonly commandsEnabled?: boolean;
   readonly workspace?: FastifyPluginAsync;
+  readonly privacy?: FastifyPluginAsync;
   /** Session/pre-auth-token validation is supplied by the authentication composition. */
   verifyCsrf?(request: FastifyRequest): Promise<boolean>;
   /** Enforces persisted-session authentication and forced-change route restrictions. */
@@ -142,5 +143,6 @@ export function buildApiServer(options: ApiServerOptions): FastifyInstance {
   if (options.routes?.authentication) app.register(options.routes.authentication);
   if (options.routes?.commands) app.register(options.routes.commands);
   if (options.routes?.workspace) app.register(options.routes.workspace);
+  if (options.routes?.privacy) app.register(options.routes.privacy);
   return app;
 }

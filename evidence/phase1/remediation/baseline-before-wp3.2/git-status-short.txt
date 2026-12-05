@@ -1,0 +1,47 @@
+ M Implementation-Plan-V4/02-decision-register.md
+ M Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md
+ M Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md
+ M Implementation-Plan-V4/implementation/WP2-WP5-IMPLEMENTATION-READINESS-PLAN.md
+ M apps/api/src/__tests__/auth-session-postgres.integration.test.ts
+ M apps/api/src/__tests__/masking-serialiser.test.ts
+ M apps/api/src/main.ts
+ M apps/api/src/serialisers/masking-serialiser.ts
+ M apps/api/src/server.ts
+ M apps/workspace/src/demo/DemoPanel.tsx
+ M apps/workspace/src/routes/EvidenceRegisterPage.tsx
+ M apps/workspace/src/shell/AppShell.tsx
+ M apps/workspace/src/styles/workspace-accessibility.css
+ M docs/phase1/PRIVACY_CONTROL_CONTRACT.md
+ M evidence/phase1/bdd-work-package-map.json
+ M evidence/phase1/task-dependencies.yml
+ M evidence/phase1/wp1.6/task-evidence.json
+ M evidence/phase1/wp1.7/task-evidence.json
+ M evidence/phase1/wp2.3/README.md
+ M evidence/phase1/wp2.3/capacity-delegation-command-contract.json
+ M evidence/phase1/wp2.5/scope-closure.md
+ M packages/db/src/index.ts
+ M packages/domain/package.json
+ M packages/domain/src/index.ts
+ M packages/domain/src/privacy/consent-service.ts
+ M packages/domain/src/privacy/key-provider.ts
+ M set-env.ps1
+ M test-results/.last-run.json
+ M tools/phase1-contracts.js
+?? Business/
+?? Implementation-Plan-V4/remediation/Prototype-16-Remediation-Implementation-Plan.md
+?? Implementation-Plan-V4/remediation/Prototype-16-Remediation-Task-Checklist.md
+?? apps/api/src/__tests__/consent-routes.postgres.integration.test.ts
+?? apps/api/src/__tests__/consent-routes.test.ts
+?? apps/api/src/__tests__/demo-reset-authorization.test.ts
+?? apps/api/src/demo-reset-authorization.ts
+?? apps/api/src/routes/consent.ts
+?? apps/workspace/src/components/
+?? evidence/phase1/remediation/
+?? evidence/phase1/wp2.6/local/2026-11-23/
+?? evidence/phase1/wp6.2/
+?? packages/db/src/__tests__/postgres-consent-repository.integration.test.ts
+?? packages/db/src/__tests__/purge-target-guard.test.ts
+?? packages/db/src/purge-target-guard.ts
+?? packages/db/src/repositories/postgres-consent-repository.ts
+?? packages/domain/src/privacy/__tests__/blind-index-contract.test.ts
+?? packages/domain/src/privacy/identifier-blind-index.ts

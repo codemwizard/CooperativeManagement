@@ -2,9 +2,9 @@ import { createHmac, randomUUID } from 'node:crypto';
 import {
   CommandBus,
   type CommandDigestKeyProvider,
-  type KeyProvider,
   type ReconciliationRetentionPolicy,
 } from '@symphony/domain';
+import type { KeyProvider } from '@symphony/domain/privacy/key-provider';
 import {
   PostgresCapacityDelegationPolicyStore,
   PostgresCommandReceiptStore,
@@ -18,6 +18,7 @@ import {
   type AuthorityMutationAggregate,
 } from '@symphony/db';
 import { LocalDevKeyProvider } from '@symphony/domain/privacy/key-provider';
+import { PostgresReconciliationAccess } from './reconciliation-access.js';
 import {
   capacityDelegationCommandReconciliationDataSchemas,
   capacityDelegationCommandResultDataSchemas,
@@ -25,7 +26,7 @@ import {
 
 export interface PostgresCommandCompositionOptions {
   /** Production deployments must inject their approved KMS-backed field encryptor. */
-  readonly fieldEncryption?: Pick<KeyProvider, 'encrypt'>;
+  readonly fieldEncryption?: Pick<KeyProvider, 'encrypt' | 'decrypt'>;
   readonly reconciliationRetentionPolicy?: ReconciliationRetentionPolicy;
 }
 
@@ -48,6 +49,7 @@ class EnvironmentDigestKeyProvider implements CommandDigestKeyProvider {
 export interface PostgresCommandComposition {
   readonly bus: CommandBus<AuthorityMutationAggregate>;
   readonly handlers: ReturnType<typeof createCapacityDelegationHandlers>;
+  readonly reconciliationAccess: PostgresReconciliationAccess;
   close(): Promise<void>;
 }
 
@@ -76,6 +78,7 @@ export function createPostgresCommandComposition(
   if (!fieldEncryption) {
     throw new Error('An approved reconciliation field-encryption provider is required outside synthetic test mode.');
   }
+  const reconciliationAccess = new PostgresReconciliationAccess(db, fieldEncryption);
   const reconciliationRetentionPolicy = options.reconciliationRetentionPolicy
     ?? createReconciliationRetentionPolicy(environment, syntheticTest);
   const bus = new CommandBus<AuthorityMutationAggregate>({
@@ -98,6 +101,7 @@ export function createPostgresCommandComposition(
   return {
     bus,
     handlers,
+    reconciliationAccess,
     async close() { await Promise.all([db.destroy(), recoveryDb.destroy()]); },
   };
 }

@@ -8,7 +8,7 @@
     "bdd_ui_test": "not_applicable",
     "gate_verified": "passed"
   },
-  "commit": "5c5c730843ba3b5627a5389383496b9653caae04",
+  "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
   "environment": {
     "node": "v26.7.0",
     "npm": "v12.2.0",
@@ -19,73 +19,57 @@
   },
   "commands": [
     {
-      "command": "npm.cmd run test:api --workspace @symphony/api (Fastify and PostgreSQL integration; 25 tests passed)",
+      "command": "npm run test:api (7 files, 29 tests; workspace context and authenticated reconciliation API composition)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/api-integration-merged.log"
+      "artifact": "evidence/phase1/wp2.2/api-integration.log"
     },
     {
-      "command": "npm.cmd run test:db:migrations (PostgreSQL 18 migration gate; 17 tests passed)",
+      "command": "npm run test:db:migrations (3 files, 19 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/postgres-migration-merged.log"
+      "artifact": "evidence/phase1/wp2.2/postgres-migration.log"
     },
     {
-      "command": "npm.cmd exec --workspace @symphony/db -- vitest run src/__tests__/tenant-rls-app-role.integration.test.ts --reporter=verbose; PHASE1_TEST_* and MIGRATION_TEST_DATABASE_URL set to isolated symphony_wp22_d5a7a4827b18_test; 5 tests and all 44 policy expressions passed",
+      "command": "PostgreSQL tenant RLS/app-role integration (5 tests; manifested tenant policies)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/tenant-rls-merged.log"
+      "artifact": "evidence/phase1/wp2.2/tenant-rls.log"
     },
     {
-      "command": "npm.cmd run typecheck:v4",
+      "command": "npm run typecheck:v4",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/typecheck-merged.log"
+      "artifact": "evidence/phase1/wp2.2/typecheck.log"
     },
     {
-      "command": "npm.cmd run verify:arch (160 modules, 347 dependencies; no violations)",
+      "command": "npm run verify:arch",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/architecture-merged.log"
+      "artifact": "evidence/phase1/wp2.2/architecture.log"
     },
     {
-      "command": "npm.cmd run verify:wp2.1:matrix (matrix and mutation tests)",
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.7 (BDD-AUD-004; clean candidate; 1 scenario, 16 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.1/integration-revalidation-matrix.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-35dcd309e72e2a6c410745c6b77e33dfca6c676d/mapped-wp1.7/validator-summary.json"
     },
     {
-      "command": "npm.cmd run test:unit --workspace @symphony/domain -- src/authz/__tests__/policy.test.ts src/authz/__tests__/policy-matrix.test.ts src/authz/__tests__/capacity-service.test.ts (105 passed)",
+      "command": "node tools/verify_wp2_2_closure.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.1/integration-revalidation-policy-unit.log"
-    },
-    {
-      "command": "git diff --cached --check (staged exact-candidate evidence)",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/diff-check-integrated.log"
-    },
-    {
-      "command": "Merge codex/rem-wp2.2-exact onto codex/wp1.5-reestablished; no conflicts; merge commit 62443bf2811e8acfcd16e214514c6f95b7d024c6",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/integration-merge-record.md"
-    },
-    {
-      "command": "node tools/verify_wp2_2_closure.mjs 5c5c730843ba3b5627a5389383496b9653caae04 (final exact-candidate closure verification)",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp2.2/closure-verification.log"
+      "artifact": "evidence/phase1/wp2.2/final-35dcd30.log"
     }
   ],
   "claims": {
     "behavior_proved": "The authenticated API returns only current persisted, same-tenant identity/membership/appointment/capacity/platform/institutional/delegation/enrolment facts derived from the opaque server session. Person and account identities remain separate. Cooperative membership is independent from office appointments. Current chairperson, vice-chairperson, secretary and treasurer appointments resolve as typed authority facts. Expired appointments and grants are omitted; Union TA scope requires the persisted role, active delegation, still-active programme-manager role and matching persisted manager scope. The API returns no account email or person PII and denies forced-change sessions.",
-    "path_proved": "The WP2.2 source was merged onto the WP1.5 integration spine at 62443bf2811e8acfcd16e214514c6f95b7d024c6. The integrated source tree was exercised with Fastify/PostgreSQL API tests (25/25), PostgreSQL migration tests (17/17), restricted app-role tenant RLS (5/5; all 44 policy expressions), typecheck and architecture checks. Those source files are unchanged in candidate 5c5c730843ba3b5627a5389383496b9653caae04; that candidate adds the raw test artifacts and immutable WP2.1 predecessor record. WP1.5 gate SHA 6f145875761a2c356bab790324c8a5615ec03652 and WP2.1 implementation SHA 15d0ec2d67ae0274a3df522e56be48fb05aa06f5 are ancestors of the candidate. The exact-candidate preflight remains pending.",
+    "path_proved": "The trusted workspace-context resolver and D-23 reconciliation read route were revalidated on exact candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d. API suite passed 29 tests; the current 19-test migration suite and 5-test app-role RLS suite passed. BDD-AUD-004 passed on a clean start with current persisted authorization and cooperative takeover.",
     "configuration_proved": "Local synthetic test mode only. PostgreSQL is 18.0; resolver operations run as symphony_app in a read-only repeatable-read transaction with transaction-local app.tenant_id. The runtime role has SELECT-only access to the five resolver source tables and the global position catalogue. Fixture setup uses the isolated test administrator path.",
     "coverage_limitations": [
-      "WP2.2 is a trusted read model. It does not implement account/person link, membership, appointment, capacity, institutional-role or delegation grant/revoke commands.",
       "Member activity and household data-entry workflows remain unimplemented; their current screens are explicit capability gaps and this task does not add member-data persistence.",
       "Programme-manager projection is the owner-directed interim same-tenant universal read projection. Production multi-party deployment should replace it with explicit organization agreements/scopes.",
       "Union TA scope is persisted as direct cooperative organization IDs because no cohort aggregate/lifecycle exists; cohort command lifecycle is deferred to WP2.3/WP2.4.",
-      "Workspace persona mapping and verified-finding display are separate WP6.1 acceptance and are not claimed as WP2.2 implementation."
+      "Workspace persona mapping and verified-finding display are separate WP6.1 acceptance and are not claimed as WP2.2 implementation.",
+      "WP2.2 remains a trusted read model; its grant/revoke mutations and protected-read serialization are verified under WP2.3/WP2.4."
     ]
   },
   "limitations": [
-    "The WP2.2 API, migration, restricted-role RLS, typecheck and architecture checks passed against the integrated source tree; the immutable candidate contains those artifacts and no post-run application or schema source changes. The final exact-candidate verifier remains the gate authority.",
     "WP6.1 persona presentation and verified-finding acceptance remain separately owned and are not claimed as WP2.2 completion.",
     "The successful RLS run used the isolated WP2.2 PostgreSQL 18 test database to avoid schema drift in the shared local test database."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Owner approved the preflight-backed two-step transition. The authoritative final exact-candidate verifier passed; independent review remains outstanding."
+  "reviewer": "WP2.2 exact-candidate final verifier passed; raw output retained at final-35dcd30.log."
 }

@@ -18,6 +18,7 @@ type Handlers = ReturnType<typeof import('@symphony/db').createCapacityDelegatio
 export interface CommandRouteDependencies {
   readonly bus: CommandBus<AuthorityMutationAggregate>;
   readonly handlers: Handlers;
+  readonly reconciliationAccess: import('../reconciliation-access.js').PostgresReconciliationAccess;
 }
 
 const BODY_LIMIT = 1_048_576;
@@ -71,6 +72,14 @@ export function createCommandRoutes(dependencies: CommandRouteDependencies): Fas
       }
       await reply.status(response.status).send(checked.data);
     });
+    fastify.get<{ Params: { reconciliationId: string } }>('/reconciliation/:reconciliationId', async (request, reply) => {
+      reply.header('Cache-Control', 'no-store, private');
+      const session = request.authSession;
+      if (!session) { await reply.status(401).send({ code: 'UNAUTHENTICATED' }); return; }
+      const result = await dependencies.reconciliationAccess.read(request.params.reconciliationId, session);
+      if (!result.ok) { await reply.status(404).send({ code: 'NOT_FOUND' }); return; }
+      await reply.status(200).send({ data: result.data });
+    });
   };
 }
 
@@ -121,6 +130,17 @@ async function dispatchCommand(
       result = await dependencies.bus.dispatch(envelope, dependencies.handlers.DelegateTaScope, {
         trustedPrincipal: { actorUserId: session.userId, tenantId: session.tenantId },
         aggregateId: request.payload.delegationId,
+      });
+      break;
+    }
+    case 'SetReconciliationTakeover': {
+      const envelope: CommandEnvelope<typeof request.payload> = {
+        ...envelopeBase, type: request.type, tenantId: session.tenantId,
+        actorUserId: session.userId, payload: request.payload,
+      };
+      result = await dependencies.bus.dispatch(envelope, dependencies.handlers.SetReconciliationTakeover, {
+        trustedPrincipal: { actorUserId: session.userId, tenantId: session.tenantId },
+        aggregateId: request.payload.assignmentId,
       });
       break;
     }

@@ -222,7 +222,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
         });
         expect(actualAdmission, `${entry.table} expected admission policy exists`).toMatchObject({
           permissive: 'PERMISSIVE',
-          cmd: entry.table === 'security_attempts' ? 'INSERT' : 'ALL',
+          cmd: ['security_attempts', 'identifier_index_rotation_audit'].includes(entry.table) ? 'INSERT' : 'ALL',
         });
         const expectedAdmissionRoles = ['symphony_app', catalog.get(entry.table)!.table_owner];
         if (entry.table === 'domain_events') expectedAdmissionRoles.push('symphony_outbox_writer');
@@ -353,6 +353,18 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       { table_name: 'capacity_grants', column_name: 'source_event_id', privilege_type: 'UPDATE', grantee: 'symphony_app' },
       { table_name: 'capacity_grants', column_name: 'source_ref', privilege_type: 'INSERT', grantee: 'symphony_app' },
       { table_name: 'capacity_grants', column_name: 'user_id', privilege_type: 'INSERT', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'active_from', privilege_type: 'INSERT', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'active_to', privilege_type: 'INSERT', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'granted_by_user_id', privilege_type: 'INSERT', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'id', privilege_type: 'INSERT', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'organization_id', privilege_type: 'INSERT', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'revoked_at', privilege_type: 'UPDATE', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'revoked_event_id', privilege_type: 'UPDATE', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'source_event_id', privilege_type: 'INSERT', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'source_event_id', privilege_type: 'UPDATE', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'source_ref', privilege_type: 'INSERT', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'tenant_id', privilege_type: 'INSERT', grantee: 'symphony_app' },
+      { table_name: 'reconciliation_takeover_assignments', column_name: 'user_id', privilege_type: 'INSERT', grantee: 'symphony_app' },
       { table_name: 'ta_scope_delegations', column_name: 'active_from', privilege_type: 'INSERT', grantee: 'symphony_app' },
       { table_name: 'ta_scope_delegations', column_name: 'agreement_ref', privilege_type: 'INSERT', grantee: 'symphony_app' },
       { table_name: 'ta_scope_delegations', column_name: 'delegatee_user_id', privilege_type: 'INSERT', grantee: 'symphony_app' },
@@ -759,3 +771,6 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
     expect(rolledBack.rows[0]).toEqual({ states: 0, events: 0, outbox: 0 });
   }, 30_000);
 });
+
+
+

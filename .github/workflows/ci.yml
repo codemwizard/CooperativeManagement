@@ -85,12 +85,25 @@ jobs:
           --health-retries 5
         ports:
           - 5432:5432
+      openbao:
+        image: ghcr.io/openbao/openbao:2.7.3
+        env:
+          BAO_DEV_ROOT_TOKEN_ID: phase1-ci-openbao-token
+          BAO_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
+        ports:
+          - 8200:8200
     env:
       DATABASE_SCHEMA: symphony
       DATA_MODE: test
       NODE_ENV: test
       SYNTHETIC_ONLY: 'true'
       PHASE1_TEST_ADMIN_DATABASE_URL: postgresql://symphony:symphony_test@localhost:5432/symphony_test
+      OPENBAO_ADDR: http://127.0.0.1:8200
+      OPENBAO_TOKEN: phase1-ci-openbao-token
+      OPENBAO_TRANSIT_ENCRYPTION_KEY: phase1-identifiers-encryption
+      OPENBAO_TRANSIT_HMAC_KEY: phase1-identifiers-hmac
+      OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION: '1'
+      OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -105,6 +118,25 @@ jobs:
           test "$(command -v npm)" = "$NPM_BIN"
           npm --version
       - run: npm ci
+      - name: Provision isolated OpenBao Transit test keys
+        run: |
+          for attempt in {1..60}; do
+            if curl --silent --fail "$OPENBAO_ADDR/v1/sys/health" >/dev/null; then break; fi
+            sleep 1
+          done
+          if ! curl --silent --fail "$OPENBAO_ADDR/v1/sys/health" >/dev/null; then
+            echo 'OpenBao test service did not become healthy within 60 seconds.'
+            exit 1
+          fi
+          curl --fail --silent --show-error \
+            -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"transit"}' "$OPENBAO_ADDR/v1/sys/mounts/transit" >/dev/null
+          curl --fail --silent --show-error \
+            -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"aes256-gcm96"}' "$OPENBAO_ADDR/v1/transit/keys/$OPENBAO_TRANSIT_ENCRYPTION_KEY" >/dev/null
+          curl --fail --silent --show-error \
+            -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"hmac","key_size":32}' "$OPENBAO_ADDR/v1/transit/keys/$OPENBAO_TRANSIT_HMAC_KEY" >/dev/null
       - name: Prepare WP1.5 raw evidence
         run: mkdir -p artifacts
       - name: Provision disposable migration, application and outbox-writer roles

@@ -121,6 +121,11 @@ export class LocalDevKeyProvider implements KeyProvider {
     }
     this.rootKek = Buffer.from(options.rootKeyHex, 'hex');
     this.defaultPepper = options.pepper;
+    const configuredRootKeyText = Buffer.from(options.rootKeyHex, 'utf8');
+    if ((this.defaultPepper.length === this.rootKek.length && this.defaultPepper.equals(this.rootKek))
+      || this.defaultPepper.equals(configuredRootKeyText)) {
+      throw new PiiVaultError('KEY_NOT_FOUND', 'Encryption and blind-index keys must be separate secrets');
+    }
   }
 
   /** Derive a per-person DEK from the root KEK using the keyRef. */

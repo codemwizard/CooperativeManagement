@@ -15,7 +15,8 @@ const head = git('rev-parse', 'HEAD');
 assert.equal(spawnSync('git', ['merge-base', '--is-ancestor', candidate, head], { stdio: 'ignore' }).status, 0, 'implementation candidate must be an ancestor of evidence HEAD');
 assert.equal(git('status', '--porcelain'), '', 'WP2.6 evidence worktree must be clean');
 for (const changedPath of git('diff', '--name-only', `${candidate}..${head}`).split(/\r?\n/).filter(Boolean)) {
-  assert.ok(changedPath.startsWith('evidence/phase1/wp2.6/'), `post-candidate change is outside WP2.6 evidence: ${changedPath}`);
+  assert.match(changedPath, /^evidence\/phase1\/(?:wp1\.5|wp1\.6|wp1\.7|wp2\.1|wp2\.2|wp2\.3|wp2\.4|wp2\.6)\//,
+    `post-candidate change is outside the reopened authority/acceptance evidence set: ${changedPath}`);
 }
 
 const graph = JSON.parse(await readFile('evidence/phase1/task-dependencies.yml', 'utf8'));
@@ -59,6 +60,7 @@ const sourcePaths = [
   'packages/db/src/repositories/postgres-authority-scope-locks.ts',
   'packages/db/src/repositories/postgres-authority-scope-readiness.ts',
   'packages/db/src/__tests__/postgres-authority-scope-locks.integration.test.ts',
+  'migrations/0035_reconciliation_takeover_assignments.sql',
 ];
 for (const sourcePath of sourcePaths) git('cat-file', '-e', `${candidate}:${sourcePath}`);
 
@@ -78,21 +80,22 @@ function artifactMatching(pattern, message) {
 }
 
 assert.match(artifactMatching(/migration.*apply|db:migrate/i, 'migration application output is missing'), /0019_authority_scope_versions\.sql[\s\S]*0019_authority_scope_versions\.sql|0019_authority_scope_versions\.sql[\s\S]*0020_authority_scope_frozen_lock_policy\.sql|No new migrations to apply/i);
-assert.match(artifactMatching(/test:db:migrations|migration.*suite/i, 'PostgreSQL migration suite output is missing'), /Tests\s+17 passed/);
-assert.match(artifactMatching(/test:db\b|postgres.*database suite/i, 'PostgreSQL database suite output is missing'), /Test Files\s+13 passed[\s\S]*Tests\s+71 passed/);
+assert.match(artifactMatching(/test:db:migrations|migration.*suite/i, 'PostgreSQL migration suite output is missing'), /Tests\s+19 passed/);
+assert.match(artifactMatching(/test:db\b|postgres.*database suite/i, 'PostgreSQL database suite output is missing'), /Test Files\s+14 passed[\s\S]*Tests\s+90 passed/);
 assert.match(commandArtifacts.get('npm run verify:phase1:contracts'), /112 tests[\s\S]*10 canonical\/runnable Phase 1 feature pairs[\s\S]*46 task nodes/);
 assert.match(commandArtifacts.get('npm run typecheck:v4'), /typecheck/);
 
-const localEvidence = 'evidence/phase1/wp2.6/local/2026-11-20/working-tree-verification.json';
+const localEvidence = `evidence/phase1/wp2.6/local/2026-11-22/candidate-${candidate.slice(0, 7)}/working-tree-verification.json`;
 const verification = JSON.parse(await readFile(localEvidence, 'utf8'));
 assert.equal(verification.candidate_commit, candidate, 'local evidence manifest must identify exact candidate');
-assert.equal(verification.working_tree_base_commit, git('rev-parse', `${candidate}^`));
-assert.equal(verification.working_tree_dirty, true, 'the local run must disclose it was captured before candidate commit');
+assert.equal(verification.validation_worktree_clean, true, 'WP2.6 validation must start from the exact clean candidate');
+assert.equal(verification.working_tree_base_commit, candidate);
+assert.match(verification.validation_worktree, /wp16-[0-9a-f]+-validation/);
 for (const [name, expectedHash] of Object.entries(verification.artifacts_sha256 ?? {})) {
-  const actual = await readFile(`evidence/phase1/wp2.6/local/2026-11-20/${name}`);
+  const actual = await readFile(`evidence/phase1/wp2.6/local/2026-11-22/candidate-${candidate.slice(0, 7)}/${name}`);
   assert.equal(createHash('sha256').update(actual).digest('hex'), expectedHash.toLowerCase(), `${name} SHA-256 differs from local manifest`);
 }
 
 console.log(`${preflight ? 'PREFLIGHT PASS' : 'PASS'} REM-WP2.6 exact implementation candidate ${candidate}.`);
-console.log('PASS predecessor gate evidence and ancestry, D-16 migrations/lock-service source, PostgreSQL 18 runtime-role evidence, retained artifact hashes, and bounded infrastructure-only scope.');
+console.log('PASS predecessor gate evidence and ancestry, D-16 migrations/lock-service source, D-23 cooperative takeover lock extension, PostgreSQL 18 runtime-role evidence, retained artifact hashes, and bounded infrastructure scope.');
 if (preflight) console.log('WP2.6 gate remains pending until final exact-candidate verification is recorded.');

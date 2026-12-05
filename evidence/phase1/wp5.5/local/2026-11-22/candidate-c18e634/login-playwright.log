@@ -1,0 +1,14 @@
+npm notice run symphony-prototype@1.0.0 test:login
+npm notice run node tools/run_e2e.mjs --workspace-only tests/workspace/login.spec.ts --workers=1
+Re-optimizing dependencies because vite config has changed
+
+Running 3 tests using 1 worker
+
+(node:14228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\workspace\login.spec.ts:35:3 › Login page › validCredentials_redirectsToWorkspace (4.9s)
+  ok 2 [chromium] › tests\workspace\login.spec.ts:66:3 › Login page › invalidCredentials_showsErrorMessage (1.3s)
+  ok 3 [chromium] › tests\workspace\login.spec.ts:89:3 › Login page › temporaryCredential_promptsPasswordChange (950ms)
+
+  3 passed (11.5s)
+

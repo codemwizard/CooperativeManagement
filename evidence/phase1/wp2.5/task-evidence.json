@@ -6,9 +6,14 @@
     "unit_test": "not_applicable",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
-  "commit": "working-tree",
+  "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d",
+  "candidate": {
+    "status": "post-predecessor immutable qualification candidate",
+    "head_commit_before_implementation": "4c60304c608052e67f978224a430286e33511ccc",
+    "implementation_commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d"
+  },
   "environment": {
     "node": "v26.7.0",
     "npm": "v12.2.0",
@@ -24,29 +29,44 @@
       "artifact": "evidence/phase1/wp2.5-contract-check.log"
     },
     {
-      "command": "npm run test:bdd:phase1 -- --work-package REM-WP2.5 (2 mapped direct-cooperative scenarios; 2 scenarios and 22 steps passed)",
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP2.5 (candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d; 2 scenarios, 22 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-21/wp25-cucumber-stdout.log"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/cucumber-wp25.stdout.log"
     },
     {
-      "command": "WP2.5 live BDD report and runner validation summary",
+      "command": "WP2.5 same-run raw Cucumber report",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5/local/2026-11-21/wp25-validator-summary.json"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/default-cucumber.json"
     },
     {
-      "command": "node tools/verify_wp2_5_scope.mjs",
+      "command": "WP2.5 same-run run metadata",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.5-scope-audit.log"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/run-metadata.json"
     },
     {
-      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (consumed retained mapped run; 6 IDs, 8 scenarios, 69 steps)",
+      "command": "WP2.5 same-run validator summary",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-11-21/wp2.3-candidate-86feb09.mapped-runner.log"
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/validator-summary.json"
     },
     {
-      "command": "REM-WP2.4 PostgreSQL TA grant/revoke serialization tests (13 passed, including protected-read-first and mutation-first orders)",
+      "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d; 8 scenarios, 69 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp2.4/local/2026-11-21/postgres-capacity-ta-serialization.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-11-23/candidate-35dcd309e72e2a6c410745c6b77e33dfca6c676d/mapped-wp1.6/cucumber-default.stdout.log"
+    },
+    {
+      "command": "REM-WP2.4 PostgreSQL capacity, TA and takeover serialization tests (17 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.4/local/2026-11-23/candidate-35dcd30/postgres-capacity-ta-serialization.log"
+    },
+    {
+      "command": "node tools/verify_wp2_5_scope.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-22/wp25-scope-audit.log"
+    },
+    {
+      "command": "node evidence/phase1/wp2.5/verify-exact-candidate.mjs 35dcd309e72e2a6c410745c6b77e33dfca6c676d",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/final-verifier.log"
     }
   ],
   "claims": {
@@ -57,13 +77,13 @@
       "The workspace capability-gap navigation surface is exercised for correct scope; no claim is made that a separate capability-gap domain dataset was introduced by WP2.5.",
       "Agreement references are persisted provenance only; the application does not establish legal validity of an external agreement.",
       "No Phase 2 Feature 05 verification scenario is claimed as Phase 1 acceptance.",
-      "The BDD evidence was generated against working-tree implementation based on HEAD 4c60304c608052e67f978224a430286e33511ccc; exact-candidate verification requires a clean committed evidence candidate."
+      "An earlier exploratory run used a different candidate and is not referenced by the candidate-c18e634 command record or exact-candidate evidence."
     ]
   },
   "limitations": [
-    "WP2.5 exact-candidate gate verification remains pending until these implementation and evidence changes are committed and the verifier is run against that exact candidate on a clean worktree.",
-    "WP1.6 mapped HTTP evidence is retained from candidate 86feb09f334f8c6374ea364850631b8eccbafc5a; WP2.4 serial-order evidence is retained from its passing PostgreSQL run."
+    "Agreement references are persisted provenance only; the application does not establish legal validity of an external agreement.",
+    "No Phase 2 Feature 05 verification scenario is claimed as Phase 1 acceptance."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP2.5 implementation audit; final exact-candidate verification remains pending"
+  "reviewer": "WP2.5 exact-candidate preflight and final verification passed for candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d after REM-WP1.6 closure; mapped scenarios and scope audit are retained in the same candidate evidence package."
 }

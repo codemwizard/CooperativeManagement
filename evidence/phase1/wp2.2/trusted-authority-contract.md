@@ -20,6 +20,7 @@ An authenticated user can have zero, one, or several current workflow contexts. 
 - Programme manager is a persisted tenant-scoped platform role. The owner direction grants universal read-only projection visibility to organizations in the same tenant. No cross-tenant projection is returned. Persisted `ta_delegation` scope is separately returned for TA delegation workflows.
 - Union TA is a persisted institutional assignment on a union/federation, and its cooperative target scope is returned only through an active delegation whose programme manager still has the required role and persisted matching TA-delegation scope. All rows must be in the same tenant and within their effective interval.
 - The current scope record names cooperative organizations directly. D-19 resolves Phase 1 TA grants and revocations to one existing cooperative per command; a cohort aggregate/lifecycle is out of scope. The WP2.2 resolver remains read-only and does not infer a target from arbitrary client data.
+- D-23 adds a separate, cooperative-scoped reconciliation takeover capability. Its grantor eligibility reuses the same persisted substantive or source-backed acting Chair/Vice authority facts; the access path separately requires current membership and the active persisted takeover assignment. This does not widen `/workspace/context` or authorize general officer access to reconciliation payloads.
 - Self-enroller context comes only from an open persisted enrolment session.
 
 ## API and privacy
@@ -30,7 +31,7 @@ The workspace maps only the enumerated fact types/codes to fixed context labels 
 
 ## Persistence and migration
 
-Migration `0016_trusted_authority_context.sql` creates the five tenant-scoped read models and a global, select-only position catalogue. Each tenant table uses forced RLS with a restrictive `app.tenant_id` predicate. The runtime role has SELECT only; owner-authorized commands and lifecycle management are outside WP2.2. Historic appointment position IDs are retained as inactive `legacy-unmapped-*` catalogue entries so they cannot accidentally confer a recognized office.
+Migration `0016_trusted_authority_context.sql` creates the five tenant-scoped read models and a global, select-only position catalogue. Each tenant table uses forced RLS with a restrictive `app.tenant_id` predicate. The WP2.2 read models remain SELECT-only. D-23's separate takeover assignment and access-audit writes are implemented in the registered WP2.3 command/access paths, protected by D-16, with no added write grants on WP2.2 source records. Historic appointment position IDs are retained as inactive `legacy-unmapped-*` catalogue entries so they cannot accidentally confer a recognized office.
 
 The PostgreSQL-backed API integration verifies account/person mapping, membership, recognized and expired appointments/capacities, programme-manager projection/delegation, Union-TA delegation, self-enroller session, session-derived actor identity, no email projection, and forced-password-change denial. The current restricted-role tenant policy inventory includes 45 tenant-scoped tables; the newly added WP6.1 finding-attribution table requires fresh actual-role verification on the candidate before this predecessor evidence can pass exact-candidate closure.
 

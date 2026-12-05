@@ -68,7 +68,9 @@ export class PostgresCapacityDelegationPolicyStore implements PolicyStore {
     if (activeAffectedActors.length !== uniqueAffectedActorIds.length) return deny();
     const targetOrganization = organizationFacts.find((row) => row.id === identity.targetOrganizationId);
     if (targetOrganization?.organization_kind !== 'cooperative') return deny();
-    if ((command.kind === 'capacity.grant' || command.kind === 'ta_scope.grant') && targetOrganization.status !== 'active') return deny();
+    if ((command.kind === 'capacity.grant' || command.kind === 'ta_scope.grant'
+      || (command.kind === 'reconciliation.takeover' && command.payload.operation === 'grant'))
+      && targetOrganization.status !== 'active') return deny();
 
     const actorContext = await loadActorContext(trx, actor.userId, actor.tenantId, identity.targetOrganizationId,
       command.kind === 'capacity.grant' ? command.payload.assistedEnrolment : undefined);
@@ -110,12 +112,38 @@ export class PostgresCapacityDelegationPolicyStore implements PolicyStore {
         .where((eb) => eb.or([eb('revoked_at', 'is', null), eb('revoked_at', '>', sql<Date>`transaction_timestamp()`)]))
         .executeTakeFirst();
       if (!taAssignment) return deny();
-    } else {
+    } else if (command.kind === 'ta_scope.revoke') {
       const row = await trx.selectFrom('symphony.ta_scope_delegations')
         .select('target_organization_id').where('id', '=', target.id).executeTakeFirst();
       if (!row || row.target_organization_id !== identity.targetOrganizationId) return deny();
       action = { type: 'ta_scope.revoke', delegationId: target.id, cooperativeOrganizationId: identity.targetOrganizationId };
       policyTarget = { id: target.id, type: 'cooperative_ta_delegation', tenantId: actor.tenantId, organizationId: identity.targetOrganizationId };
+    } else {
+      const row = await trx.selectFrom('symphony.reconciliation_takeover_assignments')
+        .select(['user_id', 'source_ref', 'active_from', 'active_to'])
+        .where('id', '=', target.id).where('tenant_id', '=', actor.tenantId).executeTakeFirst();
+      const grant = command.payload.operation === 'grant' ? command.payload : undefined;
+      const granteeUserId = grant?.targetUserId ?? row?.user_id;
+      const sourceRef = grant?.sourceRef ?? row?.source_ref;
+      if (!granteeUserId || !sourceRef) return deny();
+      if (grant) {
+        const currentMember = await trx.selectFrom('symphony.user_person_links as link')
+          .innerJoin('symphony.organization_memberships as membership', 'membership.person_id', 'link.person_id')
+          .select('membership.person_id').where('link.tenant_id', '=', actor.tenantId).where('link.user_id', '=', granteeUserId)
+          .where('link.linked_at', '<=', sql<Date>`transaction_timestamp()`)
+          .where((eb) => eb.or([eb('link.unlinked_at', 'is', null), eb('link.unlinked_at', '>', sql<Date>`transaction_timestamp()`)]))
+          .where('membership.tenant_id', '=', actor.tenantId).where('membership.organization_id', '=', identity.targetOrganizationId)
+          .where('membership.status', '=', 'active').where('membership.joined_at', '<=', sql<Date>`transaction_timestamp()`)
+          .where((eb) => eb.or([eb('membership.ended_at', 'is', null), eb('membership.ended_at', '>', sql<Date>`transaction_timestamp()`)]))
+          .executeTakeFirst();
+        if (!currentMember) return deny();
+      }
+      action = {
+        type: command.payload.operation === 'grant' ? 'reconciliation.takeover.grant' : 'reconciliation.takeover.revoke',
+        cooperativeOrganizationId: identity.targetOrganizationId, granteeUserId,
+        ...(grant ? { activeFrom: grant.activeFrom, activeTo: grant.activeTo, sourceRef } : { sourceRef }),
+      };
+      policyTarget = { id: target.id, type: 'reconciliation_takeover', tenantId: actor.tenantId, organizationId: identity.targetOrganizationId };
     }
 
     const transactionTime = await sql<{ now: Date }>`SELECT transaction_timestamp() AS now`.execute(trx);
@@ -151,6 +179,7 @@ export function createCapacityDelegationHandlers(policyStore: PostgresCapacityDe
   readonly GrantCapacity: DomainCommandHandler<AuthorityMutationAggregate, import('@symphony/contracts').GrantCapacityPayload, import('@symphony/contracts').CapacityDelegationCommandResult>;
   readonly RevokeCapacity: DomainCommandHandler<AuthorityMutationAggregate, import('@symphony/contracts').RevokeCapacityPayload, import('@symphony/contracts').CapacityDelegationCommandResult>;
   readonly DelegateTaScope: DomainCommandHandler<AuthorityMutationAggregate, import('@symphony/contracts').DelegateTaScopePayload, import('@symphony/contracts').CapacityDelegationCommandResult>;
+  readonly SetReconciliationTakeover: DomainCommandHandler<AuthorityMutationAggregate, import('@symphony/contracts').ReconciliationTakeoverPayload, import('@symphony/contracts').CapacityDelegationCommandResult>;
 } {
   return {
     GrantCapacity: async (envelope, context) => {
@@ -301,6 +330,62 @@ export function createCapacityDelegationHandlers(policyStore: PostgresCapacityDe
         afterPersistence: async () => { await trx.updateTable('symphony.ta_scope_delegations')
         .set({ source_event_id: event.id }).where('id', '=', payload.delegationId).executeTakeFirstOrThrow(); } };
     },
+    SetReconciliationTakeover: async (envelope, context) => {
+      const payload = envelope.payload;
+      const actionId = payload.operation === 'grant' ? 'reconciliation.takeover.grant' : 'reconciliation.takeover.revoke';
+      const mutation = requiredMutation(policyStore, context.transaction, actionId);
+      const trx = transactionFor(context.transaction);
+      const now = await transactionNow(trx);
+      if (payload.operation === 'revoke') {
+        const row = await trx.selectFrom('symphony.reconciliation_takeover_assignments')
+          .select(['id', 'user_id', 'source_ref', 'revoked_at'])
+          .where('id', '=', payload.assignmentId).where('tenant_id', '=', envelope.tenantId).executeTakeFirst();
+        if (!row) throw new Error('Authorized takeover assignment disappeared inside locked transaction');
+        if (row.revoked_at) return noopTransition(envelope.tenantId, row.id, row.id, context.aggregate?.version ?? 0);
+        const event = makeEvent(context.idGen.generate(), envelope, row.id, 'reconciliation_takeover', 'ReconciliationTakeoverRevoked', {
+          sourceId: row.id, organizationId: mutation.targetOrganizationId, userId: row.user_id,
+          revokerUserId: envelope.actorUserId, sourceRef: row.source_ref, effectiveAt: now.toISOString(),
+        }, (context.aggregate?.version ?? 0) + 1, now);
+        return {
+          ...committedTransition(envelope.tenantId, row.id, (context.aggregate?.version ?? 0) + 1, event,
+            { operation: 'revoked', sourceId: row.id }, context.idGen.generate()),
+          beforePersistence: async () => {
+            await trx.updateTable('symphony.reconciliation_takeover_assignments')
+              .set({ revoked_at: now, revoked_event_id: null }).where('id', '=', row.id).where('revoked_at', 'is', null).executeTakeFirstOrThrow();
+            await mutation.authorityLocks.incrementChangedScopes(mutableChangedScopes(mutation));
+          },
+          afterPersistence: async () => { await trx.updateTable('symphony.reconciliation_takeover_assignments')
+            .set({ revoked_event_id: event.id }).where('id', '=', row.id).executeTakeFirstOrThrow(); },
+        };
+      }
+      const existing = await trx.selectFrom('symphony.reconciliation_takeover_assignments')
+        .select(['id', 'active_from', 'active_to', 'source_ref']).where('tenant_id', '=', envelope.tenantId)
+        .where('organization_id', '=', mutation.targetOrganizationId).where('user_id', '=', payload.targetUserId)
+        .where('revoked_at', 'is', null).execute();
+      const exact = existing.find((row) => sameInstant(row.active_from, payload.activeFrom)
+        && sameInstant(row.active_to, payload.activeTo) && row.source_ref === payload.sourceRef);
+      if (exact) return noopTransition(envelope.tenantId, payload.assignmentId, exact.id, context.aggregate?.version ?? 0);
+      if (existing.some((row) => isActiveAt(row.active_from, row.active_to, now)))
+        return conflictTransition(envelope.tenantId, payload.assignmentId, context.aggregate?.version ?? 0);
+      const event = makeEvent(context.idGen.generate(), envelope, payload.assignmentId, 'reconciliation_takeover', 'ReconciliationTakeoverGranted', {
+        sourceId: payload.assignmentId, organizationId: mutation.targetOrganizationId, userId: payload.targetUserId,
+        grantorUserId: envelope.actorUserId, sourceRef: payload.sourceRef, activeFrom: payload.activeFrom, activeTo: payload.activeTo,
+      }, 1, now);
+      return {
+        ...committedTransition(envelope.tenantId, payload.assignmentId, 1, event,
+          { operation: 'granted', sourceId: payload.assignmentId }, context.idGen.generate()),
+        beforePersistence: async () => {
+          await trx.insertInto('symphony.reconciliation_takeover_assignments').values({
+            id: payload.assignmentId, tenant_id: envelope.tenantId, organization_id: mutation.targetOrganizationId,
+            user_id: payload.targetUserId, granted_by_user_id: envelope.actorUserId, source_ref: payload.sourceRef,
+            active_from: new Date(payload.activeFrom), active_to: new Date(payload.activeTo), source_event_id: null,
+          }).execute();
+          await mutation.authorityLocks.incrementChangedScopes(mutableChangedScopes(mutation));
+        },
+        afterPersistence: async () => { await trx.updateTable('symphony.reconciliation_takeover_assignments')
+          .set({ source_event_id: event.id }).where('id', '=', payload.assignmentId).executeTakeFirstOrThrow(); },
+      };
+    },
   };
 }
 
@@ -354,7 +439,8 @@ type ParsedCommand =
   | { readonly kind: 'capacity.grant'; readonly actionId: 'capacity.grant'; readonly payload: import('@symphony/contracts').GrantCapacityPayload }
   | { readonly kind: 'capacity.revoke'; readonly actionId: 'capacity.revoke'; readonly payload: import('@symphony/contracts').RevokeCapacityPayload }
   | { readonly kind: 'ta_scope.grant'; readonly actionId: 'ta_scope.grant'; readonly payload: Extract<import('@symphony/contracts').DelegateTaScopePayload, { operation: 'grant' }> }
-  | { readonly kind: 'ta_scope.revoke'; readonly actionId: 'ta_scope.revoke'; readonly payload: Extract<import('@symphony/contracts').DelegateTaScopePayload, { operation: 'revoke' }> };
+  | { readonly kind: 'ta_scope.revoke'; readonly actionId: 'ta_scope.revoke'; readonly payload: Extract<import('@symphony/contracts').DelegateTaScopePayload, { operation: 'revoke' }> }
+  | { readonly kind: 'reconciliation.takeover'; readonly actionId: 'reconciliation.takeover.grant' | 'reconciliation.takeover.revoke'; readonly payload: import('@symphony/contracts').ReconciliationTakeoverPayload };
 
 function parseCommand(actionName: string, payload: Readonly<Record<string, unknown>>): ParsedCommand | undefined {
   if (actionName === 'GrantCapacity') {
@@ -371,6 +457,11 @@ function parseCommand(actionName: string, payload: Readonly<Record<string, unkno
     return result.data.operation === 'grant'
       ? { kind: 'ta_scope.grant', actionId: 'ta_scope.grant', payload: result.data }
       : { kind: 'ta_scope.revoke', actionId: 'ta_scope.revoke', payload: result.data };
+  }
+  if (actionName === 'SetReconciliationTakeover') {
+    const result = capacityDelegationCommandPayloadSchemas.SetReconciliationTakeover.safeParse(payload);
+    if (!result.success) return undefined;
+    return { kind: 'reconciliation.takeover', actionId: result.data.operation === 'grant' ? 'reconciliation.takeover.grant' : 'reconciliation.takeover.revoke', payload: result.data };
   }
   return undefined;
 }
@@ -390,6 +481,20 @@ async function resolveMutationIdentity(
     return { targetOrganizationId: target.organizationId, organizationIds: [target.organizationId, command.payload.unionOrganizationId],
       changedOrganizationIds: [target.organizationId], affectedActorUserIds: [command.payload.delegateeUserId],
       changedActorUserIds: [command.payload.delegateeUserId] };
+  }
+  if (command.kind === 'reconciliation.takeover' && command.payload.operation === 'grant') {
+    if (!target.organizationId) return undefined;
+    return { targetOrganizationId: target.organizationId, organizationIds: [target.organizationId],
+      changedOrganizationIds: [target.organizationId], affectedActorUserIds: [command.payload.targetUserId],
+      changedActorUserIds: [command.payload.targetUserId] };
+  }
+  if (command.kind === 'reconciliation.takeover') {
+    const row = await trx.selectFrom('symphony.reconciliation_takeover_assignments')
+      .select(['organization_id', 'user_id', 'granted_by_user_id', 'tenant_id']).where('id', '=', command.payload.assignmentId).executeTakeFirst();
+    if (!row || row.tenant_id !== actor.tenantId || !target.organizationId || row.organization_id !== target.organizationId) return undefined;
+    return { targetOrganizationId: row.organization_id, organizationIds: [row.organization_id],
+      changedOrganizationIds: [row.organization_id], affectedActorUserIds: [row.user_id, row.granted_by_user_id],
+      changedActorUserIds: [row.user_id] };
   }
   if (command.kind === 'capacity.revoke') {
     const row = await trx.selectFrom('symphony.capacity_grants').select(['user_id', 'organization_id'])

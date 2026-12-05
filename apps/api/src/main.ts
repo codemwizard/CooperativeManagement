@@ -1,15 +1,19 @@
 import { buildApiServer } from './server.js';
+import type { FastifyPluginAsync } from 'fastify';
 import { loadApiRuntimeConfig } from './runtime-config.js';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import pg from 'pg';
 import { createAuthComposition } from './authentication-composition.js';
-import { checkAuthorityScopeReadiness, PostgresVerifiedFindingRepository, PostgresWorkspaceContextRepository } from '@symphony/db';
+import { checkAuthorityScopeReadiness, PostgresConsentRepository, PostgresVerifiedFindingRepository, PostgresWorkspaceContextRepository } from '@symphony/db';
 import { createWorkspaceContextRoutes } from './routes/workspace-context.js';
+import { createConsentRoutes } from './routes/consent.js';
 import { createWriteStream, type WriteStream } from 'node:fs';
 import { createPostgresCommandComposition } from './command-composition.js';
 import { createCommandRoutes } from './routes/commands.js';
+import { createIdentifierRoutes } from './routes/identifiers.js';
+import { checkOpenBaoIdentifierKeys, createIdentifierRepositoryFromEnvironment } from './identifier-key-composition.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -40,6 +44,11 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
   const commands = commandApiEnabled ? createPostgresCommandComposition(environment) : undefined;
   const workspaceContext = new PostgresWorkspaceContextRepository(pool);
   const verifiedFindings = new PostgresVerifiedFindingRepository(pool);
+  const identifierKeys = createIdentifierRepositoryFromEnvironment(pool, environment);
+  const privacyRoutes: FastifyPluginAsync = async (fastify) => {
+    await fastify.register(createConsentRoutes(new PostgresConsentRepository(pool)));
+    await fastify.register(createIdentifierRoutes(identifierKeys.repository, { dataMode: config.dataMode === 'test' ? 'test' : 'real' }));
+  };
   const app = buildApiServer({
     config,
     routes: {
@@ -48,11 +57,13 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       ...(commands ? { commands: createCommandRoutes(commands) } : {}),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
+      privacy: privacyRoutes,
     },
     ...(authEvidenceLog ? { logStream: authEvidenceLog } : {}),
     readinessChecks: [
       { name: 'postgres-auth', check: auth.healthCheck },
       { name: 'wp2.6-authority-scope', check: () => checkAuthorityScopeReadiness(pool) },
+      { name: 'openbao-identifier-keys', check: () => checkOpenBaoIdentifierKeys(identifierKeys.provider) },
     ],
   });
   const shutdown = (): void => { void app.close().catch(() => undefined); };

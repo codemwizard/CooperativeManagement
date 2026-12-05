@@ -39,12 +39,34 @@ export async function checkAuthorityScopeReadiness(pool: Pool): Promise<boolean>
           AND has_column_privilege(current_user,'symphony.ta_scope_delegations','source_event_id','UPDATE')
           AND has_column_privilege(current_user,'symphony.ta_scope_delegations','revoked_at','UPDATE')
           AND has_column_privilege(current_user,'symphony.ta_scope_delegations','revoked_event_id','UPDATE')
+          AND has_table_privilege(current_user,'symphony.reconciliation_takeover_assignments','SELECT')
+          AND NOT has_table_privilege(current_user,'symphony.reconciliation_takeover_assignments','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','id','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','tenant_id','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','organization_id','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','user_id','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','granted_by_user_id','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','source_ref','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','active_from','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','active_to','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','source_event_id','INSERT')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','source_event_id','UPDATE')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','revoked_at','UPDATE')
+          AND has_column_privilege(current_user,'symphony.reconciliation_takeover_assignments','revoked_event_id','UPDATE')
+          AND NOT has_table_privilege(current_user,'symphony.reconciliation_takeover_assignments','UPDATE')
+          AND NOT has_table_privilege(current_user,'symphony.reconciliation_takeover_assignments','DELETE')
+          AND NOT has_table_privilege(current_user,'symphony.reconciliation_takeover_assignments','TRUNCATE')
+          AND has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','INSERT')
+          AND NOT has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','SELECT')
+          AND NOT has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','UPDATE')
+          AND NOT has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','DELETE')
+          AND NOT has_table_privilege(current_user,'symphony.reconciliation_inbox_access_audit','TRUNCATE')
           AND NOT EXISTS (
             SELECT 1 FROM pg_attribute a
             JOIN pg_class c ON c.oid=a.attrelid
             JOIN pg_namespace n ON n.oid=c.relnamespace
             CROSS JOIN unnest(ARRAY['INSERT','UPDATE']) p(privilege)
-            WHERE n.nspname='symphony' AND c.relname IN ('capacity_grants','ta_scope_delegations')
+            WHERE n.nspname='symphony' AND c.relname IN ('capacity_grants','ta_scope_delegations','reconciliation_takeover_assignments','reconciliation_inbox_access_audit')
               AND a.attnum>0 AND NOT a.attisdropped
               AND has_column_privilege(current_user,c.oid,a.attname,p.privilege)
               AND NOT (
@@ -54,6 +76,11 @@ export async function checkAuthorityScopeReadiness(pool: Pool): Promise<boolean>
                 OR (c.relname='ta_scope_delegations' AND p.privilege='INSERT'
                   AND a.attname=ANY(ARRAY['id','tenant_id','programme_manager_user_id','union_organization_id','delegatee_user_id','target_organization_id','active_from','expires_at','agreement_ref','source_event_id']))
                 OR (c.relname='ta_scope_delegations' AND p.privilege='UPDATE' AND a.attname=ANY(ARRAY['revoked_at','revoked_event_id','source_event_id']))
+                OR (c.relname='reconciliation_takeover_assignments' AND p.privilege='INSERT'
+                  AND a.attname=ANY(ARRAY['id','tenant_id','organization_id','user_id','granted_by_user_id','source_ref','active_from','active_to','source_event_id']))
+                OR (c.relname='reconciliation_takeover_assignments' AND p.privilege='UPDATE' AND a.attname=ANY(ARRAY['revoked_at','revoked_event_id','source_event_id']))
+                OR (c.relname='reconciliation_inbox_access_audit' AND p.privilege='INSERT'
+                  AND a.attname=ANY(ARRAY['id','tenant_id','reconciliation_id','actor_user_id','organization_id','access_basis','accessed_at']))
               )
           )
           AND NOT has_table_privilege(current_user,'symphony.capacity_grants','DELETE')

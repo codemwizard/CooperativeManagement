@@ -63,6 +63,7 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
   let adminSecurityAttemptPolicyInstalled=false;
   let adminActorScopePolicyInstalled=false;
   let adminOutboxPolicyInstalled=false;
+  let migrationWriterMembershipAdded=false;
   let tenantId:string|undefined;
   let tenantB:string|undefined;
   let userId:string|undefined;
@@ -86,6 +87,13 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
     await admin.query(`CREATE DATABASE ${quote}`);
     const migrationRole=decodeURIComponent(new URL(migrationBaseUrl).username);
     if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(migrationRole))throw new Error('Migration URL role name is not a valid PostgreSQL identifier.');
+    const migrationMembership=await admin.query<{can_set_writer:boolean}>(
+      "SELECT pg_catalog.pg_has_role($1::name,'symphony_outbox_writer','SET') AS can_set_writer",[migrationRole],
+    );
+    if(migrationMembership.rows[0]?.can_set_writer!==true){
+      await admin.query(`GRANT symphony_outbox_writer TO "${migrationRole.replaceAll('"','""')}"`);
+      migrationWriterMembershipAdded=true;
+    }
     await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quote} TO "${migrationRole}"`);
     await admin.query(`GRANT CONNECT ON DATABASE ${quote} TO symphony_app`);
     const migrationUrl=new URL(migrationBaseUrl);migrationUrl.pathname=`/${isolatedDatabase}`;isolatedUrl=migrationUrl.toString();
@@ -206,6 +214,10 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
       if(adminOutboxPolicyInstalled)await isolatedAdmin?.query('DROP POLICY IF EXISTS wp16_test_admin_outbox_inspection ON symphony.event_outbox').catch(()=>undefined);
       await admin.query('SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=$1 AND pid<>pg_backend_pid()',[isolatedDatabase]).catch(()=>undefined);
       await admin.query(`DROP DATABASE IF EXISTS "${isolatedDatabase.replaceAll('"','""')}"`).catch(()=>undefined);
+    }
+    if(admin&&migrationWriterMembershipAdded){
+      const migrationRole=decodeURIComponent(new URL(migrationBaseUrl!).username);
+      await admin.query(`REVOKE symphony_outbox_writer FROM "${migrationRole.replaceAll('"','""')}"`).catch(()=>undefined);
     }
     await admin?.end().catch(()=>undefined);
   },30_000);
