@@ -174,7 +174,8 @@
       "scenario": "Purge-to-seed removes tenant data and restores the seed set",
       "owner_tasks": [
         "REM-WP4.1",
-        "REM-WP4.2"
+        "REM-WP4.2",
+        "REM-WP4.3"
       ],
       "required_path": "disposable PostgreSQL purge command, allowlist, deterministic reseed and durable audit",
       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",

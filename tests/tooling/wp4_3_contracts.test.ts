@@ -1,0 +1,50 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const root = path.resolve(import.meta.dirname, '../..');
+const packageJson = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')) as {
+  scripts: Record<string, string>;
+};
+
+describe('REM-WP4.3 purge CLI and live BDD contracts', () => {
+  it('exposes the real CLI and work-package acceptance commands', () => {
+    expect(packageJson.scripts['purge:seed']).toContain('tools/purge_seed_cli.ts');
+    expect(packageJson.scripts['test:bdd:wp4.3']).toContain('--work-package REM-WP4.3');
+    expect(packageJson.scripts['verify:wp4.3']).toContain('test:bdd:wp4.3');
+  });
+
+  it('maps PRV-011 to WP4.3 and requires observable database assertions', () => {
+    const map = JSON.parse(readFileSync(path.join(root, 'evidence/phase1/bdd-work-package-map.json'), 'utf8')) as {
+      scenarios: { id: string; owner_tasks: string[]; required_path: string }[];
+    };
+    const scenario = map.scenarios.find((entry) => entry.id === 'BDD-PRV-011');
+    expect(scenario?.owner_tasks).toContain('REM-WP4.3');
+    expect(scenario?.required_path).toContain('purge command');
+    expect(scenario?.required_path).toContain('durable audit');
+
+    const steps = readFileSync(path.join(root, 'tools/wp4_3-purge-live-steps.ts'), 'utf8');
+    expect(steps).toContain("spawnSync(command, args");
+    expect(steps).toContain("'purge:seed'");
+    expect(steps).toContain('symphony.purge_audit');
+    expect(steps).toContain('symphony.capability_registry');
+    expect(steps).not.toContain('PurgeSeedService');
+  });
+
+  it('deletes evidence versions before their referenced evidence items', () => {
+    const matrix = JSON.parse(readFileSync(path.join(root, 'evidence/phase1/purge-table-policy-matrix.json'), 'utf8')) as { delete_dependency_order: string[] };
+    expect(matrix.delete_dependency_order.indexOf('evidence_versions')).toBeLessThan(matrix.delete_dependency_order.indexOf('evidence_items'));
+  });
+
+  it('uses a dedicated Cucumber profile and routes the canonical phase-one runner to live purge acceptance', () => {
+    const cucumber = readFileSync(path.join(root, 'cucumber.cjs'), 'utf8');
+    const liveProfile = cucumber.split('wp43:')[1]?.split('\n  },')[0] ?? '';
+    expect(liveProfile).toContain('tools/wp4_3-purge-live-steps.ts');
+    expect(liveProfile).not.toContain('data-mode-steps.ts');
+
+    const runner = readFileSync(path.join(root, 'tools/run_phase1_bdd.mjs'), 'utf8');
+    expect(runner).toContain("'REM-WP4.3'");
+    expect(runner).toContain('runLivePurgeBdd');
+    expect(runner).toContain('BDD-PRV-011');
+  });
+});

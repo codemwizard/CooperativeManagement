@@ -19,7 +19,7 @@ function parseArguments(args) {
     if (!workPackage || workPackage.startsWith('--')) throw new Error('--work-package requires a work-package ID');
     index += 1;
   }
-  if (workPackage && !['REM-WP1.6', 'REM-WP1.7', 'REM-WP1', 'REM-WP2.5'].includes(workPackage)) {
+  if (workPackage && !['REM-WP1.6', 'REM-WP1.7', 'REM-WP1', 'REM-WP2.5', 'REM-WP4.3'].includes(workPackage)) {
     throw new Error(`Unsupported work-package selector: ${workPackage}`);
   }
   return workPackage;
@@ -32,6 +32,8 @@ const selectedScenarios = workPackage === 'REM-WP1.6'
     ? manifest.scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
   : workPackage === 'REM-WP2.5'
     ? manifest.scenarios.filter((scenario) => ['BDD-UNI-001', 'BDD-UNI-002'].includes(scenario.id))
+  : workPackage === 'REM-WP4.3'
+    ? manifest.scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
   : workPackage === 'REM-WP1'
     ? manifest.scenarios.filter((scenario) => wp1CumulativeIds.has(scenario.id))
     : manifest.scenarios;
@@ -56,6 +58,7 @@ const cucumberCli = path.join(root, 'node_modules/@cucumber/cucumber/bin/cucumbe
 const liveWorkspaceIds = new Set(['BDD-UXW-001', 'BDD-UXW-002', 'BDD-UXW-003', 'BDD-UXW-004']);
 const liveAuthIds = new Set(['BDD-ENR-004']);
 const liveTelemetryIds = new Set(['BDD-AUD-007']);
+const livePurgeIds = new Set(['BDD-PRV-011']);
 const livePrivacyOwners = new Map([
   ['wp32', ['BDD-PRV-001', 'BDD-PRV-002', 'BDD-PRV-003', 'BDD-PRV-004']],
   ['wp31', ['BDD-PRV-006', 'BDD-PRV-009']],
@@ -63,7 +66,7 @@ const livePrivacyOwners = new Map([
 ]);
 const livePrivacyIds = new Set([...livePrivacyOwners.values()].flat());
 const defaultScenarioIds = selectedScenarios
-  .filter((scenario) => !liveWorkspaceIds.has(scenario.id) && !liveAuthIds.has(scenario.id) && !liveTelemetryIds.has(scenario.id) && !livePrivacyIds.has(scenario.id))
+  .filter((scenario) => !liveWorkspaceIds.has(scenario.id) && !liveAuthIds.has(scenario.id) && !liveTelemetryIds.has(scenario.id) && !livePrivacyIds.has(scenario.id) && !livePurgeIds.has(scenario.id))
   .map((scenario) => `@${scenario.id}`);
 const defaultTagExpression = workPackage === 'REM-WP2.5'
   ? `(${defaultScenarioIds.join(' or ')})`
@@ -74,6 +77,8 @@ const liveWorkspaceArtifactDirectory = path.join(artifactDirectory, 'wp6.1');
 const liveWorkspaceReportPath = path.join(liveWorkspaceArtifactDirectory, 'cucumber-report.json');
 const liveTelemetryArtifactDirectory = path.join(artifactDirectory, 'ui-telemetry');
 const liveTelemetryReportPath = path.join(liveTelemetryArtifactDirectory, 'cucumber-report.json');
+const livePurgeArtifactDirectory = path.join(artifactDirectory, 'wp4.3');
+const livePurgeReportPath = path.join(livePurgeArtifactDirectory, 'cucumber-report.json');
 
 function retainProcessOutput(name, result) {
   writeFileSync(path.join(artifactDirectory, `${name}.stdout.log`), result.stdout ?? '', 'utf8');
@@ -169,6 +174,19 @@ function runLiveTelemetryBdd() {
   return result.status ?? (result.error ? 1 : 0);
 }
 
+function runLivePurgeBdd() {
+  const runner = path.join(root, 'tools/run_wp4_3_purge_bdd.mjs');
+  const result = spawnSync(process.execPath, [runner], {
+    cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+    env: { ...process.env, WP4_3_ARTIFACT_DIR: livePurgeArtifactDirectory },
+  });
+  retainProcessOutput('live-wp4.3-purge', result);
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  if (result.error) console.error(`WP4.3 disposable PostgreSQL BDD runner could not start: ${result.error.message}`);
+  return result.status ?? (result.error ? 1 : 0);
+}
+
 function runLivePrivacyBdd(profile, scenarioIds) {
   const reportPath = path.join(artifactDirectory, `${profile}-privacy-cucumber.json`);
   const tags = `(${scenarioIds.map((id) => `@${id}`).join(' or ')})`;
@@ -179,16 +197,17 @@ const validatorSummary = { ...runMetadata, profile_exit_codes: {}, validation_er
 try {
   if (workPackage) console.log(`Running ${workPackage}: ${selectedScenarios.length} mapped scenarios [${selectedScenarios.map((scenario) => scenario.id).join(', ')}]. Artifacts: ${artifactDirectory}`);
   const profile = workPackage === 'REM-WP2.5' ? 'wp25' : needsWp32PrivacyFixture ? 'phase1' : 'default';
-  const defaultStatus = runCucumber(profile, defaultReportPath, defaultTagExpression);
+  const purgeStatus = workPackage === 'REM-WP4.3' ? runLivePurgeBdd() : 0;
+  const defaultStatus = workPackage === 'REM-WP4.3' ? 0 : runCucumber(profile, defaultReportPath, defaultTagExpression);
   const authStatus = workPackage ? 0 : runLiveAuthBdd();
   const workspaceStatus = workPackage ? 0 : runLiveWorkspaceBdd();
   const telemetryStatus = workPackage ? 0 : runLiveTelemetryBdd();
   const privacyStatuses = workPackage ? {} : Object.fromEntries([...livePrivacyOwners].map(([profile, ids]) => [profile, runLivePrivacyBdd(profile, ids)]));
-  validatorSummary.profile_exit_codes = { default: defaultStatus, live_auth: authStatus, live_workspace: workspaceStatus, live_telemetry: telemetryStatus, ...privacyStatuses };
+  validatorSummary.profile_exit_codes = { default: defaultStatus, live_auth: authStatus, live_workspace: workspaceStatus, live_telemetry: telemetryStatus, live_purge: purgeStatus, ...privacyStatuses };
   let reports;
   try {
     reports = [
-      ...JSON.parse(readFileSync(defaultReportPath, 'utf8')),
+      ...(workPackage === 'REM-WP4.3' ? JSON.parse(readFileSync(livePurgeReportPath, 'utf8')) : JSON.parse(readFileSync(defaultReportPath, 'utf8'))),
       ...Object.keys(privacyStatuses).flatMap((profile) => JSON.parse(readFileSync(path.join(artifactDirectory, `${profile}-privacy-cucumber.json`), 'utf8'))),
       ...(workPackage ? [] : JSON.parse(readFileSync(liveAuthReportPath, 'utf8'))),
       ...(workPackage ? [] : JSON.parse(readFileSync(liveWorkspaceReportPath, 'utf8'))),
@@ -206,7 +225,7 @@ try {
       validatorSummary.validation_errors = errors;
       for (const error of errors) console.error(`FAIL ${error}`);
       process.exitCode = 1;
-    } else if (defaultStatus !== 0 || authStatus !== 0 || workspaceStatus !== 0 || telemetryStatus !== 0 || Object.values(privacyStatuses).some((status) => status !== 0)) {
+    } else if (defaultStatus !== 0 || authStatus !== 0 || workspaceStatus !== 0 || telemetryStatus !== 0 || purgeStatus !== 0 || Object.values(privacyStatuses).some((status) => status !== 0)) {
       process.exitCode = 1;
     } else {
       validatorSummary.passed = true;

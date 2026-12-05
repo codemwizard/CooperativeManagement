@@ -531,7 +531,7 @@ export function validatePurgeTablePolicyMatrix(matrix, inventory) {
   const deletes = deleteRows.map((entry) => entry.table);
   const preserve = matrix?.preserve_tables ?? [];
   if (new Set(deletes).size !== deletes.length) errors.push('purge allowlist has duplicate tables');
-  if (new Set(order).size !== order.length || order.length !== deletes.length || order.some((name, index) => name !== deletes[index])) errors.push('purge deletion order must include every allowed table exactly once in declared order');
+  if (new Set(order).size !== order.length || order.length !== deletes.length || JSON.stringify([...order].sort()) !== JSON.stringify([...deletes].sort())) errors.push('purge deletion order must include every allowed table exactly once');
   for (const name of expectedDelete) if (!deletes.includes(name)) errors.push(`${name} is missing from the purge delete policy`);
   for (const name of deletes) if (!expectedDelete.has(name)) errors.push(`${name} is not approved for purge deletion`);
   const effectivePreserve = [...preserve, ...plannedPreserveRows.map((entry) => entry.table)];
