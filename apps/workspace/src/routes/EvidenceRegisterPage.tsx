@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { verifiedFindingListSchema, type VerifiedFindingProjection } from '@symphony/contracts';
+import { EvidenceStandingChip } from '../components/EvidenceStandingChip.js';
 
 export function EvidenceRegisterPage({ organizationId }: { readonly organizationId: string }): React.ReactElement {
   const [findings, setFindings] = useState<readonly VerifiedFindingProjection[] | null>(null);
@@ -43,9 +44,9 @@ export function EvidenceRegisterPage({ organizationId }: { readonly organization
             <details>
               <summary>
                 Evidence item, version {finding.versionNumber}{' '}
-                <span className={finding.verified ? 'finding-status finding-status-positive' : 'finding-status'}>
-                  {finding.verified ? 'Cooperative-verified (internal)' : nonPositiveLabel(finding.outcome)}
-                </span>
+                {finding.verified
+                  ? <EvidenceStandingChip standing="verified_internal" />
+                  : <span className="finding-status">{nonPositiveLabel(finding.outcome)}</span>}
               </summary>
               {finding.verified ? (
                 <dl>

@@ -94,5 +94,5 @@
     "The assisted-enrolment session fact source is frozen for runtime writes; session-start and attestation production workflow is outside WP2.3.",
     "The D-23 takeover extension reopens WP2.3 mutation and WP2.4 serial-order evidence; its implementation is not gate-verified."
   ],
-  "implementation_gate": "D-19 remains the capacity/TA baseline; D-23 adds bounded reconciliation takeover authority. Implementation and exact-candidate WP2.3/WP1.7 gate evidence remain pending."
+  "implementation_gate": "D-19 remains the capacity/TA baseline; D-23 adds bounded reconciliation takeover authority. Implementation and exact-candidate WP2.3/WP1.7 gate evidence passed on candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d; see the current task-evidence records."
 }

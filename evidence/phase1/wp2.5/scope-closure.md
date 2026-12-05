@@ -1,9 +1,9 @@
 # REM-WP2.5 scope and traceability closeout
 
-**Review date:** 2026-11-21  
-**Implementation base:** `4c60304c608052e67f978224a430286e33511ccc`  
+**Review date:** 2026-11-23
+**Implementation candidate:** `35dcd309e72e2a6c410745c6b77e33dfca6c676d`
 **Working-tree verification:** Passed for mapped acceptance and scope reconciliation  
-**Exact-candidate gate:** Pending a clean commit and candidate-bound verification
+**Exact-candidate gate:** Passed; see `evidence/phase1/wp2.5/task-evidence.json` and `local/2026-11-23/candidate-35dcd30/final-verifier.log`. The pending statements retained below describe the earlier review and are superseded.
 
 ## Acceptance review
 
@@ -16,7 +16,7 @@
 | Required WP1.6 product-path predecessor is passing | `evidence/phase1/wp1.6/local/2026-11-21/wp2.3-candidate-86feb09.mapped-runner.log`; `evidence/phase1/wp2.3/task-evidence.json` | Pass. Six mapped IDs, eight expanded scenarios, and 69 steps passed on candidate `86feb09f334f8c6374ea364850631b8eccbafc5a`. |
 | WP2.1–WP2.4 predecessors are passing ancestors with retained command evidence | Each predecessor `evidence/phase1/wp2.1` through `wp2.4/task-evidence.json`; `evidence/phase1/wp2.5-scope-audit.log` | Pass at current review base. WP2.1's documented test-first red artifact is recognized as expected development evidence, not failed acceptance. |
 | Phase 2 Feature 05 scenarios remain outside WP2.5 acceptance | `Implementation-Plan-V4/implementation/WP2-WP5-IMPLEMENTATION-READINESS-PLAN.md` §6; `evidence/phase1/wp2.5/task-evidence.json` | Pass. No Phase 2 verification IDs are claimed. |
-| Exact-candidate closure | `evidence/phase1/wp2.5/task-evidence.json`; `evidence/phase1/wp2.5-scope-audit.log` | Pending. The worktree contains uncommitted implementation and evidence changes; a clean exact candidate does not yet exist. |
+| Exact-candidate closure | `evidence/phase1/wp2.5/task-evidence.json`; `evidence/phase1/wp2.5/local/2026-11-23/candidate-35dcd30/final-verifier.log` | Pass. Exact-candidate verification passed on `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. |
 
 ## Decision and scope reconciliation
 
@@ -28,10 +28,10 @@ No cohort model was added. The recorded `agreement_ref` is provenance only; this
 
 ## Remaining exact closeout action
 
-Commit the reviewed implementation and evidence updates. On that clean worktree, run:
+Historical closeout action (completed 2026-11-23): the reviewed implementation was verified on the clean candidate, and the exact-candidate closure command passed:
 
 ```powershell
 npm run verify:wp2.5 -- <40-character-candidate-sha>
 ```
 
-The verifier must pass against the exact candidate. Until then, the local mapped acceptance has passed but the task gate remains pending. No remote CI result is claimed.
+The earlier pending-gate statement is superseded by the passing verifier output and task record. No remote CI result is claimed.

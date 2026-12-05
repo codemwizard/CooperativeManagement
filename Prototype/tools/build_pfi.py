@@ -1,2 +1,0 @@
-# generator
-print('ready')

@@ -139,37 +139,37 @@
     ],
     "predecessors": {
       "REM-WP1.5": {
-        "result": "pending",
+        "result": "passed",
         "artifact": "evidence/phase1/wp1.5/task-evidence.json"
       },
       "REM-WP2.1": {
-        "result": "pending",
+        "result": "passed",
         "artifact": "evidence/phase1/wp2.1/task-evidence.json"
       },
       "REM-WP2.2": {
-        "result": "pending",
+        "result": "passed",
         "artifact": "evidence/phase1/wp2.2/task-evidence.json"
       },
       "REM-WP2.3": {
-        "result": "pending",
+        "result": "passed",
         "artifact": "evidence/phase1/wp2.3/task-evidence.json"
       },
       "REM-WP2.4": {
-        "result": "pending",
+        "result": "passed",
         "artifact": "evidence/phase1/wp2.4/task-evidence.json"
       },
       "REM-WP2.6": {
-        "result": "pending",
+        "result": "passed",
         "artifact": "evidence/phase1/wp2.6/task-evidence.json"
       },
       "REM-WP1.7": {
-        "result": "pending",
+        "result": "passed",
         "artifact": "evidence/phase1/wp1.7/task-evidence.json"
       }
     }
   },
   "limitations": [
-    "Gate verification remains pending until all graph-defined direct and transitive predecessors pass, preflight succeeds, status is set to passed, and the final exact-candidate WP1.6 verifier passes.",
+    "The exact-candidate WP1.6 gate passed. Its earlier pending-gate limitation is superseded by the retained predecessor gate, preflight and final-verifier artifacts.",
     "The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
   ],
   "unresolved_decisions": [],

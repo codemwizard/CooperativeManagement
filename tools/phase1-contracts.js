@@ -556,6 +556,24 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
   }
   if (!aggregate.includes('&&')) errors.push('verify:phase1 must stop on the first failed mandatory check');
   if (!aggregate.trim().startsWith('npm run verify:phase0 &&')) errors.push('verify:phase1 must begin with the complete Phase 0 gate');
+  const contractGate = scripts['verify:phase1:contracts'] ?? '';
+  const contractSteps = [
+    'npm run test:phase1:contracts',
+    'node tools/verify_phase1_feature_sync.mjs',
+    'node tools/phase1-contracts.js',
+  ];
+  let previousContractStep = -1;
+  for (const step of contractSteps) {
+    const index = contractGate.indexOf(step);
+    if (index <= previousContractStep) errors.push(`verify:phase1:contracts must run ${step} in failure-propagating order`);
+    previousContractStep = index;
+  }
+  if (!contractGate.includes('&&')) {
+    errors.push('verify:phase1:contracts must run the script/feature contract suite, feature sync and contract validator in failure-propagating order');
+  }
+  if (!String(scripts['test:phase1:contracts']).includes('tests/tooling/phase1_contracts.test.ts')) {
+    errors.push('test:phase1:contracts must execute the Phase 1 contract tests');
+  }
   const mustHaveScripts = ['verify:phase1:contracts', 'verify:phase1:predecessors', 'verify:wp2.2', 'verify:wp5.3', 'test:api', 'test:workspace', 'test:wp6.1', 'test:bdd:phase1', 'test:login:api', 'test:wp5.5'];
   for (const name of mustHaveScripts) if (!scripts[name]) errors.push(`mandatory npm script ${name} is missing`);
   const targetFiles = [

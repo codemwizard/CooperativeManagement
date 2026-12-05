@@ -11,7 +11,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { maskMemberRecord, scrubNrcFromString, STATUTORY_FIELDS } from '../serialisers/masking-serialiser.js';
+import { maskMemberRecord, scrubNrcFromRecord, scrubNrcFromString, STATUTORY_FIELDS } from '../serialisers/masking-serialiser.js';
 import type { MemberRecord } from '../serialisers/masking-serialiser.js';
 
 const NRC_PATTERN = /\d{6}\/\d{2}\/\d/;
@@ -59,6 +59,45 @@ describe('maskMemberRecord', () => {
     expect(masked['phone']).toBeUndefined();
   });
 
+  it('institutionalAudience_excludesUniquePersonalCanariesAndEveryMemberField', () => {
+    const canaryRecord: MemberRecord = {
+      person_id: 'member-canary-61d4',
+      name: 'PERSON_CANARY_61D4',
+      address: 'ADDRESS_CANARY_61D4',
+      occupation: 'OCCUPATION_CANARY_61D4',
+      email: 'EMAIL_CANARY_61D4@example.invalid',
+      phone: 'PHONE_CANARY_61D4',
+      nrc: '619614/04/1',
+      sensitive_notes: 'NOTE_CANARY_61D4',
+      filename: 'FILENAME_CANARY_61D4.pdf',
+    };
+    for (const role of ['union_ta', 'pfi_analyst', 'pfi_credit', 'external_verifier'] as const) {
+      const response = maskMemberRecord(canaryRecord, role);
+      const serialized = JSON.stringify(response);
+      for (const canary of Object.values(canaryRecord)) {
+        if (typeof canary === 'string') expect(serialized).not.toContain(canary);
+      }
+      expect(response).toEqual({});
+    }
+  });
+
+  it('unknownRuntimeRole_failsClosedWithoutReturningTheMemberRecord', () => {
+    const canaryRecord: MemberRecord = {
+      person_id: 'member-canary-UNKNOWN-1',
+      name: 'NAME_CANARY_UNKNOWN_1',
+      nrc: 'TSUNKNOWN1/01/1',
+      email: 'EMAIL_CANARY_UNKNOWN_1@example.invalid',
+    };
+
+    const response = maskMemberRecord(canaryRecord, 'member_of_other_coop' as never);
+
+    expect(response).toEqual({});
+    const serialized = JSON.stringify(response);
+    expect(serialized).not.toContain('NAME_CANARY_UNKNOWN_1');
+    expect(serialized).not.toContain('TSUNKNOWN1/01/1');
+    expect(serialized).not.toContain('EMAIL_CANARY_UNKNOWN_1');
+  });
+
   it('cooperativeOfficer_response_containsOwnData', () => {
     // Officer viewing their OWN record — sees full data
     const secretary = { ...sampleMember, person_id: 'person-secretary' };
@@ -101,6 +140,28 @@ describe('scrubNrcFromString', () => {
     const scrubbed = scrubNrcFromString(input);
     expect(NRC_PATTERN.test(scrubbed)).toBe(false);
     expect(scrubbed).toContain('[REDACTED_NRC]');
+  });
+
+  it('removes every NRC occurrence from one log string', () => {
+    const first = '111111/11/1';
+    const second = '222222/22/2';
+    const scrubbed = scrubNrcFromString(`Member link ${first} with duplicate ${second}`);
+
+    expect(NRC_PATTERN.test(scrubbed)).toBe(false);
+    expect(scrubbed).not.toContain(first);
+    expect(scrubbed).not.toContain(second);
+    expect(scrubbed.match(/\[REDACTED_NRC\]/g)).toHaveLength(2);
+  });
+});
+
+describe('scrubNrcFromRecord', () => {
+  it('removes every NRC occurrence without mutating the source record', () => {
+    const original: MemberRecord = { notes: 'linked 333333/33/3 and 444444/44/4' };
+
+    const scrubbed = scrubNrcFromRecord(original);
+
+    expect(scrubbed['notes']).toBe('linked [REDACTED_NRC] and [REDACTED_NRC]');
+    expect(original['notes']).toBe('linked 333333/33/3 and 444444/44/4');
   });
 });
 

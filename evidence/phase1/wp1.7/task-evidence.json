@@ -59,7 +59,7 @@
     ]
   },
   "limitations": [
-    "WP1.7 gate remains pending until its exact-candidate verifier passes after WP1.4, WP1.5, WP2.2, WP2.3 and WP2.6 predecessor evidence is closed.",
+    "WP1.7 exact-candidate gate passed for candidate 35dcd309e72e2a6c410745c6b77e33dfca6c676d. The earlier pending-gate limitation was stale and is superseded by the passing final-verifier artifact.",
     "The red-run deviation applies only to contemporaneous red evidence for revised AUD-004 wording; all green mapped acceptance and predecessor gates remain mandatory."
   ],
   "unresolved_decisions": [],

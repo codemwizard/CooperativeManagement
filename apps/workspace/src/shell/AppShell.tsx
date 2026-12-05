@@ -12,6 +12,7 @@ import { OrgHeader } from './OrgHeader.js';
 import { ProvenanceDrawer } from './ProvenanceDrawer.js';
 import { CapabilityGapPage } from './CapabilityGapPage.js';
 import { EvidenceRegisterPage } from '../routes/EvidenceRegisterPage.js';
+import { DemoPanel } from '../demo/DemoPanel.js';
 import { publishUiTelemetry } from '../telemetry/ui-telemetry.js';
 import { readWorkspaceContext } from '../api/workspace-client.js';
 import { isOrganizationInContext, presentWorkspaceContexts, selectWorkspaceContext } from '../presenters/present-workspace-context.js';
@@ -143,6 +144,7 @@ export function AppShell(): React.ReactElement {
           <ProvenanceDrawer onClose={closeProvenance} />
         )}
       </div>
+      <DemoPanel />
     </div>
   );
 }

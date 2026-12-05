@@ -6,9 +6,9 @@
  * Strips or masks PII fields from API responses based on the viewer's role.
  *
  * Rules (from PRV-003 and O-19):
- *   union_ta | institution roles   → all person_identifier fields replaced with [MASKED]; all member PII removed
+ *   union_ta | institution roles   → no member-level fields; institutional projections must be aggregate-only
  *   cooperative_officer            → sees own record; other members masked per PRV-003
- *   public_inspection              → statutory fields only: name, address, occupation, date_registered (Act s.21, s.28)
+ *   public_inspection              → scenario-listed fields only; this is not a legal classification
  *   internal roles                 → full access (platform-internal only, never exposed externally)
  *
  * Security requirements (AI-Secure-Coding-Policy.md):
@@ -42,7 +42,7 @@ export type ViewerRole =
   | 'platform_enroller'
   | 'public_inspection';
 
-/** Statutory register fields per Act s.28 — always shown on public inspection. */
+/** Scenario-listed public-inspection fields. Their legal classification remains source/configuration controlled. */
 export const STATUTORY_FIELDS = new Set(['name', 'address', 'occupation', 'date_registered']);
 
 /** Roles that are institutional read-only and must never see member PII. */
@@ -54,6 +54,15 @@ const INSTITUTIONAL_ROLES = new Set<ViewerRole>([
 const OFFICER_ROLES = new Set<ViewerRole>([
   'secretary', 'chairperson', 'treasurer', 'vice_chairperson',
 ]);
+
+/** Runtime allowlist: TypeScript types do not validate values crossing API boundaries. */
+const ALLOWED_VIEWER_ROLES = new Set<ViewerRole>([
+  'union_ta', 'pfi_analyst', 'pfi_credit', 'fund_manager', 'ta', 'external_verifier',
+  'secretary', 'chairperson', 'treasurer', 'vice_chairperson', 'internal_verifier',
+  'platform_admin', 'platform_enroller', 'public_inspection',
+]);
+
+const PLATFORM_INTERNAL_ROLES = new Set<ViewerRole>(['platform_admin', 'platform_enroller']);
 
 /**
  * A member record as the domain might produce it.
@@ -88,18 +97,23 @@ function maskField(key: string, value: string | number | boolean | null): string
 // ─── Main serialiser ──────────────────────────────────────────────────────────
 
 /**
- * Mask a member record for the given viewer role and optionally the viewer's own userId.
+ * Project a member record for the given viewer role and optionally the viewer's own person ID.
  *
  * @param record      The raw member record from the domain.
  * @param viewerRole  The role of the user viewing the record.
  * @param viewerPersonId  The person ID of the viewer (for officer own-record checks).
- * @returns The masked record.
+ * @returns A role-scoped record. Institutional callers receive no member-level fields;
+ * aggregate projections have a separate response contract and must not use this serializer.
  */
 export function maskMemberRecord(
   record: MemberRecord,
   viewerRole: ViewerRole,
   viewerPersonId: string | null = null,
 ): MaskedMemberRecord {
+  // Runtime callers can bypass the ViewerRole type (for example, parsed claims).
+  // Unknown roles must never fall through to the privileged projection.
+  if (!ALLOWED_VIEWER_ROLES.has(viewerRole)) return {};
+
   // ── Public inspection: show only statutory fields ──
   if (viewerRole === 'public_inspection') {
     const result: Record<string, string | number | boolean | null> = {};
@@ -109,17 +123,12 @@ export function maskMemberRecord(
     return result;
   }
 
-  // ── Institutional roles: mask all PII, remove non-statutory fields ──
+  // ── Institutional roles: omit member-level records entirely ──
   if (INSTITUTIONAL_ROLES.has(viewerRole)) {
-    const result: Record<string, string | number | boolean | null> = {};
-    for (const [key, value] of Object.entries(record)) {
-      if (STATUTORY_FIELDS.has(key)) {
-        // Statutory fields are shown but PII-pattern values are masked
-        result[key] = typeof value === 'string' && looksLikePii(value) ? MASKED : value;
-      }
-      // All other fields (identifier, contact, etc.) are absent
-    }
-    return result;
+    // A person-level record is identifying even when individual fields do not
+    // match an NRC/email pattern. Institutional audiences receive aggregate
+    // projections through their own allowlisted response contracts.
+    return {};
   }
 
   // ── Cooperative officers: see own full record; other members masked ──
@@ -140,8 +149,11 @@ export function maskMemberRecord(
     return result;
   }
 
-  // ── Platform internal roles — full access ──
-  return { ...record };
+  // ── Explicitly allowlisted platform internal roles — full access ──
+  if (PLATFORM_INTERNAL_ROLES.has(viewerRole)) return { ...record };
+
+  // Defensive fallback if the role taxonomy changes without a projection rule.
+  return {};
 }
 
 /**
@@ -152,7 +164,7 @@ export function scrubNrcFromRecord(record: MemberRecord): MaskedMemberRecord {
   const result: Record<string, string | number | boolean | null> = {};
   for (const [key, value] of Object.entries(record)) {
     if (typeof value === 'string') {
-      result[key] = value.replace(NRC_PATTERN, '[REDACTED_NRC]');
+      result[key] = value.replace(new RegExp(NRC_PATTERN.source, 'g'), '[REDACTED_NRC]');
     } else {
       result[key] = value;
     }
@@ -164,6 +176,6 @@ export function scrubNrcFromRecord(record: MemberRecord): MaskedMemberRecord {
  * Scrub NRC pattern from a JSON string (for log scrubbing).
  */
 export function scrubNrcFromString(input: string): string {
-  return input.replace(NRC_PATTERN, '[REDACTED_NRC]');
+  return input.replace(new RegExp(NRC_PATTERN.source, 'g'), '[REDACTED_NRC]');
 }
 

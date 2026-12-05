@@ -31,4 +31,6 @@ export type { DuplicateCandidate, IdentifierInput, IdentifierKeyRing } from './r
 // DB types (Phase 1 — WP-1.3)
 export type { SymphonyDatabase } from './types/database.js';
 export { createDb } from './db/client.js';
+export { authorizePurgePreflight, inspectPurgeTarget, preflightPurgeTarget, PurgePreflightError, PURGE_TARGET } from './purge-target-guard.js';
+export type { PurgeConnectionTarget, PurgeEnvironment, PurgeInspectionClient, PurgeMigrationInventory, PurgeRoleCapabilities } from './purge-target-guard.js';
 

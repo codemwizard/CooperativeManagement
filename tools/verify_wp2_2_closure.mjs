@@ -76,7 +76,9 @@ assert.match(await raw('tenant-rls.log'), /5 passed/);
 assert.match(await raw('typecheck.log'), /typecheck:v4/);
 assert.match(await raw('architecture.log'), /No dependency violations|No dependency violations found|No dependency violations\b/i);
 const manifest = JSON.parse(await readFile('evidence/phase1/wp1.5-tenant-policy-manifest.json', 'utf8'));
-assert.equal(manifest.table_count, 49, 'current authority evidence must use the refreshed 49-table tenant-policy manifest');
+const tenantMatrix = JSON.parse(await readFile('evidence/phase1/tenant-table-policy-matrix.json', 'utf8'));
+const currentTenantTableCount = [...tenantMatrix.tables, ...tenantMatrix.planned_phase1_tables].filter((row) => row.classification === 'tenant_scoped').length;
+assert.equal(manifest.table_count, currentTenantTableCount, 'current authority evidence must match the refreshed tenant-policy manifest');
 const ownerBdd = evidence.commands.find((command) => command.command.includes('--work-package REM-WP1.7'));
 assert.ok(ownerBdd, 'D-23 takeover read-path mapped acceptance is missing');
 const ownerSummary = JSON.parse(await readFile(ownerBdd.artifact, 'utf8'));
@@ -89,5 +91,5 @@ assert.match(await readFile(`${ownerDirectory}/cucumber-default.stdout.log`, 'ut
   /1 scenario \(1 passed\)[\s\S]*16 steps \(16 passed\)/);
 
 console.log(`${preflight ? 'PREFLIGHT PASS' : 'PASS'} REM-WP2.2 exact candidate ${candidate}.`);
-console.log(`PASS persisted identity/authority contract, takeover API read path, refreshed 49-table RLS inventory, and immutable predecessor evidence.`);
+console.log(`PASS persisted identity/authority contract, takeover API read path, refreshed tenant-table RLS inventory, and immutable predecessor evidence.`);
 if (preflight) console.log('WP2.2 gate remains pending until final exact-candidate verification is recorded.');
