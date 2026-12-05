@@ -117,6 +117,10 @@ describe.skipIf(!adminUrl || !purgerUrl)('WP4.2 transactional purge and determin
 
   it('deletes only the fixed synthetic tenant, restores its deterministic baseline, preserves unrelated rows and catalogues, and audits success', async () => {
     await installPrePurgeState();
+    const sessionBefore = await admin.query(
+      `SELECT token_hash, csrf_hash, issued_at, absolute_expires_at
+         FROM symphony.auth_sessions WHERE token_hash=$1`, [targetSessionTokenHash],
+    );
     const catalogBefore = await admin.query(`SELECT module_code, status FROM symphony.capability_registry ORDER BY module_code`);
     const unrelatedBefore = await tenantSnapshot(otherTenantId);
     const result = await runPurge({ actorIdentity: 'wp4.2-integration-test' });
@@ -127,9 +131,12 @@ describe.skipIf(!adminUrl || !purgerUrl)('WP4.2 transactional purge and determin
     const sessionHistory = await admin.query<{
       token_hash: Buffer; csrf_hash: Buffer; tenant_id: string | null; user_id: string | null; device_id: string | null;
       temporary_credential_id: string | null; forced_change_required: boolean; revoked_at: Date | null;
-    }>(`SELECT token_hash, csrf_hash, tenant_id, user_id, device_id, temporary_credential_id, forced_change_required, revoked_at
+      issued_at: Date; absolute_expires_at: Date;
+    }>(`SELECT token_hash, csrf_hash, tenant_id, user_id, device_id, temporary_credential_id, forced_change_required, revoked_at,
+              issued_at, absolute_expires_at
           FROM symphony.auth_sessions WHERE token_hash=$1`, [targetSessionTokenHash]);
     expect(sessionHistory.rows).toHaveLength(1);
+    expect(sessionHistory.rows[0]).toMatchObject(sessionBefore.rows[0]);
     expect(sessionHistory.rows[0]).toMatchObject({
       token_hash: targetSessionTokenHash,
       csrf_hash: targetSessionCsrfHash,
@@ -164,7 +171,7 @@ describe.skipIf(!adminUrl || !purgerUrl)('WP4.2 transactional purge and determin
     await installPrePurgeState();
     const targetBefore = await tenantSnapshot(targetTenantId);
     const sessionBefore = await admin.query(
-      `SELECT token_hash, csrf_hash, tenant_id, user_id, device_id, revoked_at
+      `SELECT token_hash, csrf_hash, tenant_id, user_id, device_id, revoked_at, issued_at, absolute_expires_at
          FROM symphony.auth_sessions WHERE token_hash=$1`, [targetSessionTokenHash],
     );
     const auditBefore = await admin.query<{ count: number }>('SELECT count(*)::int AS count FROM symphony.purge_audit');
@@ -176,7 +183,7 @@ describe.skipIf(!adminUrl || !purgerUrl)('WP4.2 transactional purge and determin
 
     expect(await tenantSnapshot(targetTenantId)).toEqual(targetBefore);
     expect(await admin.query(
-      `SELECT token_hash, csrf_hash, tenant_id, user_id, device_id, revoked_at
+      `SELECT token_hash, csrf_hash, tenant_id, user_id, device_id, revoked_at, issued_at, absolute_expires_at
          FROM symphony.auth_sessions WHERE token_hash=$1`, [targetSessionTokenHash],
     )).toEqual(sessionBefore);
     expect(await admin.query('SELECT count(*)::int AS count FROM symphony.purge_audit')).toEqual(auditBefore);
