@@ -81,7 +81,7 @@ For every numbered task:
 
 ### B0.2 Resolve dependency-installation/typecheck ambiguity
 
-An earlier status report attributed a V4 typecheck failure to unresolved imports such as `zod`, `pg`, `kysely` and workspace packages. That is historical and is not evidence that these packages are undeclared or absent: inspect the actual manifests and lockfile first. On the current checked setup, the dependencies are declared, the locked install completed, and `npm run typecheck:v4` passed. Before treating any later import failure as a source defect:
+An earlier status report attributed a V4 typecheck failure to unresolved imports such as `zod`, `pg`, `kysely` and workspace packages. That is historical and is not evidence that these packages are undeclared or absent: inspect the actual manifests and lockfile first. A later security update exposed mixed Zod majors and duplicate Kysely/React Router versions because the root install had been upgraded without aligning workspace manifests. The workspace manifests and lockfiles now use Zod 4.6.7, Kysely 0.29.9 and React Router DOM 7.18.7 consistently; `npm ls zod kysely react-router-dom --all` and `npm run typecheck:v4` confirm package resolution and type compatibility. Before treating any later import failure as a source defect:
 
 - Run `npm ci` from repository root using the pinned toolchain, recording its result. If install fails or partially changes `node_modules`, stop and restore the locked install before interpreting test/typecheck output.
 - Confirm workspace links and package resolution (`npm ls --workspaces --depth=0` or equivalent supported by the installed npm version).

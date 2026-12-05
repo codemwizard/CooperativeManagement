@@ -104,7 +104,7 @@ function makeBus(repo: TestRepository) {
     transactionRunner: { run: async <T>(_tenant: string, work: (ctx: import('../ports.js').CommandTransactionContext) => Promise<T>) => work({ transactionId: Symbol() }) },
     securityAttemptWriter: { record: async () => undefined },
     digestKeyProvider: { activeVersion: () => 'test-v1', hmac: async (version: string, bytes: Uint8Array) => createHmac('sha256', version).update(bytes).digest() },
-    resultDataSchemas: { TenantTestCommand: z.record(z.unknown()) },
+    resultDataSchemas: { TenantTestCommand: z.record(z.string(), z.unknown()) },
   });
 }
 

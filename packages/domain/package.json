@@ -24,7 +24,8 @@
   "devDependencies": {
     "@symphony/testkit": "*",
     "typescript": "^5.5.3",
-    "vitest": "^2.1.1"
+    "vitest": "^2.1.1",
+    "zod": "^4.6.7"
   },
   "dependencies": {
     "argon2": "^0.45.2",

@@ -244,7 +244,7 @@ function makeBus(repo: BddRepository, receiptStore: BddReceiptStore, clock: Fake
     transactionRunner: { run: async <T>(_tenant: string, work: (ctx: import('@symphony/domain').CommandTransactionContext) => Promise<T>) => work({ transactionId: Symbol() }) },
     securityAttemptWriter: { record: async () => undefined },
     digestKeyProvider: { activeVersion: () => 'test-v1', hmac: async (version: string, bytes: Uint8Array) => createHmac('sha256', version).update(bytes).digest() },
-    resultDataSchemas: { AtomicTestCommand: z.record(z.unknown()), IdempotentTestCommand: z.record(z.unknown()), AmendClaim: z.record(z.unknown()) },
+    resultDataSchemas: { AtomicTestCommand: z.record(z.string(), z.unknown()), IdempotentTestCommand: z.record(z.string(), z.unknown()), AmendClaim: z.record(z.string(), z.unknown()) },
   });
 }
 
@@ -803,7 +803,7 @@ When(
       transactionRunner: { run: async <T>(_tenant: string, work: (ctx: import('@symphony/domain').CommandTransactionContext) => Promise<T>) => work({ transactionId: Symbol() }) },
       securityAttemptWriter: auditWriter,
       digestKeyProvider: { activeVersion: () => 'test-v1', hmac: async (version: string, bytes: Uint8Array) => createHmac('sha256', version).update(bytes).digest() },
-      resultDataSchemas: { AmendClaim: z.record(z.unknown()) },
+      resultDataSchemas: { AmendClaim: z.record(z.string(), z.unknown()) },
     });
 
     // Org A's authenticated session attempts a command whose target tenant is Org B.

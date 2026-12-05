@@ -3,15 +3,15 @@ import { DataModeGuard } from '@symphony/domain';
 import { z } from 'zod';
 
 const addMemberSchema = z.object({
-  organizationId: z.string().uuid(),
-  personId: z.string().uuid(),
+  organizationId: z.string().guid(),
+  personId: z.string().guid(),
   name: z.string().trim().min(1).max(240),
   identifierType: z.enum(['nrc', 'community_attested']),
   identifier: z.string().trim().min(1).max(256),
 }).strict();
 
 const editMemberSchema = z.object({
-  organizationId: z.string().uuid(),
+  organizationId: z.string().guid(),
   name: z.string().trim().min(1).max(240),
 }).strict();
 
@@ -62,7 +62,7 @@ export function createMemberRoutes(
       reply.header('Cache-Control', 'no-store, private');
       const session = request.authSession;
       if (!session) return reply.status(401).send({ code: 'UNAUTHENTICATED' });
-      const personId = z.string().uuid().safeParse(request.params.personId);
+      const personId = z.string().guid().safeParse(request.params.personId);
       const parsed = editMemberSchema.safeParse(request.body);
       if (!personId.success) return reply.status(400).send({ code: 'INVALID_PERSON_ID' });
       if (!parsed.success) return reply.status(400).send({ code: 'INVALID_REQUEST' });

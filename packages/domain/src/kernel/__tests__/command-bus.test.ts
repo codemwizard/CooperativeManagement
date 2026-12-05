@@ -163,7 +163,7 @@ describe('CommandBus', () => {
       transactionRunner,
       securityAttemptWriter,
       digestKeyProvider,
-      resultDataSchemas: { SetValue: z.record(z.unknown()) },
+      resultDataSchemas: { SetValue: z.record(z.string(), z.unknown()) },
       reconciliationInboxStore,
       reconciliationDataSchemas: { SetValue: z.object({ newValue: z.string() }).strict() },
       fieldEncryption,

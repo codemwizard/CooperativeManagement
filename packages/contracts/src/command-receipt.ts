@@ -3,9 +3,9 @@ import { z } from 'zod';
 export const COMMAND_RESULT_SCHEMA_VERSION = 'command-result-v1' as const;
 export const COMMAND_CANONICALIZATION_VERSION = 'jcs-rfc8785-v1' as const;
 
-const uuidSchema = z.string().uuid();
+const uuidSchema = z.string().guid();
 const nonNegativeSafeInteger = z.number().int().safe().nonnegative();
-const safeDataObject = z.record(z.unknown());
+const safeDataObject = z.record(z.string(), z.unknown());
 
 export function createCommandResultSchema<TData extends z.ZodTypeAny>(dataSchema: TData) {
   const success = z.object({

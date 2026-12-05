@@ -4,8 +4,8 @@ import { IdentifierPersistenceError, type PostgresIdentifierRepository } from '@
 import { z } from 'zod';
 
 const identifierInputSchema = z.object({
-  organizationId: z.string().uuid(),
-  personId: z.string().uuid(),
+  organizationId: z.string().guid(),
+  personId: z.string().guid(),
   type: z.enum(['nrc', 'community_attested']),
   value: z.string().min(1).max(256),
 }).strict();

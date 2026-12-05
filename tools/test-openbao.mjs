@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 
@@ -7,8 +8,47 @@ const keyNames = {
   hmac: 'phase1-identifiers-hmac',
 };
 
+/** Reuse only the disposable loopback OpenBao service explicitly provisioned by WP5.4 CI. */
+export function configuredTestOpenBao(environment = process.env) {
+  if (environment.WP5_4_USE_CONFIGURED_OPENBAO !== '1') return undefined;
+  if (environment.DATA_MODE !== 'test') throw new Error('Configured WP5.4 OpenBao reuse is permitted only in test mode.');
+
+  const required = [
+    'OPENBAO_ADDR', 'OPENBAO_TOKEN', 'OPENBAO_TRANSIT_ENCRYPTION_KEY', 'OPENBAO_TRANSIT_HMAC_KEY',
+    'OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION', 'OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS',
+  ];
+  const missing = required.filter((name) => !environment[name]);
+  if (missing.length) throw new Error(`Configured WP5.4 OpenBao service is missing: ${missing.join(', ')}`);
+
+  let address;
+  try { address = new URL(environment.OPENBAO_ADDR); } catch { throw new Error('Configured WP5.4 OpenBao address must be a loopback URL.'); }
+  if (address.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(address.hostname)
+    || address.username || address.password || address.search || address.hash) {
+    throw new Error('Configured WP5.4 OpenBao address must be a credential-free HTTP loopback URL.');
+  }
+
+  const configured = Object.fromEntries(required.map((name) => [name, environment[name]]));
+  return {
+    address: environment.OPENBAO_ADDR,
+    token: environment.OPENBAO_TOKEN,
+    environment: { ...configured, IDENTIFIER_KEY_PROVIDER_CLASS: 'test-development' },
+    async stop() {},
+  };
+}
+
+/** Select a platform-appropriate OpenBao executable, honoring an explicit override. */
+export function resolveTestOpenBaoBinary(environment = process.env, platform = process.platform, fileExists = existsSync) {
+  if (environment.OPENBAO_BIN) return environment.OPENBAO_BIN;
+  const windowsInstall = 'C:\\OpenBao\\2.7.3\\bao.exe';
+  if (platform === 'win32' && fileExists(windowsInstall)) return windowsInstall;
+  return platform === 'win32' ? 'bao.exe' : 'bao';
+}
+
 export async function startTestOpenBao() {
-  const binary = process.env.OPENBAO_BIN ?? 'C:\\OpenBao\\2.7.3\\bao.exe';
+  const configured = configuredTestOpenBao();
+  if (configured) return configured;
+
+  const binary = resolveTestOpenBaoBinary();
   const port = await reservePort();
   const address = `http://127.0.0.1:${port}`;
   const token = `phase1-test-${randomUUID()}-${randomUUID()}`;
@@ -23,13 +63,17 @@ export async function startTestOpenBao() {
   child.stderr?.setEncoding('utf8').on('data', (chunk) => { startupOutput = (startupOutput + chunk).slice(-4000); });
 
   try {
-    await waitForOpenBao(address, child, token, () => startupOutput);
+    const spawnError = new Promise((_, reject) => child.once('error', reject));
+    await Promise.race([waitForOpenBao(address, child, token, () => startupOutput), spawnError]);
     const state = { address, token };
     await baoPost(state, '/v1/sys/mounts/transit', { type: 'transit' });
     await baoPost(state, `/v1/transit/keys/${keyNames.encryption}`, { type: 'aes256-gcm96' });
     await baoPost(state, `/v1/transit/keys/${keyNames.hmac}`, { type: 'hmac', key_size: 32 });
   } catch (error) {
-    child.kill();
+    if (child.exitCode === null) child.kill();
+    if (error?.code === 'ENOENT') {
+      throw new Error(`OpenBao executable was not found (${binary}); set OPENBAO_BIN or configure the isolated WP5.4 test service.`, { cause: error });
+    }
     throw error;
   }
 

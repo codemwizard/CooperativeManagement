@@ -176,7 +176,7 @@ describe.skipIf(!adminDatabaseUrl || !appDatabaseUrl)('WP1.4 terminal conflict r
     },
     resultDataSchemas: { 'test.value.set': z.object({ value: z.string() }).strict() },
     reconciliationInboxStore: store,
-    reconciliationDataSchemas: { 'test.value.set': z.object({ aggregateId: z.string().uuid(), value: z.string() }).strict() },
+    reconciliationDataSchemas: { 'test.value.set': z.object({ aggregateId: z.string().guid(), value: z.string() }).strict() },
     fieldEncryption,
     reconciliationRetentionPolicy: { expiryFor: async () => expiry },
   });

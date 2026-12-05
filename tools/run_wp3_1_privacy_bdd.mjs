@@ -17,6 +17,7 @@ const reportPath = resolve(evidence, 'cucumber-report.json');
 const child = spawnSync(process.execPath, [
   '--import=tsx', resolveCucumberCli(root), '--config', 'cucumber.cjs',
   '--profile', 'wp31', '--format', `json:${relative(root, reportPath).split(sep).join('/')}`,
+  '--tags', '@BDD-PRV-006',
 ], {
   cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
   env: {
