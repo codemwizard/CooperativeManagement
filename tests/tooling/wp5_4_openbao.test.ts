@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { configuredTestOpenBao, resolveTestOpenBaoBinary, startTestOpenBao } from '../../tools/test-openbao.mjs';
 
 const ciTestEnvironment: NodeJS.ProcessEnv = {
-  WP5_4_USE_CONFIGURED_OPENBAO: '1',
+  USE_CONFIGURED_TEST_OPENBAO: '1',
   DATA_MODE: 'test',
   OPENBAO_ADDR: 'http://127.0.0.1:8200',
   OPENBAO_TOKEN: 'test-token',
@@ -27,7 +27,7 @@ describe('WP5.4 test OpenBao selection', () => {
   });
 
   it('falls back to a local executable unless configured-service reuse was explicitly enabled', () => {
-    expect(configuredTestOpenBao({ ...ciTestEnvironment, WP5_4_USE_CONFIGURED_OPENBAO: '0' })).toBeUndefined();
+    expect(configuredTestOpenBao({ ...ciTestEnvironment, USE_CONFIGURED_TEST_OPENBAO: '0' })).toBeUndefined();
     expect(resolveTestOpenBaoBinary({}, 'linux')).toBe('bao');
     expect(resolveTestOpenBaoBinary({}, 'win32', () => false)).toBe('bao.exe');
     expect(resolveTestOpenBaoBinary({ OPENBAO_BIN: 'C:/tools/bao.exe' }, 'linux')).toBe('C:/tools/bao.exe');
@@ -39,9 +39,16 @@ describe('WP5.4 test OpenBao selection', () => {
     vi.unstubAllEnvs();
   });
 
-  it('enables configured OpenBao reuse only in the WP5.4 CI step', () => {
+  it('enables configured OpenBao reuse only in the WP5.4 and WP5.5 CI steps', () => {
     const workflow = readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8');
-    const step = workflow.slice(workflow.indexOf('Run WP5.4 workspace login/password flow'), workflow.indexOf('Run WP5.5 frozen'));
-    expect(step).toContain("WP5_4_USE_CONFIGURED_OPENBAO: '1'");
+    const wp54 = workflow.slice(workflow.indexOf('Run WP5.4 workspace login/password flow'), workflow.indexOf('Run WP5.5 frozen'));
+    const wp55 = workflow.slice(workflow.indexOf('Run WP5.5 frozen'), workflow.indexOf('Run WP6.1'));
+    expect(wp54).toContain("USE_CONFIGURED_TEST_OPENBAO: '1'");
+    expect(wp55).toContain("USE_CONFIGURED_TEST_OPENBAO: '1'");
+  });
+
+  it('selects the shared test service for WP5.5 when it is the only configured CI runner', () => {
+    const wp55Environment = { ...ciTestEnvironment, USE_CONFIGURED_TEST_OPENBAO: '1' };
+    expect(configuredTestOpenBao(wp55Environment)?.address).toBe('http://127.0.0.1:8200');
   });
 });

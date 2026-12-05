@@ -8,23 +8,23 @@ const keyNames = {
   hmac: 'phase1-identifiers-hmac',
 };
 
-/** Reuse only the disposable loopback OpenBao service explicitly provisioned by WP5.4 CI. */
+/** Reuse only the disposable loopback OpenBao service explicitly provisioned by Phase 1 CI. */
 export function configuredTestOpenBao(environment = process.env) {
-  if (environment.WP5_4_USE_CONFIGURED_OPENBAO !== '1') return undefined;
-  if (environment.DATA_MODE !== 'test') throw new Error('Configured WP5.4 OpenBao reuse is permitted only in test mode.');
+  if (environment.USE_CONFIGURED_TEST_OPENBAO !== '1') return undefined;
+  if (environment.DATA_MODE !== 'test') throw new Error('Configured CI OpenBao reuse is permitted only in test mode.');
 
   const required = [
     'OPENBAO_ADDR', 'OPENBAO_TOKEN', 'OPENBAO_TRANSIT_ENCRYPTION_KEY', 'OPENBAO_TRANSIT_HMAC_KEY',
     'OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION', 'OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS',
   ];
   const missing = required.filter((name) => !environment[name]);
-  if (missing.length) throw new Error(`Configured WP5.4 OpenBao service is missing: ${missing.join(', ')}`);
+  if (missing.length) throw new Error(`Configured CI OpenBao service is missing: ${missing.join(', ')}`);
 
   let address;
-  try { address = new URL(environment.OPENBAO_ADDR); } catch { throw new Error('Configured WP5.4 OpenBao address must be a loopback URL.'); }
+  try { address = new URL(environment.OPENBAO_ADDR); } catch { throw new Error('Configured CI OpenBao address must be a loopback URL.'); }
   if (address.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(address.hostname)
     || address.username || address.password || address.search || address.hash) {
-    throw new Error('Configured WP5.4 OpenBao address must be a credential-free HTTP loopback URL.');
+    throw new Error('Configured CI OpenBao address must be a credential-free HTTP loopback URL.');
   }
 
   const configured = Object.fromEntries(required.map((name) => [name, environment[name]]));
@@ -72,7 +72,7 @@ export async function startTestOpenBao() {
   } catch (error) {
     if (child.exitCode === null) child.kill();
     if (error?.code === 'ENOENT') {
-      throw new Error(`OpenBao executable was not found (${binary}); set OPENBAO_BIN or configure the isolated WP5.4 test service.`, { cause: error });
+      throw new Error(`OpenBao executable was not found (${binary}); set OPENBAO_BIN or configure the isolated CI test service.`, { cause: error });
     }
     throw error;
   }
