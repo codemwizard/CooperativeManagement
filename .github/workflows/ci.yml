@@ -158,6 +158,7 @@ jobs:
         run: npm run test:wp5.5 2>&1 | tee artifacts/wp5.5-bdd.raw.log
       - name: Run WP6.1 served workspace routes and accessibility acceptance
         env:
+          USE_CONFIGURED_TEST_OPENBAO: '1'
           WP6_1_ARTIFACT_DIR: artifacts/wp6.1
         run: npm run test:wp6.1 2>&1 | tee artifacts/wp6.1-routes.raw.log
       - name: Run WP1.5 cross-organisation PostgreSQL BDD
