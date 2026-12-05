@@ -44,6 +44,7 @@ Given('a test database with enrolled cooperatives, evidence and events', async f
   for (const table of ['symphony.capability_registry', 'symphony.position_catalog']) {
     const result = await this.admin.query(`SELECT to_jsonb(catalogue) AS row FROM ${table} catalogue ORDER BY to_jsonb(catalogue)::text`);
     this.catalogBefore[table] = result.rows.map(({ row }) => row);
+    if (result.rows.length === 0) throw new Error(`${table} catalogue is empty in the deterministic seed baseline.`);
   }
   const audit = await this.admin.query<{ count: number }>('SELECT count(*)::int AS count FROM symphony.purge_audit');
   this.auditCountBefore = audit.rows[0]!.count;
@@ -82,11 +83,17 @@ Then('no tenant data remains', async function (this: PurgeWorld) {
     UNION ALL SELECT 'evidence_versions', count(*)::int FROM symphony.evidence_versions WHERE id=$4
     UNION ALL SELECT 'domain_events', count(*)::int FROM symphony.domain_events WHERE id=$5`, [tenantId, WP4_2_FIXTURE.organizationId, itemId, versionId, eventId]);
   if (counts.rows.some(({ count }) => count !== 0)) throw new Error(`Purge left tenant fixture rows: ${JSON.stringify(counts.rows)}`);
-  const baseline = await this.admin.query<{ tenant_count: number; organization_count: number }>(
-    `SELECT (SELECT count(*)::int FROM symphony.tenants WHERE id=$1) tenant_count, (SELECT count(*)::int FROM symphony.organizations WHERE id=$2 AND tenant_id=$1) organization_count`,
+  const baseline = await this.admin.query<{ tenant_count: number; tenant_name: string | null; organization_count: number; organization_name: string | null }>(
+    `SELECT (SELECT count(*)::int FROM symphony.tenants WHERE id=$1) tenant_count,
+            (SELECT name FROM symphony.tenants WHERE id=$1) tenant_name,
+            (SELECT count(*)::int FROM symphony.organizations WHERE id=$2 AND tenant_id=$1) organization_count,
+            (SELECT name FROM symphony.organizations WHERE id=$2 AND tenant_id=$1) organization_name`,
     [tenantId, WP4_2_FIXTURE.organizationId],
   );
-  if (baseline.rows[0]?.tenant_count !== 1 || baseline.rows[0]?.organization_count !== 1) throw new Error('Deterministic synthetic baseline is missing.');
+  if (baseline.rows[0]?.tenant_count !== 1 || baseline.rows[0]?.tenant_name !== WP4_2_FIXTURE.tenantName
+    || baseline.rows[0]?.organization_count !== 1 || baseline.rows[0]?.organization_name !== WP4_2_FIXTURE.organizationName) {
+    throw new Error('Deterministic synthetic tenant and demo organization baseline is missing.');
+  }
 });
 
 Then('the seed catalogues, roles and demo tenant exist', async function (this: PurgeWorld) {
@@ -95,8 +102,13 @@ Then('the seed catalogues, roles and demo tenant exist', async function (this: P
     const rows = await this.admin.query(`SELECT to_jsonb(catalogue) AS row FROM ${table} catalogue ORDER BY to_jsonb(catalogue)::text`);
     if (JSON.stringify(rows.rows.map(({ row }) => row)) !== JSON.stringify(this.catalogBefore[table])) throw new Error(`${table} changed during purge/reseed.`);
   }
-  const role = await this.admin.query<{ superuser: boolean; createdb: boolean; createrole: boolean }>(`SELECT rolsuper superuser, rolcreatedb createdb, rolcreaterole createrole FROM pg_roles WHERE rolname='symphony_phase1_purger'`);
-  if (!role.rows[0] || role.rows[0].superuser || role.rows[0].createdb || role.rows[0].createrole) throw new Error('Dedicated purger role is missing or over-privileged.');
+  const role = await this.admin.query<{ superuser: boolean; createdb: boolean; createrole: boolean; bypassrls: boolean; inherits_app: boolean }>(`
+    SELECT purger.rolsuper superuser, purger.rolcreatedb createdb, purger.rolcreaterole createrole, purger.rolbypassrls bypassrls,
+           pg_has_role(purger.oid, app.oid, 'MEMBER') inherits_app
+      FROM pg_roles purger CROSS JOIN pg_roles app WHERE purger.rolname='symphony_phase1_purger' AND app.rolname='symphony_app'`);
+  if (!role.rows[0] || role.rows[0].superuser || role.rows[0].createdb || role.rows[0].createrole || role.rows[0].bypassrls || role.rows[0].inherits_app) {
+    throw new Error('Dedicated purger role is missing or over-privileged.');
+  }
   const seed = await this.admin.query<{ id: string; name: string }>('SELECT id::text,name FROM symphony.organizations WHERE id=$1', [WP4_2_FIXTURE.organizationId]);
   if (seed.rows[0]?.name !== WP4_2_FIXTURE.organizationName) throw new Error('Expected deterministic demo cooperative was not reseeded.');
 });

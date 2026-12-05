@@ -28,6 +28,8 @@ describe('REM-WP4.3 purge CLI and live BDD contracts', () => {
     expect(steps).toContain("'purge:seed'");
     expect(steps).toContain('symphony.purge_audit');
     expect(steps).toContain('symphony.capability_registry');
+    expect(steps).toContain('WP4_2_FIXTURE.tenantName');
+    expect(steps).toContain('catalogue is empty');
     expect(steps).not.toContain('PurgeSeedService');
   });
 
