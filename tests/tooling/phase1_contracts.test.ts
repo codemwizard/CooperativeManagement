@@ -912,5 +912,22 @@ describe('REM-WP0.9 Phase 1 gate contract', () => {
     expect(pkg.scripts['verify:phase1']).toContain('npm run test:wp6.1');
     expect(wp6Config).toContain('testMatch: /routes\\.spec\\.ts/');
   });
+
+  it('requires WP1.6 gate closure before WP2.5 can pass and permits mapped sibling evidence updates', () => {
+    const wp25Evidence = readJson('evidence/phase1/wp2.5/task-evidence.json');
+    const wp16Evidence = readJson('evidence/phase1/wp1.6/task-evidence.json');
+    const wp25Scope = readFileSync(path.join(root, 'tools/verify_wp2_5_scope.mjs'), 'utf8');
+    const wp25Verifier = readFileSync(path.join(root, 'evidence/phase1/wp2.5/verify-exact-candidate.mjs'), 'utf8');
+    const wp54Verifier = readFileSync(path.join(root, 'evidence/phase1/wp5.4/verify-exact-candidate.mjs'), 'utf8');
+    const wp55Verifier = readFileSync(path.join(root, 'evidence/phase1/wp5.5/verify-exact-candidate.mjs'), 'utf8');
+
+    expect(wp16Evidence.status.gate_verified).toBe('passed');
+    expect(wp25Evidence.status.gate_verified).toBe('passed');
+    expect(wp25Scope).toContain("wp16Evidence.status?.gate_verified !== 'passed'");
+    expect(wp25Verifier).toContain("record.status.gate_verified, 'passed'");
+    expect(wp25Verifier).toContain('wp5\\.4|wp5\\.5');
+    expect(wp54Verifier).toContain('wp5\\.5');
+    expect(wp55Verifier).toContain('wp5\\.5');
+  });
 });
 

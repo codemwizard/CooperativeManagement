@@ -1,3 +1,4 @@
+# To run this file: .\set-env.ps1
 $env:DATABASE_URL = 'postgresql://symphony:symphony_dev@127.0.0.1:5432/symphony'
 $env:DATABASE_SCHEMA = 'symphony'
 $env:DATA_MODE = 'test'

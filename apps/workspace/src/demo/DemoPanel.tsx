@@ -42,6 +42,7 @@ export function DemoPanel({
   const [confirmReset, setConfirmReset] = useState(false);
 
   if (!DEMO_ENABLED) return null;
+  const resetAvailable = typeof onReset === 'function';
 
   function handlePersonaChange(e: React.ChangeEvent<HTMLSelectElement>): void {
     const next = e.target.value as Persona;
@@ -93,8 +94,10 @@ export function DemoPanel({
 
       <div style={styles.row}>
         {!confirmReset ? (
-          <button type="button" onClick={handleResetClick} style={styles.resetBtn}>
-            Reset data…
+          <button type="button" onClick={handleResetClick} style={styles.resetBtn}
+            disabled={!resetAvailable}
+            title={resetAvailable ? 'Reset the configured synthetic demo tenant' : 'Server demo scope and reset operation are not configured'}>
+            {resetAvailable ? 'Reset data…' : 'Reset unavailable'}
           </button>
         ) : (
           <span style={styles.confirmRow}>
