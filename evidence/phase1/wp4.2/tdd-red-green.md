@@ -1,6 +1,7 @@
 # WP4.2 test-first evidence
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
+
 **Scope:** Restricted synthetic-tenant purge/reseed, preserved session history, atomic audit, and migration-role bootstrap integration.
 
 ## Red phase

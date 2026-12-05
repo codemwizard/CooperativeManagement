@@ -1,18 +1,18 @@
 
  RUN  v2.1.9 C:/Workspace/GitHub/Prototype/packages/db
 
- ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > deletes only the fixed synthetic tenant, restores its deterministic baseline, preserves unrelated rows and catalogues, and audits success 2851ms
- ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > rolls back deletion, deterministic reseed, and success audit together after injected failure 4022ms
- ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > is repeatable: a second run leaves one deterministic fixture and commits a second audit record 2859ms
+ ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > deletes only the fixed synthetic tenant, restores its deterministic baseline, preserves unrelated rows and catalogues, and audits success 1749ms
+ ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > rolls back deletion, deterministic reseed, and success audit together after injected failure 1843ms
+ ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > is repeatable: a second run leaves one deterministic fixture and commits a second audit record 1714ms
  ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > refuses a conflicting tenant anchor before deleting data or writing success audit
  ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > cannot mutate or erase the successful purge audit ledger
  ✓ src/__tests__/purge-seed.integration.test.ts > WP4.2 transactional purge and deterministic reseed > fails closed for unset or mismatched tenant context at the database policy boundary
 
  Test Files  1 passed (1)
       Tests  6 passed (6)
-   Start at  19:23:51
-   Duration  11.47s (transform 345ms, setup 0ms, collect 464ms, tests 10.18s, environment 0ms, prepare 403ms)
+   Start at  19:29:58
+   Duration  6.26s (transform 110ms, setup 0ms, collect 193ms, tests 5.59s, environment 0ms, prepare 167ms)
 
 
-(node:5132) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(node:13480) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)

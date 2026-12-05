@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP4.2",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "not_applicable",
+    "gate_verified": "passed"
+  },
+  "commit": "b19b00074ec0fe0e0de8f0d80433a1b850b587e8",
+  "candidate": {
+    "status": "immutable implementation candidate",
+    "implementation_commit": "a0f19326e44f61b5d4f6b8aaca1a943a4f922852",
+    "acceptance_test_commit": "b19b00074ec0fe0e0de8f0d80433a1b850b587e8"
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18.0; temporary isolated cluster initialized and removed by the verifier",
+    "database_role": "symphony_phase1_purger: restricted LOGIN, exact reviewed scope, no direct auth_sessions UPDATE or purge_audit mutation",
+    "data_mode": "test",
+    "credentials": "Root .env and .env.local used only by verifier/bootstrap; no credential values recorded"
+  },
+  "commands": [
+    {
+      "command": "npm run verify:wp4.2 (final run on exact candidate b19b00074ec0fe0e0de8f0d80433a1b850b587e8)",
+      "result": "passed: 47 migrations, six scenarios, zero destructive statements outside disposable cluster",
+      "artifact": "evidence/phase1/wp4.2/acceptance.log"
+    },
+    {
+      "command": "npx vitest run src/__tests__/purge-preflight-readonly.test.ts src/__tests__/purge-target-guard.test.ts --reporter=dot (8 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.2/focused-tests.log"
+    },
+    {
+      "command": "npm run typecheck --workspace @symphony/db",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.2/db-typecheck.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts (113 tests passed)",
+      "result": "passed; feature sync, runtime mode, inventory and 46-node dependency validation passed",
+      "artifact": "evidence/phase1/wp4.2/phase1-contracts.log"
+    },
+    {
+      "command": "npx vitest run tests/tooling/phase0_scripts.test.ts --reporter=dot (14 passed, 1 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.2/phase0-script-contract.log"
+    },
+    {
+      "command": "WP1.5 restricted-role tenant RLS integration suite loaded from root .env and .env.local (5 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.2/wp1.5-rls.log"
+    },
+    {
+      "command": "Test-first red/green review of missing implementation and migration role bootstrap paths",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp4.2/tdd-red-green.md"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "Purge and reseed operate only on the deterministic synthetic tenant and organization fixture. 59 explicitly scoped tables are deleted in reviewed FK order; 16 classified tables and global catalogues are preserved. The tenant anchor remains to satisfy append-only audit foreign keys. auth_sessions stays outside the delete allowlist; a narrowly granted SECURITY DEFINER operation revokes and unlinks only target-tenant sessions while retaining token/CSRF hashes and session timestamps. The successful purge audit is protected and commits atomically with the operation.",
+    "path_proved": "On exact candidate b19b00074ec0fe0e0de8f0d80433a1b850b587e8, the verifier initialized a disposable PostgreSQL 18 cluster, applied all 47 migrations, provisioned the restricted purger role and tested actual credentials. Six integration scenarios proved target-only deletion, deterministic reseed, catalogue and unrelated-tenant preservation, session history retention, full rollback including session and audit state, repeatability, conflicting-anchor refusal, protected audit, and unset/wrong-tenant RLS denial. The verifier stopped and removed the cluster.",
+    "configuration_proved": "Node 26.7.0, npm 12.2.0, PostgreSQL 18.0, DATA_MODE=test. The shared configured test database was not used for purge acceptance and remains unmarked.",
+    "predecessors": {
+      "REM-WP4.1": {
+        "result": "passed; ancestor of implementation candidate",
+        "artifact": "evidence/phase1/wp4.1/task-evidence.json"
+      },
+      "REM-WP0.3": {
+        "result": "passed via WP4.1 predecessor evidence",
+        "artifact": "evidence/phase1/remediation/wp4.1/2026-12-05/predecessors.log"
+      },
+      "REM-WP0.5": {
+        "result": "passed via WP4.1 predecessor evidence",
+        "artifact": "evidence/phase1/remediation/wp4.1/2026-12-05/predecessors.log"
+      }
+    },
+    "coverage_limitations": [
+      "The verifier intentionally exercised destructive operations only in the disposable PostgreSQL cluster; it did not run against the shared test database or production.",
+      "CLI and BDD acceptance are assigned to REM-WP4.3 and are not claimed here.",
+      "Independent Phase 1 closure review remains assigned to REM-WP8."
+    ]
+  },
+  "unresolved_decisions": [],
+  "reviewer": "Implementation self-verification on exact candidate b19b00074ec0fe0e0de8f0d80433a1b850b587e8; independent review not performed."
+}
