@@ -1,0 +1,13 @@
+npm notice run @symphony/domain@0.1.0 test:unit
+npm notice run vitest run --reporter=verbose src/privacy/__tests__/consent.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/phase1-wp32-wp33-c15cb59/packages/domain
+
+ ✓ src/privacy/__tests__/consent.test.ts > ConsentService > recordConsent_before_PII_entry
+ ✓ src/privacy/__tests__/consent.test.ts > ConsentService > withdrawConsent_triggersRetentionEvaluation
+ ✓ src/privacy/__tests__/consent.test.ts > ConsentService > publicRegisterFields_useLegalObligation_notConsent
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  12:40:20
+   Duration  1.50s (transform 245ms, setup 0ms, collect 217ms, tests 9ms, environment 0ms, prepare 572ms)

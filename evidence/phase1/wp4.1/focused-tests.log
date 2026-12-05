@@ -1,0 +1,18 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run src/__tests__/purge-migration-inventory.test.ts src/__tests__/purge-preflight-readonly.test.ts src/__tests__/purge-target-guard.test.ts --reporter=verbose
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/packages/db
+
+ ✓ src/__tests__/purge-target-guard.test.ts > purge target guard > accepts only the exact test profile and synthetic-only mode
+ ✓ src/__tests__/purge-target-guard.test.ts > purge target guard > rejects a mismatched target identity or marker
+ ✓ src/__tests__/purge-target-guard.test.ts > purge target guard > rejects elevated, broad, or audit-mutating purge roles
+ ✓ src/__tests__/purge-target-guard.test.ts > purge target guard > requires every reviewed delete grant and the narrow target read grants
+ ✓ src/__tests__/purge-target-guard.test.ts > purge target guard > requires exact migration inventory and keeps audit outside the delete set
+ ✓ src/__tests__/purge-target-guard.test.ts > purge target guard > issues a preflight capability only when all independent guards pass
+ ✓ src/__tests__/purge-preflight-readonly.test.ts > purge target inspection > uses catalog SELECTs only and refuses when the protected audit table is absent
+ ✓ src/__tests__/purge-migration-inventory.test.ts > purge migration inventory > classifies every table created by the current migration set exactly once
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  16:58:11
+   Duration  4.39s (transform 415ms, setup 0ms, collect 504ms, tests 51ms, environment 1ms, prepare 1.12s)

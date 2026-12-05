@@ -34,9 +34,11 @@ describe('WP3.2 BDD evidence path', () => {
     const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
     const config = readFileSync(`${repositoryRoot}/cucumber.cjs`, 'utf8');
     const profile = config.slice(config.indexOf('wp32:'), config.indexOf('wp31:'));
+    expect(profile).toContain('@BDD-PRV-001');
+    expect(profile).toContain('@BDD-PRV-002');
     expect(profile).toContain('@BDD-PRV-003');
     expect(profile).toContain('@BDD-PRV-004');
-    expect(profile).toContain('auth-steps.ts');
+    expect(profile).not.toContain('auth-steps.ts');
     expect(profile).not.toContain('privacy-steps.ts');
   });
 
@@ -46,7 +48,7 @@ describe('WP3.2 BDD evidence path', () => {
     const profile = config.slice(config.indexOf('wp31:'), config.indexOf('\n  },', config.indexOf('wp31:')));
     expect(profile).toContain('@BDD-PRV-006');
     expect(profile).toContain('@BDD-PRV-009');
-    expect(profile).toContain('auth-steps.ts');
+    expect(profile).not.toContain('auth-steps.ts');
     expect(profile).not.toContain('privacy-steps.ts');
     expect(profile).toContain('tools/wp3_2-privacy-live-steps.ts');
   });

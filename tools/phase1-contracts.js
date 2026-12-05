@@ -311,7 +311,9 @@ export function validateTenantTableInventory(inventory, migrationTexts) {
     for (const match of source.matchAll(/ALTER\s+TABLE\s+(?:symphony\.)?([a-z_][a-z0-9_]*)\s+ENABLE\s+ROW\s+LEVEL\s+SECURITY/gi)) enabled.add(match[1].toLowerCase());
     for (const match of source.matchAll(/ALTER\s+TABLE\s+(?:symphony\.)?([a-z_][a-z0-9_]*)\s+FORCE\s+ROW\s+LEVEL\s+SECURITY/gi)) forced.add(match[1].toLowerCase());
   }
-  for (const name of created) if (!names.includes(name)) errors.push(`migration table ${name} is not classified`);
+  // The successful purge ledger is a separate control-plane classification in
+  // purge-table-policy-matrix.json, not part of the tenant RLS inventory.
+  for (const name of created) if (name !== 'purge_audit' && !names.includes(name)) errors.push(`migration table ${name} is not classified`);
   for (const name of names) if (!created.has(name)) errors.push(`inventory table ${name} does not exist in migrations`);
   for (const entry of entries) {
     const effectiveRls = enabled.has(entry.table) && forced.has(entry.table);

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP3.5",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "passed",
+    "gate_verified": "passed"
+  },
+  "commit": "c15cb59eaa14e5cac3450496a8156885df36f8ec",
+  "candidate": {
+    "status": "immutable implementation candidate",
+    "head_commit_before_implementation": "c8c91fe9191588b72cb2ddee65d83129838b01cf",
+    "implementation_commit": "97773d99a31dd58247a2d6b5a2ee7dda79458be4"
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18.0; isolated Phase 1 test database for full-suite revalidation",
+    "database_role": "Test-mode fixtures only; rejected real-data cases assert before database pool creation",
+    "data_mode": "test",
+    "key_provider": "local-test"
+  },
+  "commands": [
+    {
+      "command": "npm run test:wp3.5:startup on exact candidate c15cb59 (9 passed, 0 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.5/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/startup-integration.log"
+    },
+    {
+      "command": "npm run test:bdd:wp3.5 on exact candidate c15cb59 (BDD-PRV-010; 1 scenario, 5 steps, 0 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.5/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/bdd-prv-010.log"
+    },
+    {
+      "command": "npm run test:unit --workspace @symphony/domain on c15cb59 (20 files; 243 passed, 1 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/domain-full.log"
+    },
+    {
+      "command": "npm run test:db:isolated on c15cb59 (18 files; 98 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/db-full-isolated.log"
+    },
+    {
+      "command": "npm run test:api --workspace @symphony/api on c15cb59 (12 files; 49 passed, 3 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/api-full.log"
+    },
+    {
+      "command": "npm run typecheck:v4 on c15cb59",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/typecheck-v4.log"
+    },
+    {
+      "command": "npm run verify:arch on c15cb59 (215 modules; 518 dependencies)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/arch.log"
+    },
+    {
+      "command": "npm run verify:trace on c15cb59 (32 hard non-wip scenarios)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/trace.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts on c15cb59 (113 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/phase1-contracts.log"
+    },
+    {
+      "command": "WP3.5 dependency graph verification at c15cb59 (WP0.11, WP3.2, WP3.4 records passed and ancestor commits verified)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.5/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/predecessors.log"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The real-data residency region and actual key-provider configuration are validated before application readiness, database pool creation, or listener bind; test mode rejects incompatible providers and non-test database targets. BDD-PRV-010 executes the real API startup entry point and observes the configured refusal behavior.",
+    "path_proved": "The WP3.5 implementation committed at 97773d9 is present in exact candidate c15cb59. On the clean exact candidate, all nine startup integration cases and live BDD-PRV-010 passed. Full domain, isolated DB, API, typecheck, architecture, traceability, Phase 1 contract, and direct predecessor checks also passed.",
+    "configuration_proved": "Node 26.7.0, npm 12.2.0, PostgreSQL 18.0 isolated synthetic test database, DATA_MODE=test; policy uses explicitly supplied runtime configuration. No real-data service was started and no production residency, physical hosting location, legal approval, backup location, or production key custody is claimed.",
+    "coverage_limitations": [
+      "The full API package had three environment-dependent skipped tests; the focused WP3.5 startup suite passed all 9 tests and BDD-PRV-010 passed all 5 steps.",
+      "Deployment-supplied residency configuration is an operator assertion and does not prove physical hosting or legal authorization.",
+      "Production key custody and real-data readiness remain outside WP3.5 acceptance."
+    ]
+  },
+  "limitations": [
+    "Implementation was already committed as 97773d9 and merged into the current branch; this closure revalidated the exact current candidate instead of repeating implementation.",
+    "WP3.5 acceptance does not close Phase 1; WP7.2 integrated acceptance and WP8 independent closure review remain required."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation self-verification on clean exact candidate c15cb59eaa14e5cac3450496a8156885df36f8ec; independent review not performed."
+}

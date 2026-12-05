@@ -1,0 +1,13 @@
+npm notice run symphony-prototype@1.0.0 test:wp3.2:runner
+npm notice run npx vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/phase1-wp32-wp33-c15cb59
+
+ ✓ tests/tooling/wp3_2_privacy_bdd_runner.test.ts (6 tests) 19ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  12:40:25
+   Duration  649ms (transform 52ms, setup 0ms, collect 65ms, tests 19ms, environment 0ms, prepare 182ms)

@@ -3,11 +3,19 @@
 **Companion to:** `Prototype-16-Remediation-Implementation-Plan.md`
 **Rule:** Work strictly from top to bottom. Only one task may be `IN PROGRESS`; do not parallelize tasks or run their test gates concurrently. Existing implementation, tests, docs and evidence are untrusted carry-forward material until audited. For each behavior, write/update the acceptance test first, run and retain the failing red result, implement the smallest correction, and rerun that same test green before regression checks. Do not check an item merely because code exists or an old test passed. Check it only after the required implementation/test/evidence condition is met on the recorded candidate SHA.
 
-## Current execution order and status — 2026-11-26
+## Current execution order and status — 2026-12-05
 
-This dated update controls where older numbered task sections below conflict. REM-WP3.2 is accepted on clean exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`; implementation is commit `ab67eab38c202669763ec780eae30bac123e2807`, with separate test and evidence commits. REM-WP3.1's runner/profile correction and candidate-current revalidation passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`; canonical evidence is updated in `evidence/phase1/wp3.1/task-evidence.json`. REM-WP3.4 is accepted for the bounded test/dev contract on clean exact candidate `e8795a07d1b75c46925d6af48167212341e235ea`; canonical evidence and raw logs are under `evidence/phase1/wp3.4/`. Production key custody, OpenBao backup recovery, controller-specific legal classification and production retention schedules are outside this task's bounded acceptance. The aggregate Phase 1 BDD and repository-wide predecessor checks remain open for separate issues documented in the WP3.4 evidence. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition. WP3.5 is now the active serial task; its predecessor records WP0.11, WP3.2 and WP3.4 are gate-passed and their recorded commits are ancestors of the current candidate.
+This status supersedes the November 26 snapshot below. WP3.1–WP3.5 are implementation-accepted with canonical task evidence. WP3.5's implementation was already committed at `97773d99a31dd58247a2d6b5a2ee7dda79458be4`; it is now formally gate-passed on exact candidate `c15cb59eaa14e5cac3450496a8156885df36f8ec` after fresh startup integration (9/9) and BDD-PRV-010 (1 scenario/5 steps) reruns. Do not reimplement WP3.5. Its canonical record is `evidence/phase1/wp3.5/task-evidence.json`.
 
-REM-WP3.3 is accepted on implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`; canonical task evidence and command logs are recorded under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`. REM-WP3.2 was re-audited from starting candidate `b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b`; its missing live execution of BDD-PRV-001/002 was added, tested red/green against the runner profile, and all four mapped privacy BDDs passed on clean candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`. WP3.1 runner/profile defects were corrected test-first; its API suite, typecheck, architecture, traceability, Phase 1 contracts and runner tests passed, and five mapped BDD scenarios passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`. Exact outputs and limitations are in the two task-evidence records. WP3.4 is accepted; the next serial task is WP3.5.
+**Next task: REM-WP4.1 — purge target guard and inventory.** Its direct predecessors WP0.3 and WP0.5 are gate-passed ancestors of `c15cb59eaa14e5cac3450496a8156885df36f8ec`, verified in `evidence/phase1/remediation/wp4.1/2026-12-05/predecessors.log`. WP4.1 itself is not implemented or accepted; complete its target/role/inventory preflight and zero-destructive-SQL tests before WP4.2. WP4.2 must then pass before WP4.3 starts. Phase 1 remains open through WP6.2, WP6.3, WP7.1, WP7.2 and WP8, with WP1.7 candidate-bound evidence still requiring refresh before WP7.2.
+
+---
+
+## Historical execution order and status — 2026-11-26
+
+At that date, this update controlled the older numbered sections. REM-WP3.2 was accepted on clean exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`; implementation was commit `ab67eab38c202669763ec780eae30bac123e2807`, with separate test and evidence commits. REM-WP3.1's runner/profile correction and candidate-current revalidation passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`; canonical evidence is updated in `evidence/phase1/wp3.1/task-evidence.json`. REM-WP3.4 is accepted for the bounded test/dev contract on clean exact candidate `e8795a07d1b75c46925d6af48167212341e235ea`; canonical evidence and raw logs are under `evidence/phase1/wp3.4/`. Production key custody, OpenBao backup recovery, controller-specific legal classification and production retention schedules are outside this task's bounded acceptance. The aggregate Phase 1 BDD and repository-wide predecessor checks remain open for separate issues documented in the WP3.4 evidence. D-24 remains limited to the authenticated member add/edit API with pending-only membership persistence; BDD-PRV-006 “verify” is a tenant-scoped integration read-after-write assertion, not a member verify endpoint or lifecycle transition. At that date WP3.5 was active; it is now gate-passed on the exact candidate listed above.
+
+REM-WP3.3 is accepted on implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd`; canonical task evidence and command logs are recorded under `evidence/phase1/wp3.3/` and `evidence/phase1/remediation/wp3.3/2026-11-26/`. REM-WP3.2 was re-audited from starting candidate `b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b`; its missing live execution of BDD-PRV-001/002 was added, tested red/green against the runner profile, and all four mapped privacy BDDs passed on clean candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e`. WP3.1 runner/profile defects were corrected test-first; its API suite, typecheck, architecture, traceability, Phase 1 contracts and runner tests passed, and five mapped BDD scenarios passed on clean candidate `3828824f715cb977ff8b780135f1eb1e59a6ae83`. Exact outputs and limitations are in the task-evidence records. WP3.4 was accepted; at that date WP3.5 was the next task.
 
 WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309e72e2a6c410745c6b77e33dfca6c676d`. Its evidence JSON says `gate_verified: passed` but also retains a limitation saying the gate remains pending. The exact-candidate verifier fails against current HEAD `2c32c298b354a80d8c8ce5e73e6bd1853af0008c` because the WP1.7 evidence and BDD summary are pinned to `35dcd3…`. Historical implementation acceptance is recorded; current-candidate acceptance is not established. Rebind/rerun the verifier and required evidence on an eligible clean candidate before WP7.2.
 
@@ -22,7 +30,7 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | REM-WP3.2 | ACCEPTED — exact candidate `cb28de2d0516655f5ba47c4c3b5638a98c008f8e` | All four mapped privacy scenarios execute through live authenticated API/PostgreSQL/OpenBao test composition; full relevant suites and static/contract gates pass. |
 | REM-WP3.3 | Accepted on exact implementation candidate `60c5aa319eb51306f08750a45d51c3e883fbccdd` | Focused consent unit/API/PostgreSQL tests, full API/DB suites, typecheck, architecture, traceability and Phase 1 contract gates passed; evidence and raw logs retained. |
 | REM-WP3.4 | ACCEPTED — test/dev scope; clean candidate `e8795a07d1b75c46925d6af48167212341e235ea` | WP3.4-specific unit, isolated DB, BDD-PRV-007, typecheck, architecture, traceability, Phase 1 contracts and graph predecessors passed. Production key custody and key-service backup recovery are outside scope. |
-| REM-WP3.5 | IN PROGRESS — 2026-11-26 | Implement startup residency and provider enforcement test-first; retain red/green and startup-boundary evidence. |
+| REM-WP3.5 | ACCEPTED — exact candidate `c15cb59eaa14e5cac3450496a8156885df36f8ec` | Implementation commit `97773d9`; fresh startup/BDD acceptance and canonical record are under `evidence/phase1/wp3.5/`. |
 | REM-WP4.1 | Existing partial work — untrusted | Re-audit preflight helper with red tests; live dedicated-role/target proof is still required. |
 | REM-WP4.2 / REM-WP4.3 | NOT STARTED | Wait for accepted WP4.1, then implement transaction and CLI/BDD paths. |
 | REM-WP6.2 | Existing partial work — untrusted | Re-audit UI/helper tests; real authenticated server route, target proof and mutation tests remain. |
@@ -178,15 +186,16 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] Proved rejected startup does not bind a listener or connect to the probe database in all refusal integration cases.
 - [x] Executed BDD-PRV-010 against the actual API startup entry point; `When the application starts` now spawns `apps/api/src/main.ts` instead of calling the in-memory guard.
 - [x] Retained red/green startup logs and implementation candidate SHA `97773d99a31dd58247a2d6b5a2ee7dda79458be4` in `evidence/phase1/remediation/wp3.5/2026-11-26/`.
-- [ ] WP3.5 formally accepted before starting Task 7.
+- [x] WP3.5 formally accepted on exact candidate `c15cb59eaa14e5cac3450496a8156885df36f8ec`; canonical task evidence is `evidence/phase1/wp3.5/task-evidence.json`. Task 7 may now start.
 
-**Task status:** `IMPLEMENTED — candidate-bound test suite green; exact clean-candidate closure and evidence commit pending`
-**Implementation candidate SHA:** `97773d99a31dd58247a2d6b5a2ee7dda79458be4`
-**Evidence path(s):** `evidence/phase1/remediation/wp3.5/2026-11-26/`
+**Task status:** `ACCEPTED — exact candidate c15cb59eaa14e5cac3450496a8156885df36f8ec`
+**Implementation commit:** `97773d99a31dd58247a2d6b5a2ee7dda79458be4`
+**Canonical task evidence:** `evidence/phase1/wp3.5/task-evidence.json`
+**Fresh candidate outputs:** `evidence/phase1/remediation/wp3.5/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/`
 
 ## Task 7 — REM-WP4.1 Purge target guard and inventory
 
-- [ ] Verified WP0.3 and WP0.5 predecessors.
+- [x] Verified WP0.3 and WP0.5 gate-passed predecessor commits are ancestors of `c15cb59eaa14e5cac3450496a8156885df36f8ec`; see `evidence/phase1/remediation/wp4.1/2026-12-05/predecessors.log`.
 - [ ] Wrote failing preflight/zero-destructive-SQL tests before changing implementation and retained the red result.
 - [ ] Reconciled target DB/schema/marker with purge contract and policy matrix.
 - [ ] Provisioned dedicated purge role only in disposable test DB.
@@ -205,7 +214,7 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [ ] Retained role grants, DB identity, marker and zero-write evidence.
 - [ ] WP4.1 formally accepted before starting Task 8.
 
-**Task status:** `NOT STARTED — UNTRUSTED PREFLIGHT; LIVE ROLE/TARGET PROOF NOT ACCEPTED`
+**Task status:** `READY TO START — predecessors pass; target guard, role, inventory and zero-write acceptance remain unimplemented.`
 **Candidate SHA:** `________________`
 **Evidence path(s):** `________________`
 

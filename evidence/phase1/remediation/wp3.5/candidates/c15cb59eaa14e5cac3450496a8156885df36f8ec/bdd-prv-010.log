@@ -1,0 +1,7 @@
+npm notice run symphony-prototype@1.0.0 test:bdd:wp3.5
+npm notice run node --import=tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.cjs --profile default --tags "@BDD-PRV-010" --format progress
+.....
+
+1 scenario (1 passed)
+5 steps (5 passed)
+0m 1.864s (0m 1.828s executing your code)

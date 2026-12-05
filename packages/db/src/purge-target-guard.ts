@@ -20,6 +20,8 @@ export interface PurgeRoleCapabilities {
   ownsTables: boolean;
   hasDdl: boolean;
   hasForbiddenTablePrivileges: boolean;
+  hasMissingAllowlistDeletePrivileges: boolean;
+  hasRequiredTargetReadPrivileges: boolean;
   canDeleteOutsideAllowlist: boolean;
   inheritsApplicationRole: boolean;
   canConnectProduction: boolean;
@@ -114,6 +116,8 @@ export function validatePurgeRoleCapabilities(role: PurgeRoleCapabilities): stri
   if (role.ownsDatabase || role.ownsSchema || role.ownsTables) failures.push('role_owns_protected_objects');
   if (role.hasDdl) failures.push('role_has_ddl_privileges');
   if (role.hasForbiddenTablePrivileges) failures.push('role_has_forbidden_table_privileges');
+  if (role.hasMissingAllowlistDeletePrivileges) failures.push('role_missing_allowlist_delete_privilege');
+  if (!role.hasRequiredTargetReadPrivileges) failures.push('role_missing_target_read_privilege');
   if (role.canDeleteOutsideAllowlist) failures.push('role_can_delete_outside_allowlist');
   if (role.inheritsApplicationRole) failures.push('role_inherits_application_role');
   if (role.canConnectProduction) failures.push('role_can_connect_production');
@@ -181,12 +185,15 @@ export async function inspectPurgeTarget(client: PurgeInspectionClient, deleteAl
         WHERE r.rolname = current_user AND app.rolname = 'symphony_app'`,
     ),
     client.query<{ database_name: string }>(
-      `SELECT datname AS database_name FROM pg_database
-        WHERE has_database_privilege(current_user, oid, 'CONNECT') ORDER BY datname`,
+      `SELECT database.datname AS database_name FROM pg_catalog.pg_database AS database
+        WHERE database.datallowconn
+          AND has_database_privilege(current_user, database.oid, 'CONNECT')
+        ORDER BY database.datname`,
     ),
     client.query<{
       owns_database: boolean; owns_schema: boolean; owns_tables: boolean; has_ddl: boolean;
-      has_forbidden_table_privileges: boolean; can_delete_outside_allowlist: boolean; can_connect_production: boolean;
+      has_forbidden_table_privileges: boolean; has_missing_allowlist_delete_privileges: boolean;
+      has_required_target_read_privileges: boolean; can_delete_outside_allowlist: boolean; can_connect_production: boolean;
     }>(
       `SELECT EXISTS (SELECT 1 FROM pg_database WHERE datdba = (SELECT oid FROM pg_roles WHERE rolname = current_user)) AS owns_database,
               EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'symphony' AND nspowner = (SELECT oid FROM pg_roles WHERE rolname = current_user)) AS owns_schema,
@@ -202,20 +209,34 @@ export async function inspectPurgeTarget(client: PurgeInspectionClient, deleteAl
               EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
                        WHERE n.nspname = 'symphony' AND c.relkind IN ('r','p')
                          AND has_table_privilege(current_user, c.oid, 'UPDATE')) AS has_forbidden_table_privileges,
+              EXISTS (SELECT 1 FROM unnest($1::text[]) AS expected(table_name)
+                       WHERE NOT EXISTS (
+                         SELECT 1 FROM pg_catalog.pg_class AS relation
+                         JOIN pg_catalog.pg_namespace AS namespace ON namespace.oid = relation.relnamespace
+                         WHERE namespace.nspname = 'symphony'
+                           AND relation.relname = expected.table_name
+                           AND has_table_privilege(current_user, relation.oid, 'DELETE')
+                       )) AS has_missing_allowlist_delete_privileges,
+              (has_table_privilege(current_user, 'symphony.tenants', 'SELECT')
+               AND has_table_privilege(current_user, 'symphony.organizations', 'SELECT')) AS has_required_target_read_privileges,
               EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
                        WHERE n.nspname = 'symphony' AND c.relkind IN ('r','p')
                          AND c.relname <> 'purge_audit'
                          AND has_table_privilege(current_user, c.oid, 'DELETE')
                          AND NOT (c.relname = ANY($1::text[]))) AS can_delete_outside_allowlist,
-              EXISTS (SELECT 1 FROM pg_database d WHERE d.datname <> 'symphony_phase1_test'
+              EXISTS (SELECT 1 FROM pg_catalog.pg_database d WHERE d.datallowconn
+                       AND d.datname <> 'symphony_phase1_test'
                        AND has_database_privilege(current_user, d.oid, 'CONNECT')) AS can_connect_production`,
       [deleteAllowlist],
     ),
     client.query<{ table_name: string }>(
-      `SELECT table_name FROM information_schema.tables
-        WHERE table_schema = 'symphony' AND table_type = 'BASE TABLE'
-          AND table_name NOT IN ('schema_migrations', 'purge_audit')
-        ORDER BY table_name`,
+      `SELECT relation.relname AS table_name
+         FROM pg_catalog.pg_class AS relation
+         JOIN pg_catalog.pg_namespace AS namespace ON namespace.oid = relation.relnamespace
+        WHERE namespace.nspname = 'symphony'
+          AND relation.relkind IN ('r', 'p')
+          AND relation.relname NOT IN ('schema_migrations', 'purge_audit')
+        ORDER BY relation.relname`,
     ),
     client.query<{ exists: boolean; can_update: boolean; can_delete: boolean }>(
       `SELECT to_regclass('symphony.purge_audit') IS NOT NULL AS exists,
@@ -253,6 +274,8 @@ export async function inspectPurgeTarget(client: PurgeInspectionClient, deleteAl
       ownsTables: objectRow.owns_tables,
       hasDdl: objectRow.has_ddl,
       hasForbiddenTablePrivileges: objectRow.has_forbidden_table_privileges,
+      hasMissingAllowlistDeletePrivileges: objectRow.has_missing_allowlist_delete_privileges,
+      hasRequiredTargetReadPrivileges: objectRow.has_required_target_read_privileges,
       canDeleteOutsideAllowlist: objectRow.can_delete_outside_allowlist,
       inheritsApplicationRole: roleRow.inherits_application_role,
       canConnectProduction: objectRow.can_connect_production,

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "source": "Migration inventory through 0039; includes WP3.2 durable identifier rotation audit. The new audit table is retained outside the deletion allowlist.",
-  "status": "REM-WP0 proposed, reviewable table/row allowlist; no destructive statements executed",
+  "source": "Migration inventory through 0045; includes WP3.2 durable identifier rotation audit, WP3.4 lifecycle audit, and the WP4.1 protected purge success ledger. The purge audit table is classified separately and never enters the deletion allowlist.",
+  "status": "REM-WP4.1 preflight passed on isolated PostgreSQL 18; the configured shared database remains unmarked; no destructive statements executed",
   "target": {
     "database": "symphony_phase1_test",
     "schema": "symphony",
@@ -440,7 +440,7 @@
   ],
   "audit_ledger": {
     "table": "purge_audit",
-    "status": "future REM-WP4.2 control-plane table; never in delete allowlist; purge role cannot update/delete prior audit rows"
+    "status": "created by migration 0045; never in delete allowlist; purge role cannot update/delete prior audit rows"
   },
   "execution_constraints": [
     "Use individual DELETE statements in one transaction; no TRUNCATE, CASCADE, DROP SCHEMA, dynamic all-table discovery, or broad grant.",

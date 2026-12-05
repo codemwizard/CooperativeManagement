@@ -8,11 +8,11 @@
     "bdd_ui_test": "passed",
     "gate_verified": "passed"
   },
-  "commit": "cb28de2d0516655f5ba47c4c3b5638a98c008f8e",
+  "commit": "c15cb59eaa14e5cac3450496a8156885df36f8ec",
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "b85ea7145dd8c42b5cd9d9473aa33b6a86a8723b",
-    "implementation_commit": "ab67eab38c202669763ec780eae30bac123e2807"
+    "implementation_commit": "c15cb59eaa14e5cac3450496a8156885df36f8ec"
   },
   "environment": {
     "node": "v26.7.0",
@@ -67,23 +67,73 @@
       "command": "npm run test:wp3.2:runner (test-first red against old profile, green after correction; 4 tests passed)",
       "result": "passed",
       "artifact": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/live-profile-green.log"
+    },
+    {
+      "command": "npm run test:wp3.2:runner on exact candidate c15cb59 (6 tests passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/live-profile-runner.log"
+    },
+    {
+      "command": "npm run test:bdd:wp3.2 on clean exact candidate c15cb59 (BDD-PRV-001/002/003/004; 4 scenarios, 31 steps, 0 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T102721976Z/live-bdd/execution-summary.json"
+    },
+    {
+      "command": "npm run test:unit --workspace @symphony/domain on c15cb59 (20 files; 243 passed, 1 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/domain-full.log"
+    },
+    {
+      "command": "npm run test:db:isolated on c15cb59 (18 files; 98 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/db-full-isolated.log"
+    },
+    {
+      "command": "npm run test:api --workspace @symphony/api on c15cb59 (12 files; 49 passed, 3 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/api-full.log"
+    },
+    {
+      "command": "npm run typecheck:v4 on c15cb59",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/typecheck-v4.log"
+    },
+    {
+      "command": "npm run verify:arch on c15cb59 (215 modules; 518 dependencies)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/arch.log"
+    },
+    {
+      "command": "npm run verify:trace on c15cb59 (32 hard non-wip scenarios)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/trace.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts on c15cb59 (113 contract tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/phase1-contracts.log"
+    },
+    {
+      "command": "npm run verify:wp1.6:dependencies at exact candidate c15cb59 (28 direct/transitive records, schema, artifacts, and candidate ancestry passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/wp1.6-predecessor-gate.log"
     }
   ],
   "claims": {
     "behavior_proved": "The mapped identifier values are normalized only under the documented field-specific rules, encrypted with a distinct OpenBao Transit key, and indexed with tenant/type/key-version scoped HMAC. PostgreSQL persistence, RLS and authority checks prevent cross-tenant or unauthorized access. Duplicate matches open advisory review only and never merge records. Re-index and rotation completion are bounded, transactional and durably audited. The consent-gated member API paths reject personal-data entry before grant, persist consent before the successful write, and record authenticated member withdrawal and the exact retention start timestamp.",
-    "path_proved": "Candidate-bound unit, isolated PostgreSQL, API and live Cucumber runs exercise the identifier and consent operations. The live BDD profile executes the exact frozen PRV-001 through PRV-004 scenarios through authenticated sessions, Fastify routes, restricted-role PostgreSQL and a temporary OpenBao Transit instance. No in-memory consent step is imported by the WP3.2 profile. The runner-profile regression has retained red/green evidence.",
+    "path_proved": "Exact candidate c15cb59 passed focused runner tests, all four frozen PRV-001 through PRV-004 live BDD scenarios through authenticated sessions, Fastify routes, restricted-role PostgreSQL and temporary OpenBao Transit, plus the full domain, isolated DB, API, typecheck, architecture, trace and Phase 1 contract gates. The WP3.2 profile imports no simulated consent steps; real authenticated API/PostgreSQL behavior is exercised.",
     "configuration_proved": "Node 26.7.0 and npm 12.2.0; PostgreSQL 18 isolated test database; DATA_MODE=test; synthetic-only fixtures; restricted application-role access for product operations; OpenBao 2.7.3 dev Transit instance for test keys. No production key custody or real-data readiness is claimed.",
     "coverage_limitations": [
-      "The full domain suite reports one existing skipped test and the full API suite reports one existing skipped test; all four WP3.2 mapped live BDD scenarios executed with zero skips.",
+      "On the exact candidate, the domain suite had one skip and the full API suite had three environment-dependent skips; the task-specific authenticated consent API tests and all four WP3.2 live BDD scenarios passed with zero skips.",
       "OpenBao was used in development mode for test-only Transit keys. Production custody, durable deletion, and independent legal validation are outside this task.",
       "No member read/list/verify endpoint or lifecycle approval transition is added; D-24 remains the bounded add/edit path and tenant-scoped integration read-after-write assertion."
     ]
   },
   "limitations": [
     "A first development BDD run exposed fixture teardown ordering that left a linked synthetic test account. Teardown was fixed, the affected test fixtures were removed from the isolated _test database, and the corrected live run plus final clean-candidate BDD run passed. The failed and successful outputs are retained.",
-    "The full API package reports one skipped test; it is not one of the mapped WP3.2 scenarios. The exact live BDD path executes all four WP3.2-owned scenarios.",
+    "The initial working-tree BDD run exposed ambiguous duplicate background steps from importing both testkit auth steps and WP3 live steps. Commit c15cb59 removes the redundant auth-step imports from WP3.1/WP3.2 profiles; clean exact-candidate reruns pass. Three non-task API tests are skipped by the full suite in this environment; the mapped live and focused API acceptance paths pass.",
     "Independent Phase 1 review remains REM-WP8 after the integrated REM-WP7.2 gate."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Implementation self-verification on clean candidate cb28de2d0516655f5ba47c4c3b5638a98c008f8e; independent review not performed."
+  "reviewer": "Implementation self-verification on clean exact candidate c15cb59eaa14e5cac3450496a8156885df36f8ec; independent review not performed."
 }

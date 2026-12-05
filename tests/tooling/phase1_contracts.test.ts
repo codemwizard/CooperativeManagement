@@ -682,10 +682,15 @@ describe('REM-WP0.11 runtime/data mode contract', () => {
 describe('REM-WP0.3 migrated table inventory', () => {
   it('classifies every actual migration table and reports current ENABLE plus FORCE RLS accurately', () => {
     const inventory = readJson('evidence/phase1/tenant-table-inventory.json');
+    const purgePolicy = readJson('evidence/phase1/purge-table-policy-matrix.json');
     const migrationDirectory = path.join(root, 'migrations');
     const migrations = readdirSync(migrationDirectory)
       .filter((name) => name.endsWith('.sql'))
       .map((name) => readFileSync(path.join(migrationDirectory, name), 'utf8'));
+    const migrationTableNames = migrations.flatMap((sql) => [...sql.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:symphony\.)?([a-z_][a-z0-9_]*)/gi)].map((match) => match[1]!.toLowerCase()));
+    expect([...inventory.tables, ...inventory.planned_phase1_tables].map((entry: { table: string }) => entry.table)).not.toContain(purgePolicy.audit_ledger.table);
+    expect(migrationTableNames).toContain(purgePolicy.audit_ledger.table);
+    expect(purgePolicy.delete_tables.map((entry: { table: string }) => entry.table)).not.toContain(purgePolicy.audit_ledger.table);
     expect(validateTenantTableInventory(inventory, migrations)).toEqual([]);
     expect(inventory.tables.length).toBeGreaterThan(40);
     expect(inventory.tables.filter((table: { rls_current: boolean }) => table.rls_current).map((table: { table: string }) => table.table).sort()).toEqual(['acting_officer_appointment_endings', 'acting_officer_appointments', 'command_receipts', 'cooperative_transaction_evidence', 'domain_events', 'identifier_index_rotation_audit', 'reconciliation_inbox', 'reconciliation_inbox_access_audit', 'reconciliation_takeover_assignments', 'transaction_evidence_lifecycle_audit', 'verification_finding_attributions']);

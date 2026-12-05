@@ -32,6 +32,8 @@ const role = {
   ownsTables: false,
   hasDdl: false,
   hasForbiddenTablePrivileges: false,
+  hasMissingAllowlistDeletePrivileges: false,
+  hasRequiredTargetReadPrivileges: true,
   canDeleteOutsideAllowlist: false,
   inheritsApplicationRole: false,
   canConnectProduction: false,
@@ -70,6 +72,13 @@ describe('purge target guard', () => {
       .toEqual(expect.arrayContaining(['role_is_superuser', 'role_can_connect_production']));
     expect(validatePurgeRoleCapabilities({ ...role, canDeleteAudit: true }))
       .toContain('role_can_mutate_audit_history');
+  });
+
+  it('requires every reviewed delete grant and the narrow target read grants', () => {
+    expect(validatePurgeRoleCapabilities({ ...role, hasMissingAllowlistDeletePrivileges: true }))
+      .toContain('role_missing_allowlist_delete_privilege');
+    expect(validatePurgeRoleCapabilities({ ...role, hasRequiredTargetReadPrivileges: false }))
+      .toContain('role_missing_target_read_privilege');
   });
 
   it('requires exact migration inventory and keeps audit outside the delete set', () => {
