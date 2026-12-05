@@ -1,10 +1,12 @@
 {
   "status": "passed",
   "postgres": "18",
-  "migrationCount": 47,
+  "migrationCount": 48,
   "disposableCluster": true,
   "target": "symphony_phase1_test.symphony",
   "role": "symphony_phase1_purger",
   "scenarios": 6,
+  "tenantRlsIntegration": "passed",
+  "migrationSuite": "passed",
   "destructiveStatementsOutsideDisposableCluster": 0
 }

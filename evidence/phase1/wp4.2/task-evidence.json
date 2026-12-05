@@ -8,11 +8,11 @@
     "bdd_ui_test": "not_applicable",
     "gate_verified": "passed"
   },
-  "commit": "b19b00074ec0fe0e0de8f0d80433a1b850b587e8",
-  "candidate": {
-    "status": "immutable implementation candidate",
+  "commit": "41f69be1367958beebe8b275dea36f1591e4f81e",
+    "candidate": {
+    "status": "exact implementation and acceptance candidate",
     "implementation_commit": "a0f19326e44f61b5d4f6b8aaca1a943a4f922852",
-    "acceptance_test_commit": "b19b00074ec0fe0e0de8f0d80433a1b850b587e8"
+    "acceptance_test_commit": "41f69be1367958beebe8b275dea36f1591e4f81e"
   },
   "environment": {
     "node": "v26.7.0",
@@ -24,9 +24,20 @@
   },
   "commands": [
     {
-      "command": "npm run verify:wp4.2 (final run on exact candidate b19b00074ec0fe0e0de8f0d80433a1b850b587e8)",
-      "result": "passed: 47 migrations, six scenarios, zero destructive statements outside disposable cluster",
-      "artifact": "evidence/phase1/wp4.2/acceptance.log"
+      "command": "npm run verify:wp4.2 (final run on exact candidate 41f69be1367958beebe8b275dea36f1591e4f81e)",
+      "result": "passed: 48 migrations; migration suite 19/19, tenant RLS suite 5/5, purge scenarios 6/6; zero destructive statements outside disposable cluster",
+      "artifact": "evidence/phase1/wp4.2/acceptance.json",
+      "log_artifact": "evidence/phase1/wp4.2/acceptance.log"
+    },
+    {
+      "command": "WP1.5 tenant policy integration suite",
+      "result": "passed: 5 tests; original manifest policies and WP4.2 purger policies are checked separately",
+      "artifact": "evidence/phase1/wp4.2/tenant-rls-integration.log"
+    },
+    {
+      "command": "PostgreSQL migration config, executor and runner integration suites",
+      "result": "passed: 19 tests, including opaque-session lookup under forced RLS",
+      "artifact": "evidence/phase1/wp4.2/migration-suite.log"
     },
     {
       "command": "npx vitest run src/__tests__/purge-preflight-readonly.test.ts src/__tests__/purge-target-guard.test.ts --reporter=dot (8 passed)",
@@ -44,24 +55,24 @@
       "artifact": "evidence/phase1/wp4.2/phase1-contracts.log"
     },
     {
-      "command": "npx vitest run tests/tooling/phase0_scripts.test.ts --reporter=dot (14 passed, 1 skipped)",
+      "command": "npx vitest run tests/tooling/phase0_scripts.test.ts --reporter=dot (15 passed, 1 skipped)",
       "result": "passed",
       "artifact": "evidence/phase1/wp4.2/phase0-script-contract.log"
-    },
-    {
-      "command": "WP1.5 restricted-role tenant RLS integration suite loaded from root .env and .env.local (5 passed)",
-      "result": "passed",
-      "artifact": "evidence/phase1/wp4.2/wp1.5-rls.log"
     },
     {
       "command": "Test-first red/green review of missing implementation and migration role bootstrap paths",
       "result": "passed",
       "artifact": "evidence/phase1/wp4.2/tdd-red-green.md"
+    },
+    {
+      "command": "Red/green review of supplied forced-RLS session lookup and policy-count CI failures",
+      "result": "passed; all reported CI failures and follow-on test-fixture failures now pass on the exact candidate",
+      "artifact": "evidence/phase1/wp4.2/ci-failure-red-green.md"
     }
   ],
   "claims": {
     "behavior_proved": "Purge and reseed operate only on the deterministic synthetic tenant and organization fixture. 59 explicitly scoped tables are deleted in reviewed FK order; 16 classified tables and global catalogues are preserved. The tenant anchor remains to satisfy append-only audit foreign keys. auth_sessions stays outside the delete allowlist; a narrowly granted SECURITY DEFINER operation revokes and unlinks only target-tenant sessions while retaining token/CSRF hashes and session timestamps. The successful purge audit is protected and commits atomically with the operation.",
-    "path_proved": "On exact candidate b19b00074ec0fe0e0de8f0d80433a1b850b587e8, the verifier initialized a disposable PostgreSQL 18 cluster, applied all 47 migrations, provisioned the restricted purger role and tested actual credentials. Six integration scenarios proved target-only deletion, deterministic reseed, catalogue and unrelated-tenant preservation, session history retention, full rollback including session and audit state, repeatability, conflicting-anchor refusal, protected audit, and unset/wrong-tenant RLS denial. The verifier stopped and removed the cluster.",
+    "path_proved": "On exact candidate 41f69be1367958beebe8b275dea36f1591e4f81e, the verifier initialized a disposable PostgreSQL 18 cluster, applied all 48 migrations, provisioned the restricted purger role and tested actual credentials. The migration suites passed 19/19, including opaque-token session lookup under forced RLS; the WP1.5 tenant RLS suite passed 5/5 with manifest and WP4.2 policies checked separately. Six WP4.2 integration scenarios proved target-only deletion, deterministic reseed, catalogue and unrelated-tenant preservation, session history retention, full rollback including session and audit state, repeatability, conflicting-anchor refusal, protected audit, and unset/wrong-tenant RLS denial. The verifier stopped and removed the cluster.",
     "configuration_proved": "Node 26.7.0, npm 12.2.0, PostgreSQL 18.0, DATA_MODE=test. The shared configured test database was not used for purge acceptance and remains unmarked.",
     "predecessors": {
       "REM-WP4.1": {
@@ -84,5 +95,5 @@
     ]
   },
   "unresolved_decisions": [],
-  "reviewer": "Implementation self-verification on exact candidate b19b00074ec0fe0e0de8f0d80433a1b850b587e8; independent review not performed."
+  "reviewer": "Implementation self-verification on exact candidate 41f69be1367958beebe8b275dea36f1591e4f81e; independent review not performed."
 }
