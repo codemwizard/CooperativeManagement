@@ -1,0 +1,140 @@
+[
+  {
+    "description": "  Personal data is encrypted, masked by role and tied to consent. Union/TA and institutions\n  see capability gaps and aggregates, never member PII. The platform runs on test data only\n  but behaves as if the Data Protection Act and residency rules were enforced.",
+    "elements": [
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;purge-to-seed-removes-tenant-data-and-restores-the-seed-set",
+        "keyword": "Scenario",
+        "line": 119,
+        "name": "Purge-to-seed removes tenant data and restores the seed set",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 64619599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "tools\\wp4_3-purge-live-steps.ts:20"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 47115100
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 120,
+            "name": "a test database with enrolled cooperatives, evidence and events",
+            "match": {
+              "location": "tools\\wp4_3-purge-live-steps.ts:33"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2101362899
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 121,
+            "name": "the purge-to-seed job runs",
+            "match": {
+              "location": "tools\\wp4_3-purge-live-steps.ts:66"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 4671699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 122,
+            "name": "no tenant data remains",
+            "match": {
+              "location": "tools\\wp4_3-purge-live-steps.ts:78"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6587400
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 123,
+            "name": "the seed catalogues, roles and demo tenant exist",
+            "match": {
+              "location": "tools\\wp4_3-purge-live-steps.ts:101"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5313900
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 124,
+            "name": "a purge audit record is written",
+            "match": {
+              "location": "tools\\wp4_3-purge-live-steps.ts:118"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 223899
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-007",
+            "line": 118
+          },
+          {
+            "name": "@BDD-PRV-011",
+            "line": 118
+          },
+          {
+            "name": "@hard",
+            "line": 118
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "identity,-privacy-and-access",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Identity, privacy and access",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-PRV",
+        "line": 1
+      }
+    ],
+    "uri": "features\\02_identity_privacy_and_access.feature"
+  }
+]

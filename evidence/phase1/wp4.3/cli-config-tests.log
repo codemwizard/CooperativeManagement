@@ -1,0 +1,23 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run src/__tests__/purge-seed-cli.test.ts --reporter=verbose
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/packages/db
+
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > requires the explicit test-only runtime flags and dedicated target credentials
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete runtime profile before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete data mode before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete synthetic-only mode before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete dedicated URL before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete expected host before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete expected port before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete wrong database before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete wrong role before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete wrong host before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > refuses unsafe or incomplete wrong port before opening a pool
+ ✓ src/__tests__/purge-seed-cli.test.ts > WP4.3 purge CLI configuration > never includes URL credentials in its configuration error
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  23:46:40
+   Duration  965ms (transform 136ms, setup 0ms, collect 165ms, tests 16ms, environment 0ms, prepare 332ms)
+

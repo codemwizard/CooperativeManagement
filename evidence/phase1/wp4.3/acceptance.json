@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "candidate": "512110c5d1591d4f88e9708320144f19f0d91602",
+  "scenario": "BDD-PRV-011",
+  "disposableCluster": true,
+  "target": "symphony_phase1_test.symphony",
+  "role": "symphony_phase1_purger"
+}

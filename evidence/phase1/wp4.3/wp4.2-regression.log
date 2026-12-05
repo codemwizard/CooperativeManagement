@@ -1,0 +1,3 @@
+npm notice run symphony-prototype@1.0.0 verify:wp4.2
+npm notice run node --env-file-if-exists=.env --env-file-if-exists=.env.local tools/run_wp4_2_purge_tests.mjs
+{"status":"passed","postgres":"18","migrationCount":48,"disposableCluster":true,"target":"symphony_phase1_test.symphony","role":"symphony_phase1_purger","scenarios":6,"tenantRlsIntegration":"passed","migrationSuite":"passed","destructiveStatementsOutsideDisposableCluster":0}
