@@ -162,11 +162,31 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       `SELECT c.relname AS table_name, pg_get_userbyid(c.relowner) AS table_owner,
               c.relrowsecurity, c.relforcerowsecurity
        FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
-       WHERE n.nspname='symphony' AND c.relkind IN ('r','p') AND c.relname <> 'schema_migrations'
+       WHERE n.nspname='symphony' AND c.relkind IN ('r','p')
+         AND c.relname NOT IN ('schema_migrations', 'purge_audit')
        ORDER BY c.relname`,
     );
     expect(actual.rows.map((row) => row.table_name)).toEqual(expectedTables);
     expect(actual.rowCount).toBe(expectedTables.length);
+
+    // The purge audit ledger is a separate protected control-plane table, not
+    // part of the tenant RLS inventory or ordinary application's read path.
+    const purgeAuditExists = await admin.query<{ exists: boolean }>(
+      `SELECT to_regclass('symphony.purge_audit') IS NOT NULL AS exists`,
+    );
+    if (purgeAuditExists.rows[0]?.exists) {
+      const purgeAuditPrivileges = await admin.query<{
+        app_select: boolean; app_insert: boolean; app_update: boolean; app_delete: boolean;
+      }>(
+        `SELECT has_table_privilege('symphony_app', 'symphony.purge_audit', 'SELECT') AS app_select,
+              has_table_privilege('symphony_app', 'symphony.purge_audit', 'INSERT') AS app_insert,
+              has_table_privilege('symphony_app', 'symphony.purge_audit', 'UPDATE') AS app_update,
+              has_table_privilege('symphony_app', 'symphony.purge_audit', 'DELETE') AS app_delete`,
+      );
+      expect(purgeAuditPrivileges.rows[0]).toEqual({
+        app_select: false, app_insert: false, app_update: false, app_delete: false,
+      });
+    }
 
     const policies = new Map([...matrix.tables, ...matrix.planned_phase1_tables].map((row) => [row.table, row]));
     const tenantRows = [...policies.values()].filter((row) => row.classification === 'tenant_scoped');
