@@ -8,7 +8,7 @@
     "bdd_ui_test": "not_applicable",
     "gate_verified": "passed"
   },
-  "commit": "60c5aa319eb51306f08750a45d51c3e883fbccdd",
+  "commit": "c15cb59eaa14e5cac3450496a8156885df36f8ec",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -72,15 +72,65 @@
       "command": "npm run test:db --workspace @symphony/db -- src/__tests__/postgres-repository-contract.test.ts (after candidate-local @symphony/testkit link)",
       "result": "passed",
       "artifact": "evidence/phase1/remediation/wp3.3/2026-11-26/repository-contract-exact-workspace.log"
+    },
+    {
+      "command": "npm run test:unit --workspace @symphony/domain -- src/privacy/__tests__/consent.test.ts on exact candidate c15cb59 (3 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/consent/domain.log"
+    },
+    {
+      "command": "npm run test:db --workspace @symphony/db -- src/__tests__/postgres-consent-repository.integration.test.ts on exact candidate c15cb59 (1 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/consent/db.log"
+    },
+    {
+      "command": "npm run test:api --workspace @symphony/api -- src/__tests__/consent-routes.postgres.integration.test.ts src/__tests__/consent-routes.test.ts on exact candidate c15cb59 (2 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.3/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/consent/api.log"
+    },
+    {
+      "command": "npm run verify:wp1.6:dependencies at exact candidate c15cb59 (28 direct/transitive records, schema, artifacts, and candidate ancestry passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/wp1.6-predecessor-gate.log"
+    },
+    {
+      "command": "npm run test:db:isolated on c15cb59 (18 files; 98 passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/db-full-isolated.log"
+    },
+    {
+      "command": "npm run test:api --workspace @symphony/api on c15cb59 (12 files; 49 passed, 3 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/api-full.log"
+    },
+    {
+      "command": "npm run typecheck:v4 on c15cb59",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/typecheck-v4.log"
+    },
+    {
+      "command": "npm run verify:arch on c15cb59 (215 modules; 518 dependencies)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/arch.log"
+    },
+    {
+      "command": "npm run verify:trace on c15cb59 (32 hard non-wip scenarios)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/trace.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts on c15cb59 (113 contract tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.2/candidates/c15cb59eaa14e5cac3450496a8156885df36f8ec/runs/20261205T103400000Z/acceptance/phase1-contracts.log"
     }
   ],
   "claims": {
     "behavior_proved": "The bounded consent repository persists the mapped grant and withdrawal facts using existing consent_records fields; grant and withdrawal authority are derived from server-side authenticated actor/tenant context and persisted authority relationships. Tenant isolation, fresh-connection persistence, grant replay, concurrent withdrawal, immutable withdrawal time, consent-gated lookup, and legal-obligation distinction are covered. The API exposes no consent read endpoint and returns a minimal response.",
-    "path_proved": "The WP3.3 repository integration and authenticated Fastify/PostgreSQL API tests passed on source candidate 60c5aa319eb51306f08750a45d51c3e883fbccdd. The full isolated database package passed 16 files/92 tests; full API package passed 12 files/36 tests. Typecheck, architecture, traceability and Phase 1 contract gates passed. Candidate-local workspace junctions ensure API/DB/testkit packages resolve to this checkout; they are ignored environment setup and not source changes.",
+    "path_proved": "WP3.3 consent domain, repository and authenticated Fastify/PostgreSQL API tests were rerun on exact candidate c15cb59 and passed (3 domain, 1 DB, 2 API tests). The full isolated DB suite passed 18 files/98 tests; the full API suite passed 49 tests with 3 environment-dependent skips. Typecheck, architecture, traceability and Phase 1 contract gates also passed on c15cb59.",
     "configuration_proved": "Node v26.7.0, npm 12.2.0, PostgreSQL 18.0, test mode, synthetic records, restricted application database URL for product operations, and separate admin fixture URL for setup/cleanup. No credentials are recorded.",
     "coverage_limitations": [
-      "BDD-PRV-001/002 end-to-end member add/withdraw behavior is assigned to REM-WP3.2 and remains required there; this record accepts only REM-WP3.3 consent-state persistence and its authenticated API boundary.",
-      "The 2026-11-23 TDD execution record documents the initial missing-repository red result and subsequent green run on a dirty worktree. This revalidation changes no product code and reruns the green acceptance gates on the clean source candidate.",
+      "BDD/UI classification remains not_applicable for WP3.3: the task-specific persistence/API scope is tested directly; the owning WP3.2 live profile separately passed PRV-001/002/003/004 against the real authenticated API/PostgreSQL/OpenBao path on c15cb59.",
+      "Three non-task API tests are skipped by the full package run in this environment; the focused consent API tests passed with the required isolated database configuration.",
       "No consent actor/audit columns, event schema, retention scheduler, numeric retention duration, production key custody, or production-data claim is added. The bounded schema requires none of these."
     ]
   },
@@ -89,5 +139,5 @@
     "No independent Phase 1 review is claimed; that remains REM-WP8 after REM-WP7.2."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Implementation self-verification on exact source candidate; independent review not performed."
+  "reviewer": "Implementation self-verification on exact candidate c15cb59eaa14e5cac3450496a8156885df36f8ec; independent review not performed."
 }

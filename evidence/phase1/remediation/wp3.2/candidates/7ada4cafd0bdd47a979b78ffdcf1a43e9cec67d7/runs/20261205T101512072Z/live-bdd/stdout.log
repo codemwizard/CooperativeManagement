@@ -1,0 +1,18 @@
+..A------..A---..
+
+Ambiguous scenarios:
+  1) Identifiers are encrypted and duplicates are found by blind index # features\02_identity_privacy_and_access.feature:27
+       Given an active cooperative "Nsenga Honey Growers" with synthetic members
+           Multiple matching step definitions found:
+             • an active cooperative {string} with synthetic members # packages\testkit\src\step-definitions\auth-steps.ts:396
+             • an active cooperative {string} with synthetic members # tools\wp3_2-privacy-live-steps.ts:209
+  2) Members without an NRC use fallback identifiers # features\02_identity_privacy_and_access.feature:36
+       Given an active cooperative "Nsenga Honey Growers" with synthetic members
+           Multiple matching step definitions found:
+             • an active cooperative {string} with synthetic members # packages\testkit\src\step-definitions\auth-steps.ts:396
+             • an active cooperative {string} with synthetic members # tools\wp3_2-privacy-live-steps.ts:209
+
+2 hooks (2 passed)
+2 scenarios (2 ambiguous)
+15 steps (4 passed, 9 skipped, 2 ambiguous)
+0m 8.265s (0m 4.178s executing your code)
