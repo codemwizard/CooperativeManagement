@@ -14,6 +14,8 @@ import { Given, When, Then } from '@cucumber/cucumber';
 import type { SymphonyWorld } from './world.js';
 import { DataModeGuard, PurgeSeedService } from '@symphony/domain/privacy/data-mode-guard';
 import type { DataMode } from '@symphony/domain/privacy/data-mode-guard';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 
 // ─── World cast helper ────────────────────────────────────────────────────────
 
@@ -67,22 +69,45 @@ Given(
   },
 );
 
-When('the application starts', function (this: SymphonyWorld) {
+When('the application starts', async function (this: SymphonyWorld) {
   const guard = w(this)['_dataModeGuard'] as DataModeGuard | undefined;
   if (!guard) throw new Error('No DataModeGuard — "Given data mode" step must run first');
   const region = w(this)['_residencyRegion'] as string | undefined;
   if (!region) throw new Error('No residency region — "Given data mode ... and residency region" step must run first');
 
-  let startupError: string | null = null;
+  const portServer = createServer();
+  await new Promise<void>((resolve, reject) => portServer.once('error', reject).listen(0, '127.0.0.1', resolve));
+  const address = portServer.address();
+  if (!address || typeof address === 'string') throw new Error('Could not reserve an API startup test port');
+  await new Promise<void>((resolve, reject) => portServer.close((error) => error ? reject(error) : resolve()));
+  const child = spawn(process.execPath, ['--import', 'tsx', 'src/main.ts'], {
+    cwd: 'apps/api',
+    env: {
+      ...process.env,
+      RUNTIME_PROFILE: 'real-data-staging', APP_ENV: 'staging', DATA_MODE: 'real',
+      DATA_RESIDENCY_REGION: region, APPROVED_RESIDENCY_REGIONS: 'ZM', RESIDENCY_POLICY_VERSION: 'bdd-fixture-v1',
+      IDENTIFIER_KEY_PROVIDER_CLASS: 'approved-managed',
+      DATABASE_URL: '', PUBLIC_ORIGIN: 'http://127.0.0.1', HOST: '127.0.0.1', PORT: String(address.port),
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let output = '';
+  child.stdout.setEncoding('utf8').on('data', (chunk: string) => { output += chunk; });
+  child.stderr.setEncoding('utf8').on('data', (chunk: string) => { output += chunk; });
+  let timeout: NodeJS.Timeout | undefined;
+  let exitCode: number | null;
   try {
-    guard.enforceResidency(region);
-  } catch (err: unknown) {
-    // Extract the error code from the message
-    const msg = err instanceof Error ? err.message : String(err);
-    // Message format: "RESIDENCY_REGION_NOT_APPROVED: region ..."
-    const code = msg.split(':')[0]?.trim() ?? msg;
-    startupError = code;
+    [exitCode] = await Promise.race([
+      new Promise<[number | null]>(resolve => child.once('close', code => resolve([code]))),
+      new Promise<never>((_, reject) => {
+        timeout = setTimeout(() => { child.kill(); reject(new Error('API startup BDD timed out')); }, 8000);
+      }),
+    ]);
+  } finally {
+    if (timeout) clearTimeout(timeout);
   }
+  const match = output.match(/RESIDENCY_REGION_NOT_APPROVED|RESIDENCY_POLICY_NOT_CONFIGURED|KEY_PROVIDER_NOT_APPROVED|RUNTIME_PROFILE_INVALID/);
+  const startupError = match?.[0] ?? (exitCode === 0 ? null : 'STARTUP_FAILED');
 
   w(this)['_startupError'] = startupError;
   if (startupError) {

@@ -97,7 +97,13 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
     await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quote} TO "${migrationRole}"`);
     await admin.query(`GRANT CONNECT ON DATABASE ${quote} TO symphony_app`);
     const migrationUrl=new URL(migrationBaseUrl);migrationUrl.pathname=`/${isolatedDatabase}`;isolatedUrl=migrationUrl.toString();
-    const migrated=await runMigration(isolatedUrl);
+    // Migration 0013 creates objects as the no-login outbox writer. The test
+    // migration role must receive only temporary SET membership for that
+    // migration, then lose it before the application integration starts.
+    await admin.query(`GRANT symphony_outbox_writer TO "${migrationRole}"`);
+    let migrated:{status:number|null;stdout:string;stderr:string};
+    try { migrated=await runMigration(isolatedUrl); }
+    finally { await admin.query(`REVOKE symphony_outbox_writer FROM "${migrationRole}"`); }
     if(migrated.status!==0)throw new Error(`WP5.3 isolated migration failed (${migrated.status}): ${migrated.stderr}\n${migrated.stdout}`);
     isolatedAdmin=new pg.Pool({connectionString:isolatedUrl,max:3});
     await isolatedAdmin.query(`DO $policy$

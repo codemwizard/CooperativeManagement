@@ -1,0 +1,72 @@
+symphony-prototype@1.0.0 C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\serial-wp33-wp32-5c6b3dc
+├── @axe-core/playwright@4.14.0
+├── @cucumber/cucumber@13.3.0
+├── @cucumber/pretty-formatter@4.1.0
+├── @playwright/test@1.63.0
+├─┬ @symphony/api@0.1.0 -> .\apps\api
+│ ├── @symphony/contracts@0.1.0 deduped -> .\packages\contracts
+│ ├── @symphony/db@0.1.0 deduped -> .\packages\db
+│ ├── @symphony/domain@0.1.0 deduped -> .\packages\domain
+│ ├── @types/node@20.19.43 deduped
+│ ├── fastify@5.12.8
+│ ├── pg@8.23.1
+│ ├── tsx@4.23.15
+│ ├── typescript@5.9.3 deduped
+│ ├── vitest@2.1.9 deduped
+│ └── zod@3.25.76
+├─┬ @symphony/contracts@0.1.0 -> .\packages\contracts
+│ ├── typescript@5.9.3 deduped
+│ └── zod@3.25.76 deduped
+├─┬ @symphony/db@0.1.0 -> .\packages\db
+│ ├── @symphony/domain@0.1.0 deduped -> .\packages\domain
+│ ├── @types/pg@8.23.1
+│ ├── kysely@0.27.6
+│ ├── pg@8.23.1 deduped
+│ ├── ts-node@10.9.2
+│ ├── tsx@4.23.15 deduped
+│ ├── typescript@5.9.3 deduped
+│ └── vitest@2.1.9 deduped
+├─┬ @symphony/domain@0.1.0 -> .\packages\domain
+│ ├── @symphony/contracts@0.1.0 deduped -> .\packages\contracts
+│ ├── @symphony/testkit@0.1.0 deduped -> .\packages\testkit
+│ ├── argon2@0.45.2
+│ ├── json-canonicalize@3.0.1
+│ ├── typescript@5.9.3 deduped
+│ └── vitest@2.1.9 deduped
+├─┬ @symphony/testkit@0.1.0 -> .\packages\testkit
+│ ├── @playwright/test@1.63.0 deduped
+│ ├── @symphony/contracts@0.1.0 deduped -> .\packages\contracts
+│ ├── @symphony/db@0.1.0 deduped -> .\packages\db
+│ ├── @symphony/domain@0.1.0 deduped -> .\packages\domain
+│ ├── pg@8.23.1 deduped
+│ ├── typescript@5.9.3 deduped
+│ └── vitest@2.1.9 deduped
+├─┬ @symphony/workspace@0.1.0 -> .\apps\workspace
+│ ├── @axe-core/playwright@4.14.0 deduped
+│ ├── @playwright/test@1.63.0 deduped
+│ ├── @symphony/contracts@0.1.0 deduped -> .\packages\contracts
+│ ├── @symphony/domain@0.1.0 deduped -> .\packages\domain
+│ ├── @types/react-dom@18.3.7 deduped
+│ ├── @types/react@18.3.31 deduped
+│ ├── @vitejs/plugin-react@4.7.0 deduped
+│ ├── jsdom@25.0.1
+│ ├── react-dom@18.3.1 deduped
+│ ├── react-router-dom@6.30.6
+│ ├── react@18.3.1 deduped
+│ ├── typescript@5.9.3 deduped
+│ ├── vite@5.4.21 deduped
+│ └── vitest@2.1.9 deduped
+├── @types/node@20.19.43
+├── @types/react-dom@18.3.7
+├── @types/react@18.3.31
+├── @vitejs/plugin-react@4.7.0
+├── ajv@8.20.0
+├── axe-core@4.14.0
+├── cross-env@10.1.0
+├── dependency-cruiser@18.7.2
+├── lucide-react@0.460.0
+├── react-dom@18.3.1
+├── react@18.3.1
+├── typescript@5.9.3
+├── vite@5.4.21
+└── vitest@2.1.9

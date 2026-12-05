@@ -1,0 +1,12 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/identifier_reindex_cli.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a
+
+ ✓ tests/tooling/identifier_reindex_cli.test.ts (4 tests) 6ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  07:25:21
+   Duration  2.34s (transform 496ms, setup 0ms, collect 1.33s, tests 6ms, environment 0ms, prepare 297ms)
+

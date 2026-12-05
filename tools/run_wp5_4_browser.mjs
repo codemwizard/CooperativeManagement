@@ -3,6 +3,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { startTestOpenBao } from './test-openbao.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const appUrl = process.env['PHASE1_TEST_APP_DATABASE_URL'] ?? process.env['PHASE1_TEST_DATABASE_URL'];
@@ -56,7 +57,10 @@ function runBrowser() {
 }
 
 let exitCode = 1;
+let openBao;
 try {
+  openBao = await startTestOpenBao();
+  Object.assign(environment, openBao.environment);
   const api = start(['--env-file-if-exists=.env.local', '--env-file-if-exists=.env', '--import', 'tsx', 'apps/api/src/main.ts']);
   const workspace = start(['node_modules/vite/bin/vite.js', 'apps/workspace', '--config', 'apps/workspace/vite.config.ts', '--host', '127.0.0.1', '--port', String(workspacePort), '--strictPort']);
   await Promise.all([waitFor(`http://127.0.0.1:${apiPort}/health/live`, api), waitFor(`${origin}/login`, workspace)]);
@@ -65,6 +69,7 @@ try {
   for (const child of children.reverse()) {
     if (child.exitCode === null) child.kill('SIGTERM');
   }
+  await openBao?.stop();
   await delay(300);
 }
 process.exit(exitCode);

@@ -1,0 +1,13 @@
+npm notice run @symphony/api@0.1.0 test:api
+npm notice run vitest run --reporter=verbose src/__tests__/consent-routes.postgres.integration.test.ts src/__tests__/consent-routes.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/apps/api
+
+ ✓ src/__tests__/consent-routes.test.ts > authenticated privacy consent routes > requires a trusted session and uses its tenant for persisted consent
+ ✓ src/__tests__/consent-routes.postgres.integration.test.ts > REM-WP3.3 authenticated privacy API with PostgreSQL > uses authenticated tenant context and persists grant and withdrawal through the API 304ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  06:47:25
+   Duration  7.17s (transform 1.55s, setup 0ms, collect 10.85s, tests 684ms, environment 1ms, prepare 804ms)
+

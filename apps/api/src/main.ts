@@ -1,6 +1,6 @@
 import { buildApiServer } from './server.js';
 import type { FastifyPluginAsync } from 'fastify';
-import { loadApiRuntimeConfig } from './runtime-config.js';
+import { loadApiRuntimeConfig, validateApiStartupPolicy } from './runtime-config.js';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomBytes } from 'node:crypto';
@@ -14,10 +14,13 @@ import { createPostgresCommandComposition } from './command-composition.js';
 import { createCommandRoutes } from './routes/commands.js';
 import { createIdentifierRoutes } from './routes/identifiers.js';
 import { checkOpenBaoIdentifierKeys, createIdentifierRepositoryFromEnvironment } from './identifier-key-composition.js';
+import { PostgresMemberMutationRepository } from './member-mutation-repository.js';
+import { createMemberRoutes } from './routes/members.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
   const config = loadApiRuntimeConfig(environment);
+  validateApiStartupPolicy(config, environment);
   if (!config.publicOrigin) throw new Error('PUBLIC_ORIGIN is required to start the authenticated API.');
   const databaseUrl = environment['DATABASE_URL'];
   if (!databaseUrl && config.runtimeProfile === 'test') {
@@ -48,6 +51,9 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
   const privacyRoutes: FastifyPluginAsync = async (fastify) => {
     await fastify.register(createConsentRoutes(new PostgresConsentRepository(pool)));
     await fastify.register(createIdentifierRoutes(identifierKeys.repository, { dataMode: config.dataMode === 'test' ? 'test' : 'real' }));
+    await fastify.register(createMemberRoutes(new PostgresMemberMutationRepository(pool, identifierKeys.provider, identifierKeys.repository), {
+      dataMode: config.dataMode === 'test' ? 'test' : 'real',
+    }));
   };
   const app = buildApiServer({
     config,

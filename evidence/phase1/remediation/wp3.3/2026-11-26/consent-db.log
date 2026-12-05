@@ -1,0 +1,12 @@
+npm notice run @symphony/db@0.1.0 test:db
+npm notice run vitest run --reporter=verbose --no-file-parallelism src/__tests__/postgres-consent-repository.integration.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/packages/db
+
+ ✓ src/__tests__/postgres-consent-repository.integration.test.ts > REM-WP3.3 PostgreSQL consent persistence > persists consent by tenant, checks it through a fresh connection, and records withdrawal time 626ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  06:47:08
+   Duration  2.20s (transform 154ms, setup 0ms, collect 380ms, tests 1.14s, environment 0ms, prepare 337ms)
+

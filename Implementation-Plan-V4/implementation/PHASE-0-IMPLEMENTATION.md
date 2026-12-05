@@ -121,7 +121,7 @@
 - [x] **0.3.2** Create `package.json` for each workspace package with:
   - `"name": "@symphony/<package>"` namespace
   - `"type": "module"` 
-  - Appropriate dependencies (only `domain` has zero external deps; `db` depends on `kysely` and `pg`; `contracts` depends on `zod`; `testkit` depends on `domain` and `vitest`; `api` depends on `domain`, `db`, `contracts`, `fastify`, `zod`; `workspace` depends on `contracts` and `domain`)
+  - Appropriate dependencies: `domain` uses `@symphony/contracts`, `argon2` and `json-canonicalize` at runtime, with Zod 4 as a test dependency; `db` uses Kysely 0.29.9 and `pg`; `contracts` uses Zod 4; `testkit` uses `domain` and `vitest`; `api` uses `domain`, `db`, `contracts`, Fastify and Zod 4; `workspace` uses `contracts`, `domain` and React Router DOM 7.18.7. Keep dependency declarations in the workspace that imports each package.
   
   _Verifier check: `npm install` completes without errors from the repo root._
 

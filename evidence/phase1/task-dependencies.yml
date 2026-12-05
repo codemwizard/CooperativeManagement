@@ -357,12 +357,14 @@
       "depends_on": [
         "REM-WP0.7",
         "REM-WP0.9",
+        "REM-WP2.2",
         "REM-WP3.2",
         "REM-WP3.3"
       ],
       "edge_reasons": {
         "REM-WP0.7": "Audience serializers are limited to the mapped privacy requirements.",
         "REM-WP0.9": "Canary tests use the frozen privacy scenario and API contract IDs.",
+        "REM-WP2.2": "D-24 consumes the accepted tenant-scoped persisted identity/membership fact model; WP2.2 remains a read-only resolver and does not own member lifecycle writes.",
         "REM-WP3.2": "The owner-authorized BDD-PRV-006 member mutation path persists identifiers only through the accepted encrypted identifier and review-only matching boundary.",
         "REM-WP3.3": "The owner-authorized member mutation path must require persisted consent before identifier PII entry."
       }

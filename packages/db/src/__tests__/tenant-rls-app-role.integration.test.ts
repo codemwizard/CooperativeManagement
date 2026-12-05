@@ -225,7 +225,9 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
           cmd: ['security_attempts', 'identifier_index_rotation_audit'].includes(entry.table) ? 'INSERT' : 'ALL',
         });
         const expectedAdmissionRoles = ['symphony_app', catalog.get(entry.table)!.table_owner];
-        if (entry.table === 'domain_events') expectedAdmissionRoles.push('symphony_outbox_writer');
+        if (['domain_events','organization_memberships','organizations','persons','enrolment_sessions','consent_records','users'].includes(entry.table)) {
+          expectedAdmissionRoles.push('symphony_outbox_writer');
+        }
         expect(actualAdmission?.roles.sort(), `${entry.table} admission roles are exactly the app, owner, and approved writer identities`)
           .toEqual(expectedAdmissionRoles.sort());
         expect(entry.insert_with_check, `${entry.table} INSERT check matches the frozen tenant expression`).toBe(entry.tenant_resolution_sql);
@@ -394,12 +396,13 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       expect(result.rows[0]?.allowed, sequence.sequence_name).toBe(false);
     }
     const functions = await admin.query<{
-      signature: string; is_enqueue: boolean; is_auth_lookup: boolean; app_execute: boolean; public_execute: boolean;
+      signature: string; is_enqueue: boolean; is_auth_lookup: boolean; is_member_create: boolean; app_execute: boolean; public_execute: boolean;
       owner: string; oid: string; security_definer: boolean; function_settings: string[] | null;
     }>(
       `SELECT format('%I.%I(%s)', n.nspname, p.proname, pg_catalog.oidvectortypes(p.proargtypes)) AS signature,
               p.oid = 'symphony.enqueue_command_outbox_message(uuid, uuid)'::regprocedure AS is_enqueue,
               p.oid IN ('symphony.lookup_auth_subject(uuid)'::regprocedure, 'symphony.lookup_auth_session(bytea)'::regprocedure) AS is_auth_lookup,
+              p.oid = 'symphony.create_pending_member_membership(uuid, uuid, uuid, uuid, uuid)'::regprocedure AS is_member_create,
               p.oid::text AS oid,
               has_function_privilege('symphony_app', p.oid, 'EXECUTE') AS app_execute,
               COALESCE((SELECT bool_or(a.grantee=0 AND a.privilege_type='EXECUTE') FROM aclexplode(COALESCE(p.proacl, acldefault('f',p.proowner))) a), false) AS public_execute,
@@ -428,8 +431,14 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
         function_settings: ['search_path=pg_catalog, symphony'],
       });
     }
+    const memberCreate = functions.rows.find((row) => row.is_member_create);
+    expect(memberCreate).toMatchObject({
+      signature: 'symphony.create_pending_member_membership(uuid, uuid, uuid, uuid, uuid)',
+      app_execute: true, public_execute: false, owner: 'symphony_outbox_writer',
+      security_definer: true, function_settings: ['search_path=pg_catalog, symphony'],
+    });
     expect(functions.rows.filter((row) => row.app_execute).map((row) => row.oid).sort()).toEqual(
-      [enqueue?.oid, ...authLookups.map((row) => row.oid)].sort(),
+      [enqueue?.oid, memberCreate?.oid, ...authLookups.map((row) => row.oid)].sort(),
     );
     expect(functions.rows.some((row) => row.public_execute)).toBe(false);
     const defaultPrivileges = await admin.query("SELECT 1 FROM pg_default_acl d JOIN pg_roles r ON r.oid=d.defaclrole WHERE r.rolname IN ('symphony_app','symphony_outbox_writer') LIMIT 1");
@@ -454,8 +463,15 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       "SELECT table_name, privilege_type FROM information_schema.role_table_grants WHERE grantee='symphony_outbox_writer' AND table_schema='symphony' ORDER BY table_name,privilege_type",
     );
     expect(writerPrivileges.rows).toEqual([
+      { table_name: 'consent_records', privilege_type: 'SELECT' },
       { table_name: 'domain_events', privilege_type: 'SELECT' },
+      { table_name: 'enrolment_sessions', privilege_type: 'SELECT' },
       { table_name: 'event_outbox', privilege_type: 'INSERT' },
+      { table_name: 'organization_memberships', privilege_type: 'INSERT' },
+      { table_name: 'organization_memberships', privilege_type: 'SELECT' },
+      { table_name: 'organizations', privilege_type: 'SELECT' },
+      { table_name: 'persons', privilege_type: 'SELECT' },
+      { table_name: 'users', privilege_type: 'SELECT' },
     ]);
     await expect(app.query('SET ROLE symphony_outbox_writer')).rejects.toMatchObject({ code: '42501' });
   });

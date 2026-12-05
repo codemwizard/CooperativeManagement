@@ -6,7 +6,7 @@ export const commandHttpRequestSchema = capacityDelegationCommandRequestSchema;
 const commandHttpSuccessSchema = z.object({
   ok: z.literal(true),
   aggregateVersion: z.number().int().nonnegative(),
-  eventIds: z.array(z.string().uuid()),
+  eventIds: z.array(z.string().guid()),
   data: capacityDelegationCommandResultSchema,
   replayed: z.boolean(),
 }).strict();
@@ -14,7 +14,7 @@ const commandHttpSuccessSchema = z.object({
 const commandHttpFailureSchema = z.discriminatedUnion('code', [
   z.object({ ok: z.literal(false), code: z.literal('NOT_AUTHORIZED'), replayed: z.literal(false) }).strict(),
   z.object({ ok: z.literal(false), code: z.literal('IDEMPOTENCY_KEY_REUSED'), replayed: z.literal(false) }).strict(),
-  z.object({ ok: z.literal(false), code: z.literal('VERSION_CONFLICT'), replayed: z.boolean(), reconciliationId: z.string().uuid().optional() }).strict(),
+  z.object({ ok: z.literal(false), code: z.literal('VERSION_CONFLICT'), replayed: z.boolean(), reconciliationId: z.string().guid().optional() }).strict(),
   z.object({ ok: z.literal(false), code: z.literal('DOMAIN_CONFLICT'), replayed: z.boolean() }).strict(),
   z.object({ ok: z.literal(false), code: z.literal('COMMAND_TEMPORARILY_UNAVAILABLE'), retryable: z.literal(true) }).strict(),
   z.object({ ok: z.literal(false), code: z.literal('INTERNAL_ERROR') }).strict(),

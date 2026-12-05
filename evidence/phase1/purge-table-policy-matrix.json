@@ -76,6 +76,7 @@
     "resolution_class_rules",
     "ta_scope_delegations",
     "temporary_credentials",
+    "cooperative_transaction_evidence",
     "tenants",
     "user_person_links",
     "user_role_assignments",
@@ -346,6 +347,11 @@
       "predicate": "TRUE only after DB marker/profile/role guard passes"
     },
     {
+      "table": "cooperative_transaction_evidence",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id = captured_test_tenant_id; retain only rows for the marked disposable test tenant"
+    },
+    {
       "table": "tenants",
       "disposition": "delete_all_rows_in_marked_isolated_test_database",
       "predicate": "TRUE only after DB marker/profile/role guard passes"
@@ -392,9 +398,9 @@
   ],
   "planned_preserve_tables": [
     {
-      "table": "security_attempts",
-      "disposition": "preserve_append_only_security_history_outside_purge_allowlist",
-      "reason": "Authenticated command-denial observations are security audit records; the purge role has no DELETE grant. Migration 0010 creates this table, which is explicitly preserved outside the purge allowlist."
+      "table": "auth_attempt_events",
+      "disposition": "preserve_short_lived_authentication_security_history",
+      "reason": "HMAC-keyed account/source attempt history is cross-tenant security control state with a fixed 15-minute retention window and remains outside the purge allowlist."
     },
     {
       "table": "auth_sessions",
@@ -407,16 +413,6 @@
       "reason": "The UUID-to-tenant lookup index is maintained by a database trigger and is private control-plane routing metadata, not test-owned business data."
     },
     {
-      "table": "auth_attempt_events",
-      "disposition": "preserve_short_lived_authentication_security_history",
-      "reason": "HMAC-keyed account/source attempt history is cross-tenant security control state with a fixed 15-minute retention window and remains outside the purge allowlist."
-    },
-    {
-      "table": "requirement_sources",
-      "disposition": "preserve_global_requirement_legal_source_mappings",
-      "reason": "Root migration 0006 links requirement_sources to global requirement_definitions and legal_sources; it has no organization or tenant ownership path and is preserved with the restricted global catalogue."
-    },
-    {
       "table": "authority_scope_versions",
       "disposition": "preserve_authority_scope_serialization_control_plane",
       "reason": "D-16 authority serialization rows are policy/concurrency metadata, not disposable business data. The table is read/updated only through the registered authority transaction path; purge does not delete scope rows or reset their versions."
@@ -425,6 +421,21 @@
       "table": "identifier_index_rotation_audit",
       "disposition": "preserve_append_only_identifier_rotation_audit_outside_purge_allowlist",
       "reason": "Blind-index rotation completion evidence is an immutable security/privacy audit record and is retained outside test-data purge. Migration 0039 sets tenant_fk NULL on tenant deletion while preserving tenant_id as a non-identifying audit reference."
+    },
+    {
+      "table": "requirement_sources",
+      "disposition": "preserve_global_requirement_legal_source_mappings",
+      "reason": "Root migration 0006 links requirement_sources to global requirement_definitions and legal_sources; it has no organization or tenant ownership path and is preserved with the restricted global catalogue."
+    },
+    {
+      "table": "security_attempts",
+      "disposition": "preserve_append_only_security_history_outside_purge_allowlist",
+      "reason": "Authenticated command-denial observations are security audit records; the purge role has no DELETE grant. Migration 0010 creates this table, which is explicitly preserved outside the purge allowlist."
+    },
+    {
+      "table": "transaction_evidence_lifecycle_audit",
+      "disposition": "preserve_append_only_lifecycle_audit_outside_purge_allowlist",
+      "reason": "WP3.4 retention and key-destruction outcomes are append-only privacy audit evidence; tenant_fk becomes NULL on tenant purge while the non-identifying tenant_id and detail code remain."
     }
   ],
   "audit_ledger": {

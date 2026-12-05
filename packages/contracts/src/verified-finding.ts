@@ -7,9 +7,9 @@ export const verificationOutcomeSchema = z.enum([
 ]);
 
 export const verifiedFindingProjectionSchema = z.object({
-  findingId: z.string().uuid(),
-  evidenceItemId: z.string().uuid(),
-  evidenceVersionId: z.string().uuid(),
+  findingId: z.string().guid(),
+  evidenceItemId: z.string().guid(),
+  evidenceVersionId: z.string().guid(),
   versionNumber: z.number().int().positive(),
   outcome: verificationOutcomeSchema.nullable(),
   verified: z.boolean(),

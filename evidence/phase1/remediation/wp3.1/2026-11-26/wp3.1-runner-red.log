@@ -1,0 +1,79 @@
+npm notice run symphony-prototype@1.0.0 test:wp3.2:runner
+npm notice run npx vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a
+
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts (5 tests | 4 failed) 20ms
+   × WP3.2 BDD evidence path > keeps each candidate run in a unique path instead of replacing historical live-BDD output 11ms
+     → candidateBddEvidenceDirectory is not a function
+   × WP3.2 BDD evidence path > rejects missing or malformed candidate evidence identity 5ms
+     → expected [Function] to throw error matching /candidate SHA/i but got 'candidateBddEvi…'
+   × WP3.2 BDD evidence path > resolves the installed Cucumber CLI through the package entry when a deep import is not exported 1ms
+     → resolveCucumberCli is not a function
+   × WP3.2 BDD evidence path > keeps WP3.1 candidate BDD evidence unique and resolves the installed Cucumber CLI 1ms
+     → candidateBddEvidenceDirectory is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/tooling/wp3_2_privacy_bdd_runner.test.ts > WP3.2 BDD evidence path > keeps each candidate run in a unique path instead of replacing historical live-BDD output
+TypeError: candidateBddEvidenceDirectory is not a function
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts:13:35
+     11| 
+     12|   it('keeps each candidate run in a unique path instead of replacing h…
+     13|     const first = posix.normalize(candidateBddEvidenceDirectory(root, …
+       |                                   ^
+     14|     const second = posix.normalize(candidateBddEvidenceDirectory(root,…
+     15| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/tooling/wp3_2_privacy_bdd_runner.test.ts > WP3.2 BDD evidence path > rejects missing or malformed candidate evidence identity
+AssertionError: expected [Function] to throw error matching /candidate SHA/i but got 'candidateBddEvi…'
+
+- Expected: 
+/candidate SHA/i
+
++ Received: 
+"__vite_ssr_import_1__.candidateBddEvidenceDirectory is not a function"
+
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts:22:105
+     20| 
+     21|   it('rejects missing or malformed candidate evidence identity', () =>…
+     22|     expect(() => candidateBddEvidenceDirectory(root, 'wp3.2', 'not-a-s…
+       |                                                                                                         ^
+     23|     expect(() => candidateBddEvidenceDirectory(root, 'wp3.2', candidat…
+     24|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/tooling/wp3_2_privacy_bdd_runner.test.ts > WP3.2 BDD evidence path > resolves the installed Cucumber CLI through the package entry when a deep import is not exported
+TypeError: resolveCucumberCli is not a function
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts:28:17
+     26|   it('resolves the installed Cucumber CLI through the package entry wh…
+     27|     const repositoryRoot = fileURLToPath(new URL('../..', import.meta.…
+     28|     const cli = resolveCucumberCli(repositoryRoot);
+       |                 ^
+     29|     expect(cli.replaceAll('\\', '/')).toContain('/node_modules/@cucumb…
+     30|     expect(existsSync(cli)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/tooling/wp3_2_privacy_bdd_runner.test.ts > WP3.2 BDD evidence path > keeps WP3.1 candidate BDD evidence unique and resolves the installed Cucumber CLI
+TypeError: candidateBddEvidenceDirectory is not a function
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts:47:17
+     45|     const repositoryRoot = fileURLToPath(new URL('../..', import.meta.…
+     46|     const runner = readFileSync(`${repositoryRoot}/tools/run_wp3_1_pri…
+     47|     const one = candidateBddEvidenceDirectory(root, 'wp3.1', candidate…
+       |                 ^
+     48|     const two = candidateBddEvidenceDirectory(root, 'wp3.1', candidate…
+     49|     expect(one).not.toBe(two);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  09:07:38
+   Duration  721ms (transform 61ms, setup 0ms, collect 70ms, tests 20ms, environment 0ms, prepare 167ms)
+

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const uuid = z.string().uuid();
+const uuid = z.string().guid();
 const authorityCode = z.enum([
   'member', 'chairperson', 'vice_chairperson', 'secretary', 'treasurer', 'director',
   'committee_chair', 'committee_member', 'internal_verifier', 'field_agent', 'delegate',

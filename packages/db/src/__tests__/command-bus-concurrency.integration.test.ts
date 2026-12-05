@@ -98,8 +98,8 @@ describe.skipIf(!databaseUrl || !appDatabaseUrl)('WP1.3 PostgreSQL command concu
     resultDataSchemas: schemas,
     reconciliationInboxStore,
     reconciliationDataSchemas: {
-      'test.command': z.object({ aggregateId: z.string().uuid(), value: z.string() }).strict(),
-      'test.command.other': z.object({ aggregateId: z.string().uuid(), value: z.string() }).strict(),
+      'test.command': z.object({ aggregateId: z.string().guid(), value: z.string() }).strict(),
+      'test.command.other': z.object({ aggregateId: z.string().guid(), value: z.string() }).strict(),
     },
     fieldEncryption,
     reconciliationRetentionPolicy: { expiryFor: async () => '2030-01-02T00:00:00.000Z' },

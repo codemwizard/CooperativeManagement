@@ -1,0 +1,13 @@
+{
+  "task_id": "REM-WP3.1",
+  "scenario_id": "BDD-PRV-006",
+  "command": "node --import=tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.cjs --profile wp31",
+  "started_at": "2026-11-26T07:11:35.436Z",
+  "finished_at": "2026-11-26T07:11:56.808Z",
+  "exit_code": 1,
+  "candidate_head_sha": "8bb6e64f0acb58259597c7d8bd286acb5ecde50a",
+  "worktree_dirty_at_start": true,
+  "evidence_directory": "evidence/phase1/remediation/wp3.1/candidates/8bb6e64f0acb58259597c7d8bd286acb5ecde50a/runs/20261126T071135436Z/live-bdd",
+  "output_error": null,
+  "cucumber_report_present": true
+}

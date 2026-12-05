@@ -1,0 +1,13 @@
+npm notice run @symphony/domain@0.1.0 test:unit
+npm notice run vitest run --reporter=verbose src/privacy/__tests__/key-provider-lifecycle.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/packages/domain
+
+ ✓ src/privacy/__tests__/key-provider-lifecycle.test.ts > REM-WP3.4 LocalDevKeyProvider lifecycle boundary > labels itself non-production and loses deletion state when a new process recreates the provider
+ ✓ src/privacy/__tests__/key-provider-lifecycle.test.ts > REM-WP3.4 LocalDevKeyProvider lifecycle boundary > deleting one synthetic key reference leaves an unrelated key usable in the same process
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:32:11
+   Duration  699ms (transform 81ms, setup 0ms, collect 89ms, tests 9ms, environment 0ms, prepare 197ms)
+

@@ -1,0 +1,33 @@
+..A----..A---..A---..A---..A---..
+
+Ambiguous scenarios:
+  1) Events and logs carry no personal data # features\02_identity_privacy_and_access.feature:55
+       Given an active cooperative "Nsenga Honey Growers" with synthetic members
+           Multiple matching step definitions found:
+             • an active cooperative {string} with synthetic members # packages\testkit\src\step-definitions\auth-steps.ts:396
+             • an active cooperative {string} with synthetic members # tools\wp3_2-privacy-live-steps.ts:202
+  2) Test mode accepts only the synthetic identifier pattern # features\02_identity_privacy_and_access.feature:85
+       Given an active cooperative "Nsenga Honey Growers" with synthetic members
+           Multiple matching step definitions found:
+             • an active cooperative {string} with synthetic members # packages\testkit\src\step-definitions\auth-steps.ts:396
+             • an active cooperative {string} with synthetic members # tools\wp3_2-privacy-live-steps.ts:202
+  3) Test mode accepts only the synthetic identifier pattern # features\02_identity_privacy_and_access.feature:86
+       Given an active cooperative "Nsenga Honey Growers" with synthetic members
+           Multiple matching step definitions found:
+             • an active cooperative {string} with synthetic members # packages\testkit\src\step-definitions\auth-steps.ts:396
+             • an active cooperative {string} with synthetic members # tools\wp3_2-privacy-live-steps.ts:202
+  4) Test mode accepts only the synthetic identifier pattern # features\02_identity_privacy_and_access.feature:87
+       Given an active cooperative "Nsenga Honey Growers" with synthetic members
+           Multiple matching step definitions found:
+             • an active cooperative {string} with synthetic members # packages\testkit\src\step-definitions\auth-steps.ts:396
+             • an active cooperative {string} with synthetic members # tools\wp3_2-privacy-live-steps.ts:202
+  5) Test mode accepts only the synthetic identifier pattern # features\02_identity_privacy_and_access.feature:88
+       Given an active cooperative "Nsenga Honey Growers" with synthetic members
+           Multiple matching step definitions found:
+             • an active cooperative {string} with synthetic members # packages\testkit\src\step-definitions\auth-steps.ts:396
+             • an active cooperative {string} with synthetic members # tools\wp3_2-privacy-live-steps.ts:202
+
+2 hooks (2 passed)
+5 scenarios (5 ambiguous)
+31 steps (10 passed, 16 skipped, 5 ambiguous)
+0m 9.529s (0m 6.231s executing your code)

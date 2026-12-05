@@ -148,13 +148,17 @@ jobs:
       - name: Run actual-role DB integration checks
         run: npm run test:db --workspace @symphony/db 2>&1 | tee artifacts/db-integration.raw.log
       - name: Run WP5.4 workspace login/password flow against PostgreSQL
+        env:
+          USE_CONFIGURED_TEST_OPENBAO: '1'
         run: npm run test:login:api 2>&1 | tee artifacts/wp5.4-browser.raw.log
       - name: Run WP5.5 frozen temporary-credential BDD through the real stack
         env:
+          USE_CONFIGURED_TEST_OPENBAO: '1'
           WP5_5_ARTIFACT_DIR: artifacts/wp5.5
         run: npm run test:wp5.5 2>&1 | tee artifacts/wp5.5-bdd.raw.log
       - name: Run WP6.1 served workspace routes and accessibility acceptance
         env:
+          USE_CONFIGURED_TEST_OPENBAO: '1'
           WP6_1_ARTIFACT_DIR: artifacts/wp6.1
         run: npm run test:wp6.1 2>&1 | tee artifacts/wp6.1-routes.raw.log
       - name: Run WP1.5 cross-organisation PostgreSQL BDD

@@ -1,0 +1,178 @@
+[
+  {
+    "description": "  Personal data is encrypted, masked by role and tied to consent. Union/TA and institutions\n  see capability gaps and aggregates, never member PII. The platform runs on test data only\n  but behaves as if the Data Protection Act and residency rules were enforced.",
+    "elements": [
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;retention-crypto-shreds-personal-data-but-keeps-pseudonymised-transaction-facts",
+        "keyword": "Scenario",
+        "line": 62,
+        "name": "Retention crypto-shreds personal data but keeps pseudonymised transaction facts",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2670905600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12479800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "tools\\wp3_2-privacy-live-steps.ts:209"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 97197400
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 63,
+            "name": "a former member whose retention period has ended",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp3_4-privacy-live-steps.ts:49"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 4031500
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 64,
+            "name": "a recorded contribution transaction for that member",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp3_4-privacy-live-steps.ts:75"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32238699
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 65,
+            "name": "the retention job runs",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp3_4-privacy-live-steps.ts:85"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7368699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 66,
+            "name": "the member's personal fields cannot be decrypted",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp3_4-privacy-live-steps.ts:94"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8903000
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 67,
+            "name": "the contribution transaction remains under the pseudonymous id",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp3_4-privacy-live-steps.ts:100"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 21093700
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 68,
+            "name": "restoring the pre-shred database backup does not restore decryption",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp3_4-privacy-live-steps.ts:113"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8876400
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 69,
+            "name": "the policy shows \"retention_conflict_review_required\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp3_4-privacy-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 358234200
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-005",
+            "line": 61
+          },
+          {
+            "name": "@REQ-PRV-008",
+            "line": 61
+          },
+          {
+            "name": "@BDD-PRV-007",
+            "line": 61
+          },
+          {
+            "name": "@hard",
+            "line": 61
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "identity,-privacy-and-access",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Identity, privacy and access",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-PRV",
+        "line": 1
+      }
+    ],
+    "uri": "features\\02_identity_privacy_and_access.feature"
+  }
+]

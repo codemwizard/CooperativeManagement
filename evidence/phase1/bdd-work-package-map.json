@@ -101,7 +101,7 @@
       "owner_tasks": [
         "REM-WP3.1"
       ],
-      "required_path": "owner-authorized authenticated member add/edit/verify API path using accepted REM-WP3.2 identifier persistence, observed real event/log serialization, and NRC-shaped canaries; no member-list/read endpoint",
+      "required_path": "owner-authorized authenticated member add/edit API path using accepted REM-WP3.2 identifier persistence, observed real event/log serialization, and NRC-shaped canaries; integration verifies persisted membership with the tenant-scoped membership fact model (WP2.2 read semantics); no member-list/read/verify endpoint or lifecycle transition",
       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
       "phase0_status": "mapped_and_deferred_to_owner_task"
     },

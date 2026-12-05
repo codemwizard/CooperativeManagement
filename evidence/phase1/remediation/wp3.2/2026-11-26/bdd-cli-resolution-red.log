@@ -1,0 +1,28 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a
+
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts (3 tests | 1 failed) 20ms
+   × WP3.2 BDD evidence path > resolves the installed Cucumber CLI through the package entry when a deep import is not exported 9ms
+     → wp32CucumberCli is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/tooling/wp3_2_privacy_bdd_runner.test.ts > WP3.2 BDD evidence path > resolves the installed Cucumber CLI through the package entry when a deep import is not exported
+TypeError: wp32CucumberCli is not a function
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts:25:17
+     23| 
+     24|   it('resolves the installed Cucumber CLI through the package entry wh…
+     25|     const cli = wp32CucumberCli(root);
+       |                 ^
+     26|     expect(cli.replaceAll('\\', '/')).toContain('/node_modules/@cucumb…
+     27|     expect(existsSync(cli)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  07:16:08
+   Duration  1.31s (transform 120ms, setup 0ms, collect 145ms, tests 20ms, environment 0ms, prepare 375ms)
+

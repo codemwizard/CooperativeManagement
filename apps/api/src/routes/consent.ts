@@ -4,8 +4,8 @@ import { ConsentTransitionError, type PostgresConsentRepository } from '@symphon
 
 const recordSchema = z.object({
   action: z.literal('record'),
-  organizationId: z.string().uuid(),
-  personId: z.string().uuid(),
+  organizationId: z.string().guid(),
+  personId: z.string().guid(),
   purpose: z.enum(['cooperative_record_keeping', 'statutory_register']),
   lawfulBasis: z.enum(['consent', 'legal_obligation']),
   evidenceRef: z.string().trim().regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,239}$/),
@@ -18,7 +18,7 @@ const recordSchema = z.object({
 
 const withdrawSchema = z.object({
   action: z.literal('withdraw'),
-  personId: z.string().uuid(),
+  personId: z.string().guid(),
   purpose: z.enum(['cooperative_record_keeping', 'statutory_register']),
 }).strict();
 

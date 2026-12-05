@@ -1,0 +1,49 @@
+npm notice run symphony-prototype@1.0.0 test:wp3.2:runner
+npm notice run npx vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/wp3_2_privacy_bdd_runner.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a
+
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts (4 tests | 1 failed) 35ms
+   × WP3.2 BDD evidence path > runs mapped consent scenarios on the live profile without importing simulated consent steps 19ms
+     → expected 'wp32: {\r\n    paths: [\'features/02_…' to contain '@BDD-PRV-001'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/tooling/wp3_2_privacy_bdd_runner.test.ts > WP3.2 BDD evidence path > runs mapped consent scenarios on the live profile without importing simulated consent steps
+AssertionError: expected 'wp32: {\r\n    paths: [\'features/02_…' to contain '@BDD-PRV-001'
+
+- Expected
++ Received
+
+- @BDD-PRV-001
++ wp32: {
++     paths: ['features/02_identity_privacy_and_access.feature'],
++     requireModule: [],
++     import: [
++       'packages/testkit/src/step-definitions/world.ts',
++       'packages/testkit/src/step-definitions/auth-steps.ts',
++       'tools/wp3_2-privacy-live-steps.ts',
++     ],
++     format: ['progress'],
++     tags: '(@BDD-PRV-003 or @BDD-PRV-004)',
++     parallel: 1,
++   },
++   
+
+ ❯ tests/tooling/wp3_2_privacy_bdd_runner.test.ts:37:21
+     35|     const config = readFileSync(`${repositoryRoot}/cucumber.cjs`, 'utf…
+     36|     const profile = config.slice(config.indexOf('wp32:'), config.index…
+     37|     expect(profile).toContain('@BDD-PRV-001');
+       |                     ^
+     38|     expect(profile).toContain('@BDD-PRV-002');
+     39|     expect(profile).toContain('@BDD-PRV-003');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  08:00:49
+   Duration  1.02s (transform 94ms, setup 0ms, collect 80ms, tests 35ms, environment 0ms, prepare 302ms)
+

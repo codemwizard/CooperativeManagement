@@ -4,14 +4,14 @@ const instantSchema = z.string().datetime({ offset: true });
 const capacityTypeSchema = z.enum(['internal_verifier', 'field_agent', 'delegate']);
 
 export const grantCapacityPayloadSchema = z.object({
-  capacityGrantId: z.string().uuid(),
-  targetUserId: z.string().uuid(),
+  capacityGrantId: z.string().guid(),
+  targetUserId: z.string().guid(),
   capacityType: capacityTypeSchema,
   activeFrom: instantSchema,
   activeTo: instantSchema,
   sourceRef: z.string().trim().min(1).max(256).optional(),
   assistedEnrolment: z.object({
-    sessionId: z.string().uuid(),
+    sessionId: z.string().guid(),
     representativeDecision: z.literal('approve_internal_verifier'),
   }).strict().optional(),
 }).strict().superRefine((value, context) => {
@@ -27,14 +27,14 @@ export const grantCapacityPayloadSchema = z.object({
 });
 
 export const revokeCapacityPayloadSchema = z.object({
-  capacityGrantId: z.string().uuid(),
+  capacityGrantId: z.string().guid(),
 }).strict();
 
 const delegateTaScopeGrantPayloadBaseSchema = z.object({
-  delegationId: z.string().uuid(),
+  delegationId: z.string().guid(),
   operation: z.literal('grant'),
-  delegateeUserId: z.string().uuid(),
-  unionOrganizationId: z.string().uuid(),
+  delegateeUserId: z.string().guid(),
+  unionOrganizationId: z.string().guid(),
   agreementRef: z.string().trim().min(1).max(256),
   activeFrom: instantSchema,
   activeTo: instantSchema,
@@ -46,7 +46,7 @@ export const delegateTaScopeGrantPayloadSchema = delegateTaScopeGrantPayloadBase
 );
 
 export const delegateTaScopeRevokePayloadSchema = z.object({
-  delegationId: z.string().uuid(),
+  delegationId: z.string().guid(),
   operation: z.literal('revoke'),
 }).strict();
 
@@ -56,16 +56,16 @@ export const delegateTaScopePayloadSchema = z.discriminatedUnion('operation', [
 ]);
 
 const reconciliationTakeoverGrantPayloadSchema = z.object({
-  assignmentId: z.string().uuid(),
+  assignmentId: z.string().guid(),
   operation: z.literal('grant'),
-  targetUserId: z.string().uuid(),
+  targetUserId: z.string().guid(),
   activeFrom: instantSchema,
   activeTo: instantSchema,
   sourceRef: z.string().trim().min(1).max(256),
 }).strict();
 
 const reconciliationTakeoverRevokePayloadSchema = z.object({
-  assignmentId: z.string().uuid(),
+  assignmentId: z.string().guid(),
   operation: z.literal('revoke'),
 }).strict();
 
@@ -95,7 +95,7 @@ export type ReconciliationTakeoverPayload = z.infer<typeof reconciliationTakeove
 
 export const capacityDelegationCommandResultSchema = z.object({
   operation: z.enum(['granted', 'revoked', 'unchanged']),
-  sourceId: z.string().uuid(),
+  sourceId: z.string().guid(),
 }).strict();
 
 export type CapacityDelegationCommandResult = z.infer<typeof capacityDelegationCommandResultSchema>;
@@ -108,8 +108,8 @@ export const capacityDelegationCommandResultDataSchemas = {
 } as const;
 
 const commandEnvelopeFields = {
-  commandId: z.string().uuid(),
-  organizationId: z.string().uuid(),
+  commandId: z.string().guid(),
+  organizationId: z.string().guid(),
   occurredAt: instantSchema,
   deviceId: z.string().min(1).max(128).optional(),
   expectedVersion: z.number().int().safe().nonnegative().nullable(),

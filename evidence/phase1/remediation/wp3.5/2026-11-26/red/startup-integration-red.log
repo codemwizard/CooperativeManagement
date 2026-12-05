@@ -1,0 +1,115 @@
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/apps/api
+
+ ❯ src/__tests__/residency-startup.integration.test.ts (4 tests | 3 failed) 8824ms
+   × real-data startup policy > rejects an unapproved region before listener bind or database connection 2923ms
+     → expected 'C:\Workspace\GitHub\Prototype\artifac…' to contain 'RESIDENCY_REGION_NOT_APPROVED'
+   × real-data startup policy > rejects a missing residency policy before listener bind or database connection 2640ms
+     → expected 'C:\Workspace\GitHub\Prototype\artifac…' to contain 'RESIDENCY_POLICY_NOT_CONFIGURED'
+   × real-data startup policy > rejects a test key provider when real-data mode is selected even for an approved region 1670ms
+     → expected 'C:\Workspace\GitHub\Prototype\artifac…' to contain 'KEY_PROVIDER_NOT_APPROVED'
+   ✓ real-data startup policy > accepts an explicitly configured region in the residency policy before later composition checks 1589ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects an unapproved region before listener bind or database connection
+AssertionError: expected 'C:\Workspace\GitHub\Prototype\artifac…' to contain 'RESIDENCY_REGION_NOT_APPROVED'
+
+- Expected
++ Received
+
+- RESIDENCY_REGION_NOT_APPROVED
++ C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\identifier-key-composition.ts:17
++   if (missing.length > 0) throw new Error(`OpenBao identifier key configuration is missing: ${missing.join(', ')}`);
++                                 ^
++ 
++ Error: OpenBao identifier key configuration is missing: OPENBAO_ADDR, OPENBAO_TOKEN, OPENBAO_TRANSIT_ENCRYPTION_KEY, OPENBAO_TRANSIT_HMAC_KEY, OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION, OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS
++     at createIdentifierRepositoryFromEnvironment (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\identifier-key-composition.ts:17:33)
++     at startApi (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\main.ts:49:26)
++     at <anonymous> (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\main.ts:104:9)
++     at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
++     at async node:internal/modules/esm/loader:650:26
++     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
++ 
++ Node.js v26.7.0
++
+
+ ❯ src/__tests__/residency-startup.integration.test.ts:39:27
+     37| 
+     38|     expect(result.code).not.toBe(0);
+     39|     expect(result.output).toContain('RESIDENCY_REGION_NOT_APPROVED');
+       |                           ^
+     40|     expect(await canConnect(apiPort)).toBe(false);
+     41|     expect(databaseConnections).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a missing residency policy before listener bind or database connection
+AssertionError: expected 'C:\Workspace\GitHub\Prototype\artifac…' to contain 'RESIDENCY_POLICY_NOT_CONFIGURED'
+
+- Expected
++ Received
+
+- RESIDENCY_POLICY_NOT_CONFIGURED
++ C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\identifier-key-composition.ts:17
++   if (missing.length > 0) throw new Error(`OpenBao identifier key configuration is missing: ${missing.join(', ')}`);
++                                 ^
++ 
++ Error: OpenBao identifier key configuration is missing: OPENBAO_ADDR, OPENBAO_TOKEN, OPENBAO_TRANSIT_ENCRYPTION_KEY, OPENBAO_TRANSIT_HMAC_KEY, OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION, OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS
++     at createIdentifierRepositoryFromEnvironment (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\identifier-key-composition.ts:17:33)
++     at startApi (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\main.ts:49:26)
++     at <anonymous> (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\main.ts:104:9)
++     at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
++     at async node:internal/modules/esm/loader:650:26
++     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
++ 
++ Node.js v26.7.0
++
+
+ ❯ src/__tests__/residency-startup.integration.test.ts:59:27
+     57| 
+     58|     expect(result.code).not.toBe(0);
+     59|     expect(result.output).toContain('RESIDENCY_POLICY_NOT_CONFIGURED');
+       |                           ^
+     60|     expect(await canConnect(apiPort)).toBe(false);
+     61|     expect(databaseConnections).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/__tests__/residency-startup.integration.test.ts > real-data startup policy > rejects a test key provider when real-data mode is selected even for an approved region
+AssertionError: expected 'C:\Workspace\GitHub\Prototype\artifac…' to contain 'KEY_PROVIDER_NOT_APPROVED'
+
+- Expected
++ Received
+
+- KEY_PROVIDER_NOT_APPROVED
++ C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\identifier-key-composition.ts:17
++   if (missing.length > 0) throw new Error(`OpenBao identifier key configuration is missing: ${missing.join(', ')}`);
++                                 ^
++ 
++ Error: OpenBao identifier key configuration is missing: OPENBAO_ADDR, OPENBAO_TOKEN, OPENBAO_TRANSIT_ENCRYPTION_KEY, OPENBAO_TRANSIT_HMAC_KEY, OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION, OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS
++     at createIdentifierRepositoryFromEnvironment (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\identifier-key-composition.ts:17:33)
++     at startApi (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\main.ts:49:26)
++     at <anonymous> (C:\Workspace\GitHub\Prototype\artifacts\exact-candidates\wp31-529fa9a\apps\api\src\main.ts:104:9)
++     at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
++     at async node:internal/modules/esm/loader:650:26
++     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
++ 
++ Node.js v26.7.0
++
+
+ ❯ src/__tests__/residency-startup.integration.test.ts:81:27
+     79| 
+     80|     expect(result.code).not.toBe(0);
+     81|     expect(result.output).toContain('KEY_PROVIDER_NOT_APPROVED');
+       |                           ^
+     82|     expect(await canConnect(apiPort)).toBe(false);
+     83|     expect(databaseConnections).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  21:02:36
+   Duration  9.54s (transform 88ms, setup 0ms, collect 98ms, tests 8.82s, environment 0ms, prepare 192ms)
+

@@ -46,27 +46,28 @@ export class PostgresIdentifierRepository {
   }
 
   async add(input: IdentifierInput): Promise<{ identifierId: string; candidates: readonly DuplicateCandidate[] }> {
-    const outcome = await this.inTenantTransaction(input.tenantId, async (client) => {
-      await this.assertAuthorityAndConsent(client, input);
-      const audit = await this.beginReviewAudit(client, input.tenantId, input.actorUserId);
-      if (audit.limited) return { limited: true as const };
-      const identifierId = randomUUID();
-      const blindIndex = await createIdentifierBlindIndex(this.encryption, {
-        tenantId: input.tenantId, type: input.type, value: input.value, key: this.indexKeys.active,
-      });
-      const candidates = await this.findCandidatesInTransaction(client, input.tenantId, input.type, input.value, input.personId);
-      const encrypted = await this.encryption.encrypt(Buffer.from(trimApprovedIdentifierEdgeWhitespace(input.value), 'utf8'), identifierId);
-      await client.query(
-        `INSERT INTO symphony.person_identifiers
-          (id, person_id, identifier_type, identifier_encrypted, blind_index, encryption_key_version, blind_index_key_version)
-         VALUES ($1::uuid,$2::uuid,$3,$4,$5,$6,$7)`,
-        [identifierId, input.personId, input.type, encrypted, blindIndex.value, this.encryption.ciphertextKeyVersion?.(encrypted) ?? this.encryption.metadata.key_version, blindIndex.keyVersion],
-      );
-      await this.finishReviewAudit(client, audit.attemptId, 'reviewed');
-      return { limited: false as const, result: { identifierId, candidates } };
+    return this.inTenantTransaction(input.tenantId, (client) => this.addInTransaction(client, input));
+  }
+
+  /** Add an identifier within a caller-owned tenant transaction. */
+  async addInTransaction(client: PoolClient, input: IdentifierInput): Promise<{ identifierId: string; candidates: readonly DuplicateCandidate[] }> {
+    await this.assertAuthorityAndConsent(client, input);
+    const audit = await this.beginReviewAudit(client, input.tenantId, input.actorUserId);
+    if (audit.limited) throw new IdentifierPersistenceError('REVIEW_RATE_LIMITED');
+    const identifierId = randomUUID();
+    const blindIndex = await createIdentifierBlindIndex(this.encryption, {
+      tenantId: input.tenantId, type: input.type, value: input.value, key: this.indexKeys.active,
     });
-    if (outcome.limited) throw new IdentifierPersistenceError('REVIEW_RATE_LIMITED');
-    return outcome.result;
+    const candidates = await this.findCandidatesInTransaction(client, input.tenantId, input.type, input.value, input.personId);
+    const encrypted = await this.encryption.encrypt(Buffer.from(trimApprovedIdentifierEdgeWhitespace(input.value), 'utf8'), identifierId);
+    await client.query(
+      `INSERT INTO symphony.person_identifiers
+        (id, person_id, identifier_type, identifier_encrypted, blind_index, encryption_key_version, blind_index_key_version)
+       VALUES ($1::uuid,$2::uuid,$3,$4,$5,$6,$7)`,
+      [identifierId, input.personId, input.type, encrypted, blindIndex.value, this.encryption.ciphertextKeyVersion?.(encrypted) ?? this.encryption.metadata.key_version, blindIndex.keyVersion],
+    );
+    await this.finishReviewAudit(client, audit.attemptId, 'reviewed');
+    return { identifierId, candidates };
   }
 
   async review(input: Pick<IdentifierInput, 'tenantId' | 'personId' | 'organizationId' | 'actorUserId' | 'purpose' | 'type' | 'value'>): Promise<readonly DuplicateCandidate[]> {

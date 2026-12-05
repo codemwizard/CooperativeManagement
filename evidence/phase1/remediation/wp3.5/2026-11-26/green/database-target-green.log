@@ -1,0 +1,11 @@
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/artifacts/exact-candidates/wp31-529fa9a/apps/api
+
+ ✓ src/__tests__/residency-startup.integration.test.ts (9 tests | 8 skipped) 3044ms
+   ✓ real-data startup policy > rejects a real-data database target in the test profile before pool creation 3042ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 8 skipped (9)
+   Start at  21:28:11
+   Duration  3.68s (transform 73ms, setup 0ms, collect 75ms, tests 3.04s, environment 0ms, prepare 191ms)
+

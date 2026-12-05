@@ -56,8 +56,14 @@ const cucumberCli = path.join(root, 'node_modules/@cucumber/cucumber/bin/cucumbe
 const liveWorkspaceIds = new Set(['BDD-UXW-001', 'BDD-UXW-002', 'BDD-UXW-003', 'BDD-UXW-004']);
 const liveAuthIds = new Set(['BDD-ENR-004']);
 const liveTelemetryIds = new Set(['BDD-AUD-007']);
+const livePrivacyOwners = new Map([
+  ['wp32', ['BDD-PRV-001', 'BDD-PRV-002', 'BDD-PRV-003', 'BDD-PRV-004']],
+  ['wp31', ['BDD-PRV-006', 'BDD-PRV-009']],
+  ['wp34', ['BDD-PRV-007']],
+]);
+const livePrivacyIds = new Set([...livePrivacyOwners.values()].flat());
 const defaultScenarioIds = selectedScenarios
-  .filter((scenario) => !liveWorkspaceIds.has(scenario.id) && !liveAuthIds.has(scenario.id) && !liveTelemetryIds.has(scenario.id))
+  .filter((scenario) => !liveWorkspaceIds.has(scenario.id) && !liveAuthIds.has(scenario.id) && !liveTelemetryIds.has(scenario.id) && !livePrivacyIds.has(scenario.id))
   .map((scenario) => `@${scenario.id}`);
 const defaultTagExpression = workPackage === 'REM-WP2.5'
   ? `(${defaultScenarioIds.join(' or ')})`
@@ -163,6 +169,12 @@ function runLiveTelemetryBdd() {
   return result.status ?? (result.error ? 1 : 0);
 }
 
+function runLivePrivacyBdd(profile, scenarioIds) {
+  const reportPath = path.join(artifactDirectory, `${profile}-privacy-cucumber.json`);
+  const tags = `(${scenarioIds.map((id) => `@${id}`).join(' or ')})`;
+  return runCucumber(profile, reportPath, tags);
+}
+
 const validatorSummary = { ...runMetadata, profile_exit_codes: {}, validation_errors: [], passed: false };
 try {
   if (workPackage) console.log(`Running ${workPackage}: ${selectedScenarios.length} mapped scenarios [${selectedScenarios.map((scenario) => scenario.id).join(', ')}]. Artifacts: ${artifactDirectory}`);
@@ -171,11 +183,13 @@ try {
   const authStatus = workPackage ? 0 : runLiveAuthBdd();
   const workspaceStatus = workPackage ? 0 : runLiveWorkspaceBdd();
   const telemetryStatus = workPackage ? 0 : runLiveTelemetryBdd();
-  validatorSummary.profile_exit_codes = { default: defaultStatus, live_auth: authStatus, live_workspace: workspaceStatus, live_telemetry: telemetryStatus };
+  const privacyStatuses = workPackage ? {} : Object.fromEntries([...livePrivacyOwners].map(([profile, ids]) => [profile, runLivePrivacyBdd(profile, ids)]));
+  validatorSummary.profile_exit_codes = { default: defaultStatus, live_auth: authStatus, live_workspace: workspaceStatus, live_telemetry: telemetryStatus, ...privacyStatuses };
   let reports;
   try {
     reports = [
       ...JSON.parse(readFileSync(defaultReportPath, 'utf8')),
+      ...Object.keys(privacyStatuses).flatMap((profile) => JSON.parse(readFileSync(path.join(artifactDirectory, `${profile}-privacy-cucumber.json`), 'utf8'))),
       ...(workPackage ? [] : JSON.parse(readFileSync(liveAuthReportPath, 'utf8'))),
       ...(workPackage ? [] : JSON.parse(readFileSync(liveWorkspaceReportPath, 'utf8'))),
       ...(workPackage ? [] : JSON.parse(readFileSync(liveTelemetryReportPath, 'utf8'))),
@@ -192,7 +206,7 @@ try {
       validatorSummary.validation_errors = errors;
       for (const error of errors) console.error(`FAIL ${error}`);
       process.exitCode = 1;
-    } else if (defaultStatus !== 0 || authStatus !== 0 || workspaceStatus !== 0 || telemetryStatus !== 0) {
+    } else if (defaultStatus !== 0 || authStatus !== 0 || workspaceStatus !== 0 || telemetryStatus !== 0 || Object.values(privacyStatuses).some((status) => status !== 0)) {
       process.exitCode = 1;
     } else {
       validatorSummary.passed = true;

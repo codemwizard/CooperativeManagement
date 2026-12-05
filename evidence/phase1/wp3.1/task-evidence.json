@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP3.1",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "not_applicable",
+    "gate_verified": "passed"
+  },
+  "commit": "3828824f715cb977ff8b780135f1eb1e59a6ae83",
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18.0; isolated test database symphony_phase1_test",
+    "database_role": "symphony_app for authenticated API and tenant-scoped persistence; test admin for isolated fixture setup",
+    "data_mode": "test",
+    "key_provider": "local-development"
+  },
+  "commands": [
+    {
+      "command": "npm run test:bdd:wp3.1 (BDD-PRV-006 and BDD-PRV-009 (including all four outline examples), 5 scenarios, 31 steps, 0 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/live-bdd"
+    },
+    {
+      "command": "npm run test:api --workspace @symphony/api (11 files passed, 1 skipped; 35 tests passed, 1 skipped)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/api-suite.log"
+    },
+    {
+      "command": "npm run test:db:isolated (16 files, 92 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/db-isolated.log"
+    },
+    {
+      "command": "npm run typecheck:v4 (domain, contracts, database, testkit, API and workspace)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/typecheck-v4.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts (112 tests; feature sync, 46-node dependency graph, and gate manifest valid)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/phase1-contracts.log"
+    },
+    {
+      "command": "npm run verify:arch (no dependency violations)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/architecture.log"
+    },
+    {
+      "command": "npm run verify:trace (all 32 hard non-WIP scenarios have step definitions)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/trace.log"
+    },
+    {
+      "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env --import=tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.cjs --profile wp32 (WP3.2 regression, 2 scenarios, 15 steps)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/wp32-regression.log"
+    },
+    {
+      "command": "npm ls --depth=0 (run in implementation worktree at the same code commit; installed versions retained)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/npm-dependencies-installed.log"
+    },
+    {
+      "command": "npm run test:bdd:wp3.1 (clean-start candidate revalidation)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/candidates/3828824f715cb977ff8b780135f1eb1e59a6ae83/runs/20261126T071752631Z/live-bdd/execution-summary.json"
+    },
+    {
+      "command": "npm run test:api (candidate revalidation)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-api-regression.log"
+    },
+    {
+      "command": "npm run typecheck:v4 (runner correction)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-runner-typecheck.log"
+    },
+    {
+      "command": "npm run verify:arch (candidate revalidation)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-architecture.log"
+    },
+    {
+      "command": "npm run verify:trace (candidate revalidation)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-trace.log"
+    },
+    {
+      "command": "npm run verify:phase1:contracts (candidate revalidation)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-contracts.log"
+    },
+    {
+      "command": "npm run test:wp3.1:runner (profile and runner red/green regression)",
+      "result": "passed",
+      "artifact": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-runner-final.log"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The D-24 member add/edit API derives actor and tenant from the authenticated session, validates test-mode NRCs at the API boundary, requires active enrolment and consent, persists only pending membership through a bounded database function, encrypts name and identifier data with the configured provider, stores a blind index, emits pseudonymous event payloads, and returns a fixed non-PII response. Duplicate membership is rejected without a lifecycle transition or verify endpoint.",
+    "path_proved": "BDD-PRV-006 exercises authenticated add/edit against Fastify and PostgreSQL, then reads the persisted tenant membership and inspects real event and application-log outputs for canaries. BDD-PRV-009 exercises four synthetic/real-looking identifier examples through the authenticated member API. API tests also prove the institutional workspace-context response allowlist and reject nested PII canaries.",
+    "configuration_proved": "Exact revalidation candidate SHA 3828824f715cb977ff8b780135f1eb1e59a6ae83; final WP3.1 BDD started from a clean worktree. Runtime: test mode, PostgreSQL 18.0, restricted symphony_app application role and OpenBao Transit v2.7.3 dev server for synthetic test data.",
+    "coverage_limitations": [
+      "No member collection/read endpoint is authorized by D-24; therefore no record-level filtering behavior was invented or claimed. WP2.2 remains the read-only membership fact resolver.",
+      "OpenBao used a local development Transit server; this does not establish production key custody or lifecycle acceptance owned by WP3.4/WP3.5.",
+      "A fresh npm ci could not fetch from registry.npmjs.org in this environment (initial cache EPERM, fresh-cache EACCES, elevated retry ECONNRESET). Candidate gates passed using the already-installed dependency tree with versions recorded in npm-dependencies-installed.log; no package or lockfile was changed.",
+      "The runner revalidation found and corrected a hardcoded Cucumber CLI path, fixed evidence-path overwrite, and a duplicate simulated consent definition. The red/green outputs and initial failed candidate runs are preserved under evidence/phase1/remediation/wp3.1/."
+    ]
+  },
+  "limitations": [
+    "Independent Phase 1 review and integrated WP7.2 gate remain separate work and are not claimed by this task evidence.",
+    "The full API suite reports one existing skipped test; all five WP3.1 BDD scenarios executed with zero skips on the clean revalidation candidate."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation self-verification on clean revalidation candidate 3828824f715cb977ff8b780135f1eb1e59a6ae83; independent review not performed.",
+  "candidate": {
+    "status": "immutable implementation candidate",
+    "head_commit_before_implementation": "cb28de2d0516655f5ba47c4c3b5638a98c008f8e",
+    "implementation_commit": "8bb6e64f0acb58259597c7d8bd286acb5ecde50a"
+  }
+}
