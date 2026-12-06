@@ -227,7 +227,7 @@ export async function seedWp6_1Fixture() {
       `INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status)
        VALUES($1,$2,$3,$3,'active')`, [actor.userId, tenantId, `wp61-${actor.authority}-${actor.userId}@example.invalid`],
     );
-    await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [actor.personId, tenantId, `wp61-${actor.authority}-${actor.personId}`]);
+    await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [actor.personId, tenantId, `wp61-${actor.personId}`]);
     await admin.query(
       `INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id)
        VALUES($1,$2,$3,'wp6.1-office-fixture',$2)`, [tenantId, actor.userId, actor.personId],

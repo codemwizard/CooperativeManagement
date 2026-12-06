@@ -45,7 +45,7 @@ test('served component, login and workspace routes have titles, landmarks and ke
   const workflowRoutes = [
     { label: 'Cooperative member', items: ['Overview', 'My activities', 'My household'] },
     { label: 'Secretary', items: ['Overview', 'Identity', 'By-laws and requirements', 'Governance', 'Meetings and resolutions', 'Evidence register', 'Findings and next actions'] },
-    { label: 'Internal verifier', items: ['Overview', 'Evidence register', 'Verification queue', 'Findings and next actions'] },
+    { label: 'Internal verifier', items: ['Overview', 'Evidence register', 'Verification queue', 'Findings and next actions', 'Members'] },
     { label: 'Programme manager', items: ['Pipeline', 'Cohort', 'Directory', 'Legal catalogue review', 'Delegations'] },
     { label: 'Union TA', items: ['Cohort', 'Capability gaps'] },
     { label: 'Self-enroller', items: ['Certificate details', 'Create officer accounts', 'Hand over'] },
@@ -88,7 +88,7 @@ test('served component, login and workspace routes have titles, landmarks and ke
   }
 
   const officeWorkflows = [
-    { persona: 'Chairperson', items: ['Overview', 'Governance', 'Meetings and resolutions', 'By-laws and requirements', 'Evidence register', 'Findings and next actions'] },
+    { persona: 'Chairperson', items: ['Overview', 'Governance', 'Meetings and resolutions', 'By-laws and requirements', 'Evidence register', 'Findings and next actions', 'Members'] },
     { persona: 'Vice-Chairperson', items: ['Overview', 'Governance', 'Meetings and resolutions', 'By-laws and requirements', 'Evidence register', 'Findings and next actions'] },
     { persona: 'Treasurer', items: ['Overview', 'Financial records', 'Meetings and resolutions', 'Evidence register', 'Findings and next actions'] },
   ];
