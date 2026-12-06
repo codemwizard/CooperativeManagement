@@ -9,7 +9,7 @@ This status supersedes the November 26 snapshot below. WP3.1–WP3.5 are impleme
 
 The immediately preceding checklist snapshot selected WP4.1 after WP3.5. That work has since completed: WP4.1, WP4.2 and WP4.3 have their respective canonical gate-passed evidence records.
 
-**Current status (2026-12-06):** WP4.1–WP4.3 remain gate-passed on their retained candidates. REM-WP6.2 is accepted on candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d`. REM-WP6.3 is accepted on exact implementation candidate `a947cc082ecefc5dca16476a9a85e070cebf4da7`; its evidence is at `evidence/phase1/wp6.3/task-evidence.json` with 16 live scenarios/92 steps and zero axe violations across the mapped product surfaces. **Next task: REM-WP7.1 — gate command contract.** Phase 1 remains open through WP7.1, candidate refresh for older predecessor evidence, integrated WP7.2 and independent WP8 review; WP1.7 still requires candidate-bound evidence refresh before WP7.2.
+**Current status (2026-12-06):** WP4.1–WP4.3 remain gate-passed on their retained candidates. REM-WP6.2 is accepted on candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d`. REM-WP6.3 is accepted on exact implementation candidate `e031fe40570b7b9e6bebe66f99d77fdcb6815261`; its evidence is at `evidence/phase1/wp6.3/task-evidence.json` with 16 live scenarios/92 steps and zero axe violations across the mapped product surfaces. **Next task: REM-WP7.1 — gate command contract.** Phase 1 remains open through WP7.1, candidate refresh for older predecessor evidence, integrated WP7.2 and independent WP8 review; WP1.7 still requires candidate-bound evidence refresh before WP7.2.
 
 ---
 
@@ -309,8 +309,8 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] Retained reports and exact candidate SHA.
 - [x] WP6.3 accepted before starting Task 12.
 
-**Task status:** `ACCEPTED — exact candidate a947cc082ecefc5dca16476a9a85e070cebf4da7`
-**Candidate SHA:** `a947cc082ecefc5dca16476a9a85e070cebf4da7`
+**Task status:** `ACCEPTED — exact candidate e031fe40570b7b9e6bebe66f99d77fdcb6815261`
+**Candidate SHA:** `e031fe40570b7b9e6bebe66f99d77fdcb6815261`
 **Evidence path(s):** `evidence/phase1/wp6.3/task-evidence.json`, `evidence/phase1/wp6.3/`
 
 ## Task 12 — REM-WP7.1 Gate command contract

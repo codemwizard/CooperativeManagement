@@ -41,7 +41,7 @@ for (const command of evidence.commands) {
 }
 
 const apiLog = await readFile('evidence/phase1/wp6.3/test-api.log', 'utf8');
-assert.match(apiLog, /Tests\s+62 passed, 2 skipped \(64\)/);
+assert.match(apiLog, /Tests\s+62 passed\s+\|\s+2 skipped \(64\)/);
 const workspaceLog = await readFile('evidence/phase1/wp6.3/test-workspace.log', 'utf8');
 assert.match(workspaceLog, /Tests\s+33 passed \(33\)/);
 const bddLog = await readFile('evidence/phase1/wp6.3/cucumber-run.log', 'utf8');
