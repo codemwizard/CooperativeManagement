@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { Given, Then, When } from '@cucumber/cucumber';
+import AxeBuilder from '@axe-core/playwright';
 import { outsideOrganizationId, password, userId } from '../packages/testkit/src/step-definitions/wp6.1-fixture.js';
 import { SymphonyWorld } from '../packages/testkit/src/step-definitions/world.js';
 
@@ -35,6 +36,10 @@ Then('reset requires confirmation before running', async function (this: Symphon
   page.on('request', (request) => { if (new URL(request.url()).pathname === '/demo/reset') resetRequests += 1; });
   await page.getByRole('button', { name: /Reset data/ }).click();
   await page.getByText('Reset the synthetic demo fixture?', { exact: true }).waitFor({ state: 'visible' });
+  const accessibility = await new AxeBuilder({ page }).include('[data-testid="demo-panel"]').analyze();
+  assert.deepEqual(accessibility.violations.map(({ id, impact, nodes }) => ({
+    id, impact, nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+  })), [], 'The demo control panel must pass axe accessibility rules.');
   assert.equal(resetRequests, 0, 'Opening confirmation must not call the reset endpoint.');
   const response = page.waitForResponse((candidate) => candidate.url().includes('/demo/reset') && candidate.request().method() === 'POST');
   await page.getByRole('button', { name: 'Yes, reset' }).click();

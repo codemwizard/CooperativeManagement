@@ -164,7 +164,7 @@ const styles = {
     marginBottom: '0.5rem',
   },
   badge: {
-    background: '#e53e3e',
+    background: '#c53030',
     color: '#fff',
     padding: '0.125rem 0.375rem',
     borderRadius: '0.25rem',
@@ -217,7 +217,7 @@ const styles = {
   },
   status: { minHeight: '1.25rem', margin: '0.5rem 0 0', color: 'rgba(255,255,255,0.8)' },
   confirmBtn: {
-    background: '#e53e3e',
+    background: '#c53030',
     color: '#fff',
     border: 'none',
     borderRadius: '0.25rem',
