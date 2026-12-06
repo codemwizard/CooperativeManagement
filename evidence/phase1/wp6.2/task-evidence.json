@@ -12,7 +12,7 @@
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "c70d91dbfe8a0c76ced9fa3fca789350fab5f8e9",
-    "implementation_commit": "0ad3cac33c030bb180c8ca1848bc8ab13140517"
+    "implementation_commit": "0ad3cac33c030bb180c8ca1848bc8ab13140517d"
   },
   "environment": {
     "node": "v26.7.0",

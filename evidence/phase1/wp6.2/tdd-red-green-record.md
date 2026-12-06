@@ -1,6 +1,6 @@
 # REM-WP6.2 red/green execution record
 
-**Implementation candidate:** `0ad3cac33c030bb180c8ca1848bc8ab13140517`
+**Implementation candidate:** `0ad3cac33c030bb180c8ca1848bc8ab13140517d`
 
 Focused tests were added before their corresponding route, client/UI, and demo-status implementation changes. The red checks below were observed during this branch's implementation session; this ledger retains the failure signal, while the final passing command output is preserved in the adjacent `test-*.log` files and `cucumber-report.json`.
 

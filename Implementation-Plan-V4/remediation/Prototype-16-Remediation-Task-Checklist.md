@@ -9,7 +9,7 @@ This status supersedes the November 26 snapshot below. WP3.1–WP3.5 are impleme
 
 The immediately preceding checklist snapshot selected WP4.1 after WP3.5. That work has since completed: WP4.1, WP4.2 and WP4.3 have their respective canonical gate-passed evidence records.
 
-**Current status (2026-12-06):** WP4.1, WP4.2 and WP4.3 are gate-passed on their retained candidates. REM-WP6.2 is implementation-accepted on exact candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517`; its authenticated reset, denial, browser BDD and panel axe results are in `evidence/phase1/wp6.2/task-evidence.json`. **Next task: REM-WP6.3 — capability and presentation acceptance.** Phase 1 remains open through WP6.3, WP7.1, WP7.2 and independent WP8 review; WP1.7 still requires candidate-bound evidence refresh before WP7.2.
+**Current status (2026-12-06):** WP4.1, WP4.2 and WP4.3 are gate-passed on their retained candidates. REM-WP6.2 is implementation-accepted on exact candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d`; its authenticated reset, denial, browser BDD and panel axe results are in `evidence/phase1/wp6.2/task-evidence.json`. **Next task: REM-WP6.3 — capability and presentation acceptance.** Phase 1 remains open through WP6.3, WP7.1, WP7.2 and independent WP8 review; WP1.7 still requires candidate-bound evidence refresh before WP7.2.
 
 ---
 
@@ -35,7 +35,7 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | REM-WP3.5 | ACCEPTED — exact candidate `c15cb59eaa14e5cac3450496a8156885df36f8ec` | Implementation commit `97773d9`; fresh startup/BDD acceptance and canonical record are under `evidence/phase1/wp3.5/`. |
 | REM-WP4.1 | Existing partial work — untrusted | Re-audit preflight helper with red tests; live dedicated-role/target proof is still required. |
 | REM-WP4.2 / REM-WP4.3 | NOT STARTED | Wait for accepted WP4.1, then implement transaction and CLI/BDD paths. |
-| REM-WP6.2 | ACCEPTED — exact candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517` | Persisted-session authorization, target marker, tenant-only control-fixture mutation, negative API/DB checks, browser BDD, axe panel scan and production-bundle exclusion pass; evidence is at `evidence/phase1/wp6.2/task-evidence.json`. |
+| REM-WP6.2 | ACCEPTED — exact candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d` | Persisted-session authorization, target marker, tenant-only control-fixture mutation, negative API/DB checks, browser BDD, axe panel scan and production-bundle exclusion pass; evidence is at `evidence/phase1/wp6.2/task-evidence.json`. |
 | REM-WP6.3 | Existing partial work — untrusted | Re-audit chip and UI changes; route, provenance, blocked-action, BDD and accessibility acceptance remain. |
 | REM-WP7.1 | Existing partial work — untrusted | Re-audit validator and its tests test-first; actual script/environment/failure propagation requirements remain. |
 
@@ -283,7 +283,7 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] WP6.2 accepted on `fc4153e1552aa757e71585cd52c7f12566590958`; WP6.3 may begin as the next serial task.
 
 **Task status:** `IMPLEMENTATION AND ACCEPTANCE PASSED`
-**Candidate SHA:** `0ad3cac33c030bb180c8ca1848bc8ab13140517`
+**Candidate SHA:** `0ad3cac33c030bb180c8ca1848bc8ab13140517d`
 **Evidence path(s):** `evidence/phase1/wp6.2/task-evidence.json`, `docs/phase1/DEMO_AUTHORIZATION_CONTRACT.md`
 
 ## Task 11 — REM-WP6.3 Capability and presentation acceptance
