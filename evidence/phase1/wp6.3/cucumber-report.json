@@ -1,0 +1,1590 @@
+[
+  {
+    "description": "  The workspace shows exactly what the model supports. It never shows a score on readiness surfaces,\n  never leaks enum text, never claims more than the evidence shows, and always makes capability gaps visible.",
+    "elements": [
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;the-status-strip-uses-shape,-colour-and-text-together",
+        "keyword": "Scenario Outline",
+        "line": 52,
+        "name": "The status strip uses shape, colour and text together",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 594480900
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9157800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1754224700
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 46,
+            "name": "an item with standing \"asserted\" is rendered",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:17"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32403000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "the chip shows text \"Self-declared\" and a \"half-filled\" icon",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 10166100
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "the meaning does not depend on colour alone",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:36"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 86986600
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@BDD-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@ui",
+            "line": 44
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;the-status-strip-uses-shape,-colour-and-text-together",
+        "keyword": "Scenario Outline",
+        "line": 53,
+        "name": "The status strip uses shape, colour and text together",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 503136800
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 259099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1240741900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 46,
+            "name": "an item with standing \"supported\" is rendered",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:17"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26265699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "the chip shows text \"Supported (proof attached)\" and a \"half-filled\" icon",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8882899
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "the meaning does not depend on colour alone",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:36"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 103624100
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@BDD-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@ui",
+            "line": 44
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;the-status-strip-uses-shape,-colour-and-text-together",
+        "keyword": "Scenario Outline",
+        "line": 54,
+        "name": "The status strip uses shape, colour and text together",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 584907699
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 177700
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2414985800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 46,
+            "name": "an item with standing \"awaiting_duty_submission\" is rendered",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:17"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 22146799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "the chip shows text \"Working copy, outside Secretary process\" and a \"dashed outline\" icon",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24290499
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "the meaning does not depend on colour alone",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:36"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 331230800
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@BDD-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@ui",
+            "line": 44
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;the-status-strip-uses-shape,-colour-and-text-together",
+        "keyword": "Scenario Outline",
+        "line": 55,
+        "name": "The status strip uses shape, colour and text together",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 972038899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 135300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2475390199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 46,
+            "name": "an item with standing \"draft_submitted\" is rendered",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:17"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 93637299
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "the chip shows text \"Draft, awaiting approval\" and a \"open square\" icon",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 34288899
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "the meaning does not depend on colour alone",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:36"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2755439200
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@BDD-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@ui",
+            "line": 44
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;the-status-strip-uses-shape,-colour-and-text-together",
+        "keyword": "Scenario Outline",
+        "line": 56,
+        "name": "The status strip uses shape, colour and text together",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1007348799
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 120800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1916419399
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 46,
+            "name": "an item with standing \"approved_official\" is rendered",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:17"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 79306899
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "the chip shows text \"Official cooperative record\" and a \"filled square\" icon",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24120200
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "the meaning does not depend on colour alone",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:36"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 509623899
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@BDD-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@ui",
+            "line": 44
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;the-status-strip-uses-shape,-colour-and-text-together",
+        "keyword": "Scenario Outline",
+        "line": 57,
+        "name": "The status strip uses shape, colour and text together",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 549719499
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 124599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1412305500
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 46,
+            "name": "an item with standing \"verified_internal\" is rendered",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:17"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14794699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "the chip shows text \"Cooperative-verified (internal)\" and a \"ringed circle\" icon",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9991399
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "the meaning does not depend on colour alone",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:36"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 62081099
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@BDD-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@ui",
+            "line": 44
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;the-status-strip-uses-shape,-colour-and-text-together",
+        "keyword": "Scenario Outline",
+        "line": 58,
+        "name": "The status strip uses shape, colour and text together",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 490604800
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 133799
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1312787899
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 46,
+            "name": "an item with standing \"held_draft\" is rendered",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:17"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 19719300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "the chip shows text \"Held as draft: by-law not amended\" and a \"hourglass\" icon",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8077900
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "the meaning does not depend on colour alone",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:36"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 93937199
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@BDD-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@ui",
+            "line": 44
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;the-status-strip-uses-shape,-colour-and-text-together",
+        "keyword": "Scenario Outline",
+        "line": 59,
+        "name": "The status strip uses shape, colour and text together",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 514662299
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 178100
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1689137199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 46,
+            "name": "an item with standing \"disputed\" is rendered",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:17"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16752000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "the chip shows text \"Disputed\" and a \"triangle\" icon",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 11886999
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "the meaning does not depend on colour alone",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:36"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 90573199
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@BDD-UXW-005",
+            "line": 44
+          },
+          {
+            "name": "@ui",
+            "line": 44
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;blocked-actions-explain-themselves-in-text-and-are-announced",
+        "keyword": "Scenario",
+        "line": 82,
+        "name": "Blocked actions explain themselves in text and are announced",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 478221499
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 115599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2042539499
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 83,
+            "name": "an official attempts an action that needs Chairperson approval",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:43"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31844900
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 84,
+            "name": "the action stays focusable with aria-disabled",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:59"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5664499
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 85,
+            "name": "the reason \"Needs Chairperson or Vice-Chairperson approval\" is visible text",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:66"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9007300
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 86,
+            "name": "a blocked result is announced with role alert and the rule code is shown in small monospace",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:70"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9380099
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 87,
+            "name": "focus is not stolen",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:76"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 88785700
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-003",
+            "line": 81
+          },
+          {
+            "name": "@BDD-UXW-009",
+            "line": 81
+          },
+          {
+            "name": "@ui",
+            "line": 81
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;the-provenance-drawer-is-accessible-and-complete",
+        "keyword": "Scenario",
+        "line": 109,
+        "name": "The provenance drawer is accessible and complete",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 486320399
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 98899
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2372416899
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 110,
+            "name": "the provenance drawer is opened from a row",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:82"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 55382499
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 111,
+            "name": "it has role dialog with a label, traps focus, closes on Escape and returns focus to the row",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:101"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1962200
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 112,
+            "name": "it lists supplied, admitted or submitted, approved, verified with class, disputes, history, duty process and limitation",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:117"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 58694800
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 108
+          },
+          {
+            "name": "@BDD-UXW-013",
+            "line": 108
+          },
+          {
+            "name": "@ui",
+            "line": 108
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;audience-relative-wording-is-shown-to-institutions",
+        "keyword": "Scenario",
+        "line": 122,
+        "name": "Audience-relative wording is shown to institutions",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 628344799
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 93300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1566012000
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 123,
+            "name": "a lender opens a claim verified by the internal verifier",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:126"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 3941200
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 124,
+            "name": "the page shows \"Cooperative-verified, not independent; your own due diligence applies\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:151"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 67543599
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-005",
+            "line": 121
+          },
+          {
+            "name": "@BDD-UXW-015",
+            "line": 121
+          },
+          {
+            "name": "@ui",
+            "line": 121
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "workspace,-status-vocabulary-and-extension-capabilities",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Workspace, status vocabulary and extension capabilities",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-UXW",
+        "line": 1
+      }
+    ],
+    "uri": "features\\10_workspace_and_capabilities.feature"
+  },
+  {
+    "description": "  Personal data is encrypted, masked by role and tied to consent. Union/TA and institutions\n  see capability gaps and aggregates, never member PII. The platform runs on test data only\n  but behaves as if the Data Protection Act and residency rules were enforced.",
+    "elements": [
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;role-based-masking-of-member-identifiers",
+        "keyword": "Scenario Outline",
+        "line": 48,
+        "name": "Role-based masking of member identifiers",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 419643199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2323400
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:155"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1679701100
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 43,
+            "name": "a \"secretary\" requests the member list",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:161"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1787899
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 44,
+            "name": "NRC values are \"masked, reveal on need\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 103514199
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-003",
+            "line": 41
+          },
+          {
+            "name": "@BDD-PRV-005",
+            "line": 41
+          },
+          {
+            "name": "@hard",
+            "line": 41
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;role-based-masking-of-member-identifiers",
+        "keyword": "Scenario Outline",
+        "line": 49,
+        "name": "Role-based masking of member identifiers",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 743344799
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 455300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:155"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1848329499
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 43,
+            "name": "a \"internal_verifier\" requests the member list",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:161"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 540399
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 44,
+            "name": "NRC values are \"masked, reveal on need\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 74195300
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-003",
+            "line": 41
+          },
+          {
+            "name": "@BDD-PRV-005",
+            "line": 41
+          },
+          {
+            "name": "@hard",
+            "line": 41
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;role-based-masking-of-member-identifiers",
+        "keyword": "Scenario Outline",
+        "line": 50,
+        "name": "Role-based masking of member identifiers",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 446595900
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 200299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:155"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 848758099
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 43,
+            "name": "a \"union_ta\" requests the member list",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:161"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 211799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 44,
+            "name": "NRC values are \"absent\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 76069200
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-003",
+            "line": 41
+          },
+          {
+            "name": "@BDD-PRV-005",
+            "line": 41
+          },
+          {
+            "name": "@hard",
+            "line": 41
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;role-based-masking-of-member-identifiers",
+        "keyword": "Scenario Outline",
+        "line": 51,
+        "name": "Role-based masking of member identifiers",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 480683700
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 163899
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:155"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1653680500
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 43,
+            "name": "a \"pfi_analyst\" requests the member list",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:161"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 463700
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 44,
+            "name": "NRC values are \"absent\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 71321100
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-003",
+            "line": 41
+          },
+          {
+            "name": "@BDD-PRV-005",
+            "line": 41
+          },
+          {
+            "name": "@hard",
+            "line": 41
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "identity,-privacy-and-access;role-based-masking-of-member-identifiers",
+        "keyword": "Scenario Outline",
+        "line": 52,
+        "name": "Role-based masking of member identifiers",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 446829400
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 158799
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an active cooperative \"Nsenga Honey Growers\" with synthetic members",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:155"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 865295799
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 43,
+            "name": "a \"member_of_other_coop\" requests the member list",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:161"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 221399
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 44,
+            "name": "NRC values are \"absent\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\wp6_3-live-steps.ts:202"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 58272199
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-PRV",
+            "line": 1
+          },
+          {
+            "name": "@REQ-PRV-003",
+            "line": 41
+          },
+          {
+            "name": "@BDD-PRV-005",
+            "line": 41
+          },
+          {
+            "name": "@hard",
+            "line": 41
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "identity,-privacy-and-access",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Identity, privacy and access",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-PRV",
+        "line": 1
+      }
+    ],
+    "uri": "Implementation-Plan-V4\\features\\02_identity_privacy_and_access.feature"
+  }
+]

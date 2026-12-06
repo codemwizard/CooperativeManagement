@@ -693,7 +693,7 @@ describe('REM-WP0.3 migrated table inventory', () => {
     expect(purgePolicy.delete_tables.map((entry: { table: string }) => entry.table)).not.toContain(purgePolicy.audit_ledger.table);
     expect(validateTenantTableInventory(inventory, migrations)).toEqual([]);
     expect(inventory.tables.length).toBeGreaterThan(40);
-    expect(inventory.tables.filter((table: { rls_current: boolean }) => table.rls_current).map((table: { table: string }) => table.table).sort()).toEqual(['acting_officer_appointment_endings', 'acting_officer_appointments', 'command_receipts', 'cooperative_transaction_evidence', 'domain_events', 'identifier_index_rotation_audit', 'reconciliation_inbox', 'reconciliation_inbox_access_audit', 'reconciliation_takeover_assignments', 'tenants', 'transaction_evidence_lifecycle_audit', 'verification_finding_attributions']);
+    expect(inventory.tables.filter((table: { rls_current: boolean }) => table.rls_current).map((table: { table: string }) => table.table).sort()).toEqual(['acting_officer_appointment_endings', 'acting_officer_appointments', 'command_receipts', 'cooperative_transaction_evidence', 'domain_events', 'identifier_index_rotation_audit', 'institutional_cooperative_read_scopes', 'reconciliation_inbox', 'reconciliation_inbox_access_audit', 'reconciliation_takeover_assignments', 'tenants', 'transaction_evidence_lifecycle_audit', 'verification_finding_attributions']);
   });
 
   it('defines a least-privilege RLS/grant policy for every migrated table and keeps baseline inventory distinct from REM-WP1.5 deployment proof', () => {
@@ -711,6 +711,9 @@ describe('REM-WP0.3 migrated table inventory', () => {
   it('freezes executable policy expressions and named mismatch cases for all tenant tables', () => {
     const matrix = readJson('evidence/phase1/tenant-table-policy-matrix.json');
     const manifest = readJson('evidence/phase1/wp1.5-tenant-policy-manifest.json');
+    const pfiScope = manifest.policy_entries.find((entry: { table: string }) => entry.table === 'institutional_cooperative_read_scopes');
+    expect(pfiScope?.missing_parent_behavior).toContain('false');
+    expect(pfiScope?.cross_tenant_parent_behavior).toContain('false');
     expect(validateTenantPolicyManifest(manifest, matrix)).toEqual([]);
     expect(manifest.status).toBe('candidate_frozen_pending_restricted_role_integration_and_review');
   });

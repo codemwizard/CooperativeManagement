@@ -20,10 +20,10 @@
       "properties": {
         "sourceId": { "type": "string", "format": "uuid" },
         "kind": { "enum": ["membership", "appointment", "capacity", "platform_role", "institutional_role", "enrolment"] },
-        "authority": { "enum": ["member", "chairperson", "vice_chairperson", "secretary", "treasurer", "director", "committee_chair", "committee_member", "internal_verifier", "field_agent", "delegate", "acting_officer", "programme_manager", "programme_manager_ta_delegation_scope", "union_ta", "self_enroller"] },
+        "authority": { "enum": ["member", "chairperson", "vice_chairperson", "secretary", "treasurer", "director", "committee_chair", "committee_member", "internal_verifier", "field_agent", "delegate", "acting_officer", "programme_manager", "programme_manager_ta_delegation_scope", "union_ta", "pfi_analyst", "self_enroller"] },
         "organizationId": { "type": ["string", "null"], "format": "uuid" },
         "organizationName": { "type": ["string", "null"], "minLength": 1, "maxLength": 240 },
-        "organizationKind": { "enum": ["cooperative", "union", "federation", null] },
+        "organizationKind": { "enum": ["cooperative", "union", "federation", "financial_institution", null] },
         "personId": { "type": ["string", "null"], "format": "uuid" },
         "membershipId": { "type": ["string", "null"], "format": "uuid" },
         "scopeOrganizationIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },

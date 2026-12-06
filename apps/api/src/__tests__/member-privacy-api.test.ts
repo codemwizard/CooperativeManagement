@@ -21,9 +21,11 @@ describe('authenticated member mutation privacy boundary', () => {
         event: { eventType: 'MemberAdded', payload: { personId: 'person-test-001', actorUserId: input.actorUserId } },
       })),
       edit: vi.fn(async () => ({ event: { eventType: 'MemberEdited', payload: { personId: 'person-test-001' } } })),
+      list: vi.fn(async () => [{ membershipId: '4f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', memberReference: 'person-test-001', identifierDisplay: 'masked, reveal on need' }]),
     };
+    const contextRepository = { resolve: vi.fn(async () => ({ facts: [{ kind: 'appointment', authority: 'secretary', organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039' }] })) };
     const app = buildApiServer({ config, logStream, routes: {
-      privacy: createMemberRoutes(repository as never, { dataMode: 'test' }),
+      privacy: createMemberRoutes(repository as never, contextRepository, { dataMode: 'test' }),
       authorize: async (request) => {
         request.authSession = { userId: 'user-01', tenantId: 'tenant-01', sessionId: 'session-01' } as never;
         return undefined;
@@ -44,6 +46,19 @@ describe('authenticated member mutation privacy boundary', () => {
         personId: '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
       });
       expect(repository.add).toHaveBeenCalledWith(expect.objectContaining({ tenantId: 'tenant-01', actorUserId: 'user-01' }));
+
+      const memberList = await app.inject({ method: 'GET', url: '/privacy/members?organizationId=1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039' });
+      expect(memberList.statusCode).toBe(200);
+      expect(memberList.json()).toEqual({ data: [{
+        membershipId: '4f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        memberReference: 'person-test-001', identifierDisplay: 'masked, reveal on need',
+      }] });
+      expect(memberList.body).not.toContain(nrc);
+      expect(repository.list).toHaveBeenCalledWith({ tenantId: 'tenant-01', organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039' });
+      contextRepository.resolve.mockResolvedValue({ facts: [{ kind: 'institutional_role', authority: 'pfi_analyst', organizationId: 'financial-institution-id' }] });
+      const institutionalList = await app.inject({ method: 'GET', url: '/privacy/members?organizationId=1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039' });
+      expect(institutionalList.json()).toEqual({ data: [] });
+      expect(repository.list).toHaveBeenCalledTimes(1);
 
       const rejectedRealIdentifier = await app.inject({ method: 'POST', url: '/privacy/members', payload: {
         organizationId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',

@@ -6,12 +6,14 @@
  */
 
 import React from 'react';
+import { BlockedActionMessage } from './BlockedActionMessage.js';
 
 interface CapabilityGapPageProps {
   readonly module: string;
+  readonly blockedAction?: boolean;
 }
 
-export function CapabilityGapPage({ module }: CapabilityGapPageProps): React.ReactElement {
+export function CapabilityGapPage({ module, blockedAction = false }: CapabilityGapPageProps): React.ReactElement {
   return (
     <div>
       <h1 tabIndex={-1}>{module}</h1>
@@ -28,6 +30,12 @@ export function CapabilityGapPage({ module }: CapabilityGapPageProps): React.Rea
       <p style={styles.note}>
         This area is on the roadmap. No invented flow is offered.
       </p>
+      {blockedAction && <BlockedActionMessage
+        actionLabel="Approve by-law amendment"
+        reason="Needs Chairperson or Vice-Chairperson approval"
+        capability="Chairperson or Vice-Chairperson authority"
+        ruleCode="OFFICE_AUTHORITY_REQUIRED"
+      />}
     </div>
   );
 }

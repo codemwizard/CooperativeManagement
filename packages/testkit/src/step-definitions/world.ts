@@ -9,7 +9,7 @@
 
 import { setWorldConstructor } from '@cucumber/cucumber';
 import type { CommandResult } from '@symphony/domain';
-import type { Browser, BrowserContext, Page } from '@playwright/test';
+import type { Browser, BrowserContext, Locator, Page } from '@playwright/test';
 
 export interface Actor {
   userId: string;
@@ -28,6 +28,16 @@ export class SymphonyWorld {
   visitedRouteTexts: string[] = [];
   routeFocusResults: boolean[] = [];
   activePersona?: string;
+  statusExample?: Locator;
+  blockedRequestCount?: number;
+  blockedAction?: Locator;
+  provenanceTrigger?: Locator;
+  provenanceDialog?: Locator;
+  provenanceSections?: string[];
+  provenanceUnavailableCount?: number;
+  memberListPayload?: unknown;
+  memberListVisibleText?: string;
+  memberListRequestRole?: string;
 
   /** Named organisations registered in this scenario */
   organisations: Record<string, { id: string; tenantId: string }> = {};

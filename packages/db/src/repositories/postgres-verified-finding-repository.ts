@@ -1,5 +1,5 @@
 import type { Pool } from 'pg';
-import type { VerifiedFindingProjection } from '@symphony/contracts';
+import type { InstitutionalFindingProjection, VerifiedFindingProjection } from '@symphony/contracts';
 
 interface FindingRow {
   finding_id: string;
@@ -94,6 +94,73 @@ export class PostgresVerifiedFindingRepository {
           officeEffectiveAt: complete ? row.office_effective_at!.toISOString() : null,
         } satisfies VerifiedFindingProjection;
       });
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => undefined);
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  /** Read-only, privacy-minimized positive findings for an explicitly scoped PFI analyst. */
+  async listForInstitutionalAudience(userId: string, tenantId: string, organizationId: string): Promise<InstitutionalFindingProjection[]> {
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [tenantId]);
+      const result = await client.query<{
+        finding_id: string; evidence_item_id: string; version_number: number; scope: string; finding_at: Date;
+      }>(
+        `SELECT f.id AS finding_id, i.id AS evidence_item_id, v.version_number, f.scope, f.finding_at
+           FROM symphony.institutional_role_assignments role_assignment
+           JOIN symphony.organizations institution
+             ON institution.id = role_assignment.institution_organization_id
+            AND institution.tenant_id = role_assignment.tenant_id
+            AND institution.organization_kind = 'financial_institution'
+           JOIN symphony.institutional_cooperative_read_scopes scope_assignment
+             ON scope_assignment.institutional_role_assignment_id = role_assignment.id
+            AND scope_assignment.tenant_id = role_assignment.tenant_id
+            AND scope_assignment.target_organization_id = $3::uuid
+            AND scope_assignment.granted_at <= transaction_timestamp()
+            AND (scope_assignment.expires_at IS NULL OR scope_assignment.expires_at > transaction_timestamp())
+            AND (scope_assignment.revoked_at IS NULL OR scope_assignment.revoked_at > transaction_timestamp())
+           JOIN symphony.organizations target
+             ON target.id = scope_assignment.target_organization_id
+            AND target.tenant_id = role_assignment.tenant_id
+            AND target.organization_kind = 'cooperative'
+           JOIN symphony.evidence_items i ON i.organization_id = target.id
+           JOIN symphony.verification_assignments a ON a.evidence_item_id = i.id
+           JOIN symphony.evidence_versions v
+             ON v.id = a.evidence_version_id AND v.evidence_item_id = i.id
+           JOIN symphony.verification_findings f
+             ON f.assignment_id = a.id AND f.evidence_version_id = a.evidence_version_id
+           JOIN symphony.verification_finding_attributions attr ON attr.finding_id = f.id
+          WHERE role_assignment.tenant_id = $2::uuid AND role_assignment.user_id = $1::uuid
+            AND role_assignment.role_code = 'pfi_analyst'
+            AND role_assignment.granted_at <= transaction_timestamp()
+            AND (role_assignment.expires_at IS NULL OR role_assignment.expires_at > transaction_timestamp())
+            AND (role_assignment.revoked_at IS NULL OR role_assignment.revoked_at > transaction_timestamp())
+            AND a.completed_at IS NOT NULL AND a.completed_at <= f.finding_at
+            AND a.evidence_version_id = f.evidence_version_id
+            AND v.supplier_user_id <> a.assigned_to_user_id
+            AND f.outcome = 'supports_claim'
+            AND length(btrim(f.scope)) > 0
+            AND attr.public_name IS NOT NULL AND length(btrim(attr.public_name)) > 0
+            AND attr.office_title IS NOT NULL AND length(btrim(attr.office_title)) > 0
+            AND attr.effective_at IS NOT NULL
+            AND f.assurance_class = 'cooperative_internal'
+          ORDER BY f.finding_at DESC, f.id`,
+        [userId, tenantId, organizationId],
+      );
+      await client.query('COMMIT');
+      return result.rows.map((row) => ({
+        findingId: row.finding_id,
+        evidenceItemId: row.evidence_item_id,
+        versionNumber: row.version_number,
+        standing: 'verified_internal',
+        scope: row.scope,
+        findingAt: row.finding_at.toISOString(),
+      }));
     } catch (error) {
       await client.query('ROLLBACK').catch(() => undefined);
       throw error;

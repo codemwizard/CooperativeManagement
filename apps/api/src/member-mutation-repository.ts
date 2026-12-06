@@ -19,6 +19,37 @@ export class PostgresMemberMutationRepository implements MemberMutationRepositor
     private readonly identifiers: PostgresIdentifierRepository,
   ) {}
 
+  async list(input: { tenantId: string; organizationId: string }): Promise<readonly {
+    membershipId: string; memberReference: string; identifierDisplay: string;
+  }[]> {
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+      await client.query("SELECT set_config('app.tenant_id',$1,true)", [input.tenantId]);
+      const result = await client.query<{
+        membership_id: string; pseudonym_id: string; has_nrc: boolean;
+      }>(
+        `SELECT m.id AS membership_id,p.pseudonym_id,
+                EXISTS(SELECT 1 FROM symphony.person_identifiers i
+                        WHERE i.person_id=p.id AND i.identifier_type='nrc') AS has_nrc
+           FROM symphony.organization_memberships m
+           JOIN symphony.persons p ON p.id=m.person_id AND p.tenant_id=m.tenant_id
+          WHERE m.tenant_id=$1::uuid AND m.organization_id=$2::uuid
+            AND m.status IN ('pending','active') AND m.ended_at IS NULL
+          ORDER BY p.pseudonym_id COLLATE "C",m.id`, [input.tenantId,input.organizationId],
+      );
+      await client.query('COMMIT');
+      return result.rows.map((row) => ({
+        membershipId: row.membership_id,
+        memberReference: row.pseudonym_id,
+        identifierDisplay: row.has_nrc ? 'masked, reveal on need' : 'not recorded',
+      }));
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => undefined);
+      throw error;
+    } finally { client.release(); }
+  }
+
   async add(input: Parameters<MemberMutationRepository['add']>[0]): Promise<{ membershipId: string; personId: string }> {
     return this.transaction(input.tenantId, async (client) => {
       await this.assertWriteAuthority(client, input);

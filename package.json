@@ -60,6 +60,7 @@
     "test:wp5.5": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_wp5_5_live_bdd.mjs",
     "test:wp6.1": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_wp6_1_routes.mjs",
     "test:wp6.1:bdd": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_wp6_1_bdd.mjs",
+    "test:wp6.3:bdd": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_wp6_3_bdd.mjs",
     "verify:wp6.1": "node tools/verify_wp6_1_closure.mjs",
     "test:api:wp6.2": "cd apps/api && npx vitest run src/__tests__/demo-reset-authorization.test.ts src/__tests__/demo-reset-routes.test.ts src/__tests__/demo-reset-postgres.integration.test.ts --reporter=verbose",
     "test:workspace:wp6.2": "cd apps/workspace && npx vitest run src/demo/DemoPanel.test.tsx src/api/demo-client.test.ts --reporter=verbose",

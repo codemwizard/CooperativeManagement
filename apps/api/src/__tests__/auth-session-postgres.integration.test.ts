@@ -64,11 +64,15 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
   let adminActorScopePolicyInstalled=false;
   let adminOutboxPolicyInstalled=false;
   let migrationWriterMembershipAdded=false;
+  let purgeRoleProvisionedForTest=false;
   let tenantId:string|undefined;
   let tenantB:string|undefined;
   let userId:string|undefined;
   let organizationId:string|undefined;
   let organizationB:string|undefined;
+  let financialInstitutionId:string|undefined;
+  let pfiRoleAssignmentId:string|undefined;
+  let pfiScopeId:string|undefined;
   let personId:string|undefined;
   let taScopeId:string;
   let hmacKey:Buffer;
@@ -81,6 +85,11 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
     const sourceDatabase=decodeURIComponent(adminIdentity.pathname.replace(/^\//,''));
     if(!sourceDatabase.endsWith('_test'))throw new Error('Refusing WP5.3 integration setup outside a *_test database.');
     admin=new pg.Pool({connectionString:adminUrl,max:3});
+    const existingPurgeRole=await admin.query<{exists:boolean}>("SELECT EXISTS(SELECT 1 FROM pg_catalog.pg_roles WHERE rolname='symphony_phase1_purger') AS exists");
+    if(!existingPurgeRole.rows[0]?.exists){
+      await admin.query('CREATE ROLE symphony_phase1_purger LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS');
+      purgeRoleProvisionedForTest=true;
+    }
     const randomSuffix=randomUUID().replaceAll('-','').slice(0,18);
     isolatedDatabase=`symphony_wp53_${randomSuffix}_test`;
     const quote=`"${isolatedDatabase.replaceAll('"','""')}"`;
@@ -141,7 +150,7 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
       await fixture.query('COMMIT');
     } catch(error) { await fixture.query('ROLLBACK').catch(()=>undefined);throw error; }
     finally { fixture.release(); }
-    tenantB=randomUUID();organizationB=randomUUID();
+    tenantB=randomUUID();organizationB=randomUUID();financialInstitutionId=randomUUID();pfiRoleAssignmentId=randomUUID();pfiScopeId=randomUUID();
     await isolatedAdmin.query('INSERT INTO symphony.tenants(id,name) VALUES($1,$2)',[tenantB,'wp5.3-cross-tenant']);
     const crossTenantFixture=await isolatedAdmin.connect();
     try {
@@ -161,15 +170,15 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
       await identityAdmin.query('BEGIN');
       await identityAdmin.query('SELECT set_config(\'app.tenant_id\',$1,true)',[tenantId]);
       await identityAdmin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)',[personId,tenantId,`person-${personId}`]);
-      await identityAdmin.query('INSERT INTO symphony.organizations(id,tenant_id,name,status,organization_kind) VALUES($1,$2,$3,\'active\',\'cooperative\'),($4,$2,$5,\'active\',\'union\')',[organizationId,tenantId,'WP2.2 cooperative',unionId,'WP2.2 union']);
+      await identityAdmin.query('INSERT INTO symphony.organizations(id,tenant_id,name,status,organization_kind) VALUES($1,$2,$3,\'active\',\'cooperative\'),($4,$2,$5,\'active\',\'union\'),($6,$2,$7,\'active\',\'financial_institution\')',[organizationId,tenantId,'WP2.2 cooperative',unionId,'WP2.2 union',financialInstitutionId,'Synthetic Finance Institution']);
       await identityAdmin.query(`INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id)
         VALUES($1,$2,$3,'integration-fixture',$2)`,[tenantId,userId,personId]);
       await identityAdmin.query(`INSERT INTO symphony.organization_memberships(id,tenant_id,organization_id,person_id,status,joined_at,source_ref)
         VALUES($1,$2,$3,$4,'active',clock_timestamp()-interval '1 day','integration-fixture')`,[membershipId,tenantId,organizationId,personId]);
-      await identityAdmin.query(`INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,source_ref)
-        VALUES($1,$2,'00000000-0000-4000-8000-000000000003',clock_timestamp()-interval '1 hour','integration-fixture')`,[organizationId,personId]);
-      await identityAdmin.query(`INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,source_ref)
-        VALUES($1,$2,'00000000-0000-4000-8000-000000000001',clock_timestamp()-interval '1 hour','integration-fixture')`,[organizationId,personId]);
+      await identityAdmin.query(`INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,source_ref,public_display_name)
+        VALUES($1,$2,'00000000-0000-4000-8000-000000000003',clock_timestamp()-interval '1 hour','integration-fixture','Integration Secretary')`,[organizationId,personId]);
+      await identityAdmin.query(`INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,source_ref,public_display_name)
+        VALUES($1,$2,'00000000-0000-4000-8000-000000000001',clock_timestamp()-interval '1 hour','integration-fixture','Integration Chairperson')`,[organizationId,personId]);
       await identityAdmin.query(`INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,ended_at,source_ref)
         VALUES($1,$2,'00000000-0000-4000-8000-000000000002',clock_timestamp()-interval '2 hours',clock_timestamp()-interval '1 hour','expired-fixture')`,[organizationId,personId]);
       await identityAdmin.query(`INSERT INTO symphony.capacity_grants(user_id,organization_id,capacity_type,granted_by_user_id,granted_at,active_from)
@@ -183,6 +192,10 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
         VALUES($1,$2,$3,$4,'ta_delegation',clock_timestamp()-interval '1 day','integration-fixture')`,[managerScopeId,tenantId,userId,organizationId]);
       await identityAdmin.query(`INSERT INTO symphony.institutional_role_assignments(tenant_id,user_id,institution_organization_id,role_code,granted_at,source_ref)
         VALUES($1,$2,$3,'union_ta',clock_timestamp()-interval '1 day','integration-fixture')`,[tenantId,userId,unionId]);
+      await identityAdmin.query(`INSERT INTO symphony.institutional_role_assignments(id,tenant_id,user_id,institution_organization_id,role_code,granted_at,source_ref)
+        VALUES($1,$2,$3,$4,'pfi_analyst',clock_timestamp()-interval '1 day','integration-pfi-fixture')`,[pfiRoleAssignmentId,tenantId,userId,financialInstitutionId]);
+      await identityAdmin.query(`INSERT INTO symphony.institutional_cooperative_read_scopes(id,tenant_id,institutional_role_assignment_id,target_organization_id,granted_at,source_ref)
+        VALUES($1,$2,$3,$4,clock_timestamp()-interval '1 day','integration-pfi-scope-fixture')`,[pfiScopeId,tenantId,pfiRoleAssignmentId,organizationId]);
       await identityAdmin.query(`INSERT INTO symphony.ta_scope_delegations(id,tenant_id,programme_manager_user_id,union_organization_id,delegatee_user_id,target_organization_id,granted_at,active_from,agreement_ref)
         VALUES($1,$2,$3,$4,$3,$5,clock_timestamp()-interval '1 day',clock_timestamp()-interval '1 day','agreement-fixture')`,[taScopeId,tenantId,userId,unionId,organizationId]);
       await identityAdmin.query(`INSERT INTO symphony.enrolment_sessions(tenant_id,enroller_user_id,organization_id,started_at)
@@ -221,6 +234,7 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
       await admin.query('SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=$1 AND pid<>pg_backend_pid()',[isolatedDatabase]).catch(()=>undefined);
       await admin.query(`DROP DATABASE IF EXISTS "${isolatedDatabase.replaceAll('"','""')}"`).catch(()=>undefined);
     }
+    if(admin&&purgeRoleProvisionedForTest)await admin.query('DROP ROLE IF EXISTS symphony_phase1_purger').catch(()=>undefined);
     if(admin&&migrationWriterMembershipAdded){
       const migrationRole=decodeURIComponent(new URL(migrationBaseUrl!).username);
       await admin.query(`REVOKE symphony_outbox_writer FROM "${migrationRole.replaceAll('"','""')}"`).catch(()=>undefined);
@@ -273,10 +287,11 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
     const facts=context.json<{data:{tenantId:string;userId:string;personId:string;facts:{kind:string;authority:string;organizationId:string|null;scopeOrganizationIds:string[]}[]}}>().data;
     expect(facts).toMatchObject({tenantId,userId,personId});
     expect(facts.facts.map((fact)=>`${fact.kind}:${fact.authority}`)).toEqual([
-      'appointment:chairperson','appointment:secretary','capacity:internal_verifier','enrolment:self_enroller','institutional_role:union_ta',
+      'appointment:chairperson','appointment:secretary','capacity:internal_verifier','enrolment:self_enroller','institutional_role:pfi_analyst','institutional_role:union_ta',
       'membership:member','platform_role:programme_manager','platform_role:programme_manager_ta_delegation_scope',
     ]);
     expect(facts.facts.find((fact)=>fact.kind==='institutional_role')?.scopeOrganizationIds).toEqual([organizationId]);
+    expect(facts.facts.find((fact)=>fact.authority==='pfi_analyst')?.scopeOrganizationIds).toEqual([organizationId]);
     expect(facts.facts.some((fact)=>fact.authority==='vice_chairperson' || fact.authority==='field_agent')).toBe(false);
     expect(context.body).not.toContain('@example.invalid');
     await isolatedAdmin.query('BEGIN');
@@ -288,7 +303,7 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
     } catch(error) { await isolatedAdmin.query('ROLLBACK').catch(()=>undefined);throw error; }
     const scheduledTaContext=await appA.inject({method:'GET',url:'/workspace/context',headers:{cookie:cookie(freshLogin)}});
     expect(scheduledTaContext.statusCode).toBe(200);
-    expect(scheduledTaContext.json<{data:typeof facts}>().data.facts.some((fact)=>fact.kind==='institutional_role')).toBe(false);
+    expect(scheduledTaContext.json<{data:typeof facts}>().data.facts.some((fact)=>fact.authority==='union_ta')).toBe(false);
     await isolatedAdmin.query('BEGIN');
     try {
       await isolatedAdmin.query("SELECT set_config('app.tenant_id',$1,true)",[tenantId]);
@@ -298,7 +313,7 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
     } catch(error) { await isolatedAdmin.query('ROLLBACK').catch(()=>undefined);throw error; }
     const effectiveTaContext=await appA.inject({method:'GET',url:'/workspace/context',headers:{cookie:cookie(freshLogin)}});
     expect(effectiveTaContext.statusCode).toBe(200);
-    expect(effectiveTaContext.json<{data:typeof facts}>().data.facts.find((fact)=>fact.kind==='institutional_role')?.scopeOrganizationIds).toEqual([organizationId]);
+    expect(effectiveTaContext.json<{data:typeof facts}>().data.facts.find((fact)=>fact.authority==='union_ta')?.scopeOrganizationIds).toEqual([organizationId]);
     const unauthenticatedFindings=await appA.inject({method:'GET',url:`/workspace/verified-findings?organizationId=${organizationId}`});
     expect(unauthenticatedFindings.statusCode).toBe(401);
     const findings=await appA.inject({method:'GET',url:`/workspace/verified-findings?organizationId=${organizationId}`,headers:{cookie:cookie(freshLogin)}});
@@ -328,9 +343,17 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
       await isolatedAdmin.query(`INSERT INTO symphony.evidence_versions(id,evidence_item_id,version_number,supplier_user_id,origin,stage,payload)
         VALUES($1,$2,1,$3,'cooperative_supplied','supplied','{}'::jsonb)`,[findingVersionId,findingItemId,targetUserId]);
       await isolatedAdmin.query(`INSERT INTO symphony.verification_assignments(id,evidence_item_id,assigned_to_user_id,evidence_version_id,completed_at)
-        VALUES($1,$2,$3,$4,clock_timestamp())`,[findingAssignmentId,findingItemId,userId,findingVersionId]);
+        VALUES($1,$2,$3,$4,clock_timestamp()-interval '1 second')`,[findingAssignmentId,findingItemId,userId,findingVersionId]);
       await isolatedAdmin.query(`INSERT INTO symphony.verification_findings(id,assignment_id,evidence_version_id,assurance_class,result,scope,outcome)
-        VALUES($1,$2,$3,'cooperative_internal','inconclusive','scheduled authority regression','inconclusive')`,[findingId,findingAssignmentId,findingVersionId]);
+        VALUES($1,$2,$3,'cooperative_internal','pass','scheduled authority regression','supports_claim')`,[findingId,findingAssignmentId,findingVersionId]);
+      await isolatedAdmin.query(`INSERT INTO symphony.verification_finding_attributions
+        (finding_id,verifier_user_id,verifier_person_id,appointment_id,public_name,office_title,source_kind,source_ref,captured_at,effective_at,disclosure_basis)
+        SELECT f.id,$2,$3,ap.id,ap.public_display_name,pc.display_name,'official_appointment_record',ap.source_ref,f.finding_at,ap.started_at,
+          'D-18 authorized cooperative-record viewers; public only where the record is classified public and applicable access/fee policy permits'
+          FROM symphony.verification_findings f
+          JOIN symphony.appointments ap ON ap.organization_id=$4 AND ap.person_id=$3
+          JOIN symphony.position_catalog pc ON pc.id=ap.position_id
+         WHERE f.id=$1 ORDER BY ap.started_at DESC LIMIT 1`,[findingId,userId,personId,organizationId]);
       await isolatedAdmin.query('COMMIT');
     } catch(error) { await isolatedAdmin.query('ROLLBACK').catch(()=>undefined);throw error; }
     const freshSession=await appA.inject({method:'GET',url:'/auth/session',headers:{cookie:cookie(freshLogin)}});
@@ -345,6 +368,17 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
     const activeFindings=await appA.inject({method:'GET',url:`/workspace/verified-findings?organizationId=${organizationId}`,headers:{cookie:cookie(freshLogin)}});
     expect(activeFindings.statusCode).toBe(200);
     expect(activeFindings.json<{data:{findingId:string}[]}>().data.map((finding)=>finding.findingId)).toContain(findingId);
+    const institutionalFindings=await appA.inject({method:'GET',url:`/workspace/institutional-findings?organizationId=${organizationId}`,headers:{cookie:cookie(freshLogin)}});
+    expect(institutionalFindings.statusCode).toBe(200);
+    expect(institutionalFindings.json()).toEqual({data:[{
+      findingId, evidenceItemId:findingItemId, versionNumber:1, standing:'verified_internal',
+      scope:'scheduled authority regression', findingAt:expect.any(String),
+    }]});
+    expect(institutionalFindings.body).not.toContain('Fixture Secretary');
+    expect(institutionalFindings.body).not.toContain('@example.invalid');
+    const outOfScopeInstitutionalFindings=await appA.inject({method:'GET',url:`/workspace/institutional-findings?organizationId=${organizationB}`,headers:{cookie:cookie(freshLogin)}});
+    expect(outOfScopeInstitutionalFindings.statusCode).toBe(200);
+    expect(outOfScopeInstitutionalFindings.json()).toEqual({data:[]});
     await isolatedAdmin.query('BEGIN');
     await isolatedAdmin.query("SELECT set_config('app.tenant_id',$1,true)",[tenantId]);
     await isolatedAdmin.query(`UPDATE symphony.capacity_grants SET active_from=clock_timestamp()+interval '1 hour'

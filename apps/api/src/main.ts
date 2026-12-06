@@ -52,7 +52,7 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
   const privacyRoutes: FastifyPluginAsync = async (fastify) => {
     await fastify.register(createConsentRoutes(new PostgresConsentRepository(pool)));
     await fastify.register(createIdentifierRoutes(identifierKeys.repository, { dataMode: config.dataMode === 'test' ? 'test' : 'real' }));
-    await fastify.register(createMemberRoutes(new PostgresMemberMutationRepository(pool, identifierKeys.provider, identifierKeys.repository), {
+    await fastify.register(createMemberRoutes(new PostgresMemberMutationRepository(pool, identifierKeys.provider, identifierKeys.repository), workspaceContext, {
       dataMode: config.dataMode === 'test' ? 'test' : 'real',
     }));
   };

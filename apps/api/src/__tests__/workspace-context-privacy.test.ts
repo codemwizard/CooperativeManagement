@@ -11,14 +11,18 @@ const tenantId = '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039';
 const userId = '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039';
 const organizationId = '3f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039';
 
-function makeApp(resolve: () => Promise<unknown>, logs: string[]) {
+function makeApp(
+  resolve: () => Promise<unknown>,
+  logs: string[],
+  listForInstitutionalAudience: (userId: string, tenantId: string, organizationId: string) => Promise<unknown> = async () => [],
+) {
   return buildApiServer({
     config,
     logStream: { write: (line: string) => { logs.push(line); return true; } },
     routes: {
       workspace: createWorkspaceContextRoutes(
         { resolve } as never,
-        { listForAssignedVerifier: async () => [] } as never,
+        { listForAssignedVerifier: async () => [], listForInstitutionalAudience } as never,
       ),
       authorize: async (request) => {
         request.authSession = { userId, tenantId, sessionId: 'session-test' } as never;
@@ -30,6 +34,56 @@ function makeApp(resolve: () => Promise<unknown>, logs: string[]) {
 }
 
 describe('institutional workspace API privacy boundary', () => {
+  it('derives the PFI read request from the session and returns only the minimal approved projection', async () => {
+    const logs: string[] = [];
+    const calls: unknown[][] = [];
+    const app = makeApp(async () => ({
+      tenantId, userId, resolvedAt: '2026-11-25T10:00:00.000Z', personId: null, facts: [],
+    }), logs, async (...args) => {
+      calls.push(args);
+      return [{
+        findingId: '7f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        evidenceItemId: '8f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        versionNumber: 2, standing: 'verified_internal', scope: 'Financial statement completeness',
+        findingAt: '2026-11-25T09:00:00.000Z',
+      }];
+    });
+    try {
+      const response = await app.inject({ method: 'GET', url: `/workspace/institutional-findings?organizationId=${organizationId}&role=secretary` });
+      expect(response.statusCode).toBe(200);
+      expect(response.headers['cache-control']).toBe('no-store, private');
+      expect(calls).toEqual([[userId, tenantId, organizationId]]);
+      expect(response.json()).toEqual({ data: [{
+        findingId: '7f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        evidenceItemId: '8f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+        versionNumber: 2, standing: 'verified_internal', scope: 'Financial statement completeness',
+        findingAt: '2026-11-25T09:00:00.000Z',
+      }] });
+      expect(response.body).not.toMatch(/member-canary|@example\.invalid|123456\/78/);
+    } finally { await app.close(); }
+  });
+
+  it('returns a trusted PFI context only with persisted cooperative scope and no member PII', async () => {
+    const logs: string[] = [];
+    const app = makeApp(async () => ({
+      tenantId, userId, resolvedAt: '2026-11-25T10:00:00.000Z', personId: null,
+      facts: [{
+        sourceId: '4f15a1b0-8c9c-4a4f-a0b6-4c3a0b9d9039', kind: 'institutional_role', authority: 'pfi_analyst',
+        organizationId, organizationName: 'Synthetic Finance Institution', organizationKind: 'financial_institution', personId: null, membershipId: null,
+        scopeOrganizationIds: ['5f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039'], scopeMode: 'delegated_organizations',
+        sourceRef: 'synthetic-pfi-scope-fixture', effectiveAt: '2026-11-25T09:00:00.000Z', expiresAt: null,
+      }],
+    }), logs);
+    try {
+      const response = await app.inject({ method: 'GET', url: '/workspace/context' });
+      expect(response.statusCode).toBe(200);
+      expect(response.json<{data:{facts:Array<{authority:string;scopeOrganizationIds:string[]}>}}>().data.facts).toEqual([
+        expect.objectContaining({ authority: 'pfi_analyst', scopeOrganizationIds: ['5f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039'] }),
+      ]);
+      expect(response.body).not.toContain('@example.invalid');
+    } finally { await app.close(); }
+  });
+
   it('returns only the exact allowlisted institutional context and no member identifiers', async () => {
     const logs: string[] = [];
     const app = makeApp(async () => ({

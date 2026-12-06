@@ -9,9 +9,11 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Routes, Route, Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { LeftNav } from './LeftNav.js';
 import { OrgHeader } from './OrgHeader.js';
-import { ProvenanceDrawer } from './ProvenanceDrawer.js';
+import { ProvenanceDrawer, type ProvenanceFacts } from './ProvenanceDrawer.js';
 import { CapabilityGapPage } from './CapabilityGapPage.js';
 import { EvidenceRegisterPage } from '../routes/EvidenceRegisterPage.js';
+import { InstitutionalFindingsPage } from '../routes/InstitutionalFindingsPage.js';
+import { MembersPage } from '../routes/MembersPage.js';
 import { DemoPanel } from '../demo/DemoPanel.js';
 import { readDemoResetAvailability, resetDemoFixture } from '../api/auth-client.js';
 import { publishUiTelemetry } from '../telemetry/ui-telemetry.js';
@@ -26,6 +28,7 @@ const DEMO_CONTROLS_ENABLED = import.meta.env.VITE_DEMO === 'true';
 export function AppShell(): React.ReactElement {
   const [demoResetAvailable, setDemoResetAvailable] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [provenanceFacts, setProvenanceFacts] = useState<ProvenanceFacts | undefined>();
   const [workspaceFacts, setWorkspaceFacts] = useState<WorkspaceContextFactsContract | null>(null);
   const [contextLoadFailed, setContextLoadFailed] = useState(false);
   const [selectedContextId, setSelectedContextId] = useState<string | null>(null);
@@ -60,7 +63,7 @@ export function AppShell(): React.ReactElement {
   const basePath = activeOrganizationId ? `/coop/${encodeURIComponent(activeOrganizationId)}` : '/workspace';
   const closeProvenance = useCallback(() => {
     setDrawerOpen(false);
-    requestAnimationFrame(() => provenanceTriggerRef.current?.focus({ preventScroll: true }));
+    setProvenanceFacts(undefined);
   }, []);
   const openProvenance = useCallback(() => setDrawerOpen(true), []);
 
@@ -92,7 +95,8 @@ export function AppShell(): React.ReactElement {
     const next = contexts.find((context) => context.id === contextId);
     if (!next) return;
     setSelectedContextId(next.id);
-    const rootPath = next.organizationId ? `/coop/${encodeURIComponent(next.organizationId)}` : '/workspace';
+    const contextOrganizationId = next.persona === 'pfi_analyst' ? next.scopeOrganizationIds[0] : next.organizationId;
+    const rootPath = contextOrganizationId ? `/coop/${encodeURIComponent(contextOrganizationId)}` : '/workspace';
     navigate(`${rootPath}?context=${encodeURIComponent(next.id)}`);
   };
 
@@ -126,7 +130,7 @@ export function AppShell(): React.ReactElement {
             <Route path="overview" element={<CapabilityGapPage module="Overview" />} />
             <Route path="identity" element={<CapabilityGapPage module="Identity" />} />
             <Route path="enrolment" element={<CapabilityGapPage module="Enrolment and authority" />} />
-            <Route path="bylaws" element={<CapabilityGapPage module="By-laws and requirements" />} />
+            <Route path="bylaws" element={<CapabilityGapPage module="By-laws and requirements" blockedAction={selectedContext.persona === 'secretary'} />} />
             <Route path="governance" element={<CapabilityGapPage module="Governance" />} />
             <Route path="people" element={<CapabilityGapPage module="People and appointments" />} />
             <Route path="meetings" element={<CapabilityGapPage module="Meetings and resolutions" />} />
@@ -134,8 +138,17 @@ export function AppShell(): React.ReactElement {
             <Route path="committees" element={<CapabilityGapPage module="Committees" />} />
             <Route path="audit" element={<CapabilityGapPage module="Audit and education" />} />
             <Route path="evidence" element={activeOrganizationId
-              ? <EvidenceRegisterPage organizationId={activeOrganizationId} />
+              ? <EvidenceRegisterPage organizationId={activeOrganizationId} onOpenProvenance={(facts) => {
+                setProvenanceFacts(facts);
+                setDrawerOpen(true);
+              }} />
               : <CapabilityGapPage module="Evidence register" />} />
+            <Route path="institutional-findings" element={activeOrganizationId && selectedContext.persona === 'pfi_analyst'
+              ? <InstitutionalFindingsPage organizationId={activeOrganizationId} />
+              : <CapabilityGapPage module="Institutional findings" />} />
+            <Route path="members" element={activeOrganizationId && ['secretary','internal_verifier'].includes(selectedContext.persona)
+              ? <MembersPage organizationId={activeOrganizationId} />
+              : <CapabilityGapPage module="Members" />} />
             <Route path="findings" element={<CapabilityGapPage module="Findings and next actions" />} />
             <Route path="verification-queue" element={<CapabilityGapPage module="Verification queue" />} />
             <Route path="pipeline" element={<CapabilityGapPage module="Pipeline" />} />
@@ -153,7 +166,7 @@ export function AppShell(): React.ReactElement {
           </Routes>
         </main>
         {drawerOpen && (
-          <ProvenanceDrawer onClose={closeProvenance} />
+          <ProvenanceDrawer {...(provenanceFacts ? { facts: provenanceFacts } : {})} onClose={closeProvenance} />
         )}
       </div>
       {DEMO_CONTROLS_ENABLED && demoResetAvailable && <DemoPanel onReset={resetDemoFixture} />}
@@ -205,5 +218,6 @@ const registeredWorkspacePaths = new Set([
   'audit', 'evidence', 'findings', 'verification-queue', 'pipeline', 'cohort', 'directory',
   'legal-catalogue', 'delegations', 'capability-gaps', 'certificate-details',
   'create-officer-accounts', 'hand-over', 'my-activities', 'my-household', 'financial-records',
+  'institutional-findings', 'members',
 ]);
 

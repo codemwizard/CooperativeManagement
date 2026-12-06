@@ -189,6 +189,10 @@ export interface InstitutionalRoleAssignmentTable {
   id: string; tenant_id: string; user_id: string; institution_organization_id: string;
   role_code: string; granted_at: Date; expires_at: Date | null; revoked_at: Date | null;
 }
+export interface InstitutionalCooperativeReadScopeTable {
+  id: string; tenant_id: string; institutional_role_assignment_id: string; target_organization_id: string;
+  granted_at: Date; expires_at: Date | null; revoked_at: Date | null; source_ref: string;
+}
 export interface TaScopeDelegationTable {
   id: string; tenant_id: string; programme_manager_user_id: string; union_organization_id: string;
   delegatee_user_id: string; target_organization_id: string; granted_at: Generated<Date>; active_from: Date;
@@ -242,6 +246,7 @@ export interface SymphonyDatabase {
   'symphony.acting_officer_appointment_endings': ActingOfficerAppointmentEndingTable;
   'symphony.programme_manager_scopes': ProgrammeManagerScopeTable;
   'symphony.institutional_role_assignments': InstitutionalRoleAssignmentTable;
+  'symphony.institutional_cooperative_read_scopes': InstitutionalCooperativeReadScopeTable;
   'symphony.ta_scope_delegations': TaScopeDelegationTable;
     'symphony.reconciliation_takeover_assignments': ReconciliationTakeoverAssignmentTable;
     'symphony.reconciliation_inbox_access_audit': ReconciliationInboxAccessAuditTable;

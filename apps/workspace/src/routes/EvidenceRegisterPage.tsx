@@ -1,8 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { verifiedFindingListSchema, type VerifiedFindingProjection } from '@symphony/contracts';
 import { EvidenceStandingChip } from '../components/EvidenceStandingChip.js';
+import type { ProvenanceFacts } from '../shell/ProvenanceDrawer.js';
 
-export function EvidenceRegisterPage({ organizationId }: { readonly organizationId: string }): React.ReactElement {
+export function EvidenceRegisterPage({
+  organizationId,
+  onOpenProvenance,
+}: {
+  readonly organizationId: string;
+  readonly onOpenProvenance: (facts: ProvenanceFacts) => void;
+}): React.ReactElement {
   const [findings, setFindings] = useState<readonly VerifiedFindingProjection[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -60,6 +67,22 @@ export function EvidenceRegisterPage({ organizationId }: { readonly organization
               ) : (
                 <p role="status">This finding does not qualify for a positive verified result.</p>
               )}
+              <button type="button" onClick={() => onOpenProvenance({
+                audience: 'verifier',
+                source: { reference: finding.evidenceItemId, version: String(finding.versionNumber), suppliedAt: null },
+                assessment: {
+                  state: finding.outcome ?? 'unknown',
+                  assessedAt: finding.findingAt,
+                  scope: finding.scope,
+                  assuranceClass: finding.assuranceLabel,
+                },
+                verifier: { name: finding.verifierName, institution: finding.verifierOffice },
+                institutionalDecision: null,
+                disputes: null,
+                history: null,
+                dutyProcess: null,
+                limitation: finding.verified ? 'Cooperative internal verification; this is not an independent assessment.' : null,
+              })}>View provenance</button>
             </details>
           </li>
         ))}

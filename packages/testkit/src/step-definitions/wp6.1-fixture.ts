@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createHmac, randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { CredentialLifecycleService } from '@symphony/domain/identity/credential-lifecycle';
+import { createIdentifierBlindIndex } from '@symphony/domain';
+import { OpenBaoIdentifierKeyProvider } from '@symphony/domain';
 const adminUrl = process.env.PHASE1_TEST_ADMIN_DATABASE_URL;
 const appUrl = process.env.PHASE1_TEST_APP_DATABASE_URL;
 if (!adminUrl || !appUrl) throw new Error('WP6.1 route tests require both test-admin and app-role PostgreSQL URLs.');
@@ -9,17 +11,26 @@ if (!adminUrl || !appUrl) throw new Error('WP6.1 route tests require both test-a
 const admin = new pg.Pool({ connectionString: adminUrl, max: 2 });
 const app = new pg.Pool({ connectionString: appUrl, max: 2 });
 const wp62DemoBdd = process.env['WP6_2_DEMO_BDD'] === 'true';
+const wp63InstitutionalFixture = process.env['WP6_3_FIXTURE'] === 'true';
 export const tenantId = wp62DemoBdd ? process.env['DEMO_TENANT_ID']! : randomUUID();
 export const userId = wp62DemoBdd ? process.env['DEMO_ACTOR_ID']! : randomUUID();
-const outsideTenantId = wp62DemoBdd ? process.env['DEMO_OUTSIDE_TENANT_ID']! : undefined;
+const outsideTenantId = wp62DemoBdd ? process.env['DEMO_OUTSIDE_TENANT_ID']! : wp63InstitutionalFixture ? randomUUID() : undefined;
 export const outsideOrganizationId = randomUUID();
+export const institutionalUserId = wp63InstitutionalFixture ? randomUUID() : undefined;
+export const institutionalPassword = wp63InstitutionalFixture ? `WP6.3 lender password ${randomUUID()}` : undefined;
+export const unionTaUserId = wp63InstitutionalFixture ? randomUUID() : undefined;
+export const unionTaPassword = wp63InstitutionalFixture ? `WP6.3 Union TA password ${randomUUID()}` : undefined;
 const independentEvidenceSupplierUserId = randomUUID();
 const personId = randomUUID();
 export const organizationId = randomUUID();
 const unionId = randomUUID();
+const financialInstitutionId = randomUUID();
+const pfiRoleAssignmentId = randomUUID();
+const pfiCooperativeScopeId = randomUUID();
 const membershipId = randomUUID();
 const evidenceItemId = randomUUID();
 const evidenceVersionId = randomUUID();
+const fixtureIdentifierId = randomUUID();
 const verificationAssignmentId = randomUUID();
 const verificationFindingId = randomUUID();
 const negativeFindings = [
@@ -54,8 +65,8 @@ const throttleKey = Buffer.from(process.env.AUTH_THROTTLE_HMAC_KEY!, 'base64');
 
 export async function seedWp6_1Fixture() {
   await admin.query('INSERT INTO symphony.tenants(id,name) VALUES($1,$2)', [tenantId, wp62DemoBdd ? 'Synthetic WP6.2 Demo Tenant' : `wp6.1-routes-${tenantId}`]);
-  if (wp62DemoBdd) {
-    assert.ok(outsideTenantId, 'WP6.2 browser acceptance requires a synthetic outside-tenant fixture ID.');
+  if (wp62DemoBdd || wp63InstitutionalFixture) {
+    assert.ok(outsideTenantId, 'A synthetic outside tenant is required for audience-scope acceptance.');
     await admin.query('INSERT INTO symphony.tenants(id,name) VALUES($1,$2)', [outsideTenantId, 'WP6.2 OUTSIDE-ONLY PRIVATE SEED']);
     await admin.query(
       `INSERT INTO symphony.organizations(id,tenant_id,name,organization_kind)
@@ -67,6 +78,13 @@ export async function seedWp6_1Fixture() {
      VALUES($1,$2,$3,$3,'active'),($4,$2,$5,$5,'active')`,
     [userId, tenantId, `wp61-${userId}@example.invalid`, independentEvidenceSupplierUserId, `wp61-supplier-${independentEvidenceSupplierUserId}@example.invalid`],
   );
+  if (wp63InstitutionalFixture) {
+    await admin.query(
+      `INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status)
+       VALUES($1,$2,$3,$3,'active'),($4,$2,$5,$5,'active')`,
+      [institutionalUserId, tenantId, `wp63-pfi-${institutionalUserId}@example.invalid`, unionTaUserId, `wp63-union-ta-${unionTaUserId}@example.invalid`],
+    );
+  }
   if (wp62DemoBdd) {
     await admin.query(
       `INSERT INTO symphony.aggregate_states(id,tenant_id,aggregate_type,version,state)
@@ -77,8 +95,25 @@ export async function seedWp6_1Fixture() {
   await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [personId, tenantId, `wp61-${personId}`]);
   await admin.query(
     `INSERT INTO symphony.organizations(id,tenant_id,name,organization_kind)
-     VALUES($1,$2,'WP6.1 Member Cooperative','cooperative'),($3,$2,'WP6.1 Union','union')`, [organizationId, tenantId, unionId],
+     VALUES($1,$2,$3,'cooperative'),($4,$2,'WP6.1 Union','union')`,
+    [organizationId, tenantId, wp63InstitutionalFixture ? 'Nsenga Honey Growers' : 'WP6.1 Member Cooperative', unionId],
   );
+  if (wp63InstitutionalFixture) {
+    await admin.query(
+      `INSERT INTO symphony.organizations(id,tenant_id,name,organization_kind)
+       VALUES($1,$2,'Synthetic Finance Institution','financial_institution')`, [financialInstitutionId, tenantId],
+    );
+    await admin.query(
+      `INSERT INTO symphony.institutional_role_assignments(id,tenant_id,user_id,institution_organization_id,role_code,granted_at,source_ref)
+       VALUES($1,$2,$3,$4,'pfi_analyst',clock_timestamp()-interval '1 day','wp6.3-synthetic-institution-role')`,
+      [pfiRoleAssignmentId, tenantId, institutionalUserId, financialInstitutionId],
+    );
+    await admin.query(
+      `INSERT INTO symphony.institutional_cooperative_read_scopes(id,tenant_id,institutional_role_assignment_id,target_organization_id,granted_at,source_ref)
+       VALUES($1,$2,$3,$4,clock_timestamp()-interval '1 day','wp6.3-synthetic-cooperative-scope')`,
+      [pfiCooperativeScopeId, tenantId, pfiRoleAssignmentId, organizationId],
+    );
+  }
   await admin.query(
     `INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id)
      VALUES($1,$2,$3,'wp6.1-test-fixture',$2)`, [tenantId, userId, personId],
@@ -87,6 +122,25 @@ export async function seedWp6_1Fixture() {
     `INSERT INTO symphony.organization_memberships(id,tenant_id,organization_id,person_id,status,joined_at,source_ref)
      VALUES($1,$2,$3,$4,'active',clock_timestamp()-interval '1 day','wp6.1-test-fixture')`, [membershipId, tenantId, organizationId, personId],
   );
+  if (wp63InstitutionalFixture) {
+    const activeVersion = Number(process.env.OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION);
+    const provider = new OpenBaoIdentifierKeyProvider({
+      address: process.env.OPENBAO_ADDR!, token: process.env.OPENBAO_TOKEN!,
+      encryptionKeyName: process.env.OPENBAO_TRANSIT_ENCRYPTION_KEY!,
+      blindIndexKeyName: process.env.OPENBAO_TRANSIT_HMAC_KEY!,
+      activeBlindIndexVersion: activeVersion,
+      supportedBlindIndexVersions: process.env.OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS!.split(',').map(Number),
+    });
+    const canary = 'WP63-SYNTHETIC-NRC-CANARY-123456';
+    const encrypted = await provider.encrypt(Buffer.from(canary, 'utf8'), fixtureIdentifierId);
+    const blindIndex = await createIdentifierBlindIndex(provider, {
+      tenantId, type: 'nrc', value: canary, key: { version: `openbao-hmac-v${activeVersion}` },
+    });
+    await admin.query(
+      `INSERT INTO symphony.person_identifiers(id,person_id,identifier_type,identifier_encrypted,blind_index,is_primary,blind_index_key_version)
+       VALUES($1,$2,'nrc',$3,$4,true,$5)`, [fixtureIdentifierId, personId, encrypted, blindIndex.value, blindIndex.keyVersion],
+    );
+  }
   const verifierAppointment = await admin.query<{ id: string }>(
     `INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,source_ref,public_display_name)
      VALUES($1,$2,'00000000-0000-4000-8000-000000000003',clock_timestamp()-interval '1 hour','wp6.1-test-officer-appointment','Example Cooperative Secretary') RETURNING id`,
@@ -173,7 +227,7 @@ export async function seedWp6_1Fixture() {
       `INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status)
        VALUES($1,$2,$3,$3,'active')`, [actor.userId, tenantId, `wp61-${actor.authority}-${actor.userId}@example.invalid`],
     );
-    await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [actor.personId, tenantId, `wp61-${actor.authority}-${actor.personId}`]);
+    await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [actor.personId, tenantId, `wp61-${actor.personId}`]);
     await admin.query(
       `INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id)
        VALUES($1,$2,$3,'wp6.1-office-fixture',$2)`, [tenantId, actor.userId, actor.personId],
@@ -206,12 +260,12 @@ export async function seedWp6_1Fixture() {
   );
   await admin.query(
     `INSERT INTO symphony.institutional_role_assignments(tenant_id,user_id,institution_organization_id,role_code,granted_at,source_ref)
-     VALUES($1,$2,$3,'union_ta',clock_timestamp()-interval '1 day','wp6.1-test-fixture')`, [tenantId, userId, unionId],
+     VALUES($1,$2,$3,'union_ta',clock_timestamp()-interval '1 day','wp6.1-test-fixture')`, [tenantId, wp63InstitutionalFixture ? unionTaUserId : userId, unionId],
   );
   await admin.query(
     `INSERT INTO symphony.ta_scope_delegations(id,tenant_id,programme_manager_user_id,union_organization_id,delegatee_user_id,target_organization_id,granted_at,active_from,agreement_ref)
-     VALUES($1,$2,$3,$4,$3,$5,clock_timestamp()-interval '1 day',clock_timestamp()-interval '1 day','wp6.1-test-agreement')`,
-    [taDelegationId, tenantId, userId, unionId, organizationId],
+     VALUES($1,$2,$3,$4,$5,$6,clock_timestamp()-interval '1 day',clock_timestamp()-interval '1 day','wp6.1-test-agreement')`,
+    [taDelegationId, tenantId, userId, unionId, wp63InstitutionalFixture ? unionTaUserId : userId, organizationId],
   );
   await admin.query(
     `INSERT INTO symphony.enrolment_sessions(tenant_id,enroller_user_id,organization_id,started_at)
@@ -223,7 +277,12 @@ export async function seedWp6_1Fixture() {
   try {
     await client.query('BEGIN');
     await client.query("SELECT set_config('app.tenant_id',$1,true)", [tenantId]);
-    for (const actor of [{ userId, password }, ...officeActors]) {
+    const actors = [{ userId, password }, ...officeActors,
+      ...(wp63InstitutionalFixture && unionTaUserId && unionTaPassword ? [{ userId: unionTaUserId, password: unionTaPassword }] : []),
+      ...(wp63InstitutionalFixture && institutionalUserId && institutionalPassword
+        ? [{ userId: institutionalUserId, password: institutionalPassword }]
+        : [])];
+    for (const actor of actors) {
       const actorHash = actor.userId === userId ? passwordHash : await lifecycle.hashPermanentPassword(actor.password);
       await client.query('INSERT INTO symphony.password_credentials(tenant_id,user_id,secret_hash) VALUES($1,$2,$3)', [tenantId, actor.userId, actorHash]);
     }
@@ -265,7 +324,9 @@ export async function cleanupWp6_1Fixture() {
   await admin.query('DELETE FROM symphony.evidence_versions WHERE id=$1', [evidenceVersionId]).catch(() => undefined);
   await admin.query('ALTER TABLE symphony.evidence_versions ENABLE TRIGGER evidence_versions_immutability').catch(() => undefined);
   await admin.query('DELETE FROM symphony.evidence_items WHERE id=$1', [evidenceItemId]).catch(() => undefined);
+  await admin.query('DELETE FROM symphony.person_identifiers WHERE id=$1', [fixtureIdentifierId]).catch(() => undefined);
   await admin.query('DELETE FROM symphony.enrolment_sessions WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
+  await admin.query('DELETE FROM symphony.institutional_cooperative_read_scopes WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
   await admin.query('DELETE FROM symphony.ta_scope_delegations WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
   await admin.query('DELETE FROM symphony.institutional_role_assignments WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
   await admin.query('DELETE FROM symphony.programme_manager_scopes WHERE tenant_id=$1', [tenantId]).catch(() => undefined);

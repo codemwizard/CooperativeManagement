@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP6.3",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "passed",
+    "gate_verified": "passed"
+  },
+  "commit": "e031fe40570b7b9e6bebe66f99d77fdcb6815261",
+  "candidate": {
+    "status": "immutable implementation candidate",
+    "head_commit_before_implementation": "78cab4f7505f7fd4842ba287bf67a2d1337dcac9",
+    "implementation_commit": "e031fe40570b7b9e6bebe66f99d77fdcb6815261"
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18; the live BDD applied all 50 migrations to a generated disposable _test database and removed it after acceptance",
+    "database_role": "symphony_app runtime; postgres admin and symphony migrator on generated test database",
+    "data_mode": "test",
+    "key_provider": "local-test"
+  },
+  "commands": [
+    {
+      "command": "npm run test:api --workspace @symphony/api",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/test-api.log"
+    },
+    {
+      "command": "npm run test:workspace",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/test-workspace.log"
+    },
+    {
+      "command": "npm run test:wp6.3:bdd (16 scenarios, 92 steps; live browser/API/PostgreSQL)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/cucumber-report.json"
+    },
+    {
+      "command": "npm run typecheck:v4",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/typecheck.log"
+    },
+    {
+      "command": "npm run build:workspace",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/build.log"
+    },
+    {
+      "command": "npm run verify:arch",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/architecture.log"
+    },
+    {
+      "command": "npm run verify:trace",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/traceability.log"
+    },
+    {
+      "command": "npm run verify:phase1:feature-sync",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/feature-sync.log"
+    },
+    {
+      "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_wp6_3_bdd.mjs (50 isolated migrations)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/migration.log"
+    },
+    {
+      "command": "axe WCAG 2 A/AA, WCAG 2.1 AA and best-practice rules on live status, blocked action, provenance drawer, secretary, internal verifier and PFI routes",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.3/cucumber-run.log"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The evidence status chip uses an allowlisted visible text and shape, with a safe fallback for unknown values. Unauthorized approval remains focusable but disabled, announces the reason, preserves focus and issues no API request. The provenance drawer exposes only supported lifecycle facts and enforces keyboard focus handling. PFI findings use a fixed cooperative-verification limitation. Member identifiers are returned only as a fixed mask to an active same-cooperative secretary or internal verifier; Union TA, PFI and actors outside the cooperative receive no member rows. NRC plaintext canaries do not appear in API responses or rendered DOM.",
+    "path_proved": "The 16 mapped scenarios run through the served workspace, persisted authentication, Fastify API and a disposable PostgreSQL database. The PFI context derives from a persisted institutional role plus active persisted cooperative read-scope assignment. Migration 0048 enforces tenant and target cooperative scope; migration 0049 permits the trusted session lookup function owner through FORCE RLS without granting general app-role session reads. The migration runner applied all 50 migrations successfully, and the disposable database was removed after the run.",
+    "configuration_proved": "Only synthetic test actors, organizations, evidence, credentials and identifier canaries were used. Local test OpenBao supplied the identifier key provider. No caller-provided actor, tenant or institutional scope is trusted. Test database URLs were constrained to local _test databases by the runner.",
+    "coverage_limitations": [
+      "Phase 1 remains open. WP7.1, candidate refresh for older predecessor evidence, integrated WP7.2 and independent WP8 review remain.",
+      "The live BDD covers the frozen WP6.3 mapped scenarios and the five shared PRV-005 examples. It does not claim acceptance for later-phase workflows or real cooperative data."
+    ],
+    "predecessors": {
+      "REM-WP6.1": {
+        "result": "passed on exact candidate 0f6bb5cbe91eb7b7f7795b3be3ceb1f9357c799a; ancestor of the WP6.3 candidate",
+        "artifact": "evidence/phase1/wp6.1/task-evidence.json"
+      }
+    },
+    "route_inventory": [
+      "/components",
+      "/coop/:organizationId/bylaws",
+      "/coop/:organizationId/evidence (provenance drawer)",
+      "/coop/:organizationId/institutional-findings",
+      "/coop/:organizationId/members",
+      "/coop/:organizationId/capability-gaps",
+      "/coop/:outsideOrganizationId/members (wrong-scope denial)"
+    ]
+  },
+  "limitations": [
+    "No real cooperative, staging or production database was accessed.",
+    "No remote push or merge was performed.",
+    "This acceptance is not the independent Phase 1 closure review assigned to REM-WP8."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation and acceptance recorded by Codex; separate independent Phase 1 closure review remains assigned to REM-WP8.",
+  "deferred_followups": [
+    {
+      "task_id": "REM-WP7.1",
+      "scope": "Gate command contract.",
+      "acceptance_evidence": "Script contract, typecheck, architecture and failure propagation pass on the candidate."
+    },
+    {
+      "task_id": "REM-WP7.2",
+      "scope": "Integrated Phase 1 CI gate and refreshed predecessor evidence.",
+      "acceptance_evidence": "The complete frozen Phase 1 acceptance set passes on one exact candidate with required evidence retained."
+    },
+    {
+      "task_id": "REM-WP8",
+      "scope": "Independent Phase 1 closure review.",
+      "acceptance_evidence": "A separate reviewer records the review after WP7.2 passes."
+    }
+  ]
+}
