@@ -1,0 +1,46 @@
+npm notice run symphony-prototype@1.0.0 test:workspace
+npm notice run npm run test:unit --workspace @symphony/workspace
+npm notice run @symphony/workspace@0.1.0 test:unit
+npm notice run vitest run --reporter=verbose
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/apps/workspace
+
+ ✓ src/demo/DemoPanel.test.tsx > WP6.2 demo panel controls > requires confirmation, calls the server reset only on confirm, and announces success 889ms
+ ✓ src/demo/DemoPanel.test.tsx > WP6.2 demo panel controls > announces a denied server reset and never claims success
+ ✓ src/__tests__/presenter.test.ts > privacy-safe workspace UI telemetry > emits only an allowlisted screen category and timestamp, never path identifiers
+ ✓ src/__tests__/presenter.test.ts > privacy-safe workspace UI telemetry > does not expose an unrecognized route as telemetry
+ ✓ src/__tests__/presenter.test.ts > presenterTest_noSnakeCaseInOutput > evidence presenter output contains no snake_case (underscore) text
+ ✓ src/__tests__/presenter.test.ts > presenterTest_noSnakeCaseInOutput > requirement presenter output contains no snake_case (underscore) text
+ ✓ src/__tests__/presenter.test.ts > presenterTest_noBannedWords > no output contains the word "compliant"
+ ✓ src/__tests__/presenter.test.ts > presenterTest_noBannedWords > no output contains "certified" without an authority qualifier
+ ✓ src/__tests__/presenter.test.ts > presenterTest_noBannedWords > no output contains a bare "Verified" (title-case, without scope/verifier)
+ ✓ src/__tests__/presenter.test.ts > workspace context selection > restores a programme manager selected at the workspace root from the URL
+ ✓ src/__tests__/presenter.test.ts > workspace context selection > selects an authorized cooperative at its root even when it is not the first context
+ ✓ src/__tests__/presenter.test.ts > workspace context selection > does not restore a URL context that is outside the requested cooperative scope
+ ✓ src/__tests__/presenter.test.ts > workspace context selection > maps a trusted PFI role only when it has an explicit cooperative scope
+ ✓ src/shell/ProvenanceDrawer.test.tsx > ProvenanceDrawer > shows authorized source and assessment facts in separate lifecycle sections and labels absent facts unavailable
+ ✓ src/shell/ProvenanceDrawer.test.tsx > ProvenanceDrawer > shows authorized source and assessment facts in separate lifecycle sections and labels absent facts unavailable 515ms
+ ✓ src/shell/ProvenanceDrawer.test.tsx > ProvenanceDrawer > masks actor identity and evidence content for institutional audiences
+ ✓ src/shell/ProvenanceDrawer.test.tsx > ProvenanceDrawer > traps Tab, closes on Escape, and returns focus to its trigger
+ ✓ src/api/demo-client.test.ts > WP6.2 demo reset client > shows controls only when the authenticated server reports configured reset authority
+ ✓ src/api/demo-client.test.ts > WP6.2 demo reset client > hides controls when the server denies the configured reset scope
+ ✓ src/api/demo-client.test.ts > WP6.2 demo reset client > uses the same-origin CSRF flow and sends no actor or tenant identity
+ ✓ src/api/demo-client.test.ts > WP6.2 demo reset client > surfaces server denial without claiming the reset succeeded
+ ✓ src/shell/BlockedActionMessage.test.tsx > BlockedActionMessage > keeps the action focusable but disabled, announces the reason, and preserves focus without invoking an action
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > renders asserted with visible text and a distinct shape
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > renders supported with visible text and a distinct shape
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > renders awaiting_duty_submission with visible text and a distinct shape
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > renders draft_submitted with visible text and a distinct shape
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > renders approved_official with visible text and a distinct shape
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > renders verified_internal with visible text and a distinct shape
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > renders held_draft with visible text and a distinct shape
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > renders disputed with visible text and a distinct shape
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > renders internal verification with a visible text label, shape, and accessible name
+ ✓ src/components/EvidenceStandingChip.test.tsx > EvidenceStandingChip > does not expose unknown raw status vocabulary
+ ✓ src/presenters/present-institutional-evidence.test.ts > presentInstitutionalEvidence > uses the accepted cooperative-verification limitation without implying independent verification
+ ✓ src/presenters/present-institutional-evidence.test.ts > presentInstitutionalEvidence > does not turn unsupported or unknown status values into institutional claims
+
+ Test Files  7 passed (7)
+      Tests  33 passed (33)
+   Start at  11:07:18
+   Duration  51.17s (transform 4.17s, setup 0ms, collect 4.74s, tests 1.91s, environment 114.06s, prepare 5.36s)
