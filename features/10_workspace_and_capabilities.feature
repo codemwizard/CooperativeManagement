@@ -78,7 +78,7 @@ Feature: Workspace, status vocabulary and extension capabilities
     Then a capability gap chip "Operational metrics: platform capability not implemented" is visible
     And no invented flow is offered
 
-  @REQ-UXW-003 @BDD-UXW-009 @ui @wip
+  @REQ-UXW-003 @BDD-UXW-009 @ui
   Scenario: Blocked actions explain themselves in text and are announced
     When an official attempts an action that needs Chairperson approval
     Then the action stays focusable with aria-disabled
@@ -105,7 +105,7 @@ Feature: Workspace, status vocabulary and extension capabilities
     Then only "Certificate details", "Create officer accounts" and "Hand over" are reachable
     And every other route redirects with an explanation
 
-  @REQ-UXW-005 @BDD-UXW-013 @ui @wip
+  @REQ-UXW-005 @BDD-UXW-013 @ui
   Scenario: The provenance drawer is accessible and complete
     When the provenance drawer is opened from a row
     Then it has role dialog with a label, traps focus, closes on Escape and returns focus to the row
