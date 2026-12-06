@@ -8,8 +8,11 @@ if (!adminUrl || !appUrl) throw new Error('WP6.1 route tests require both test-a
 
 const admin = new pg.Pool({ connectionString: adminUrl, max: 2 });
 const app = new pg.Pool({ connectionString: appUrl, max: 2 });
-export const tenantId = randomUUID();
-export const userId = randomUUID();
+const wp62DemoBdd = process.env['WP6_2_DEMO_BDD'] === 'true';
+export const tenantId = wp62DemoBdd ? process.env['DEMO_TENANT_ID']! : randomUUID();
+export const userId = wp62DemoBdd ? process.env['DEMO_ACTOR_ID']! : randomUUID();
+const outsideTenantId = wp62DemoBdd ? process.env['DEMO_OUTSIDE_TENANT_ID']! : undefined;
+export const outsideOrganizationId = randomUUID();
 const independentEvidenceSupplierUserId = randomUUID();
 const personId = randomUUID();
 export const organizationId = randomUUID();
@@ -50,12 +53,27 @@ const throttleKey = Buffer.from(process.env.AUTH_THROTTLE_HMAC_KEY!, 'base64');
 
 
 export async function seedWp6_1Fixture() {
-  await admin.query('INSERT INTO symphony.tenants(id,name) VALUES($1,$2)', [tenantId, `wp6.1-routes-${tenantId}`]);
+  await admin.query('INSERT INTO symphony.tenants(id,name) VALUES($1,$2)', [tenantId, wp62DemoBdd ? 'Synthetic WP6.2 Demo Tenant' : `wp6.1-routes-${tenantId}`]);
+  if (wp62DemoBdd) {
+    assert.ok(outsideTenantId, 'WP6.2 browser acceptance requires a synthetic outside-tenant fixture ID.');
+    await admin.query('INSERT INTO symphony.tenants(id,name) VALUES($1,$2)', [outsideTenantId, 'WP6.2 OUTSIDE-ONLY PRIVATE SEED']);
+    await admin.query(
+      `INSERT INTO symphony.organizations(id,tenant_id,name,organization_kind)
+       VALUES($1,$2,'WP6.2 OUTSIDE-ONLY PRIVATE SEED','cooperative')`, [outsideOrganizationId, outsideTenantId],
+    );
+  }
   await admin.query(
     `INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status)
      VALUES($1,$2,$3,$3,'active'),($4,$2,$5,$5,'active')`,
     [userId, tenantId, `wp61-${userId}@example.invalid`, independentEvidenceSupplierUserId, `wp61-supplier-${independentEvidenceSupplierUserId}@example.invalid`],
   );
+  if (wp62DemoBdd) {
+    await admin.query(
+      `INSERT INTO symphony.aggregate_states(id,tenant_id,aggregate_type,version,state)
+       VALUES('a6200000-0000-4000-8000-000000000001'::uuid,$1,'demo_control_state',7,
+         '{"fixture":"phase1-demo-control-v1","persona":"treasurer","demoDate":"2030-04-05"}'::jsonb)`, [tenantId],
+    );
+  }
   await admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)', [personId, tenantId, `wp61-${personId}`]);
   await admin.query(
     `INSERT INTO symphony.organizations(id,tenant_id,name,organization_kind)
@@ -223,6 +241,7 @@ export async function cleanupWp6_1Fixture() {
     .map((id) => createHmac('sha256', throttleKey).update(`account:${id.toLowerCase()}`).digest());
   const sourceKey = createHmac('sha256', throttleKey).update('trusted_source:127.0.0.1').digest();
   await admin.query('DELETE FROM symphony.auth_sessions WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
+  await admin.query('DELETE FROM symphony.aggregate_states WHERE tenant_id=$1 AND id=$2::uuid', [tenantId, 'a6200000-0000-4000-8000-000000000001']).catch(() => undefined);
   await admin.query('DELETE FROM symphony.authentication_events WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
   await admin.query('DELETE FROM symphony.password_credentials WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
   await admin.query('DELETE FROM symphony.auth_attempt_events WHERE identity_hmac=ANY($1::bytea[])', [[...accountKeys, sourceKey]]).catch(() => undefined);
@@ -259,6 +278,10 @@ export async function cleanupWp6_1Fixture() {
   await admin.query('DELETE FROM symphony.organizations WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
   await admin.query('DELETE FROM symphony.users WHERE tenant_id=$1', [tenantId]).catch(() => undefined);
   await admin.query('DELETE FROM symphony.tenants WHERE id=$1', [tenantId]).catch(() => undefined);
+  if (outsideTenantId) {
+    await admin.query('DELETE FROM symphony.organizations WHERE tenant_id=$1', [outsideTenantId]).catch(() => undefined);
+    await admin.query('DELETE FROM symphony.tenants WHERE id=$1', [outsideTenantId]).catch(() => undefined);
+  }
   await app.end();
   await admin.end();
 }

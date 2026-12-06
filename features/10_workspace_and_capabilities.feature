@@ -86,14 +86,14 @@ Feature: Workspace, status vocabulary and extension capabilities
     And a blocked result is announced with role alert and the rule code is shown in small monospace
     And focus is not stolen
 
-  @REQ-UXW-004 @BDD-UXW-010 @ui @hard @wip
+  @REQ-UXW-004 @BDD-UXW-010 @ui @hard
   Scenario: Demo tooling is separate from product screens
     When any persona screen is rendered
     Then it contains no reset, tour, event log or scripted step control
-    When the DemoPanel is opened in test mode
+    When the DemoPanel is opened in demo mode
     Then reset requires confirmation before running
 
-  @REQ-UXW-004 @BDD-UXW-011 @ui @hard @wip
+  @REQ-UXW-004 @BDD-UXW-011 @ui @hard
   Scenario: Seed values are never presented as real
     Given an organisation outside the demo tenant
     When any screen is rendered

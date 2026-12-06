@@ -57,3 +57,32 @@ export async function readSession() {
   }
   return authSessionResponseSchema.parse(await response.json());
 }
+
+/** Hides demo controls unless the authenticated server proves reset authority. */
+export async function readDemoResetAvailability(): Promise<boolean> {
+  try {
+    const response = await fetch('/demo/status', { credentials: 'same-origin', cache: 'no-store' });
+    if (!response.ok) return false;
+    const payload: unknown = await response.json().catch(() => undefined);
+    return typeof payload === 'object' && payload !== null && 'available' in payload && payload.available === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Sends no caller-supplied identity or tenant; server-side demo scope is authoritative. */
+export async function resetDemoFixture(): Promise<void> {
+  const csrfToken = await getCsrfToken();
+  const response = await fetch('/demo/reset', {
+    method: 'POST',
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+    body: '{}',
+  });
+  const payload: unknown = await response.json().catch(() => undefined);
+  if (!response.ok) {
+    const error = authenticationErrorSchema.safeParse(payload);
+    throw new AuthenticationApiError(error.success ? error.data.code : 'DEMO_RESET_FAILED', response.status);
+  }
+}
