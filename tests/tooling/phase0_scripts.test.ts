@@ -76,7 +76,7 @@ describe('Phase 0 script contracts', () => {
 
   it('uses GitHub Bash pipefail defaults for every verification log pipeline', () => {
     expect(workflow).toMatch(/^defaults:\s*\r?\n  run:\s*\r?\n    shell:\s*bash\s*$/m);
-    expect([...workflow.matchAll(/\|\s*tee\s+artifacts\//g)]).toHaveLength(10);
+    expect([...workflow.matchAll(/\|\s*tee\s+artifacts\//g)]).toHaveLength(11);
   });
 
   it.skipIf(process.platform === 'win32')('does not let tee mask a failing verification command', () => {
@@ -99,7 +99,7 @@ describe('Phase 0 script contracts', () => {
     expect(workflow).toContain('test "$(command -v npm)" = "$NPM_BIN"');
     expect(workflow).not.toMatch(/npm\s+install\s+--global\s+npm@/i);
     expect(workflow).toContain('bash tools/prepare_ci_npm.sh');
-    expect([...workflow.matchAll(/run: bash tools\/prepare_ci_npm\.sh/g)]).toHaveLength(3);
+    expect([...workflow.matchAll(/run: bash tools\/prepare_ci_npm\.sh/g)]).toHaveLength(4);
     expect(workflow).toContain('tools/prepare_ci_npm.sh');
     expect(workflow).toContain('artifacts/phase0-gate.raw.log');
     expect(workflow).toContain('artifacts/role-bootstrap.raw.log');

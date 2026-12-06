@@ -1,0 +1,309 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run C:\Workspace\GitHub\Prototype\tests\wp7.1-red-run\tests\tooling\phase1_scripts.test.ts --reporter=verbose
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype
+
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > accepts the repository scripts, workflow, and intended check targets 347ms
+   → module.validatePhase1CommandContract is not a function
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects an aggregate gate that omits the required database package suite
+   → ENOENT: no such file or directory, open 'C:\Workspace\GitHub\Prototype\tests\wp7.1-red-run\tools\run_phase1_gate.mjs'
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects predecessor checks reordered within the aggregate
+   → ENOENT: no such file or directory, open 'C:\Workspace\GitHub\Prototype\tests\wp7.1-red-run\tools\run_phase1_gate.mjs'
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects a V4 typecheck command that omits a workspace package
+   → module.validatePhase1CommandContract is not a function
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > requires the direct database command to use the environment-loading workspace script
+   → module.validatePhase1CommandContract is not a function
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > requires the WP1.7 verifier to receive an exact SHA argument
+   → module.validatePhase1CommandContract is not a function
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects WP1.7 evidence detached from the requested candidate SHA
+   → module.validateWp17CandidateVerifier is not a function
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects WP1.7 evidence with missing or empty command output
+   → module.validateWp17CandidateVerifier is not a function
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects WP1.7 evidence missing its required BDD scenario
+   → module.validateWp17CandidateVerifier is not a function
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > requires mandatory CI gate execution and artifact retention on failure
+   → module.validatePhase1CommandContract is not a function
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > requires CI checks to run for codex feature-branch pushes
+   → module.validatePhase1CommandContract is not a function
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > passes the exact candidate SHA to WP1.7 and stops after a failed required child
+   → expected [Function] to throw error matching /required child failed/ but got 'Failed to load url ../../tools/run_ph…'
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > refuses to start the aggregate without a full candidate SHA
+   → expected [Function] to throw error matching /full clean candidate commit/ but got 'Failed to load url ../../tools/run_ph…'
+ ✓ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > propagates child nonzero exit
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > propagates child signal termination
+   → expected [Function] to throw error matching /SIGTERM/ but got 'Failed to load url ../../tools/phase1…'
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > propagates child spawn error
+   → expected [Function] to throw error matching /spawn failed/ but got 'Failed to load url ../../tools/phase1…'
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > propagates a rejected asynchronous child process
+   → expected [Function] to throw error matching /async child rejected/ but got 'Failed to load url ../../tools/phase1…'
+ × tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects a missing executable instead of reporting a successful check
+   → expected [Function] to throw error matching /ENOENT|not found/i but got 'Failed to load url ../../tools/phase1…'
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > accepts the repository scripts, workflow, and intended check targets
+TypeError: module.validatePhase1CommandContract is not a function
+ ❯ validate tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:13:17
+     11| const validate = async (...args: Parameters<typeof import('../../tools…
+     12|   const module = await import('../../tools/phase1-contracts.js');
+     13|   return module.validatePhase1CommandContract(...args);
+       |                 ^
+     14| };
+     15| const validateWp17 = async (source: string) => {
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:30:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects an aggregate gate that omits the required database package suite
+Error: ENOENT: no such file or directory, open 'C:\Workspace\GitHub\Prototype\tests\wp7.1-red-run\tools\run_phase1_gate.mjs'
+ ❯ readText tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:8:36
+      6| const root = path.resolve(path.dirname(fileURLToPath(import.meta.url))…
+      7| const readJson = (file: string) => JSON.parse(readFileSync(path.join(r…
+      8| const readText = (file: string) => readFileSync(path.join(root, file),…
+       |                                    ^
+      9| const packageJson = readJson('package.json');
+     10| const workflow = readText('.github/workflows/ci.yml');
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:34:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'open', path: 'C:\Workspace\GitHub\Prototype\tests\wp7.1-red-run\tools\run_phase1_gate.mjs' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects predecessor checks reordered within the aggregate
+Error: ENOENT: no such file or directory, open 'C:\Workspace\GitHub\Prototype\tests\wp7.1-red-run\tools\run_phase1_gate.mjs'
+ ❯ readText tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:8:36
+      6| const root = path.resolve(path.dirname(fileURLToPath(import.meta.url))…
+      7| const readJson = (file: string) => JSON.parse(readFileSync(path.join(r…
+      8| const readText = (file: string) => readFileSync(path.join(root, file),…
+       |                                    ^
+      9| const packageJson = readJson('package.json');
+     10| const workflow = readText('.github/workflows/ci.yml');
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:39:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'open', path: 'C:\Workspace\GitHub\Prototype\tests\wp7.1-red-run\tools\run_phase1_gate.mjs' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects a V4 typecheck command that omits a workspace package
+TypeError: module.validatePhase1CommandContract is not a function
+ ❯ validate tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:13:17
+     11| const validate = async (...args: Parameters<typeof import('../../tools…
+     12|   const module = await import('../../tools/phase1-contracts.js');
+     13|   return module.validatePhase1CommandContract(...args);
+       |                 ^
+     14| };
+     15| const validateWp17 = async (source: string) => {
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:49:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > requires the direct database command to use the environment-loading workspace script
+TypeError: module.validatePhase1CommandContract is not a function
+ ❯ validate tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:13:17
+     11| const validate = async (...args: Parameters<typeof import('../../tools…
+     12|   const module = await import('../../tools/phase1-contracts.js');
+     13|   return module.validatePhase1CommandContract(...args);
+       |                 ^
+     14| };
+     15| const validateWp17 = async (source: string) => {
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:55:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > requires the WP1.7 verifier to receive an exact SHA argument
+TypeError: module.validatePhase1CommandContract is not a function
+ ❯ validate tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:13:17
+     11| const validate = async (...args: Parameters<typeof import('../../tools…
+     12|   const module = await import('../../tools/phase1-contracts.js');
+     13|   return module.validatePhase1CommandContract(...args);
+       |                 ^
+     14| };
+     15| const validateWp17 = async (source: string) => {
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:61:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects WP1.7 evidence detached from the requested candidate SHA
+TypeError: module.validateWp17CandidateVerifier is not a function
+ ❯ validateWp17 tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:17:17
+     15| const validateWp17 = async (source: string) => {
+     16|   const module = await import('../../tools/phase1-contracts.js');
+     17|   return module.validateWp17CandidateVerifier(source);
+       |                 ^
+     18| };
+     19| const run = async (...args: Parameters<typeof import('../../tools/phas…
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:66:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects WP1.7 evidence with missing or empty command output
+TypeError: module.validateWp17CandidateVerifier is not a function
+ ❯ validateWp17 tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:17:17
+     15| const validateWp17 = async (source: string) => {
+     16|   const module = await import('../../tools/phase1-contracts.js');
+     17|   return module.validateWp17CandidateVerifier(source);
+       |                 ^
+     18| };
+     19| const run = async (...args: Parameters<typeof import('../../tools/phas…
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:71:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects WP1.7 evidence missing its required BDD scenario
+TypeError: module.validateWp17CandidateVerifier is not a function
+ ❯ validateWp17 tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:17:17
+     15| const validateWp17 = async (source: string) => {
+     16|   const module = await import('../../tools/phase1-contracts.js');
+     17|   return module.validateWp17CandidateVerifier(source);
+       |                 ^
+     18| };
+     19| const run = async (...args: Parameters<typeof import('../../tools/phas…
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:76:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > requires mandatory CI gate execution and artifact retention on failure
+TypeError: module.validatePhase1CommandContract is not a function
+ ❯ validate tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:13:17
+     11| const validate = async (...args: Parameters<typeof import('../../tools…
+     12|   const module = await import('../../tools/phase1-contracts.js');
+     13|   return module.validatePhase1CommandContract(...args);
+       |                 ^
+     14| };
+     15| const validateWp17 = async (source: string) => {
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:81:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > requires CI checks to run for codex feature-branch pushes
+TypeError: module.validatePhase1CommandContract is not a function
+ ❯ validate tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:13:17
+     11| const validate = async (...args: Parameters<typeof import('../../tools…
+     12|   const module = await import('../../tools/phase1-contracts.js');
+     13|   return module.validatePhase1CommandContract(...args);
+       |                 ^
+     14| };
+     15| const validateWp17 = async (source: string) => {
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:86:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > passes the exact candidate SHA to WP1.7 and stops after a failed required child
+AssertionError: expected [Function] to throw error matching /required child failed/ but got 'Failed to load url ../../tools/run_ph…'
+
+- Expected: 
+/required child failed/
+
++ Received: 
+"Failed to load url ../../tools/run_phase1_gate.mjs (resolved id: ../../tools/run_phase1_gate.mjs) in C:/Workspace/GitHub/Prototype/tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts. Does the file exist?"
+
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:97:5
+     95|       return { status: 0 };
+     96|     };
+     97|     await expect(runGate({ candidateSha, run })).rejects.toThrow(/requ…
+       |     ^
+     98|     expect(calls).toHaveLength(1);
+     99|     const completeCalls: string[][] = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > refuses to start the aggregate without a full candidate SHA
+AssertionError: expected [Function] to throw error matching /full clean candidate commit/ but got 'Failed to load url ../../tools/run_ph…'
+
+- Expected: 
+/full clean candidate commit/
+
++ Received: 
+"Failed to load url ../../tools/run_phase1_gate.mjs (resolved id: ../../tools/run_phase1_gate.mjs) in C:/Workspace/GitHub/Prototype/tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts. Does the file exist?"
+
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:107:5
+    105|   it('refuses to start the aggregate without a full candidate SHA', as…
+    106|     let invoked = false;
+    107|     await expect(runGate({ candidateSha: 'abc', run: async () => { inv…
+       |     ^
+    108|       .rejects.toThrow(/full clean candidate commit/);
+    109|     expect(invoked).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > propagates child signal termination
+AssertionError: expected [Function] to throw error matching /SIGTERM/ but got 'Failed to load url ../../tools/phase1…'
+
+- Expected: 
+/SIGTERM/
+
++ Received: 
+"Failed to load url ../../tools/phase1-gate-runner.mjs (resolved id: ../../tools/phase1-gate-runner.mjs) in C:/Workspace/GitHub/Prototype/tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts. Does the file exist?"
+
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:118:5
+    116|   ])('propagates child %s', async (_name, result, expected) => {
+    117|     const spawn = () => ({ ...result, pid: 42 });
+    118|     await expect(run('fake-command', [], { spawn })).rejects.toThrow(e…
+       |     ^
+    119|   });
+    120| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > propagates child spawn error
+AssertionError: expected [Function] to throw error matching /spawn failed/ but got 'Failed to load url ../../tools/phase1…'
+
+- Expected: 
+/spawn failed/
+
++ Received: 
+"Failed to load url ../../tools/phase1-gate-runner.mjs (resolved id: ../../tools/phase1-gate-runner.mjs) in C:/Workspace/GitHub/Prototype/tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts. Does the file exist?"
+
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:118:5
+    116|   ])('propagates child %s', async (_name, result, expected) => {
+    117|     const spawn = () => ({ ...result, pid: 42 });
+    118|     await expect(run('fake-command', [], { spawn })).rejects.toThrow(e…
+       |     ^
+    119|   });
+    120| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > propagates a rejected asynchronous child process
+AssertionError: expected [Function] to throw error matching /async child rejected/ but got 'Failed to load url ../../tools/phase1…'
+
+- Expected: 
+/async child rejected/
+
++ Received: 
+"Failed to load url ../../tools/phase1-gate-runner.mjs (resolved id: ../../tools/phase1-gate-runner.mjs) in C:/Workspace/GitHub/Prototype/tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts. Does the file exist?"
+
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:123:5
+    121|   it('propagates a rejected asynchronous child process', async () => {
+    122|     const spawn = () => Promise.reject(new Error('async child rejected…
+    123|     await expect(run('fake-command', [], { spawn })).rejects.toThrow(/…
+       |     ^
+    124|   });
+    125| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts > REM-WP7.1 gate command contract > rejects a missing executable instead of reporting a successful check
+AssertionError: expected [Function] to throw error matching /ENOENT|not found/i but got 'Failed to load url ../../tools/phase1…'
+
+- Expected: 
+/ENOENT|not found/i
+
++ Received: 
+"Failed to load url ../../tools/phase1-gate-runner.mjs (resolved id: ../../tools/phase1-gate-runner.mjs) in C:/Workspace/GitHub/Prototype/tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts. Does the file exist?"
+
+ ❯ tests/wp7.1-red-run/tests/tooling/phase1_scripts.test.ts:128:5
+    126|   it('rejects a missing executable instead of reporting a successful c…
+    127|     const spawn = () => ({ status: null, signal: null, error: Object.a…
+    128|     await expect(run('missing-required-check', [], { spawn })).rejects…
+       |     ^
+    129|   });
+    130| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 1 passed (18)
+   Start at  00:24:59
+   Duration  1.73s (transform 314ms, setup 0ms, collect 268ms, tests 405ms, environment 0ms, prepare 491ms)
+

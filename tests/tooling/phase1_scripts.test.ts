@@ -8,7 +8,7 @@ const readJson = (file: string) => JSON.parse(readFileSync(path.join(root, file)
 const readText = (file: string) => readFileSync(path.join(root, file), 'utf8');
 const packageJson = readJson('package.json');
 const workflow = readText('.github/workflows/ci.yml');
-const validate = async (...args: Parameters<typeof import('../../tools/phase1-contracts.js')['validatePhase1Gate']>) => {
+const validate = async (...args: Parameters<typeof import('../../tools/phase1-contracts.js')['validatePhase1CommandContract']>) => {
   const module = await import('../../tools/phase1-contracts.js');
   return module.validatePhase1CommandContract(...args);
 };
