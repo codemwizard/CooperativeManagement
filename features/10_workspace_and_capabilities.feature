@@ -41,7 +41,7 @@ Feature: Workspace, status vocabulary and extension capabilities
     When an item verified by the internal verifier is expanded
     Then the chip text includes the verifier, scope, version and "cooperative-internal"
 
-  @REQ-UXW-005 @BDD-UXW-005 @ui @wip
+  @REQ-UXW-005 @BDD-UXW-005 @ui
   Scenario Outline: The status strip uses shape, colour and text together
     When an item with standing "<standing>" is rendered
     Then the chip shows text "<text>" and a "<shape>" icon
