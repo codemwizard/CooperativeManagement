@@ -1,6 +1,6 @@
 import type { WorkspaceAuthorityFactContract, WorkspaceContextFactsContract } from '@symphony/contracts';
 
-export type WorkspacePersona = 'cooperative_member' | 'chairperson' | 'vice_chairperson' | 'secretary' | 'treasurer' | 'internal_verifier' | 'programme_manager' | 'union_ta' | 'self_enroller';
+export type WorkspacePersona = 'cooperative_member' | 'chairperson' | 'vice_chairperson' | 'secretary' | 'treasurer' | 'internal_verifier' | 'programme_manager' | 'union_ta' | 'pfi_analyst' | 'self_enroller';
 
 export interface WorkspaceNavigationItem {
   readonly label: string;
@@ -31,6 +31,7 @@ const navigation: Record<WorkspacePersona, readonly WorkspaceNavigationItem[]> =
     { label: 'By-laws and requirements', path: 'bylaws' },
     { label: 'Evidence register', path: 'evidence' },
     { label: 'Findings and next actions', path: 'findings' },
+    { label: 'Members', path: 'members' },
   ],
   vice_chairperson: [
     { label: 'Overview', path: 'overview' },
@@ -61,6 +62,7 @@ const navigation: Record<WorkspacePersona, readonly WorkspaceNavigationItem[]> =
     { label: 'Evidence register', path: 'evidence' },
     { label: 'Verification queue', path: 'verification-queue' },
     { label: 'Findings and next actions', path: 'findings' },
+    { label: 'Members', path: 'members' },
   ],
   programme_manager: [
     { label: 'Pipeline', path: 'pipeline' },
@@ -71,6 +73,10 @@ const navigation: Record<WorkspacePersona, readonly WorkspaceNavigationItem[]> =
   ],
   union_ta: [
     { label: 'Cohort', path: 'cohort' },
+    { label: 'Capability gaps', path: 'capability-gaps' },
+  ],
+  pfi_analyst: [
+    { label: 'Institutional findings', path: 'institutional-findings' },
     { label: 'Capability gaps', path: 'capability-gaps' },
   ],
   self_enroller: [
@@ -103,6 +109,7 @@ const personaLabel: Record<WorkspacePersona, string> = {
   internal_verifier: 'Internal verifier',
   programme_manager: 'Programme manager',
   union_ta: 'Union TA',
+  pfi_analyst: 'Lender analyst',
   self_enroller: 'Self-enroller',
 };
 
@@ -118,6 +125,9 @@ export function presentWorkspaceContexts(data: WorkspaceContextFactsContract): P
       contexts.push(contextFromFact(fact, 'internal_verifier'));
     } else if (fact.kind === 'institutional_role' && fact.authority === 'union_ta') {
       contexts.push(contextFromFact(fact, 'union_ta'));
+    } else if (fact.kind === 'institutional_role' && fact.authority === 'pfi_analyst'
+      && fact.organizationKind === 'financial_institution' && fact.scopeOrganizationIds.length > 0) {
+      contexts.push(contextFromFact(fact, 'pfi_analyst'));
     } else if (fact.kind === 'enrolment' && fact.authority === 'self_enroller') {
       contexts.push(contextFromFact(fact, 'self_enroller'));
     } else if (fact.kind === 'platform_role' && fact.authority === 'programme_manager') {
@@ -126,7 +136,7 @@ export function presentWorkspaceContexts(data: WorkspaceContextFactsContract): P
       contexts.push(contextFromFact(fact, 'programme_manager'));
     }
   }
-  const personaOrder: WorkspacePersona[] = ['cooperative_member', 'chairperson', 'vice_chairperson', 'secretary', 'treasurer', 'internal_verifier', 'programme_manager', 'union_ta', 'self_enroller'];
+const personaOrder: WorkspacePersona[] = ['cooperative_member', 'chairperson', 'vice_chairperson', 'secretary', 'treasurer', 'internal_verifier', 'programme_manager', 'union_ta', 'pfi_analyst', 'self_enroller'];
   return contexts.sort((a, b) => personaOrder.indexOf(a.persona) - personaOrder.indexOf(b.persona)
     || (a.organizationName ?? '').localeCompare(b.organizationName ?? '', 'en') || a.id.localeCompare(b.id, 'en'));
 }
@@ -162,5 +172,5 @@ export function selectWorkspaceContext(
     return authorized.find((context) => context.organizationId === input.cooperativeId) ?? authorized[0];
   }
 
-  return contexts[0];
+  return input.cooperativeId ? undefined : contexts[0];
 }

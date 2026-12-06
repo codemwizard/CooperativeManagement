@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Migration inventory through 0045; includes WP3.2 durable identifier rotation audit, WP3.4 lifecycle audit, and the WP4.1 protected purge success ledger. The purge audit table is classified separately and never enters the deletion allowlist. WP4.2 assigns explicit tenant-row scope to every deletion entry; database-wide delete dispositions were removed. WP4.2 treats only sessions bound to the fixed synthetic tenant as resettable; NULL-tenant anonymous sessions and all other tenants remain preserved. The fixed synthetic tenant anchor is preserved to keep append-only security-attempt references valid.",
+  "source": "Migration inventory through 0049; includes WP6.3 explicit institutional scope; all deletion entries remain tenant-scoped.",
   "status": "WP4.1 read-only preflight passed; WP4.2 targets one deterministic synthetic tenant with auth-session history preserved by scoped revocation/unlink",
   "target": {
     "database": "symphony_phase1_test",
@@ -52,6 +52,7 @@
     "evidence_support_items",
     "evidence_versions",
     "evidence_items",
+    "institutional_cooperative_read_scopes",
     "institutional_role_assignments",
     "meeting_rules",
     "membership_rules",
@@ -151,14 +152,14 @@
       "predicate": "EXISTS (SELECT 1 FROM symphony.persons p WHERE p.id = person_id AND p.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
+      "table": "cooperative_transaction_evidence",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
       "table": "delegations",
       "disposition": "delete_test_tenant_rows_only",
       "predicate": "EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = delegator_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = delegatee_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
-    },
-    {
-      "table": "event_outbox",
-      "disposition": "delete_test_tenant_rows_only",
-      "predicate": "EXISTS (SELECT 1 FROM symphony.domain_events e WHERE e.id = event_id AND e.tenant_id = captured_test_tenant_id)"
     },
     {
       "table": "domain_events",
@@ -189,6 +190,11 @@
       "table": "enrolment_sessions",
       "disposition": "delete_test_tenant_rows_only",
       "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '') AND EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = enroller_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND (representative_person_id IS NULL OR EXISTS (SELECT 1 FROM symphony.persons p WHERE p.id = representative_person_id AND p.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')))"
+    },
+    {
+      "table": "event_outbox",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "EXISTS (SELECT 1 FROM symphony.domain_events e WHERE e.id = event_id AND e.tenant_id = captured_test_tenant_id)"
     },
     {
       "table": "evidence_admissions",
@@ -224,6 +230,11 @@
       "table": "evidence_versions",
       "disposition": "delete_test_tenant_rows_only",
       "predicate": "EXISTS (SELECT 1 FROM symphony.evidence_items i JOIN symphony.organizations o ON o.id = i.organization_id WHERE i.id = evidence_item_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = supplier_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND (collector_user_id IS NULL OR EXISTS (SELECT 1 FROM symphony.users u WHERE u.id = collector_user_id AND u.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')))"
+    },
+    {
+      "table": "institutional_cooperative_read_scopes",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '') AND EXISTS (SELECT 1 FROM symphony.institutional_role_assignments a WHERE a.id = institutional_role_assignment_id AND a.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')) AND EXISTS (SELECT 1 FROM symphony.organizations o WHERE o.id = target_organization_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
     },
     {
       "table": "institutional_role_assignments",
@@ -342,11 +353,6 @@
     },
     {
       "table": "temporary_credentials",
-      "disposition": "delete_test_tenant_rows_only",
-      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
-    },
-    {
-      "table": "cooperative_transaction_evidence",
       "disposition": "delete_test_tenant_rows_only",
       "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },

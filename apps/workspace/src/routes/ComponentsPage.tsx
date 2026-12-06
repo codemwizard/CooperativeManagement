@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import '../design-tokens/tokens.css';
 import '../styles/workspace-accessibility.css';
+import { EvidenceStandingChip } from '../components/EvidenceStandingChip.js';
 
 const tokens = [
   ['Brand', '--color-brand-500', '#009b87'],
@@ -13,6 +14,11 @@ const plannedComponents = [
   'Buttons', 'Badges', 'Cards', 'Form inputs', 'Evidence standing indicator',
   'Timeline and audit trail', 'Officer appointment card', 'By-law status banner',
 ];
+
+const evidenceStandings = [
+  'asserted', 'supported', 'awaiting_duty_submission', 'draft_submitted',
+  'approved_official', 'verified_internal', 'held_draft', 'disputed',
+] as const;
 
 export function ComponentsPage(): React.ReactElement {
   useEffect(() => {
@@ -30,7 +36,18 @@ export function ComponentsPage(): React.ReactElement {
           <span className="components-badge components-pending">Components pending Phase 1</span>
         </p>
       </header>
-      <p>This route documents the shared design system. Interactive library components are not implemented yet.</p>
+      <p>This route documents the shared design system. The examples below are synthetic component examples, not cooperative records.</p>
+
+      <section aria-labelledby="evidence-status-examples-heading">
+        <h2 id="evidence-status-examples-heading">Evidence status examples</h2>
+        <ul aria-label="Synthetic evidence status examples">
+          {evidenceStandings.map((standing) => (
+            <li key={standing} data-testid={`evidence-example-${standing}`}>
+              <EvidenceStandingChip standing={standing} />
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="design-tokens-heading">
         <h2 id="design-tokens-heading">Design tokens</h2>

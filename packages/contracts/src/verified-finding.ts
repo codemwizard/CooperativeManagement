@@ -23,3 +23,15 @@ export const verifiedFindingProjectionSchema = z.object({
 
 export const verifiedFindingListSchema = z.array(verifiedFindingProjectionSchema);
 export type VerifiedFindingProjection = z.infer<typeof verifiedFindingProjectionSchema>;
+
+export const institutionalFindingProjectionSchema = z.object({
+  findingId: z.string().guid(),
+  evidenceItemId: z.string().guid(),
+  versionNumber: z.number().int().positive(),
+  standing: z.literal('verified_internal'),
+  scope: z.string().min(1),
+  findingAt: z.string().datetime(),
+}).strict();
+
+export const institutionalFindingListSchema = z.array(institutionalFindingProjectionSchema);
+export type InstitutionalFindingProjection = z.infer<typeof institutionalFindingProjectionSchema>;

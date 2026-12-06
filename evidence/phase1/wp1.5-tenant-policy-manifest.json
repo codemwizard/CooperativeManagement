@@ -2,7 +2,7 @@
   "version": 1,
   "status": "candidate_frozen_pending_restricted_role_integration_and_review",
   "source": "Migration inventory through 0039; WP3.2 adds identifier versioning and append-only rotation audit. Effective restricted-role verification for this addition is tied to the WP3.2 candidate evidence.",
-  "table_count": 52,
+  "table_count": 53,
   "policy_entries": [
     {
       "table": "acting_officer_appointment_endings",
@@ -371,6 +371,21 @@
       "update_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
       "mismatch_fixture": "wp32-rotation-audit-cross-tenant-insert",
       "missing_parent_fixture": "wp32-rotation-audit-missing-tenant-context"
+    },
+    {
+      "table": "institutional_cooperative_read_scopes",
+      "parent_tables": [
+        "institutional_role_assignments",
+        "organizations"
+      ],
+      "tenant_resolution_sql": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "missing_parent_behavior": "Composite foreign keys require a same-tenant PFI role assignment and cooperative target; a missing or empty tenant context denies access.",
+      "cross_tenant_parent_behavior": "Composite foreign keys reject a cross-tenant institutional assignment or organization; the direct tenant predicate independently denies another tenant.",
+      "insert_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_using": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "update_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
+      "mismatch_fixture": "wp63-pfi-read-scope-cross-tenant",
+      "missing_parent_fixture": "wp63-pfi-read-scope-missing-parent"
     },
     {
       "table": "institutional_role_assignments",
@@ -760,5 +775,5 @@
       "app_execute": true
     }
   },
-  "required_tenant_scoped_count": 52
+  "required_tenant_scoped_count": 53
 }

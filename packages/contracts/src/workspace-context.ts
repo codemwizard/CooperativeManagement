@@ -5,7 +5,7 @@ const authorityCode = z.enum([
   'member', 'chairperson', 'vice_chairperson', 'secretary', 'treasurer', 'director',
   'committee_chair', 'committee_member', 'internal_verifier', 'field_agent', 'delegate',
   'acting_officer', 'programme_manager', 'programme_manager_ta_delegation_scope',
-  'union_ta', 'self_enroller',
+  'union_ta', 'pfi_analyst', 'self_enroller',
 ]);
 
 export const workspaceAuthorityFactSchema = z.object({
@@ -14,7 +14,7 @@ export const workspaceAuthorityFactSchema = z.object({
   authority: authorityCode,
   organizationId: uuid.nullable(),
   organizationName: z.string().min(1).max(240).nullable(),
-  organizationKind: z.enum(['cooperative', 'union', 'federation']).nullable(),
+  organizationKind: z.enum(['cooperative', 'union', 'federation', 'financial_institution']).nullable(),
   personId: uuid.nullable(),
   membershipId: uuid.nullable(),
   scopeOrganizationIds: z.array(uuid),

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Root migrations 0001-0041; includes current WP3.2 identifier key-version and durable rotation-audit tables. WP1.5 restricted-role evidence for post-0035 additions remains candidate-specific and pending.",
+  "source": "Root migrations 0001-0049; includes WP6.3 explicit institutional cooperative read scope.",
   "tables": [
     {
       "table": "acceptance_policies",
@@ -192,6 +192,12 @@
       "table": "identity_check_methods",
       "classification": "global_catalogue_read_only",
       "scope_basis": "Global list of identity-check methods.",
+      "rls_current": false
+    },
+    {
+      "table": "institutional_cooperative_read_scopes",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite same-tenant institutional assignment and cooperative references.",
       "rls_current": false
     },
     {

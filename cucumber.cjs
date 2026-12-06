@@ -61,6 +61,18 @@ module.exports = {
     format: ['progress'],
     tags: '(@BDD-UXW-010 or @BDD-UXW-011)',
   },
+  wp63: {
+    paths: ['features/10_workspace_and_capabilities.feature', 'Implementation-Plan-V4/features/02_identity_privacy_and_access.feature'],
+    requireModule: [],
+    import: [
+      'packages/testkit/src/step-definitions/world.ts',
+      'packages/testkit/src/step-definitions/workspace-live-steps.ts',
+      'packages/testkit/src/step-definitions/wp6_3-live-steps.ts',
+    ],
+    format: ['progress'],
+    tags: '(@BDD-UXW-005 or @BDD-UXW-009 or @BDD-UXW-013 or @BDD-UXW-015 or @BDD-PRV-005)',
+    parallel: 1,
+  },
   telemetry: {
     paths: ['features/09_commands_audit_and_integrity.feature'],
     requireModule: [],

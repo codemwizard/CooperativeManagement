@@ -6,7 +6,7 @@ export interface WorkspaceAuthorityFact {
   readonly authority: string;
   readonly organizationId: string | null;
   readonly organizationName: string | null;
-  readonly organizationKind: 'cooperative' | 'union' | 'federation' | null;
+  readonly organizationKind: 'cooperative' | 'union' | 'federation' | 'financial_institution' | null;
   readonly personId: string | null;
   readonly membershipId: string | null;
   readonly scopeOrganizationIds: readonly string[];
@@ -223,6 +223,40 @@ export class PostgresWorkspaceContextRepository {
         sourceId: row.id, kind: 'institutional_role', authority: row.role_code,
         organizationId: row.institution_organization_id, organizationName: row.institution_name,
         organizationKind: row.institution_kind, personId, membershipId: null,
+        scopeOrganizationIds: row.target_organization_ids, scopeMode: 'delegated_organizations',
+        sourceRef: row.source_ref, effectiveAt: row.granted_at.toISOString(), expiresAt: row.expires_at?.toISOString() ?? null,
+      });
+
+      const pfiScopes = await client.query<{
+        id: string; institution_organization_id: string; institution_name: string;
+        granted_at: Date; expires_at: Date | null; source_ref: string; target_organization_ids: string[];
+      }>(
+        `SELECT a.id, a.institution_organization_id, institution.name AS institution_name,
+                a.granted_at, a.expires_at, a.source_ref,
+                COALESCE(array_agg(DISTINCT scope.target_organization_id ORDER BY scope.target_organization_id)
+                  FILTER (WHERE scope.id IS NOT NULL), ARRAY[]::uuid[])::text[] AS target_organization_ids
+           FROM symphony.institutional_role_assignments a
+           JOIN symphony.organizations institution
+             ON institution.id = a.institution_organization_id AND institution.tenant_id = a.tenant_id
+            AND institution.organization_kind = 'financial_institution'
+           JOIN symphony.institutional_cooperative_read_scopes scope
+             ON scope.institutional_role_assignment_id = a.id AND scope.tenant_id = a.tenant_id
+            AND scope.granted_at <= transaction_timestamp()
+            AND (scope.expires_at IS NULL OR scope.expires_at > transaction_timestamp())
+            AND (scope.revoked_at IS NULL OR scope.revoked_at > transaction_timestamp())
+           JOIN symphony.organizations target
+             ON target.id = scope.target_organization_id AND target.tenant_id = a.tenant_id
+            AND target.organization_kind = 'cooperative'
+          WHERE a.tenant_id = $1::uuid AND a.user_id = $2::uuid AND a.role_code = 'pfi_analyst'
+            AND a.granted_at <= transaction_timestamp()
+            AND (a.expires_at IS NULL OR a.expires_at > transaction_timestamp())
+            AND (a.revoked_at IS NULL OR a.revoked_at > transaction_timestamp())
+          GROUP BY a.id, institution.name ORDER BY a.id`, [tenantId, userId],
+      );
+      for (const row of pfiScopes.rows) facts.push({
+        sourceId: row.id, kind: 'institutional_role', authority: 'pfi_analyst',
+        organizationId: row.institution_organization_id, organizationName: row.institution_name,
+        organizationKind: 'financial_institution', personId, membershipId: null,
         scopeOrganizationIds: row.target_organization_ids, scopeMode: 'delegated_organizations',
         sourceRef: row.source_ref, effectiveAt: row.granted_at.toISOString(), expiresAt: row.expires_at?.toISOString() ?? null,
       });

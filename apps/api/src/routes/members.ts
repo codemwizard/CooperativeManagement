@@ -23,6 +23,9 @@ export interface MemberMutationContext {
 }
 
 export interface MemberMutationRepository {
+  list(input: { readonly tenantId: string; readonly organizationId: string }): Promise<readonly {
+    readonly membershipId: string; readonly memberReference: string; readonly identifierDisplay: string;
+  }[]>;
   add(input: MemberMutationContext & {
     readonly name: string;
     readonly identifierType: 'nrc' | 'community_attested';
@@ -34,10 +37,29 @@ export interface MemberMutationRepository {
 /** D-24's minimal authenticated member add/edit API. Membership verification is read-only integration evidence. */
 export function createMemberRoutes(
   repository: MemberMutationRepository,
+  contextRepository: { resolve(userId: string, tenantId: string): Promise<{ facts: readonly {
+    kind: string; authority: string; organizationId: string | null;
+  }[] } | undefined> },
   options: { readonly dataMode: 'test' | 'real' },
 ): FastifyPluginAsync {
   const dataModeGuard = new DataModeGuard({ mode: options.dataMode });
   return async (fastify) => {
+    fastify.get<{ Querystring: { organizationId?: string } }>('/privacy/members', async (request, reply) => {
+      reply.header('Cache-Control', 'no-store, private');
+      const session = request.authSession;
+      if (!session) return reply.status(401).send({ code: 'UNAUTHENTICATED' });
+      const organizationId = z.string().uuid().safeParse(request.query.organizationId);
+      if (!organizationId.success) return reply.status(400).send({ code: 'INVALID_REQUEST' });
+      const context = await contextRepository.resolve(session.userId, session.tenantId);
+      const authorized = context?.facts.some((fact) => fact.organizationId === organizationId.data
+        && ((fact.kind === 'appointment' && fact.authority === 'secretary')
+          || (fact.kind === 'capacity' && fact.authority === 'internal_verifier')));
+      // Institutions, Union TA and actors from another cooperative never get
+      // member-level data, even when another read scope is available.
+      const data = authorized ? await repository.list({ tenantId: session.tenantId, organizationId: organizationId.data }) : [];
+      return { data };
+    });
+
     fastify.post<{ Body: unknown }>('/privacy/members', async (request, reply) => {
       reply.header('Cache-Control', 'no-store, private');
       const session = request.authSession;

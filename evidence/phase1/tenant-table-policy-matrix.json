@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "source": "evidence/phase1/tenant-table-inventory.json checked against root migrations 0001-0041; migration 0039 adds the append-only tenant-scoped identifier rotation audit table.",
+  "source": "evidence/phase1/tenant-table-inventory.json checked against root migrations 0001-0049; migration 0048 adds explicit PFI cooperative read scope.",
   "owner_decision": "D-03 strict tenant RLS and restricted role approved by explicit user direction 2026-11-07",
   "roles": {
     "application": "symphony_app (provisioned on local symphony_phase1_test; original 55-table WP1.5 matrix and ephemeral CI bootstrap/finalizer verified in CI run 43683206104 on candidate d7fbf5851b11b07b65bde36f062db7b21f487947; WP2.2 migration 0016 adds six physical tables and has separate candidate-bound app-role evidence)",
@@ -726,6 +726,23 @@
       "status": "REM-WP1.5 applied and verified this approved table grant/policy row under the actual restricted symphony_app role in CI run 43683206104; the raw full-suite result is retained in the candidate evidence directory."
     },
     {
+      "table": "institutional_cooperative_read_scopes",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id with composite same-tenant references to the institutional role assignment and cooperative target.",
+      "scope_resolution": "The PFI-to-cooperative read scope is explicit, active, tenant-bound and never inferred from the institution role alone.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": false,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id from the authenticated WP5.3 session; the client cannot supply scope.",
+      "access_policy": "Read-only PFI cooperative access. The institution assignment must be pfi_analyst at a financial institution and the target must be a same-tenant cooperative.",
+      "status": "Created by WP6.3 migration 0048; exact-candidate restricted-role and wrong-scope checks required."
+    },
+    {
       "table": "institutional_role_assignments",
       "classification": "tenant_scoped",
       "scope_basis": "Tenant-scoped institutional role assignment with same-tenant user and organization foreign keys.",
@@ -1388,7 +1405,7 @@
       "update_with_check",
       "mismatch_fixture_and_test"
     ],
-    "tenant_scoped_table_count": 52,
+    "tenant_scoped_table_count": 53,
     "rule": "The executable candidate expressions are in the REM-WP1.5 manifest and migrations 0013-0017. The original 37 tenant policies were verified in the historical PostgreSQL 18.0 candidate; later additions require task-specific restricted-role evidence. scope_resolution prose alone does not qualify."
   },
   "authority_source_boundary": {

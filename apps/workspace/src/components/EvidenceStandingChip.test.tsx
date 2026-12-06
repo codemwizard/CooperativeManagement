@@ -4,6 +4,23 @@ import { describe, expect, it } from 'vitest';
 import { EvidenceStandingChip } from './EvidenceStandingChip.js';
 
 describe('EvidenceStandingChip', () => {
+  it.each([
+    ['asserted', 'Self-declared', 'half-filled'],
+    ['supported', 'Supported (proof attached)', 'half-filled'],
+    ['awaiting_duty_submission', 'Working copy, outside Secretary process', 'dashed-outline'],
+    ['draft_submitted', 'Draft, awaiting approval', 'open-square'],
+    ['approved_official', 'Official cooperative record', 'filled-square'],
+    ['verified_internal', 'Cooperative-verified (internal)', 'ringed-circle'],
+    ['held_draft', 'Held as draft: by-law not amended', 'hourglass'],
+    ['disputed', 'Disputed', 'triangle'],
+  ])('renders %s with visible text and a distinct shape', (standing, text, shape) => {
+    const html = renderToStaticMarkup(React.createElement(EvidenceStandingChip, { standing }));
+    expect(html).toContain(text);
+    expect(html).toContain(`data-shape="${shape}"`);
+    expect(html).toContain('aria-label=');
+    expect(html).toContain('aria-hidden="true"');
+  });
+
   it('renders internal verification with a visible text label, shape, and accessible name', () => {
     const html = renderToStaticMarkup(React.createElement(EvidenceStandingChip, { standing: 'verified_internal' }));
     expect(html).toContain('Cooperative-verified (internal)');

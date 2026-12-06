@@ -129,7 +129,7 @@ describe('presenterTest_noBannedWords', () => {
 describe('workspace context selection', () => {
   const context = (id: string, organizationId: string | null, paths: string[], scope: string[] = []): PresentedWorkspaceContext => ({
     id,
-    persona: id.startsWith('programme_manager') ? 'programme_manager' : 'cooperative_member',
+    persona: id.startsWith('programme_manager') ? 'programme_manager' : id.startsWith('pfi_analyst') ? 'pfi_analyst' : 'cooperative_member',
     label: id,
     organizationId,
     organizationName: null,
@@ -164,6 +164,33 @@ describe('workspace context selection', () => {
       cooperativeId: 'coop-2',
       pathname: '/coop/coop-2',
     })).toBe(secondCooperative);
+  });
+
+  it('maps a trusted PFI role only when it has an explicit cooperative scope', async () => {
+    const { presentWorkspaceContexts } = await import('../presenters/present-workspace-context.js');
+    const pfi = presentWorkspaceContexts({
+      tenantId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+      userId: '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+      resolvedAt: '2026-11-25T10:00:00.000Z', personId: null,
+      facts: [{
+        sourceId: '4f15a1b0-8c9c-4a4f-a0b6-4c3a0b9d9039', kind: 'institutional_role', authority: 'pfi_analyst',
+        organizationId: '3f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', organizationName: 'Synthetic Finance Institution',
+        organizationKind: 'financial_institution', personId: null, membershipId: null,
+        scopeOrganizationIds: ['5f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039'], scopeMode: 'delegated_organizations',
+        sourceRef: 'synthetic-pfi-scope-fixture', effectiveAt: '2026-11-25T09:00:00.000Z', expiresAt: null,
+      }],
+    });
+    expect(pfi).toHaveLength(1);
+    expect(pfi[0]).toMatchObject({
+      persona: 'pfi_analyst',
+      scopeOrganizationIds: ['5f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039'],
+      navigation: [{ path: 'institutional-findings' }, { path: 'capability-gaps' }],
+    });
+    expect(selectWorkspaceContext(pfi, {
+      requestedContextId: pfi[0]!.id,
+      pathname: '/coop/6f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039/institutional-findings',
+      cooperativeId: '6f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+    })).toBeUndefined();
   });
 });
 
