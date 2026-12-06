@@ -3,13 +3,13 @@
 **Companion to:** `Prototype-16-Remediation-Implementation-Plan.md`
 **Rule:** Work strictly from top to bottom. Only one task may be `IN PROGRESS`; do not parallelize tasks or run their test gates concurrently. Existing implementation, tests, docs and evidence are untrusted carry-forward material until audited. For each behavior, write/update the acceptance test first, run and retain the failing red result, implement the smallest correction, and rerun that same test green before regression checks. Do not check an item merely because code exists or an old test passed. Check it only after the required implementation/test/evidence condition is met on the recorded candidate SHA.
 
-## Current execution order and status — 2026-12-06
+## Current execution order and status — 2026-12-07
 
 This status supersedes the November 26 snapshot below. WP3.1–WP3.5 are implementation-accepted with canonical task evidence. WP3.5's implementation was already committed at `97773d99a31dd58247a2d6b5a2ee7dda79458be4`; it is now formally gate-passed on exact candidate `c15cb59eaa14e5cac3450496a8156885df36f8ec` after fresh startup integration (9/9) and BDD-PRV-010 (1 scenario/5 steps) reruns. Do not reimplement WP3.5. Its canonical record is `evidence/phase1/wp3.5/task-evidence.json`.
 
 The immediately preceding checklist snapshot selected WP4.1 after WP3.5. That work has since completed: WP4.1, WP4.2 and WP4.3 have their respective canonical gate-passed evidence records.
 
-**Current status (2026-12-06):** WP4.1–WP4.3 remain gate-passed on their retained candidates. REM-WP6.2 is accepted on candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d`. REM-WP6.3 is accepted on exact implementation candidate `e031fe40570b7b9e6bebe66f99d77fdcb6815261`; its evidence is at `evidence/phase1/wp6.3/task-evidence.json` with 16 live scenarios/92 steps and zero axe violations across the mapped product surfaces. **Next task: REM-WP7.1 — gate command contract.** Phase 1 remains open through WP7.1, candidate refresh for older predecessor evidence, integrated WP7.2 and independent WP8 review; WP1.7 still requires candidate-bound evidence refresh before WP7.2.
+**Current status (2026-12-07):** WP4.1–WP4.3 remain gate-passed on their retained candidates. REM-WP6.2 is accepted on candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d`. REM-WP6.3 is accepted on exact implementation candidate `e031fe40570b7b9e6bebe66f99d77fdcb6815261`; its evidence is at `evidence/phase1/wp6.3/task-evidence.json` with 16 live scenarios/92 steps and zero axe violations across the mapped product surfaces. REM-WP7.1 implementation and local checks are complete, but formal acceptance remains pending an immutable candidate and hosted CI evidence. The worktree is on `codex/phase1-wp7-1-gate-command-contract`; no push was made. Phase 1 remains open through candidate refresh for older predecessor evidence, integrated WP7.2 and independent WP8 review; WP1.7 still requires candidate-bound evidence refresh before WP7.2.
 
 ---
 
@@ -37,7 +37,7 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | REM-WP4.2 / REM-WP4.3 | NOT STARTED | Wait for accepted WP4.1, then implement transaction and CLI/BDD paths. |
 | REM-WP6.2 | ACCEPTED — exact candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d` | Persisted-session authorization, target marker, tenant-only control-fixture mutation, negative API/DB checks, browser BDD, axe panel scan and production-bundle exclusion pass; evidence is at `evidence/phase1/wp6.2/task-evidence.json`. |
 | REM-WP6.3 | Existing partial work — untrusted | Re-audit chip and UI changes; route, provenance, blocked-action, BDD and accessibility acceptance remain. |
-| REM-WP7.1 | Existing partial work — untrusted | Re-audit validator and its tests test-first; actual script/environment/failure propagation requirements remain. |
+| REM-WP7.1 | TESTED / NOT ACCEPTED — local implementation and static gates pass | Canonical working-tree evidence is at `evidence/phase1/wp7.1/task-evidence.json`; immutable candidate and hosted CI acceptance remain pending. |
 
 Only the next task actually being executed may be marked `IN PROGRESS`. The table above records carry-forward classification, not simultaneous active work. Do not start a task until the previous task is accepted.
 
@@ -315,34 +315,35 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 
 ## Task 12 — REM-WP7.1 Gate command contract
 
-- [ ] Verified WP0.9 and WP0.12 predecessors.
-- [ ] Wrote failing validator tests before changing implementation and retained red output for missing/incorrect command and evidence cases.
-- [ ] Enumerated all required Phase 1 commands and intended targets.
-- [ ] Recorded prerequisites, environment and artifact expectations per command.
-- [ ] Validator checks exact required command inventory.
-- [ ] Validator checks command ordering where order matters.
-- [ ] Validator checks all package typechecks and V4 package coverage.
-- [ ] Validator checks BDD scenario/tag completeness and owner mapping.
-- [ ] Validator rejects skipped/@wip/zero-step/mocked-only acceptance.
-- [ ] Validator checks candidate SHA and evidence completeness.
-- [ ] Validator checks child process exit propagation.
-- [ ] Validator rejects ignored errors, swallowed promises and continue-on-error bypasses.
-- [ ] Added negative tests for failing child, spawn error, signal and missing executable.
-- [ ] Added tests for missing script, stale SHA, missing evidence and incomplete BDD report.
-- [ ] CI workflow static checks prove required gate is mandatory.
-- [ ] `npm run test:phase1:contracts` passes after red/green tests.
-- [ ] `npm run verify:phase1:contracts` passes.
-- [ ] `npm run typecheck:v4` passes.
-- [ ] `npm run verify:arch` passes.
-- [ ] `npm run verify:trace` passes.
+- [x] Verified WP0.9 and WP0.12 predecessors.
+- [ ] Wrote failing validator tests before changing implementation; a result summary is retained at `evidence/phase1/wp7.1/red-test-first-summary.md`, but the full raw red transcript is not retained.
+- [x] Enumerated all required Phase 1 commands and intended targets.
+- [x] Recorded prerequisites, environment and artifact expectations per command.
+- [x] Validator checks exact required command inventory.
+- [x] Validator checks command ordering where order matters.
+- [x] Validator checks all package typechecks and V4 package coverage.
+- [x] Validator checks BDD scenario/tag completeness and owner mapping.
+- [x] Validator rejects skipped/@wip/zero-step/mocked-only acceptance.
+- [x] Validator checks candidate SHA and evidence completeness.
+- [x] Validator checks child process exit propagation.
+- [x] Validator rejects ignored errors, swallowed promises and continue-on-error bypasses.
+- [x] Added negative tests for failing child, spawn error, signal and missing executable.
+- [x] Added tests for missing script, stale SHA, missing evidence and incomplete BDD report.
+- [x] CI workflow static checks prove required gate is mandatory and retains its log on failure.
+- [x] `npm run test:phase1:contracts` passes after red/green tests.
+- [x] `npm run verify:phase1:contracts` passes.
+- [x] `npm run typecheck:v4` passes.
+- [x] `npm run build:workspace` passes.
+- [x] `npm run verify:arch` passes.
+- [x] `npm run verify:trace` passes.
 - [ ] Clean CI run of approved aggregate gate passes.
 - [ ] Deliberately failing required child is proven to fail the CI job in a safe test branch/fixture.
 - [ ] Retained CI run ID/URL, logs, reports and candidate SHA.
 - [ ] WP7.1 formally accepted.
 
-**Task status:** `NOT STARTED — UNTRUSTED VALIDATOR; AUDIT AND RED/GREEN REQUIRED`
-**Candidate SHA:** `________________`
-**Evidence path(s):** `________________`
+**Task status:** `TESTED / NOT ACCEPTED — candidate-bound hosted CI acceptance remains pending`
+**Candidate SHA:** `working-tree (implementation not committed)`
+**Evidence path(s):** `evidence/phase1/wp7.1/task-evidence.json`, `evidence/phase1/wp7.1/`
 
 ## Final integrated closeout
 

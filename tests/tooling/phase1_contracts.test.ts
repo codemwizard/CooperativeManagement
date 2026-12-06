@@ -909,15 +909,16 @@ describe('REM-WP0.9 Phase 1 gate contract', () => {
     const dedicatedConfig = readFileSync(path.join(root, 'playwright.phase1.config.ts'), 'utf8');
     const wp6Config = readFileSync(path.join(root, 'playwright.wp6.1.config.ts'), 'utf8');
     const loginApiRunner = readFileSync(path.join(root, 'tools/run_wp5_4_browser.mjs'), 'utf8');
+    const phase1Runner = readFileSync(path.join(root, 'tools/run_phase1_gate.mjs'), 'utf8');
     expect(pkg.scripts['test:e2e']).toContain('tools/run_e2e.mjs');
     expect(pkg.scripts['test:login:api']).toContain('tools/run_wp5_4_browser.mjs');
     expect(loginApiRunner).toContain('playwright.phase1.config.ts');
     expect(loginApiRunner).toContain('tests/workspace/login-api.spec.ts');
-    expect(pkg.scripts['verify:phase1']).toContain('npm run test:login:api');
+    expect(phase1Runner).toContain("'test:login:api'");
     expect(legacyConfig).toMatch(/testIgnore\s*:\s*\[[^\]]*tests\/workspace\/login-api\.spec\.ts/s);
     expect(legacyConfig).toMatch(/testIgnore\s*:\s*\[[^\]]*tests\/workspace\/routes\.spec\.ts/s);
     expect(dedicatedConfig).toContain("testMatch: /login-api\\.spec\\.ts/");
-    expect(pkg.scripts['verify:phase1']).toContain('npm run test:wp6.1');
+    expect(phase1Runner).toContain("'test:wp6.1'");
     expect(wp6Config).toContain('testMatch: /routes\\.spec\\.ts/');
   });
 

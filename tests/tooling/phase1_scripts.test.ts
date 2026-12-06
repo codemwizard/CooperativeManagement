@@ -1,0 +1,130 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const readJson = (file: string) => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
+const readText = (file: string) => readFileSync(path.join(root, file), 'utf8');
+const packageJson = readJson('package.json');
+const workflow = readText('.github/workflows/ci.yml');
+const validate = async (...args: Parameters<typeof import('../../tools/phase1-contracts.js')['validatePhase1Gate']>) => {
+  const module = await import('../../tools/phase1-contracts.js');
+  return module.validatePhase1CommandContract(...args);
+};
+const validateWp17 = async (source: string) => {
+  const module = await import('../../tools/phase1-contracts.js');
+  return module.validateWp17CandidateVerifier(source);
+};
+const run = async (...args: Parameters<typeof import('../../tools/phase1-gate-runner.mjs')['runRequiredCommand']>) => {
+  const module = await import('../../tools/phase1-gate-runner.mjs');
+  return module.runRequiredCommand(...args);
+};
+const runGate = async (...args: Parameters<typeof import('../../tools/run_phase1_gate.mjs')['runPhase1Gate']>) => {
+  const module = await import('../../tools/run_phase1_gate.mjs');
+  return module.runPhase1Gate(...args);
+};
+
+describe('REM-WP7.1 gate command contract', () => {
+  it('accepts the repository scripts, workflow, and intended check targets', async () => {
+    expect(await validate(packageJson, workflow, root)).toEqual([]);
+  });
+
+  it('rejects an aggregate gate that omits the required database package suite', async () => {
+    const runner = readText('tools/run_phase1_gate.mjs').replace("'test:db --workspace @symphony/db'", "'test:db --workspace @symphony/db OMITTED'");
+    expect((await validate(packageJson, workflow, root, runner)).join('\n')).toMatch(/test:db|database/i);
+  });
+
+  it('rejects predecessor checks reordered within the aggregate', async () => {
+    const runner = readText('tools/run_phase1_gate.mjs').replace(
+      "'verify:phase1:predecessors', 'verify:wp1.7'",
+      "'verify:wp1.7', 'verify:phase1:predecessors'",
+    );
+    expect((await validate(packageJson, workflow, root, runner)).join('\n')).toMatch(/order|predecessor/i);
+  });
+
+  it('rejects a V4 typecheck command that omits a workspace package', async () => {
+    const fixture = structuredClone(packageJson);
+    fixture.scripts['typecheck:v4'] = fixture.scripts['typecheck:v4'].replace('npm run typecheck --workspace @symphony/workspace', '');
+    expect((await validate(fixture, workflow, root)).join('\n')).toMatch(/typecheck:v4 omits required workspace @symphony\/workspace/);
+  });
+
+  it('requires the direct database command to use the environment-loading workspace script', async () => {
+    const fixture = structuredClone(packageJson);
+    fixture.scripts['test:db'] = 'cd packages/db && npx vitest run';
+    expect((await validate(fixture, workflow, root)).join('\n')).toMatch(/database suite|test:db/i);
+  });
+
+  it('requires the WP1.7 verifier to receive an exact SHA argument', async () => {
+    const fixture = structuredClone(packageJson);
+    fixture.scripts['verify:wp1.7'] = 'node tools/verify_wp1_7_closure.mjs';
+    expect((await validate(fixture, workflow, root)).join('\n')).toMatch(/WP1\.7|candidate|SHA/i);
+  });
+
+  it('rejects WP1.7 evidence detached from the requested candidate SHA', async () => {
+    const verifier = readText('tools/verify_wp1_7_closure.mjs').replace('assert.equal(record.commit, candidate);', '');
+    expect((await validateWp17(verifier)).join('\n')).toMatch(/candidate SHA|record\.commit/i);
+  });
+
+  it('rejects WP1.7 evidence with missing or empty command output', async () => {
+    const verifier = readText('tools/verify_wp1_7_closure.mjs').replace('await access(command.artifact);', '');
+    expect((await validateWp17(verifier)).join('\n')).toMatch(/artifact|command output/i);
+  });
+
+  it('rejects WP1.7 evidence missing its required BDD scenario', async () => {
+    const verifier = readText('tools/verify_wp1_7_closure.mjs').replace("['BDD-AUD-004']", '[]');
+    expect((await validateWp17(verifier)).join('\n')).toMatch(/BDD|scenario/i);
+  });
+
+  it('requires mandatory CI gate execution and artifact retention on failure', async () => {
+    const noGate = workflow.replace(/verify:phase1[^\n]*/g, '');
+    expect((await validate(packageJson, noGate, root)).join('\n')).toMatch(/workflow|CI|gate/i);
+  });
+
+  it('requires CI checks to run for codex feature-branch pushes', async () => {
+    const noFeaturePush = workflow.replace(", 'codex/**'", '');
+    expect((await validate(packageJson, noFeaturePush, root)).join('\n')).toMatch(/codex feature-branch/);
+  });
+
+  it('passes the exact candidate SHA to WP1.7 and stops after a failed required child', async () => {
+    const calls: string[][] = [];
+    const candidateSha = 'a'.repeat(40);
+    const run = async (_command: string, args: string[]) => {
+      calls.push(args);
+      if (calls.length === 1) throw new Error('required child failed');
+      return { status: 0 };
+    };
+    await expect(runGate({ candidateSha, run })).rejects.toThrow(/required child failed/);
+    expect(calls).toHaveLength(1);
+    const completeCalls: string[][] = [];
+    await runGate({ candidateSha, run: async (_command: string, args: string[]) => { completeCalls.push(args); return { status: 0 }; } });
+    expect(completeCalls).toContainEqual(['run', 'verify:wp1.7', '--', candidateSha]);
+    expect(completeCalls.at(-1)).toEqual(['run', 'test:e2e']);
+  });
+
+  it('refuses to start the aggregate without a full candidate SHA', async () => {
+    let invoked = false;
+    await expect(runGate({ candidateSha: 'abc', run: async () => { invoked = true; return { status: 0 }; } }))
+      .rejects.toThrow(/full clean candidate commit/);
+    expect(invoked).toBe(false);
+  });
+
+  it.each([
+    ['nonzero exit', { status: 7, signal: null, error: undefined }, /7/],
+    ['signal termination', { status: null, signal: 'SIGTERM', error: undefined }, /SIGTERM/],
+    ['spawn error', { status: null, signal: null, error: new Error('spawn failed') }, /spawn failed/],
+  ])('propagates child %s', async (_name, result, expected) => {
+    const spawn = () => ({ ...result, pid: 42 });
+    await expect(run('fake-command', [], { spawn })).rejects.toThrow(expected);
+  });
+
+  it('propagates a rejected asynchronous child process', async () => {
+    const spawn = () => Promise.reject(new Error('async child rejected'));
+    await expect(run('fake-command', [], { spawn })).rejects.toThrow(/async child rejected/);
+  });
+
+  it('rejects a missing executable instead of reporting a successful check', async () => {
+    const spawn = () => ({ status: null, signal: null, error: Object.assign(new Error('not found'), { code: 'ENOENT' }), pid: undefined });
+    await expect(run('missing-required-check', [], { spawn })).rejects.toThrow(/ENOENT|not found/i);
+  });
+});

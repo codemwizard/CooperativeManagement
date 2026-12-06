@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP7.1",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "not_applicable",
+    "bdd_ui_test": "not_applicable",
+    "gate_verified": "pending"
+  },
+  "commit": "working-tree",
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "Not applicable; no database connection was opened in WP7.1.",
+    "database_role": "No database role used; only the test URL variables were loaded and presence-checked.",
+    "data_mode": "test",
+    "key_provider": "unknown"
+  },
+  "commands": [
+    {
+      "command": "npx vitest run tests/tooling/phase1_scripts.test.ts --reporter=verbose (red test-first run before implementation; 9 failures)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp7.1/red-test-first-summary.md"
+    },
+    {
+      "command": "npm run verify:phase1:contracts (131 tests; feature sync; structural validator)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp7.1/phase1-contracts.log"
+    },
+    {
+      "command": "npm run typecheck:v4",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp7.1/typecheck-v4.log"
+    },
+    {
+      "command": "npm run build:workspace",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp7.1/build-workspace.log"
+    },
+    {
+      "command": "npm run verify:arch",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp7.1/architecture.log"
+    },
+    {
+      "command": "npm run verify:trace",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp7.1/traceability.log"
+    },
+    {
+      "command": "Load .env.local and .env from packages/db; verify test mode and presence of isolated test URLs without printing values or opening connections",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp7.1/environment-loading.log"
+    },
+    {
+      "command": "Verify REM-WP0.9 and REM-WP0.12 evidence candidate ancestry",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp7.1/predecessors.log"
+    },
+    {
+      "command": "Validate WP7.1 task evidence against the REM-WP0.12 JSON Schema and secret scanner",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp7.1/evidence-schema.log"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The command contract enumerates required scripts and targets, enforces predecessor/typecheck/build/acceptance ordering, validates all six V4 workspace typechecks, and requires the WP1.7 exact-SHA verifier. Tests reject omitted or reordered checks, missing workspaces, stale candidate binding, missing command artifacts, incomplete BDD evidence, and missing CI wiring. Child nonzero exit, signal, spawn error, rejected promise, and missing executable all fail the command runner; the aggregate stops after the first failure.",
+    "path_proved": "The WP7.1 contract suite passed 18 tests; the full Phase 1 contract suite passed 131 tests, feature sync passed 10 canonical/runnable feature pairs, and the structural validator passed. V4 typecheck, workspace build, architecture and traceability checks passed. No database connection or product BDD path was part of this command-contract task.",
+    "configuration_proved": "Node v26.7.0 and npm 12.2.0 are active. The database workspace command loads both root environment files directly. A no-connection probe confirmed DATA_MODE=test and the admin, app and migration test URL variables are present without exposing their values.",
+    "coverage_limitations": [
+      "The worktree remains uncommitted because Git metadata under .git is read-only in the current sandbox; therefore this record is marked working-tree and cannot yet claim an immutable candidate SHA.",
+      "The hosted CI job and full clean-candidate verify:phase1 aggregate were not run. The user prohibited remote pushes, and the aggregate remains sequenced after candidate-bound predecessor refresh for WP7.2.",
+      "Phase 1 remains open through WP7.2 integrated acceptance and the separate WP8 independent review."
+    ],
+    "predecessors": {
+      "REM-WP0.9": {
+        "result": "passed at f1fa5f9413747c0ac3cbd73413179101d33f653e; candidate is an ancestor of this checkout",
+        "artifact": "evidence/phase1/tasks.json"
+      },
+      "REM-WP0.12": {
+        "result": "passed at f1fa5f9413747c0ac3cbd73413179101d33f653e; candidate is an ancestor of this checkout",
+        "artifact": "evidence/phase1/tasks.json"
+      }
+    }
+  },
+  "limitations": [
+    "This is implementation and local contract evidence, not formal candidate-bound WP7.1 acceptance.",
+    "No push, merge, hosted CI run, integrated Phase 1 gate or independent closure review was performed."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Local implementation and test evidence recorded; candidate-bound gate acceptance and hosted CI remain pending.",
+  "deferred_followups": [
+    {
+      "task_id": "REM-WP7.2",
+      "scope": "Candidate refresh and integrated Phase 1 CI gate.",
+      "acceptance_evidence": "Refresh direct predecessor evidence, including the WP1.7 exact-SHA verifier, then run the full acceptance set on one clean candidate and retain CI logs and artifacts."
+    },
+    {
+      "task_id": "REM-WP8",
+      "scope": "Independent Phase 1 closure review.",
+      "acceptance_evidence": "A separate reviewer records the review after WP7.2 passes."
+    }
+  ]
+}
