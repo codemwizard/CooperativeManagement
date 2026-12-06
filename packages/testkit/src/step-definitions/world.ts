@@ -24,6 +24,7 @@ export class SymphonyWorld {
   page?: Page;
   baseUrl?: string;
   organizationId?: string;
+  outsideOrganizationId?: string;
   visitedRouteTexts: string[] = [];
   routeFocusResults: boolean[] = [];
   activePersona?: string;

@@ -53,16 +53,16 @@ export function authorizeDemoReset(input: {
   if (!isUuid(actorId) || !isUuid(tenantId) || !targetMarker || !input.session) {
     return { allowed: false, reason: 'demo_scope_unconfigured' };
   }
-  const proof = input.targetProof;
-  if (!proof || !proof.databaseIsDisposable || !proof.dataIsSynthetic
-    || proof.tenantId !== tenantId || proof.marker !== targetMarker) {
-    return { allowed: false, reason: 'target_marker_unverified' };
-  }
   if (input.session.userId !== actorId) {
     return { allowed: false, reason: 'wrong_actor' };
   }
   if (input.session.tenantId !== tenantId) {
     return { allowed: false, reason: 'wrong_tenant' };
+  }
+  const proof = input.targetProof;
+  if (!proof || !proof.databaseIsDisposable || !proof.dataIsSynthetic
+    || proof.tenantId !== tenantId || proof.marker !== targetMarker) {
+    return { allowed: false, reason: 'target_marker_unverified' };
   }
   return { allowed: true, tenantId };
 }

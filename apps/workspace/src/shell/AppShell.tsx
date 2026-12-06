@@ -13,13 +13,18 @@ import { ProvenanceDrawer } from './ProvenanceDrawer.js';
 import { CapabilityGapPage } from './CapabilityGapPage.js';
 import { EvidenceRegisterPage } from '../routes/EvidenceRegisterPage.js';
 import { DemoPanel } from '../demo/DemoPanel.js';
+import { readDemoResetAvailability, resetDemoFixture } from '../api/auth-client.js';
 import { publishUiTelemetry } from '../telemetry/ui-telemetry.js';
 import { readWorkspaceContext } from '../api/workspace-client.js';
 import { isOrganizationInContext, presentWorkspaceContexts, selectWorkspaceContext } from '../presenters/present-workspace-context.js';
 import type { WorkspaceContextFactsContract } from '@symphony/contracts';
 import './workspace-shell.css';
 
+const DEMO_CONTROLS_ENABLED = import.meta.env.VITE_DEMO === 'true';
+
+
 export function AppShell(): React.ReactElement {
+  const [demoResetAvailable, setDemoResetAvailable] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [workspaceFacts, setWorkspaceFacts] = useState<WorkspaceContextFactsContract | null>(null);
   const [contextLoadFailed, setContextLoadFailed] = useState(false);
@@ -29,6 +34,13 @@ export function AppShell(): React.ReactElement {
   const navigate = useNavigate();
   const { cooperativeId } = useParams<{ cooperativeId?: string }>();
   const contexts = React.useMemo(() => workspaceFacts ? presentWorkspaceContexts(workspaceFacts) : [], [workspaceFacts]);
+
+  useEffect(() => {
+    if (!DEMO_CONTROLS_ENABLED) return;
+    let mounted = true;
+    void readDemoResetAvailability().then((available) => { if (mounted) setDemoResetAvailable(available); });
+    return () => { mounted = false; };
+  }, []);
   const requestedContextId = new URLSearchParams(location.search).get('context');
   const selectedContext = selectWorkspaceContext(contexts, {
     requestedContextId,
@@ -144,7 +156,7 @@ export function AppShell(): React.ReactElement {
           <ProvenanceDrawer onClose={closeProvenance} />
         )}
       </div>
-      <DemoPanel />
+      {DEMO_CONTROLS_ENABLED && demoResetAvailable && <DemoPanel onReset={resetDemoFixture} />}
     </div>
   );
 }

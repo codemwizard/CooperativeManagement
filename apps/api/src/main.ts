@@ -16,6 +16,7 @@ import { createIdentifierRoutes } from './routes/identifiers.js';
 import { checkOpenBaoIdentifierKeys, createIdentifierRepositoryFromEnvironment } from './identifier-key-composition.js';
 import { PostgresMemberMutationRepository } from './member-mutation-repository.js';
 import { createMemberRoutes } from './routes/members.js';
+import { createDemoResetRoutes, createPostgresDemoResetTargetInspector, readDemoResetScope, resetPostgresDemoControlFixture } from './routes/demo-reset.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -55,6 +56,7 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       dataMode: config.dataMode === 'test' ? 'test' : 'real',
     }));
   };
+  const demoScope = readDemoResetScope(environment);
   const app = buildApiServer({
     config,
     routes: {
@@ -64,6 +66,14 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,
+      ...(config.runtimeProfile === 'demo' ? { demo: createDemoResetRoutes({
+        runtime: config,
+        scope: demoScope,
+        inspector: createPostgresDemoResetTargetInspector({
+          pool, databaseUrl, scope: demoScope, syntheticOnly: environment['SYNTHETIC_ONLY'] === 'true',
+        }),
+        resetDemoTenant: (tenantId) => resetPostgresDemoControlFixture(pool, tenantId),
+      }) } : {}),
     },
     ...(authEvidenceLog ? { logStream: authEvidenceLog } : {}),
     readinessChecks: [

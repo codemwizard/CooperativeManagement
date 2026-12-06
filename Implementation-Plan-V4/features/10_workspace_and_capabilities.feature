@@ -90,7 +90,7 @@ Feature: Workspace, status vocabulary and extension capabilities
   Scenario: Demo tooling is separate from product screens
     When any persona screen is rendered
     Then it contains no reset, tour, event log or scripted step control
-    When the DemoPanel is opened in test mode
+    When the DemoPanel is opened in demo mode
     Then reset requires confirmation before running
 
   @REQ-UXW-004 @BDD-UXW-011 @ui @hard

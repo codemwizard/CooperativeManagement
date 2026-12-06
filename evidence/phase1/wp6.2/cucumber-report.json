@@ -1,0 +1,243 @@
+[
+  {
+    "description": "  The workspace shows exactly what the model supports. It never shows a score on readiness surfaces,\n  never leaks enum text, never claims more than the evidence shows, and always makes capability gaps visible.",
+    "elements": [
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;demo-tooling-is-separate-from-product-screens",
+        "keyword": "Scenario",
+        "line": 90,
+        "name": "Demo tooling is separate from product screens",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 515974199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 525000
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1859521600
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 91,
+            "name": "any persona screen is rendered",
+            "match": {
+              "location": "tools\\wp6_2-demo-live-steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16425999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 92,
+            "name": "it contains no reset, tour, event log or scripted step control",
+            "match": {
+              "location": "tools\\wp6_2-demo-live-steps.ts:19"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6368599
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 93,
+            "name": "the DemoPanel is opened in demo mode",
+            "match": {
+              "location": "tools\\wp6_2-demo-live-steps.ts:28"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 872883399
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 94,
+            "name": "reset requires confirmation before running",
+            "match": {
+              "location": "tools\\wp6_2-demo-live-steps.ts:33"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 91121400
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-004",
+            "line": 89
+          },
+          {
+            "name": "@BDD-UXW-010",
+            "line": 89
+          },
+          {
+            "name": "@ui",
+            "line": 89
+          },
+          {
+            "name": "@hard",
+            "line": 89
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;seed-values-are-never-presented-as-real",
+        "keyword": "Scenario",
+        "line": 97,
+        "name": "Seed values are never presented as real",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 450471199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 165300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 229999
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 98,
+            "name": "an organisation outside the demo tenant",
+            "match": {
+              "location": "tools\\wp6_2-demo-live-steps.ts:51"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 668107099
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 99,
+            "name": "any screen is rendered",
+            "match": {
+              "location": "tools\\wp6_2-demo-live-steps.ts:55"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6374499
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 100,
+            "name": "no seeded name or value appears",
+            "match": {
+              "location": "tools\\wp6_2-demo-live-steps.ts:63"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 98595499
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-004",
+            "line": 96
+          },
+          {
+            "name": "@BDD-UXW-011",
+            "line": 96
+          },
+          {
+            "name": "@ui",
+            "line": 96
+          },
+          {
+            "name": "@hard",
+            "line": 96
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "workspace,-status-vocabulary-and-extension-capabilities",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Workspace, status vocabulary and extension capabilities",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-UXW",
+        "line": 1
+      }
+    ],
+    "uri": "features\\10_workspace_and_capabilities.feature"
+  }
+]

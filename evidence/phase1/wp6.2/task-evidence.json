@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "task_id": "REM-WP6.2",
+  "status": {
+    "implementation": "complete",
+    "unit_test": "passed",
+    "integration_test": "passed",
+    "bdd_ui_test": "passed",
+    "gate_verified": "passed"
+  },
+  "commit": "0ad3cac33c030bb180c8ca1848bc8ab13140517d",
+  "candidate": {
+    "status": "immutable implementation candidate",
+    "head_commit_before_implementation": "c70d91dbfe8a0c76ced9fa3fca789350fab5f8e9",
+    "implementation_commit": "0ad3cac33c030bb180c8ca1848bc8ab13140517d"
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "postgres": "PostgreSQL 18; a generated, marked _demo database on the configured local test server was dropped after acceptance",
+    "database_role": "symphony_app for authenticated runtime and tenant-scoped reset; postgres test-admin for temporary database, migration and synthetic fixture setup/cleanup",
+    "data_mode": "demo runtime with APP_ENV=development, DATA_MODE=test and SYNTHETIC_ONLY=true; regular test profile remains demo-control-disabled",
+    "key_provider": "temporary local test OpenBao for served API/browser BDD"
+  },
+  "predecessors": [
+    { "task_id": "REM-WP0.6", "commit": "f1fa5f9413747c0ac3cbd73413179101d33f653e", "gate_verified": "passed", "ancestor": true },
+    { "task_id": "REM-WP2.2", "commit": "35dcd309e72e2a6c410745c6b77e33dfca6c676d", "gate_verified": "passed", "ancestor": true },
+    { "task_id": "REM-WP6.1", "commit": "0f6bb5cbe91eb7b7f7795b3be3ceb1f9357c799a", "gate_verified": "passed", "ancestor": true }
+  ],
+  "commands": [
+    {
+      "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_wp6_2_demo_tests.mjs",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/focused-test-summary.json"
+    },
+    {
+      "command": "API policy, Fastify route and disposable PostgreSQL session/reset tests (13 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/test-api-wp6.2.log"
+    },
+    {
+      "command": "Workspace demo panel and same-origin API client tests (6 tests)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/test-workspace-wp6.2.log"
+    },
+    {
+      "command": "Served browser/API/PostgreSQL BDD-UXW-010 and BDD-UXW-011 (2 scenarios, 13 steps); scoped axe scan passes",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/cucumber-report.json"
+    },
+    {
+      "command": "node tools/verify_wp6_2_demo_bundle.mjs (production build with raw VITE_DEMO=true)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/production-bundle-check.json"
+    },
+    {
+      "command": "npm run typecheck --workspace @symphony/api",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/typecheck-api.log"
+    },
+    {
+      "command": "npm run typecheck --workspace @symphony/workspace",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/typecheck-workspace.log"
+    },
+    {
+      "command": "npx vitest run tests/tooling/wp6_2_contracts.test.ts --reporter=verbose",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/contracts.log"
+    },
+    {
+      "command": "npm run verify:phase1:feature-sync",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/feature-sync.log"
+    },
+    {
+      "command": "npm run verify:trace",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/traceability.log"
+    },
+    {
+      "command": "npm run verify:arch",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.2/architecture.log"
+    }
+  ],
+  "claims": {
+    "behavior_proved": "The configured persisted actor can reset only the documented demo_control_state row to the stable baseline. An outside-tenant row is unchanged. Wrong actor, tenant, runtime profile, target marker, incomplete configuration and missing session deny before mutation. Reset never invokes WP4 purge or seed.",
+    "path_proved": "The generated synthetic actor signs in through the real browser/API authentication composition. Availability and reset traverse the authenticated Fastify route, server-inspected database marker, restricted app role and tenant RLS. The disposable generated _demo database is removed after the tests.",
+    "configuration_proved": "The client has no actor/tenant fields. Runtime demo configuration is mandatory and remains absent from root .env files by default. Vite exposes controls only under the full demo profile tuple, and the API mounts demo routes only for RUNTIME_PROFILE=demo.",
+    "accessibility_proved": "BDD-UXW-010's browser run performs a scoped axe scan of the confirmation panel; no accessibility violations remain. The operation status is exposed using role=status and aria-live=polite.",
+    "production_bundle_proved": "A production-profile workspace build with VITE_DEMO=true contains none of the demo panel, status route or reset route fingerprints.",
+    "coverage_limitations": [
+      "The accepted operation resets a single non-business control fixture row; it is not a business-data purge or general seed restoration.",
+      "No deployment actor/tenant values are populated in .env or .env.local. A deployment must explicitly supply trusted demo scope and a marked _demo target; otherwise server authorization denies and controls remain hidden.",
+      "The retained browser scenarios cover the mapped UXW-010/011 acceptance only. WP6.3 capability/presentation acceptance and Phase 1 integrated WP7.2/WP8 remain open."
+    ]
+  },
+  "limitations": [
+    "No real cooperative, production, or staging database is accepted as a target.",
+    "No remote push or merge was performed."
+  ],
+  "unresolved_decisions": [],
+  "reviewer": "Implementation and focused acceptance recorded by Codex; independent Phase 1 closure review remains assigned to REM-WP8.",
+  "deferred_followups": [
+    {
+      "task_id": "REM-WP6.3",
+      "scope": "Capability and presentation acceptance.",
+      "acceptance_evidence": "Mapped WP6.3 scenarios and accessibility checks pass against the exact candidate."
+    },
+    {
+      "task_id": "REM-WP7.2",
+      "scope": "Integrated Phase 1 CI gate and refreshed predecessor candidate evidence.",
+      "acceptance_evidence": "All required predecessors and the complete frozen Phase 1 acceptance set pass on one exact candidate."
+    }
+  ]
+}

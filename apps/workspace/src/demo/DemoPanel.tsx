@@ -29,7 +29,7 @@ type Persona = (typeof PERSONAS)[number];
 
 interface DemoPanelProps {
   readonly currentDate?: string;
-  readonly onReset?: () => void;
+  readonly onReset?: () => Promise<void>;
   readonly onPersonaChange?: (persona: Persona) => void;
 }
 
@@ -40,6 +40,9 @@ export function DemoPanel({
 }: DemoPanelProps): React.ReactElement | null {
   const [persona, setPersona] = useState<Persona>('secretary');
   const [confirmReset, setConfirmReset] = useState(false);
+  const [displayDate, setDisplayDate] = useState(currentDate);
+  const [resetStatus, setResetStatus] = useState<'idle' | 'running' | 'complete' | 'failed'>('idle');
+  const [resetting, setResetting] = useState(false);
 
   if (!DEMO_ENABLED) return null;
   const resetAvailable = typeof onReset === 'function';
@@ -54,9 +57,21 @@ export function DemoPanel({
     setConfirmReset(true);
   }
 
-  function handleConfirmReset(): void {
+  async function handleConfirmReset(): Promise<void> {
     setConfirmReset(false);
-    onReset?.();
+    if (!onReset || resetting) return;
+    setResetting(true);
+    setResetStatus('running');
+    try {
+      await onReset();
+      setPersona('secretary');
+      setDisplayDate('2026-01-01');
+      setResetStatus('complete');
+    } catch {
+      setResetStatus('failed');
+    } finally {
+      setResetting(false);
+    }
   }
 
   function handleCancelReset(): void {
@@ -71,8 +86,9 @@ export function DemoPanel({
     >
       <div style={styles.header}>
         <span style={styles.badge}>DEMO</span>
-        <span style={styles.date}>Date: {currentDate}</span>
+        <span style={styles.date}>Date: {displayDate}</span>
       </div>
+      <p style={styles.scope}>Synthetic demo tenant · reset affects this control fixture only.</p>
 
       <div style={styles.row}>
         <label htmlFor="demo-persona-select" style={styles.label}>
@@ -95,13 +111,13 @@ export function DemoPanel({
       <div style={styles.row}>
         {!confirmReset ? (
           <button type="button" onClick={handleResetClick} style={styles.resetBtn}
-            disabled={!resetAvailable}
+            disabled={!resetAvailable || resetting}
             title={resetAvailable ? 'Reset the configured synthetic demo tenant' : 'Server demo scope and reset operation are not configured'}>
             {resetAvailable ? 'Reset data…' : 'Reset unavailable'}
           </button>
         ) : (
           <span style={styles.confirmRow}>
-            <span style={styles.confirmText}>Reset all seed data?</span>
+            <span style={styles.confirmText}>Reset the synthetic demo fixture?</span>
             <button
               type="button"
               onClick={handleConfirmReset}
@@ -119,6 +135,10 @@ export function DemoPanel({
           </span>
         )}
       </div>
+
+      <p role="status" aria-live="polite" style={styles.status}>
+        {resetStatus === 'running' ? 'Resetting demo fixture…' : resetStatus === 'complete' ? 'Demo fixture reset.' : resetStatus === 'failed' ? 'Demo reset was denied or failed.' : ''}
+      </p>
     </aside>
   );
 }
@@ -144,7 +164,7 @@ const styles = {
     marginBottom: '0.5rem',
   },
   badge: {
-    background: '#e53e3e',
+    background: '#c53030',
     color: '#fff',
     padding: '0.125rem 0.375rem',
     borderRadius: '0.25rem',
@@ -156,6 +176,7 @@ const styles = {
     color: 'rgba(255,255,255,0.7)',
     fontSize: '0.75rem',
   },
+  scope: { margin: '0.25rem 0 0.5rem', color: 'rgba(255,255,255,0.75)', fontSize: '0.6875rem', lineHeight: 1.35 },
   row: {
     display: 'flex',
     alignItems: 'center',
@@ -194,8 +215,9 @@ const styles = {
     color: '#fc8181',
     flexShrink: 0,
   },
+  status: { minHeight: '1.25rem', margin: '0.5rem 0 0', color: 'rgba(255,255,255,0.8)' },
   confirmBtn: {
-    background: '#e53e3e',
+    background: '#c53030',
     color: '#fff',
     border: 'none',
     borderRadius: '0.25rem',
