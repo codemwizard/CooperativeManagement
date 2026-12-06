@@ -73,6 +73,10 @@ BEGIN
 END
 $function$;
 
+-- This trigger-only function runs through the trigger; neither PUBLIC nor the
+-- application role should be able to invoke it directly.
+REVOKE ALL ON FUNCTION symphony.validate_institutional_cooperative_read_scope() FROM PUBLIC, symphony_app;
+
 CREATE TRIGGER institutional_cooperative_read_scope_validate
   BEFORE INSERT OR UPDATE ON symphony.institutional_cooperative_read_scopes
   FOR EACH ROW EXECUTE FUNCTION symphony.validate_institutional_cooperative_read_scope();

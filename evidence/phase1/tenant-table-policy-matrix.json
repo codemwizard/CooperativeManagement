@@ -736,11 +736,11 @@
       ],
       "delete_grant": false,
       "required_rls": "ENABLE+FORCE",
-      "current_rls_enabled_and_forced": false,
+      "current_rls_enabled_and_forced": true,
       "explicit_tenant_predicate": true,
       "tenant_context": "SET LOCAL app.tenant_id from the authenticated WP5.3 session; the client cannot supply scope.",
       "access_policy": "Read-only PFI cooperative access. The institution assignment must be pfi_analyst at a financial institution and the target must be a same-tenant cooperative.",
-      "status": "Created by WP6.3 migration 0048; exact-candidate restricted-role and wrong-scope checks required."
+      "status": "Created by WP6.3 migration 0048; ENABLE+FORCE RLS applied and verified by the restricted-role tenant-parent chain fixture."
     },
     {
       "table": "institutional_role_assignments",

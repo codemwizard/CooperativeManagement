@@ -198,7 +198,7 @@
       "table": "institutional_cooperative_read_scopes",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id; composite same-tenant institutional assignment and cooperative references.",
-      "rls_current": false
+      "rls_current": true
     },
     {
       "table": "institutional_role_assignments",

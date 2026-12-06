@@ -379,8 +379,8 @@
         "organizations"
       ],
       "tenant_resolution_sql": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
-      "missing_parent_behavior": "Composite foreign keys require a same-tenant PFI role assignment and cooperative target; a missing or empty tenant context denies access.",
-      "cross_tenant_parent_behavior": "Composite foreign keys reject a cross-tenant institutional assignment or organization; the direct tenant predicate independently denies another tenant.",
+      "missing_parent_behavior": "Composite foreign keys require a same-tenant PFI role assignment and cooperative target; a missing or empty tenant context makes the policy expression false and denies access.",
+      "cross_tenant_parent_behavior": "Composite foreign keys reject a cross-tenant institutional assignment or organization; the direct tenant predicate evaluates false for another tenant and denies access.",
       "insert_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
       "update_using": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",
       "update_with_check": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')",

@@ -431,13 +431,14 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       expect(result.rows[0]?.allowed, sequence.sequence_name).toBe(false);
     }
     const functions = await admin.query<{
-      signature: string; is_enqueue: boolean; is_auth_lookup: boolean; is_member_create: boolean; app_execute: boolean; public_execute: boolean;
+      signature: string; is_enqueue: boolean; is_auth_lookup: boolean; is_member_create: boolean; is_scope_validator: boolean; app_execute: boolean; public_execute: boolean;
       owner: string; oid: string; security_definer: boolean; function_settings: string[] | null;
     }>(
       `SELECT format('%I.%I(%s)', n.nspname, p.proname, pg_catalog.oidvectortypes(p.proargtypes)) AS signature,
               p.oid = 'symphony.enqueue_command_outbox_message(uuid, uuid)'::regprocedure AS is_enqueue,
               p.oid IN ('symphony.lookup_auth_subject(uuid)'::regprocedure, 'symphony.lookup_auth_session(bytea)'::regprocedure) AS is_auth_lookup,
               p.oid = 'symphony.create_pending_member_membership(uuid, uuid, uuid, uuid, uuid)'::regprocedure AS is_member_create,
+              p.oid = 'symphony.validate_institutional_cooperative_read_scope()'::regprocedure AS is_scope_validator,
               p.oid::text AS oid,
               has_function_privilege('symphony_app', p.oid, 'EXECUTE') AS app_execute,
               COALESCE((SELECT bool_or(a.grantee=0 AND a.privilege_type='EXECUTE') FROM aclexplode(COALESCE(p.proacl, acldefault('f',p.proowner))) a), false) AS public_execute,
@@ -471,6 +472,12 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       signature: 'symphony.create_pending_member_membership(uuid, uuid, uuid, uuid, uuid)',
       app_execute: true, public_execute: false, owner: 'symphony_outbox_writer',
       security_definer: true, function_settings: ['search_path=pg_catalog, symphony'],
+    });
+    const scopeValidator = functions.rows.find((row) => row.is_scope_validator);
+    expect(scopeValidator, 'trigger-only PFI scope validator is present').toMatchObject({
+      app_execute: false,
+      public_execute: false,
+      security_definer: false,
     });
     expect(functions.rows.filter((row) => row.app_execute).map((row) => row.oid).sort()).toEqual(
       [enqueue?.oid, memberCreate?.oid, ...authLookups.map((row) => row.oid)].sort(),
@@ -565,6 +572,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
   it('uses unfiltered app-role reads to cover every distinct manifested tenant-parent chain', async () => {
     const ids = Object.fromEntries([
       'state', 'person', 'personIdentifier', 'platformRole', 'roleAssignment', 'event',
+      'institutionOrganization', 'institutionalRoleAssignment', 'institutionalReadScope',
       'capacityGrant', 'delegation', 'enrolmentSession', 'approvalPolicy', 'organizationEnrollment',
       'handover', 'evidenceVersion', 'supportItem', 'admission', 'verificationAssignment',
       'finding', 'findingAttribution', 'userPersonLink', 'requirement', 'requirementLink', 'appointment', 'bylawDocument', 'bylawVersion', 'bylawProvision',
@@ -606,6 +614,19 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       await insert('password_credentials', ids.passwordCredential!,
         'INSERT INTO symphony.password_credentials (id,tenant_id,user_id,secret_hash) VALUES ($1,$2,$3,$4)',
         [ids.passwordCredential, tenantB, userB, '$argon2id$v=19$m=19456,t=2,p=1$YWJj$YWJj']);
+      await insert('organizations', ids.institutionOrganization!,
+        'INSERT INTO symphony.organizations (id,tenant_id,name,organization_kind) VALUES ($1,$2,$3,$4)',
+        [ids.institutionOrganization, tenantB, 'WP1.5 synthetic PFI', 'financial_institution']);
+      await insert('institutional_role_assignments', ids.institutionalRoleAssignment!,
+        `INSERT INTO symphony.institutional_role_assignments
+          (id,tenant_id,user_id,institution_organization_id,role_code,granted_at,source_ref)
+         VALUES ($1,$2,$3,$4,'pfi_analyst',clock_timestamp(),$5)`,
+        [ids.institutionalRoleAssignment, tenantB, userB, ids.institutionOrganization, `wp15-pfi-${ids.institutionalRoleAssignment}`]);
+      await insert('institutional_cooperative_read_scopes', ids.institutionalReadScope!,
+        `INSERT INTO symphony.institutional_cooperative_read_scopes
+          (id,tenant_id,institutional_role_assignment_id,target_organization_id,granted_at,source_ref)
+         VALUES ($1,$2,$3,$4,clock_timestamp(),$5)`,
+        [ids.institutionalReadScope, tenantB, ids.institutionalRoleAssignment, organizationB, `wp15-scope-${ids.institutionalReadScope}`]);
       await insert('domain_events', ids.event!,
         `INSERT INTO symphony.domain_events (id, tenant_id, aggregate_id, aggregate_type, event_type, occurred_at, sequence)
          VALUES ($1,$2,$3,$4,$5,now(),1)`,
@@ -696,6 +717,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
 
       const relationshipCoverage: { table: string; parentTables: string[]; id: string }[] = [
         { table: 'aggregate_states', parentTables: [], id: ids.state! },
+        { table: 'institutional_cooperative_read_scopes', parentTables: ['institutional_role_assignments', 'organizations'], id: ids.institutionalReadScope! },
         { table: 'temporary_credentials', parentTables: [], id: ids.temporaryCredential! },
         { table: 'password_credentials', parentTables: [], id: ids.passwordCredential! },
         { table: 'person_identifiers', parentTables: ['persons'], id: ids.personIdentifier! },
