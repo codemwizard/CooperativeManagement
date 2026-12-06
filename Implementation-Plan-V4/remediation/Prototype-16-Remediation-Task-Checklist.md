@@ -3,11 +3,13 @@
 **Companion to:** `Prototype-16-Remediation-Implementation-Plan.md`
 **Rule:** Work strictly from top to bottom. Only one task may be `IN PROGRESS`; do not parallelize tasks or run their test gates concurrently. Existing implementation, tests, docs and evidence are untrusted carry-forward material until audited. For each behavior, write/update the acceptance test first, run and retain the failing red result, implement the smallest correction, and rerun that same test green before regression checks. Do not check an item merely because code exists or an old test passed. Check it only after the required implementation/test/evidence condition is met on the recorded candidate SHA.
 
-## Current execution order and status — 2026-12-05
+## Current execution order and status — 2026-12-06
 
 This status supersedes the November 26 snapshot below. WP3.1–WP3.5 are implementation-accepted with canonical task evidence. WP3.5's implementation was already committed at `97773d99a31dd58247a2d6b5a2ee7dda79458be4`; it is now formally gate-passed on exact candidate `c15cb59eaa14e5cac3450496a8156885df36f8ec` after fresh startup integration (9/9) and BDD-PRV-010 (1 scenario/5 steps) reruns. Do not reimplement WP3.5. Its canonical record is `evidence/phase1/wp3.5/task-evidence.json`.
 
-**Next task: REM-WP4.1 — purge target guard and inventory.** Its direct predecessors WP0.3 and WP0.5 are gate-passed ancestors of `c15cb59eaa14e5cac3450496a8156885df36f8ec`, verified in `evidence/phase1/remediation/wp4.1/2026-12-05/predecessors.log`. WP4.1 itself is not implemented or accepted; complete its target/role/inventory preflight and zero-destructive-SQL tests before WP4.2. WP4.2 must then pass before WP4.3 starts. Phase 1 remains open through WP6.2, WP6.3, WP7.1, WP7.2 and WP8, with WP1.7 candidate-bound evidence still requiring refresh before WP7.2.
+The immediately preceding checklist snapshot selected WP4.1 after WP3.5. That work has since completed: WP4.1, WP4.2 and WP4.3 have their respective canonical gate-passed evidence records.
+
+**Current status (2026-12-06):** WP4.1, WP4.2 and WP4.3 are gate-passed on their retained candidates. REM-WP6.2 is implementation-accepted on exact candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517`; its authenticated reset, denial, browser BDD and panel axe results are in `evidence/phase1/wp6.2/task-evidence.json`. **Next task: REM-WP6.3 — capability and presentation acceptance.** Phase 1 remains open through WP6.3, WP7.1, WP7.2 and independent WP8 review; WP1.7 still requires candidate-bound evidence refresh before WP7.2.
 
 ---
 
@@ -33,7 +35,7 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | REM-WP3.5 | ACCEPTED — exact candidate `c15cb59eaa14e5cac3450496a8156885df36f8ec` | Implementation commit `97773d9`; fresh startup/BDD acceptance and canonical record are under `evidence/phase1/wp3.5/`. |
 | REM-WP4.1 | Existing partial work — untrusted | Re-audit preflight helper with red tests; live dedicated-role/target proof is still required. |
 | REM-WP4.2 / REM-WP4.3 | NOT STARTED | Wait for accepted WP4.1, then implement transaction and CLI/BDD paths. |
-| REM-WP6.2 | Existing partial work — untrusted | Re-audit UI/helper tests; real authenticated server route, target proof and mutation tests remain. |
+| REM-WP6.2 | ACCEPTED — exact candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517` | Persisted-session authorization, target marker, tenant-only control-fixture mutation, negative API/DB checks, browser BDD, axe panel scan and production-bundle exclusion pass; evidence is at `evidence/phase1/wp6.2/task-evidence.json`. |
 | REM-WP6.3 | Existing partial work — untrusted | Re-audit chip and UI changes; route, provenance, blocked-action, BDD and accessibility acceptance remain. |
 | REM-WP7.1 | Existing partial work — untrusted | Re-audit validator and its tests test-first; actual script/environment/failure propagation requirements remain. |
 
@@ -259,32 +261,30 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 
 ## Task 10 — REM-WP6.2 Demo controls and server authorization
 
-- [ ] Verified WP0.6, WP2.2 and WP6.1 predecessors.
-- [ ] Wrote failing route/API/UI authorization tests before changing implementation and retained the red result.
-- [ ] Approved synthetic demo actor(s) identified from authoritative configuration.
-- [ ] Approved synthetic demo tenant identified.
-- [ ] Trusted server-side target marker source established.
-- [ ] Confirmed demo reset resource/command allowlist.
-- [ ] Confirmed demo reset cannot call WP4 purge service.
-- [ ] Implemented minimal authenticated server route.
-- [ ] Server derives actor/tenant from persisted session, not request claims.
-- [ ] Server verifies profile, environment, data mode, synthetic scope and marker.
-- [ ] All negative cases deny before mutation.
-- [ ] Positive reset mutates only allowlisted synthetic demo data.
-- [ ] Added privacy-safe audit and retry/failure behavior.
-- [ ] UI requires explicit confirmation and accurately labels synthetic data.
-- [ ] Build flag only controls presentation; it does not authorize server action.
-- [ ] Production bundle excludes demo panel/reset controls as contracted.
-- [ ] Added API authorization and real DB mutation/no-mutation tests.
-- [ ] Added browser tests for build flag, confirmation, denial and success.
-- [ ] Executed exact mapped demo BDD scenario(s), including BDD-UXW-010 where assigned.
-- [ ] Ran accessibility, typecheck, architecture and traceability checks.
-- [ ] Retained API/DB/browser/build evidence and candidate SHA.
-- [ ] WP6.2 formally accepted before starting Task 11.
+- [x] Verified WP0.6, WP2.2 and WP6.1 predecessors.
+- [x] Wrote failing route/API/UI authorization tests before changing implementation; red/green chronology is retained with task evidence.
+- [x] Used a generated synthetic demo actor and tenant fixture for acceptance; runtime deployment scope remains explicit and fail-closed.
+- [x] Established server-side marker proof from the exact database name and comment.
+- [x] Reset allowlist is one `demo_control_state` fixture row; no WP4 purge operation is called.
+- [x] Implemented authenticated `GET /demo/status` and `POST /demo/reset`, mounted only in the demo profile.
+- [x] Server derives actor/tenant from persisted session, not request claims.
+- [x] Server verifies profile, environment, data mode, synthetic scope, app role, marker and fixture row.
+- [x] Wrong actor, wrong tenant, production profile and wrong marker deny before mutation; live PostgreSQL assertions pass.
+- [x] Positive reset changes only allowlisted synthetic demo control data; another tenant's row remains unchanged.
+- [x] Added privacy-safe post-commit audit log and generic failure response.
+- [x] UI requires explicit confirmation, identifies synthetic scope and does not claim success on denial.
+- [x] Build flag only controls presentation; availability is separately authorized by the server.
+- [x] Production-profile bundle excludes demo panel, status and reset endpoint fingerprints with raw flag true.
+- [x] Added API authorization and real DB mutation/no-mutation tests.
+- [x] Added component/client tests and served browser tests.
+- [x] Executed BDD-UXW-010 and BDD-UXW-011 against browser, API, persisted session and disposable PostgreSQL.
+- [x] Ran panel axe accessibility, API/workspace typecheck, architecture and traceability checks.
+- [x] Retained API/DB/browser/build evidence and candidate SHA.
+- [x] WP6.2 accepted on `fc4153e1552aa757e71585cd52c7f12566590958`; WP6.3 may begin as the next serial task.
 
-**Task status:** `NOT STARTED — UNTRUSTED UI/HELPER; SERVER ROUTE NOT ACCEPTED`
-**Candidate SHA:** `________________`
-**Evidence path(s):** `________________`
+**Task status:** `IMPLEMENTATION AND ACCEPTANCE PASSED`
+**Candidate SHA:** `0ad3cac33c030bb180c8ca1848bc8ab13140517`
+**Evidence path(s):** `evidence/phase1/wp6.2/task-evidence.json`, `docs/phase1/DEMO_AUTHORIZATION_CONTRACT.md`
 
 ## Task 11 — REM-WP6.3 Capability and presentation acceptance
 

@@ -1,0 +1,22 @@
+{
+  "task_id": "REM-WP6.2",
+  "commands": [
+    {
+      "command": "test:api:wp6.2",
+      "result": "passed",
+      "exit_code": 0
+    },
+    {
+      "command": "test:workspace:wp6.2",
+      "result": "passed",
+      "exit_code": 0
+    },
+    {
+      "command": "test:bdd:wp6.2",
+      "result": "passed",
+      "exit_code": 0
+    }
+  ],
+  "disposable_database_created_and_dropped": "symphony_wp62_b44898ce22_demo",
+  "database_marker": "synthetic-demo-target-v1"
+}

@@ -1,0 +1,31 @@
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/apps/api
+
+ ✓ src/__tests__/demo-reset-authorization.test.ts > demo reset authorization > allows only the configured actor and tenant against a server-proven synthetic disposable target
+ ✓ src/__tests__/demo-reset-authorization.test.ts > demo reset authorization > denies production, wrong actor, wrong tenant, and missing target proof
+ ✓ src/__tests__/demo-reset-authorization.test.ts > demo reset authorization > denies unconfigured scope and caller identity is never accepted as an input
+ ✓ src/__tests__/demo-reset-routes.test.ts > WP6.2 demo reset route > reports reset availability only after authenticated actor, tenant and target proof pass 599ms
+ ✓ src/__tests__/demo-reset-routes.test.ts > WP6.2 demo reset route > does not inspect or expose reset availability to a different actor
+ ✓ src/__tests__/demo-reset-routes.test.ts > WP6.2 demo reset route > resets only the server-configured tenant after actor, tenant and target proof pass
+ ✓ src/__tests__/demo-reset-routes.test.ts > WP6.2 demo reset route > denies unauthenticated actor without mutating demo state or invoking purge
+ ✓ src/__tests__/demo-reset-routes.test.ts > WP6.2 demo reset route > denies wrong actor without mutating demo state or invoking purge
+ ✓ src/__tests__/demo-reset-routes.test.ts > WP6.2 demo reset route > denies wrong tenant without mutating demo state or invoking purge
+ ✓ src/__tests__/demo-reset-routes.test.ts > WP6.2 demo reset route > denies unmarked target without mutating demo state or invoking purge
+ ✓ src/__tests__/demo-reset-routes.test.ts > WP6.2 demo reset route > denies production profile without mutating demo state or invoking purge
+ ✓ src/__tests__/demo-reset-routes.test.ts > WP6.2 demo reset route > denies incomplete demo config without mutating demo state or invoking purge
+{"level":30,"time":1796538828303,"pid":13400,"hostname":"DESKTOP-VV0116A","reqId":"req-1","req":{"method":"GET","url":"/demo/status","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796538828333,"pid":13400,"hostname":"DESKTOP-VV0116A","reqId":"req-1","res":{"statusCode":200},"responseTime":29.824499999999716,"msg":"request completed"}
+{"level":30,"time":1796538828336,"pid":13400,"hostname":"DESKTOP-VV0116A","reqId":"req-2","req":{"method":"POST","url":"/demo/reset","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796538828356,"pid":13400,"hostname":"DESKTOP-VV0116A","reqId":"req-2","event":"demo.fixture_reset.completed","operation":"phase1-demo-control-v1","msg":"Synthetic demo fixture reset completed"}
+{"level":30,"time":1796538828357,"pid":13400,"hostname":"DESKTOP-VV0116A","reqId":"req-2","res":{"statusCode":200},"responseTime":20.70759999999973,"msg":"request completed"}
+{"level":30,"time":1796538828372,"pid":13400,"hostname":"DESKTOP-VV0116A","reqId":"req-3","req":{"method":"POST","url":"/demo/reset","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796538828381,"pid":13400,"hostname":"DESKTOP-VV0116A","reqId":"req-3","res":{"statusCode":403},"responseTime":9.077900000000227,"msg":"request completed"}
+{"level":30,"time":1796538828421,"pid":13400,"hostname":"DESKTOP-VV0116A","reqId":"req-1","req":{"method":"GET","url":"/demo/status","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796538828432,"pid":13400,"hostname":"DESKTOP-VV0116A","reqId":"req-1","res":{"statusCode":403},"responseTime":10.59649999999965,"msg":"request completed"}
+ ✓ src/__tests__/demo-reset-postgres.integration.test.ts > WP6.2 disposable PostgreSQL demo reset > uses a persisted session, resets one configured tenant fixture, and denies wrong actor and marker without changes
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  08:33:41
+   Duration  7.50s (transform 1.95s, setup 0ms, collect 8.40s, tests 1.58s, environment 1ms, prepare 1.20s)
+

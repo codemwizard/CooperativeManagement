@@ -1,0 +1,15 @@
+npm notice run symphony-prototype@1.0.0 npx
+npm notice run vitest run tests/tooling/wp6_2_contracts.test.ts --reporter=verbose
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype
+
+ ✓ tests/tooling/wp6_2_contracts.test.ts > REM-WP6.2 demo authorization and controls contract > exposes isolated API, browser, and production bundle acceptance commands
+ ✓ tests/tooling/wp6_2_contracts.test.ts > REM-WP6.2 demo authorization and controls contract > keeps the API reset server-scoped and separate from the purge service
+ ✓ tests/tooling/wp6_2_contracts.test.ts > REM-WP6.2 demo authorization and controls contract > mounts demo controls only behind the build flag and connects confirmation to the same-origin reset client
+ ✓ tests/tooling/wp6_2_contracts.test.ts > REM-WP6.2 demo authorization and controls contract > runs the two mapped demo scenarios as active WP6.2 acceptance
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  08:30:25
+   Duration  845ms (transform 64ms, setup 0ms, collect 61ms, tests 13ms, environment 0ms, prepare 260ms)
+

@@ -1,0 +1,3 @@
+npm notice run symphony-prototype@1.0.0 verify:phase1:feature-sync
+npm notice run node tools/verify_phase1_feature_sync.mjs
+PASS 10 canonical/runnable Phase 1 feature pairs; only @wip status tags may differ.

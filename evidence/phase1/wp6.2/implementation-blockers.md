@@ -1,18 +1,22 @@
-# REM-WP6.2 implementation status and blockers
+# REM-WP6.2 implementation and acceptance status
 
-**Status:** Partial implementation only; the exact-candidate gate is unverified and no positive demo reset is enabled.
+**Status:** Implementation and focused acceptance pass; exact-candidate verification is recorded in `task-evidence.json`.
 
-## Implemented
+## Implemented scope
 
-- `apps/api/src/demo-reset-authorization.ts` defines a fail-closed authorization seam. It requires the `demo` runtime profile, development/test mode, explicit synthetic-only scope, configured UUID actor and tenant, a matching server-verified disposable-target marker, and exact equality with the authenticated session actor and tenant. It takes no request-supplied identity or tenant and does not call a reset or purge operation.
-- The workspace mounts `DemoPanel` only when `VITE_DEMO=true` (the component's existing build-time guard). Until a reset callback is supplied, its reset button is visibly unavailable and disabled. The build flag does not grant server authority.
+- `GET /demo/status` and `POST /demo/reset` use the persisted authenticated session. Actor and tenant values come only from server configuration and session identity; request bodies cannot choose a target.
+- Target proof reads the database name and exact database comment, checks the `symphony_app` role has no superuser/RLS-bypass/purger membership, and requires the fixed control fixture row under tenant RLS.
+- Reset updates only the documented `demo_control_state` row. It does not call the WP4 purge or seed command and does not mutate business tables. A structured log event is emitted only after commit and carries no actor or tenant identifiers.
+- The Vite UI requires the demo profile tuple and the explicit build flag. The panel is mounted only after `/demo/status` authorizes the current session. The production bundle is verified with the raw flag enabled under a production profile and contains none of the panel or reset endpoint fingerprints.
+- The documented fixture reset baseline is in `docs/phase1/DEMO_AUTHORIZATION_CONTRACT.md`.
 
-## Blockers to positive acceptance
+## Closed acceptance
 
-1. The accepted contract records that no demo actor or tenant has been approved/provisioned. No values were invented here.
-2. No database target-marker store or approved disposable-demo database proof exists. The authorization seam therefore has no trusted source for `targetProof` yet.
-3. No narrow tenant-scoped demo reset operation/adapter is implemented. The generic purge command is expressly prohibited as a substitute.
-4. The authorization seam is not wired to a Fastify route, and the UI has no reset callback. This keeps the current UI non-mutating and the server surface fail closed.
-5. The required WP6.2 positive and denial API/UI evidence has not been run or retained.
+- Focused API policy and route tests, plus real PostgreSQL tests on an isolated generated `_demo` database, pass. A persisted session resets the configured row; the outside-tenant row remains unchanged; wrong actor and wrong marker requests are denied without row changes.
+- Workspace/client tests pass for server-gated control visibility, explicit confirmation, success, cancellation, and denial messaging.
+- BDD-UXW-010 and BDD-UXW-011 pass in the served Playwright/Cucumber browser against the authenticated API and isolated PostgreSQL database.
+- The production bundle scan, API/workspace typechecks, feature sync, traceability, and architecture checks pass.
 
-To complete WP6.2, provision an explicitly approved synthetic actor/tenant and disposable target marker, implement the narrow reset adapter without invoking purge, wire it through authenticated session context and the guard, then connect the build-flagged UI and collect the focused positive/negative evidence. Production, missing-marker, wrong-actor and wrong-tenant requests must prove zero row changes.
+## Runtime configuration remains fail-closed
+
+Neither `.env` nor `.env.local` has demo actor, tenant, or marker values. This is intentional: production/demo deployments remain unable to authorize the reset until an operator configures `DEMO_ACTOR_ID`, `DEMO_TENANT_ID`, `DEMO_TARGET_MARKER`, and `SYNTHETIC_ONLY=true` for a marked `_demo` target. The acceptance runner generates ephemeral synthetic IDs and drops its database after the browser suite.
