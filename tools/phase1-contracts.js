@@ -695,6 +695,10 @@ export function validateWp17CandidateVerifier(source) {
   const errors = [];
   if (!/assert\.match\(candidate\s*\?\?\s*'',\s*\/\^\[0-9a-f\]\{40\}/.test(source)) errors.push('WP1.7 verifier must reject a missing or malformed candidate SHA');
   if (!/assert\.equal\(record\.commit,\s*candidate\)/.test(source)) errors.push('WP1.7 evidence must be bound to the requested candidate SHA');
+  if (!source.includes("args.includes('--finalize')") || !source.includes('finalizeWp17Evidence({')
+    || !source.includes('verificationPassed: true') || !source.includes("record.status.gate_verified, preflight || finalize ? 'pending' : 'passed'")) {
+    errors.push('WP1.7 must finalize pending evidence only after exact-candidate validation succeeds');
+  }
   if (!/assert\.equal\(command\.result,\s*'passed'/.test(source) || !/assert\.ok\(command\.artifact/.test(source)
     || !/await access\(command\.artifact\)/.test(source)) errors.push('WP1.7 evidence must contain existing command output artifacts for passed checks');
   if (!/summary\.candidate,\s*candidate/.test(source)) errors.push('WP1.7 BDD report must bind to the requested candidate SHA');

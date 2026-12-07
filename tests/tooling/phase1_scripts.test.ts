@@ -61,6 +61,15 @@ describe('REM-WP7.1 gate command contract', () => {
     expect((await validate(fixture, workflow, root)).join('\n')).toMatch(/WP1\.7|candidate|SHA/i);
   });
 
+  it('forwards explicit WP1.7 finalization mode while keeping ordinary verification read-only', () => {
+    const wrapper = readText('tools/run_wp1_7_candidate_verifier.mjs');
+    const verifier = readText('tools/verify_wp1_7_closure.mjs');
+    expect(wrapper).toContain("['--preflight', '--finalize']");
+    expect(wrapper).toContain('...modes');
+    expect(verifier).toContain("preflight || finalize ? 'pending' : 'passed'");
+    expect(verifier.lastIndexOf('finalizeWp17Evidence({')).toBeGreaterThan(verifier.indexOf('assert.match(cucumberRaw'));
+  });
+
   it('rejects WP1.7 evidence detached from the requested candidate SHA', async () => {
     const verifier = readText('tools/verify_wp1_7_closure.mjs').replace('assert.equal(record.commit, candidate);', '');
     expect((await validateWp17(verifier)).join('\n')).toMatch(/candidate SHA|record\.commit/i);
@@ -74,6 +83,11 @@ describe('REM-WP7.1 gate command contract', () => {
   it('rejects WP1.7 evidence missing its required BDD scenario', async () => {
     const verifier = readText('tools/verify_wp1_7_closure.mjs').replace("['BDD-AUD-004']", '[]');
     expect((await validateWp17(verifier)).join('\n')).toMatch(/BDD|scenario/i);
+  });
+
+  it('rejects a WP1.7 finalizer that does not wait for successful exact-candidate checks', async () => {
+    const verifier = readText('tools/verify_wp1_7_closure.mjs').replace('verificationPassed: true', 'verificationPassed: false');
+    expect((await validateWp17(verifier)).join('\n')).toMatch(/finalize pending evidence only after exact-candidate validation succeeds/i);
   });
 
   it('requires all five current BDD profile results and the retained runner summary log', async () => {
