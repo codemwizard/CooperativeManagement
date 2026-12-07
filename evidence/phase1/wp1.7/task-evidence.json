@@ -47,6 +47,11 @@
       "artifact": "evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md",
       "result": "passed",
       "command": "owner-approved AUD-004 red-run deviation record"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- 07ff08244d757d59a5b9a65f5f496136f2dc0c39 --preflight",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-07ff08244d757d59a5b9a65f5f496136f2dc0c39/preflight-verifier.log"
     }
   ],
   "claims": {
