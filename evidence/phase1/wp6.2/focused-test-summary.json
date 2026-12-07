@@ -17,6 +17,8 @@
       "exit_code": 0
     }
   ],
-  "disposable_database_created_and_dropped": "symphony_wp62_b44898ce22_demo",
-  "database_marker": "synthetic-demo-target-v1"
+  "disposable_database_created_and_dropped": "symphony_wp62_dbf7dfa7e5_demo",
+  "database_marker": "synthetic-demo-target-v1",
+  "migration_role": "symphony_migrator",
+  "migration_role_bypasses_rls": false
 }

@@ -1,6 +1,10 @@
 # REM-WP6.2 implementation and acceptance status
 
-**Status:** Implementation and focused acceptance pass; exact-candidate verification is recorded in `task-evidence.json`.
+**Status:** Implementation and focused acceptance pass on exact clean candidate `cbb26f29c7ae525b136f29b119c518ffc44f1c51`; exact-candidate verification is recorded in `task-evidence.json` and `closure-verification.log`.
+
+## Candidate-bound refresh
+
+The earlier closure attempt used candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d`. The verifier rejected `.github/workflows/ci.yml` because that workflow change was committed after the recorded candidate, while the verifier permits only evidence/status documentation after a candidate. The rejection was a valid stale-candidate boundary check. Candidate `cbb26f29c7ae525b136f29b119c518ffc44f1c51` includes the workflow history and the restricted migration-role fix; the fresh exact-candidate rerun passes without broadening the verifier's allowed post-candidate paths.
 
 ## Implemented scope
 
@@ -16,6 +20,7 @@
 - Workspace/client tests pass for server-gated control visibility, explicit confirmation, success, cancellation, and denial messaging.
 - BDD-UXW-010 and BDD-UXW-011 pass in the served Playwright/Cucumber browser against the authenticated API and isolated PostgreSQL database.
 - The production bundle scan, API/workspace typechecks, feature sync, traceability, and architecture checks pass.
+- Disposable migrations run as `symphony_migrator` with `NOSUPERUSER` and `NOBYPASSRLS`; the postgres test-admin is limited to disposable database and synthetic fixture setup/cleanup. Temporary migration credentials and the outbox-writer role grant are restored after the run.
 
 ## Runtime configuration remains fail-closed
 
