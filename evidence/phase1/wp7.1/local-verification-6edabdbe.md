@@ -12,8 +12,8 @@
 | `npm run verify:arch` | Passed; no dependency violations | `architecture-6edabdbe.raw.log` |
 | `npm run verify:trace` | Passed | `traceability-6edabdbe.raw.log` |
 
-## Formal status
+## Status update
 
-No local WP7.1 check failed, so there is no local implementation defect to fix. `gate_verified` remains pending because the required GitHub Actions job has not run for this candidate. The workflow's `phase1-command-contract` job runs `npm run verify:phase1:contracts` on pushes to `codex/**` and retains `phase1-command-contract.raw.log` as an artifact even on failure. After the owner pushes the branch, use that candidate's workflow result and retained log to complete WP7.1 evidence reconciliation. This is separate from the broader candidate-bound WP7.2 integrated gate and WP8 review.
+This local report predates the hosted result and its “CI pending” conclusion is superseded by [CI run 47715660390](ci-run-47715660390.md). That run records the WP7.1 command-contract gate as passed on CI-reported SHA `59869e7edb7638488bed739b09e9e7c8a8d13397`. The local checks above were performed at source commit `6edabdbe8cbc2e1fdc730ffafd94229ec5a527bd`; the hosted SHA and current local HEAD are recorded separately in the CI reconciliation. WP7.2's integrated gate and WP8's independent review remain separate work.
 
 The previously captured `red-run.raw.log` is a reconstruction against the pre-implementation baseline, not a test of this commit. Its failures are expected baseline failures and do not indicate that this implementation fails CI.

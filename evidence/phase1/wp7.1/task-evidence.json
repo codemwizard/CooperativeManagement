@@ -6,9 +6,9 @@
     "unit_test": "passed",
     "integration_test": "not_applicable",
     "bdd_ui_test": "not_applicable",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
-  "commit": "working-tree",
+  "commit": "59869e7edb7638488bed739b09e9e7c8a8d13397",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -62,15 +62,36 @@
       "command": "Validate WP7.1 task evidence against the REM-WP0.12 JSON Schema and secret scanner",
       "result": "passed",
       "artifact": "evidence/phase1/wp7.1/evidence-schema.log"
+    },
+    {
+      "command": "GitHub Actions run 47715660390: npm run verify:phase0 (CI evidence status PASS)",
+      "result": "passed",
+      "artifact": "CI-Results/WP7.1/phase0-evidence-59869e7edb7638488bed739b09e9e7c8a8d13397.zip"
+    },
+    {
+      "command": "GitHub Actions run 47715660390: mandatory WP7.1 npm run verify:phase1:contracts (131 tests, feature sync, structural validator)",
+      "result": "passed",
+      "artifact": "CI-Results/WP7.1/phase1-command-contract-59869e7edb7638488bed739b09e9e7c8a8d13397.zip"
+    },
+    {
+      "command": "GitHub Actions run 47715660390: npm run verify:all (legacy floor and 35/35 browser E2E tests)",
+      "result": "passed",
+      "artifact": "CI-Results/WP7.1/verify-all-evidence-59869e7edb7638488bed739b09e9e7c8a8d13397.zip"
+    },
+    {
+      "command": "GitHub Actions run 47715660390: restricted-role DB integration and mapped browser/BDD acceptance artifacts",
+      "result": "passed",
+      "artifact": "CI-Results/WP7.1/wp1.5-db-evidence-59869e7edb7638488bed739b09e9e7c8a8d13397.zip"
     }
   ],
   "claims": {
     "behavior_proved": "The command contract enumerates required scripts and targets, enforces predecessor/typecheck/build/acceptance ordering, validates all six V4 workspace typechecks, and requires the WP1.7 exact-SHA verifier. Tests reject omitted or reordered checks, missing workspaces, stale candidate binding, missing command artifacts, incomplete BDD evidence, and missing CI wiring. Child nonzero exit, signal, spawn error, rejected promise, and missing executable all fail the command runner; the aggregate stops after the first failure.",
-    "path_proved": "The WP7.1 contract suite passed 18 tests; the full Phase 1 contract suite passed 131 tests, feature sync passed 10 canonical/runnable feature pairs, and the structural validator passed. V4 typecheck, workspace build, architecture and traceability checks passed. No database connection or product BDD path was part of this command-contract task.",
+    "path_proved": "Hosted CI run 47715660390 passed the mandatory WP7.1 command-contract job on CI-reported SHA 59869e7edb7638488bed739b09e9e7c8a8d13397: 131 contract tests, 10 canonical/runnable feature pairs, and the structural validator passed. The same run's verify:all log records 35/35 E2E tests passed, including all three legacy /components tests; Phase 0 evidence reports PASS. Local V4 typecheck, workspace build, architecture, traceability, and contract checks also passed.",
     "configuration_proved": "Node v26.7.0 and npm 12.2.0 are active. The database workspace command loads both root environment files directly. A no-connection probe confirmed DATA_MODE=test and the admin, app and migration test URL variables are present without exposing their values.",
     "coverage_limitations": [
-      "The worktree remains uncommitted because Git metadata under .git is read-only in the current sandbox; therefore this record is marked working-tree and cannot yet claim an immutable candidate SHA.",
-      "The hosted CI job and full clean-candidate verify:phase1 aggregate were not run. The user prohibited remote pushes, and the aggregate remains sequenced after candidate-bound predecessor refresh for WP7.2.",
+      "Hosted artifact metadata identifies CI candidate SHA 59869e7edb7638488bed739b09e9e7c8a8d13397. Local HEAD at evidence review is 0324f8e343a1374792a29ebfb441cc4368daf27f, and the CI SHA is not present in the local Git object database; this record is bound to the CI-reported candidate and does not claim local hash equality.",
+      "The integrated npm run verify:phase1 aggregate and its candidate-bound predecessor refresh belong to WP7.2 and were not part of this WP7.1 CI run.",
+      "The original contemporaneous raw TDD red transcript is not retained; the historical red summary remains at evidence/phase1/wp7.1/red-test-first-summary.md. The separately retained red-run.raw.log is a later baseline reconstruction, not that original run.",
       "Phase 1 remains open through WP7.2 integrated acceptance and the separate WP8 independent review."
     ],
     "predecessors": {
@@ -85,11 +106,11 @@
     }
   },
   "limitations": [
-    "This is implementation and local contract evidence, not formal candidate-bound WP7.1 acceptance.",
-    "No push, merge, hosted CI run, integrated Phase 1 gate or independent closure review was performed."
+    "WP7.1 command-contract CI is passed for the CI-reported candidate SHA above. This does not claim the WP7.2 integrated Phase 1 gate or Phase 1 closure.",
+    "The CI-reported SHA is not available as a local Git object in this checkout; fetch/history reconciliation is required before asserting its ancestry from local HEAD."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Local implementation and test evidence recorded; candidate-bound gate acceptance and hosted CI remain pending.",
+  "reviewer": "Local review of retained GitHub Actions artifacts for run 47715660390; WP7.1 command-contract gate passed on its recorded candidate SHA. This is not the independent WP8 review.",
   "deferred_followups": [
     {
       "task_id": "REM-WP7.2",

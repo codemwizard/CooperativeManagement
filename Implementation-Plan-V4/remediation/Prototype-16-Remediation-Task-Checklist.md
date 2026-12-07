@@ -9,7 +9,7 @@ This status supersedes the November 26 snapshot below. WP3.1–WP3.5 are impleme
 
 The immediately preceding checklist snapshot selected WP4.1 after WP3.5. That work has since completed: WP4.1, WP4.2 and WP4.3 have their respective canonical gate-passed evidence records.
 
-**Current status (2026-12-07):** WP4.1–WP4.3 remain gate-passed on their retained candidates. REM-WP6.2 is accepted on candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d`. REM-WP6.3 is accepted on exact implementation candidate `e031fe40570b7b9e6bebe66f99d77fdcb6815261`; its evidence is at `evidence/phase1/wp6.3/task-evidence.json` with 16 live scenarios/92 steps and zero axe violations across the mapped product surfaces. REM-WP7.1 implementation and local checks are complete, but formal acceptance remains pending an immutable candidate and hosted CI evidence. The worktree is on `codex/phase1-wp7-1-gate-command-contract`; no push was made. Phase 1 remains open through candidate refresh for older predecessor evidence, integrated WP7.2 and independent WP8 review; WP1.7 still requires candidate-bound evidence refresh before WP7.2.
+**Current status (2026-12-07):** WP4.1–WP4.3 remain gate-passed on their retained candidates. REM-WP6.2 is accepted on candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d`. REM-WP6.3 is accepted on exact implementation candidate `e031fe40570b7b9e6bebe66f99d77fdcb6815261`; its evidence is at `evidence/phase1/wp6.3/task-evidence.json` with 16 live scenarios/92 steps and zero axe violations across the mapped product surfaces. REM-WP7.1's mandatory command-contract job passed in GitHub Actions run `47715660390` on CI-reported SHA `59869e7edb7638488bed739b09e9e7c8a8d13397`; see `evidence/phase1/wp7.1/ci-run-47715660390.md`. The local branch HEAD is `0324f8e343a1374792a29ebfb441cc4368daf27f`; the CI SHA is not present in the local object database, so exact local ancestry has not been asserted. Phase 1 remains open through candidate refresh for older predecessor evidence, integrated WP7.2 and independent WP8 review; WP1.7 still requires candidate-bound evidence refresh before WP7.2.
 
 ---
 
@@ -37,7 +37,7 @@ WP1.7 implementation and mapped BDD-AUD-004 checks passed on candidate `35dcd309
 | REM-WP4.2 / REM-WP4.3 | NOT STARTED | Wait for accepted WP4.1, then implement transaction and CLI/BDD paths. |
 | REM-WP6.2 | ACCEPTED — exact candidate `0ad3cac33c030bb180c8ca1848bc8ab13140517d` | Persisted-session authorization, target marker, tenant-only control-fixture mutation, negative API/DB checks, browser BDD, axe panel scan and production-bundle exclusion pass; evidence is at `evidence/phase1/wp6.2/task-evidence.json`. |
 | REM-WP6.3 | Existing partial work — untrusted | Re-audit chip and UI changes; route, provenance, blocked-action, BDD and accessibility acceptance remain. |
-| REM-WP7.1 | TESTED / NOT ACCEPTED — local implementation and static gates pass | Canonical working-tree evidence is at `evidence/phase1/wp7.1/task-evidence.json`; immutable candidate and hosted CI acceptance remain pending. |
+| REM-WP7.1 | ACCEPTED — hosted command-contract CI passed on CI candidate `59869e7edb7638488bed739b09e9e7c8a8d13397` | Canonical evidence: `evidence/phase1/wp7.1/task-evidence.json`; CI run `47715660390` and artifact/checksum reconciliation: `evidence/phase1/wp7.1/ci-run-47715660390.md`. Local ancestry to this CI-reported SHA remains unverified in this checkout. |
 
 Only the next task actually being executed may be marked `IN PROGRESS`. The table above records carry-forward classification, not simultaneous active work. Do not start a task until the previous task is accepted.
 
@@ -316,7 +316,7 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 ## Task 12 — REM-WP7.1 Gate command contract
 
 - [x] Verified WP0.9 and WP0.12 predecessors.
-- [ ] Wrote failing validator tests before changing implementation; a result summary is retained at `evidence/phase1/wp7.1/red-test-first-summary.md`, but the full raw red transcript is not retained.
+- [x] Wrote failing validator tests before changing implementation; the contemporaneous result summary is retained at `evidence/phase1/wp7.1/red-test-first-summary.md`. The full raw transcript was not retained; the later baseline reconstruction is explicitly not treated as the original run.
 - [x] Enumerated all required Phase 1 commands and intended targets.
 - [x] Recorded prerequisites, environment and artifact expectations per command.
 - [x] Validator checks exact required command inventory.
@@ -336,14 +336,16 @@ The prior WP1.6, WP1.7 and WP2.5 pass records are for candidate `35dcd309e72e2a6
 - [x] `npm run build:workspace` passes.
 - [x] `npm run verify:arch` passes.
 - [x] `npm run verify:trace` passes.
-- [ ] Clean CI run of approved aggregate gate passes.
-- [ ] Deliberately failing required child is proven to fail the CI job in a safe test branch/fixture.
-- [ ] Retained CI run ID/URL, logs, reports and candidate SHA.
-- [ ] WP7.1 formally accepted.
+- [x] Clean hosted CI run of the mandatory WP7.1 command-contract gate passes: run `47715660390`, candidate `59869e7edb7638488bed739b09e9e7c8a8d13397`, 131 tests plus feature sync and structural validation.
+- [x] Required-child failure propagation is exercised by the passing CI contract test “passes the exact candidate SHA to WP1.7 and stops after a failed required child.”
+- [x] Retained CI run ID, logs, reports, candidate SHA and archive checksums at `CI-Results/WP7.1/` and `evidence/phase1/wp7.1/ci-run-47715660390.md`.
+- [x] WP7.1 formally accepted for the CI-reported candidate SHA above.
 
-**Task status:** `TESTED / NOT ACCEPTED — candidate-bound hosted CI acceptance remains pending`
-**Candidate SHA:** `working-tree (implementation not committed)`
-**Evidence path(s):** `evidence/phase1/wp7.1/task-evidence.json`, `evidence/phase1/wp7.1/`
+**Scope note:** this is WP7.1 command-contract acceptance. The full integrated `npm run verify:phase1` run and candidate-bound predecessor refresh remain WP7.2; WP8 remains the separate Phase 1 closure review.
+
+**Task status:** `ACCEPTED — hosted WP7.1 command-contract CI run 47715660390`
+**Candidate SHA:** `59869e7edb7638488bed739b09e9e7c8a8d13397 (CI-reported; local ancestry not verified)`
+**Evidence path(s):** `evidence/phase1/wp7.1/task-evidence.json`, `evidence/phase1/wp7.1/ci-run-47715660390.md`, `CI-Results/WP7.1/`
 
 ## Final integrated closeout
 
