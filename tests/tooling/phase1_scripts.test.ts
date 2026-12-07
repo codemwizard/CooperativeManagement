@@ -138,8 +138,8 @@ describe('REM-WP7.1 gate command contract', () => {
 
   it('does not route an absolute Node executable through a Windows shell', async () => {
     let options: Record<string, unknown> | undefined;
-    const spawn = (_command: string, _args: string[], received: Record<string, unknown>) => {
-      options = received;
+    const spawn = (...args: unknown[]) => {
+      options = args[2] as Record<string, unknown>;
       return { status: 0 };
     };
     await run(process.execPath, ['tools/verify_wp1_7_closure.mjs', 'a'.repeat(40)], { spawn });
@@ -148,8 +148,8 @@ describe('REM-WP7.1 gate command contract', () => {
 
   it('uses the Windows shell for npm command shims', async () => {
     let options: Record<string, unknown> | undefined;
-    const spawn = (_command: string, _args: string[], received: Record<string, unknown>) => {
-      options = received;
+    const spawn = (...args: unknown[]) => {
+      options = args[2] as Record<string, unknown>;
       return { status: 0 };
     };
     await run('npm', ['run', 'verify:phase1'], { spawn });
