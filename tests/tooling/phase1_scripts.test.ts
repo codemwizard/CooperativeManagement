@@ -67,6 +67,7 @@ describe('REM-WP7.1 gate command contract', () => {
     expect(wrapper).toContain("['--preflight', '--finalize']");
     expect(wrapper).toContain('...modes');
     expect(verifier).toContain("preflight || finalize ? 'pending' : 'passed'");
+    expect(verifier).toMatch(/console\.log\(`PREFLIGHT PASS/);
     expect(verifier.lastIndexOf('finalizeWp17Evidence({')).toBeGreaterThan(verifier.indexOf('assert.match(cucumberRaw'));
   });
 

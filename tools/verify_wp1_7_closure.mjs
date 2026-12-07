@@ -91,7 +91,7 @@ const proofLines = [
 ];
 
 if (preflight) {
-  console.log(`PREFLIGHT ${proofLines[0].slice('PASS '.length)}`);
+  console.log(`PREFLIGHT PASS ${proofLines[0].slice('PASS '.length)}`);
   console.log(proofLines[1]);
   console.log('WP1.7 gate remains pending until final exact-candidate verification.');
 } else if (finalize) {
