@@ -136,6 +136,26 @@ describe('REM-WP7.1 gate command contract', () => {
     await expect(run('fake-command', [], { spawn })).rejects.toThrow(/async child rejected/);
   });
 
+  it('does not route an absolute Node executable through a Windows shell', async () => {
+    let options: Record<string, unknown> | undefined;
+    const spawn = (_command: string, _args: string[], received: Record<string, unknown>) => {
+      options = received;
+      return { status: 0 };
+    };
+    await run(process.execPath, ['tools/verify_wp1_7_closure.mjs', 'a'.repeat(40)], { spawn });
+    expect(options?.shell).toBe(false);
+  });
+
+  it('uses the Windows shell for npm command shims', async () => {
+    let options: Record<string, unknown> | undefined;
+    const spawn = (_command: string, _args: string[], received: Record<string, unknown>) => {
+      options = received;
+      return { status: 0 };
+    };
+    await run('npm', ['run', 'verify:phase1'], { spawn });
+    expect(options?.shell).toBe(process.platform === 'win32');
+  });
+
   it('rejects a missing executable instead of reporting a successful check', async () => {
     const spawn = () => ({ status: null, signal: null, error: Object.assign(new Error('not found'), { code: 'ENOENT' }), pid: undefined });
     await expect(run('missing-required-check', [], { spawn })).rejects.toThrow(/ENOENT|not found/i);
