@@ -8,7 +8,7 @@
     "bdd_ui_test": "passed",
     "gate_verified": "pending"
   },
-  "commit": "c7af733657b64ddd0aaa6f846bf3b39f87bf0d18",
+  "commit": "f359c5f6d231990fe84dc72a454693da55fafe08",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -19,27 +19,27 @@
   },
   "commands": [
     {
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-c7af733657b64ddd0aaa6f846bf3b39f87bf0d18/bdd/validator-summary.json",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-f359c5f6d231990fe84dc72a454693da55fafe08/bdd/validator-summary.json",
       "result": "passed",
       "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_phase1_bdd.mjs --work-package REM-WP1.7 (BDD-AUD-004; 1 scenario, 16 steps; five profile exit codes)"
     },
     {
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-c7af733657b64ddd0aaa6f846bf3b39f87bf0d18/bdd/wp1.7-bdd.raw.log",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-f359c5f6d231990fe84dc72a454693da55fafe08/bdd/wp1.7-bdd.raw.log",
       "result": "passed",
       "command": "WP1.7 mapped BDD runner raw stdout"
     },
     {
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-c7af733657b64ddd0aaa6f846bf3b39f87bf0d18/bdd/cucumber-default.stdout.log",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-f359c5f6d231990fe84dc72a454693da55fafe08/bdd/cucumber-default.stdout.log",
       "result": "passed",
       "command": "Cucumber default profile stdout (BDD-AUD-004 scenario and steps)"
     },
     {
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-c7af733657b64ddd0aaa6f846bf3b39f87bf0d18/api-suite.log",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-f359c5f6d231990fe84dc72a454693da55fafe08/api-suite.log",
       "result": "passed",
       "command": "API workspace Vitest suite (DATABASE_URL set to MIGRATION_TEST_DATABASE_URL on isolated *_test database)"
     },
     {
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-c7af733657b64ddd0aaa6f846bf3b39f87bf0d18/postgres-db-suite.log",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-f359c5f6d231990fe84dc72a454693da55fafe08/postgres-db-suite.log",
       "result": "passed",
       "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_migration_test_gate.mjs --full-db"
     },
@@ -47,16 +47,11 @@
       "artifact": "evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md",
       "result": "passed",
       "command": "owner-approved AUD-004 red-run deviation record"
-    },
-    {
-      "result": "passed",
-      "command": "node tools/verify_wp1_7_closure.mjs c7af733657b64ddd0aaa6f846bf3b39f87bf0d18 --preflight",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-c7af733657b64ddd0aaa6f846bf3b39f87bf0d18/preflight-verifier.log"
     }
   ],
   "claims": {
     "behavior_proved": "BDD-AUD-004 passed through persisted-session authentication, registered command HTTP composition, PostgreSQL-backed cooperative takeover grant/revoke, protected reconciliation access and retained audit; stale-version behavior and both inputs are preserved. All five current BDD profile exit codes were zero.",
-    "path_proved": "BDD-AUD-004 passed against exact candidate c7af733657b64ddd0aaa6f846bf3b39f87bf0d18; run metadata binds the test to a clean candidate start. Retained evidence includes runner summary and per-profile Cucumber output.",
+    "path_proved": "BDD-AUD-004 passed against exact candidate f359c5f6d231990fe84dc72a454693da55fafe08; run metadata binds the test to a clean candidate start. Retained evidence includes runner summary and per-profile Cucumber output.",
     "configuration_proved": "Local synthetic test profile only; Node 26.7.0, npm 12.2.0 and PostgreSQL 18.0. Product requests use the restricted application role; privileged roles are limited to synthetic test fixture setup and cleanup.",
     "coverage_limitations": [
       "The retained pre-implementation red run is for earlier AUD-004 wording and is not a red run of the current supported-command/takeover scenario. The project owner approved a bounded deviation; no reconstructed historical red run is claimed.",
