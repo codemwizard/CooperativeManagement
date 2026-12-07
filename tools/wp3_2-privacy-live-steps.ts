@@ -1,6 +1,4 @@
 import assert from 'node:assert/strict';
-import { spawn, type ChildProcess } from 'node:child_process';
-import { createServer } from 'node:net';
 import { randomUUID } from 'node:crypto';
 import { After, AfterAll, Before, BeforeAll, Given, Then, When, setDefaultTimeout } from '@cucumber/cucumber';
 import type { FastifyInstance } from 'fastify';
@@ -12,13 +10,13 @@ import { createIdentifierRepositoryFromEnvironment } from '../apps/api/src/ident
 import { createIdentifierRoutes } from '../apps/api/src/routes/identifiers.js';
 import { createMemberRoutes } from '../apps/api/src/routes/members.js';
 import { createConsentRoutes } from '../apps/api/src/routes/consent.js';
-import { PostgresConsentRepository } from '@symphony/db';
+import { PostgresConsentRepository, PostgresWorkspaceContextRepository } from '@symphony/db';
 import { PostgresMemberMutationRepository } from '../apps/api/src/member-mutation-repository.js';
 import type { OpenBaoIdentifierKeyProvider } from '@symphony/domain';
 import { CredentialLifecycleService } from '@symphony/domain/identity/credential-lifecycle';
 import type { SymphonyWorld } from '../packages/testkit/src/step-definitions/world.js';
+import { startTestOpenBao, type TestOpenBao } from './test-openbao.mjs';
 
-type OpenBaoState = { readonly address: string; readonly token: string; readonly process: ChildProcess };
 type IdentifierResponse = { identifierId: string; duplicateCandidates: Array<{ personId: string; identifierId: string }> };
 type LiveState = {
   admin: pg.Pool;
@@ -51,7 +49,7 @@ type W = SymphonyWorld & { _wp32?: LiveState };
 
 const syntheticOrg = 'Nsenga Honey Growers';
 const origin = 'http://localhost:5174';
-let bao: OpenBaoState | undefined;
+let bao: TestOpenBao | undefined;
 setDefaultTimeout(120_000);
 
 BeforeAll(async () => {
@@ -73,17 +71,11 @@ BeforeAll(async () => {
     );
     if (!key.rows[0]?.definition.includes('identity_hmac')) throw new Error('WP3.2 live BDD requires the dual-version HMAC audit key migration.');
   } finally { await admin.end(); }
-  bao = await startOpenBao();
+  bao = await startTestOpenBao();
 });
 
 AfterAll(async () => {
-  if (!bao) return;
-  bao.process.kill();
-  await new Promise<void>((resolve) => {
-    if (bao?.process.exitCode !== null) return resolve();
-    const timeout = setTimeout(resolve, 3_000);
-    bao?.process.once('close', () => { clearTimeout(timeout); resolve(); });
-  });
+  await bao?.stop();
   bao = undefined;
 });
 
@@ -100,12 +92,7 @@ Before(async function (this: W) {
   assert.ok(token && address, 'Temporary OpenBao Transit server must be running.');
   const environment: NodeJS.ProcessEnv = {
     ...process.env,
-    OPENBAO_ADDR: address,
-    OPENBAO_TOKEN: token,
-    OPENBAO_TRANSIT_ENCRYPTION_KEY: 'phase1-identifiers-encryption',
-    OPENBAO_TRANSIT_HMAC_KEY: 'phase1-identifiers-hmac',
-    OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION: '1',
-    OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS: '1',
+    ...bao!.environment,
   };
   const { repository, provider } = createIdentifierRepositoryFromEnvironment(appPool, environment);
   const logLines: string[] = [];
@@ -118,7 +105,11 @@ Before(async function (this: W) {
       privacy: async (fastify) => {
         await fastify.register(createConsentRoutes(new PostgresConsentRepository(appPool)));
         await fastify.register(createIdentifierRoutes(repository, { dataMode: 'test' }));
-        await fastify.register(createMemberRoutes(new PostgresMemberMutationRepository(appPool, provider, repository), { dataMode: 'test' }));
+        await fastify.register(createMemberRoutes(
+          new PostgresMemberMutationRepository(appPool, provider, repository),
+          new PostgresWorkspaceContextRepository(appPool),
+          { dataMode: 'test' },
+        ));
       },
       verifyCsrf: auth.verifyCsrf,
       authorize: auth.authorize,
@@ -603,58 +594,4 @@ function cookieFrom(header: string | string[] | undefined): string {
   const value = Array.isArray(header) ? header[0] : header;
   assert.ok(value, 'Expected the API authentication route to issue a session cookie.');
   return value.split(';', 1)[0]!;
-}
-
-async function startOpenBao(): Promise<OpenBaoState> {
-  const bin = process.env.OPENBAO_BIN ?? 'C:\\OpenBao\\2.7.3\\bao.exe';
-  const port = await reservePort();
-  const token = `wp32-${randomUUID()}-${randomUUID()}`;
-  const address = `http://127.0.0.1:${port}`;
-  const child = spawn(bin, ['server', '-dev', '-dev-no-store-token', `-dev-listen-address=127.0.0.1:${port}`], {
-    windowsHide: true,
-    stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, BAO_ADDR: address, BAO_DEV_ROOT_TOKEN_ID: token },
-  });
-  let startupOutput = '';
-  child.stdout?.setEncoding('utf8').on('data', (chunk: string) => { startupOutput = (startupOutput + chunk).slice(-6000); });
-  child.stderr?.setEncoding('utf8').on('data', (chunk: string) => { startupOutput = (startupOutput + chunk).slice(-6000); });
-  for (let attempt = 0; attempt < 100; attempt++) {
-    if (child.exitCode !== null) throw new Error(`Temporary OpenBao server exited during startup (code ${child.exitCode}).`);
-    try {
-      const health = await fetch(`${address}/v1/sys/health`);
-      if (health.status < 500) break;
-    } catch { /* local server is still starting */ }
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    if (attempt === 99) {
-      child.kill();
-      throw new Error(`Temporary OpenBao server did not become healthy. ${startupOutput.replaceAll(token, '[REDACTED]')}`);
-    }
-  }
-  const state = { address, token, process: child };
-  await baoPost(state, '/v1/sys/mounts/transit', { type: 'transit' });
-  await baoPost(state, '/v1/transit/keys/phase1-identifiers-encryption', { type: 'aes256-gcm96' });
-  await baoPost(state, '/v1/transit/keys/phase1-identifiers-hmac', { type: 'hmac', key_size: 32 });
-  return state;
-}
-
-async function baoPost(state: OpenBaoState, path: string, body: Record<string, string | number>): Promise<void> {
-  const response = await fetch(`${state.address}${path}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'X-Vault-Token': state.token },
-    body: JSON.stringify(body),
-  });
-  if (!response.ok) {
-    const details = (await response.text()).replaceAll(state.token, '[REDACTED]');
-    throw new Error(`Temporary OpenBao setup failed at ${path} with HTTP ${response.status}: ${details}`);
-  }
-}
-
-async function reservePort(): Promise<number> {
-  const server = createServer();
-  await new Promise<void>((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
-  const address = server.address();
-  assert.ok(address && typeof address !== 'string');
-  const port = address.port;
-  await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
-  return port;
 }
