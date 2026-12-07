@@ -593,14 +593,14 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
   const mustHaveScripts = ['verify:phase1:contracts', 'verify:phase1:predecessors', 'verify:wp1.7', 'verify:wp2.2', 'verify:wp5.3', 'test:api', 'test:workspace', 'test:wp6.1', 'test:bdd:phase1', 'test:login:api', 'test:wp5.5'];
   for (const name of mustHaveScripts) if (!scripts[name]) errors.push(`mandatory npm script ${name} is missing`);
   const targetFiles = [
-    'tools/phase1-contracts.js', 'tools/run_phase1_bdd.mjs', 'tools/phase1-command-contract-oracle.js',
+    'tools/phase1-contracts.js', 'tools/phase1-predecessor-policy.mjs', 'tools/run_phase1_bdd.mjs', 'tools/phase1-command-contract-oracle.js',
     'tools/run_phase1_gate.mjs', 'tools/phase1-gate-runner.mjs', 'tools/run_wp1_7_candidate_verifier.mjs',
     'tools/run_wp5_5_live_bdd.mjs',
     'tools/run_wp5_4_browser.mjs',
     'tools/run_wp6_1_routes.mjs', 'playwright.wp6.1.config.ts', 'tests/workspace/routes.spec.ts',
     'apps/workspace/src/routes/ComponentsPage.tsx', 'apps/workspace/src/styles/workspace-accessibility.css',
     'tools/run_migration_test_gate.mjs',
-    'tests/tooling/phase1_contracts.test.ts', 'evidence/phase1/command-contract-vectors.json',
+    'tests/tooling/phase1_contracts.test.ts', 'tests/tooling/phase1_ci.test.ts', 'evidence/phase1/command-contract-vectors.json',
     'tests/workspace/login.spec.ts', 'tests/workspace/login-api.spec.ts', 'playwright.phase1.config.ts',
     'tests/workspace/a11y.spec.ts', 'features/09_commands_audit_and_integrity.feature',
     'features/02_identity_privacy_and_access.feature', 'features/10_workspace_and_capabilities.feature',
@@ -741,6 +741,19 @@ export function validatePhase1CommandContract(packageJson, workflowText, repoRoo
     if (!/if:\s*always\(\)[\s\S]*?upload-artifact@v4/i.test(job)) errors.push('CI must retain Phase 1 command-contract logs even after failure');
     if (!job.includes('artifacts/phase1-command-contract.raw.log')) errors.push('CI must retain the Phase 1 command-contract output log');
     if (!job.includes('tee artifacts/phase1-command-contract.raw.log')) errors.push('CI must tee command output into the retained Phase 1 gate log');
+    const integrated = workflowText.match(/  phase1-integrated:[\s\S]*?(?=\n  [a-zA-Z0-9_-]+:|\s*$)/)?.[0] ?? '';
+    if (!integrated.includes('npm run verify:phase1')) errors.push('CI must run the full Phase 1 aggregate in an integrated candidate job');
+    if (!integrated.includes('PHASE1_CANDIDATE_SHA: ${{ github.sha }}')) errors.push('integrated Phase 1 CI must bind acceptance to the checked-out candidate SHA');
+    if (!integrated.includes("node-version: '26.7.0'") || !integrated.includes('npm ci')) errors.push('integrated Phase 1 CI must use the pinned Node runtime and clean lockfile install');
+    if (!integrated.includes('postgres:18.0-alpine') && !integrated.includes('npm run db:test:start')) errors.push('integrated Phase 1 CI must provision isolated PostgreSQL 18 test service');
+    if (!integrated.includes('PHASE1_SERVICE_HEALTH') || !/service health[\s\S]*?(?:unavailable|failure|failed)/i.test(integrated)) errors.push('integrated Phase 1 CI must classify service health failures separately');
+    if (!integrated.includes('tee artifacts/phase1-gate.raw.log')) errors.push('integrated Phase 1 CI must retain the complete raw gate log');
+    if (!/if:\s*always\(\)[\s\S]*?write_phase1_ci_evidence\.mjs/.test(integrated)
+      || !/if:\s*always\(\)[\s\S]*?verify_phase1_ci_evidence\.mjs/.test(integrated)
+      || !/if:\s*always\(\)[\s\S]*?upload-artifact@v4/.test(integrated)) errors.push('integrated Phase 1 CI must write, validate and retain evidence after either gate outcome');
+    for (const relativePath of ['tools/write_phase1_ci_evidence.mjs', 'tools/verify_phase1_ci_evidence.mjs']) {
+      if (!existsSync(path.join(repoRoot, relativePath))) errors.push(`integrated Phase 1 CI evidence tool is missing: ${relativePath}`);
+    }
   }
   const inventoryPath = path.join(repoRoot, 'docs/phase1/PHASE1_GATE_COMMAND_INVENTORY.md');
   const inventory = existsSync(inventoryPath) ? readFileSync(inventoryPath, 'utf8') : '';

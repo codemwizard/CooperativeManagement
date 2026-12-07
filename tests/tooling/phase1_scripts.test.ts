@@ -86,7 +86,7 @@ describe('REM-WP7.1 gate command contract', () => {
     expect((await validate(packageJson, noFeaturePush, root)).join('\n')).toMatch(/codex feature-branch/);
   });
 
-  it('passes the exact candidate SHA to WP1.7 and stops after a failed required child', async () => {
+  it('passes the SHA recorded by WP1.7 evidence and stops after a failed required child', async () => {
     const calls: string[][] = [];
     const candidateSha = 'a'.repeat(40);
     const run = async (_command: string, args: string[]) => {
@@ -98,7 +98,8 @@ describe('REM-WP7.1 gate command contract', () => {
     expect(calls).toHaveLength(1);
     const completeCalls: string[][] = [];
     await runGate({ candidateSha, run: async (_command: string, args: string[]) => { completeCalls.push(args); return { status: 0 }; } });
-    expect(completeCalls).toContainEqual(['run', 'verify:wp1.7', '--', candidateSha]);
+    const wp17Evidence = readJson('evidence/phase1/wp1.7/task-evidence.json');
+    expect(completeCalls).toContainEqual(['run', 'verify:wp1.7', '--', wp17Evidence.commit]);
     expect(completeCalls.at(-1)).toEqual(['run', 'test:e2e']);
   });
 
