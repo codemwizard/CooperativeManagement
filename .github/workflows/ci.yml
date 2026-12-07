@@ -2,7 +2,7 @@ name: Symphony Phase 0 Gate
 
 on:
   push:
-    branches: [main, master, 'phase/*']
+    branches: [main, master, 'phase/*', 'codex/**']
   pull_request:
     branches: [main, master]
 
@@ -67,6 +67,36 @@ jobs:
       - name: Stop the isolated PostgreSQL service
         if: always()
         run: npm run db:test:stop
+
+  phase1-command-contract:
+    name: Mandatory Phase 1 gate command contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.7.0'
+          cache: npm
+      - name: Prepare the pinned npm CLI in the runner temp directory
+        run: bash tools/prepare_ci_npm.sh
+      - name: Verify installed Node and npm
+        run: |
+          node --version
+          test "$(command -v npm)" = "$NPM_BIN"
+          npm --version
+      - run: npm ci
+      - name: Prepare Phase 1 command-contract evidence
+        run: mkdir -p artifacts
+      - name: Run the mandatory Phase 1 command-contract gate
+        run: npm run verify:phase1:contracts 2>&1 | tee artifacts/phase1-command-contract.raw.log
+      - name: Retain Phase 1 command-contract output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-command-contract-${{ github.sha }}
+          path: artifacts/phase1-command-contract.raw.log
+          if-no-files-found: error
+          retention-days: 90
 
   db-integration:
     name: Restricted-role DB integration and WP1.5 tenant isolation

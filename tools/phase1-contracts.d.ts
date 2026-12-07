@@ -10,6 +10,13 @@ export function validateDependencyGraph(
   closureReadiness?: Record<string, unknown>,
 ): string[];
 export function validatePhase1Gate(packageJson: unknown, repoRoot?: string): string[];
+export function validatePhase1CommandContract(
+  packageJson: unknown,
+  workflowText: string,
+  repoRoot?: string,
+  runnerOverride?: string,
+): string[];
+export function validateWp17CandidateVerifier(source: string): string[];
 export function validatePhase1BddReport(report: unknown, manifest: unknown): string[];
 export function validateBddOwnerMap(mapping: unknown, manifest: unknown, graph: unknown): string[];
 export function validateRuntimeMode(matrix: unknown, config: unknown): string[];

@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WP0_IDS = Array.from({ length: 13 }, (_, index) => `REM-WP0.${index + 1}`);
 const MANDATORY_GATE_SCRIPTS = [
-  'verify:phase0', 'verify:phase1:contracts', 'verify:phase1:predecessors', 'typecheck:v4', 'verify:arch', 'test:unit',
+  'verify:phase0', 'verify:phase1:contracts', 'verify:phase1:predecessors', 'verify:wp1.7', 'typecheck:v4', 'build:workspace', 'verify:arch', 'test:unit',
   'test:db:migrations', 'test:db --workspace @symphony/db', 'test:api',
   'test:workspace', 'test:wp6.1', 'test:bdd:phase1', 'verify:wp6.1', 'verify:trace', 'test:a11y',
   'test:login:api', 'verify:legacy-floor', 'test:e2e',
@@ -556,17 +556,19 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
   const scripts = packageJson?.scripts ?? {};
   const aggregate = scripts['verify:phase1'] ?? '';
   if (!aggregate) return ['verify:phase1 script is missing'];
-  if (/--if-present/.test(aggregate)) errors.push('verify:phase1 may not use optional-script semantics');
+  if (/--if-present|\|\|\s*true|continue-on-error/.test(aggregate)) errors.push('verify:phase1 may not use optional-script or failure-swallowing semantics');
+  const runnerPath = path.join(repoRoot, 'tools/run_phase1_gate.mjs');
+  const runner = existsSync(runnerPath) ? readFileSync(runnerPath, 'utf8') : '';
+  if (!aggregate.includes('tools/run_phase1_gate.mjs')) errors.push('verify:phase1 must invoke the explicit sequential Phase 1 gate runner');
   let previousIndex = -1;
   for (const required of MANDATORY_GATE_SCRIPTS) {
-    const match = new RegExp(`npm run ${required.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=\\s|$)`).exec(aggregate);
+    const match = new RegExp(`['\"]${required.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['\"]`).exec(runner);
     const index = match?.index ?? -1;
-    if (index < 0) errors.push(`verify:phase1 omits mandatory check ${required}`);
+    if (index < 0) errors.push(`verify:phase1 runner omits mandatory check ${required}`);
     else if (index <= previousIndex) errors.push(`verify:phase1 runs ${required} out of required order`);
     else previousIndex = index;
   }
-  if (!aggregate.includes('&&')) errors.push('verify:phase1 must stop on the first failed mandatory check');
-  if (!aggregate.trim().startsWith('npm run verify:phase0 &&')) errors.push('verify:phase1 must begin with the complete Phase 0 gate');
+  if (!runner.includes('await run(') || !runner.includes('assert.match(candidate')) errors.push('verify:phase1 must run commands sequentially and require an exact candidate SHA');
   const contractGate = scripts['verify:phase1:contracts'] ?? '';
   const contractSteps = [
     'npm run test:phase1:contracts',
@@ -585,10 +587,14 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
   if (!String(scripts['test:phase1:contracts']).includes('tests/tooling/phase1_contracts.test.ts')) {
     errors.push('test:phase1:contracts must execute the Phase 1 contract tests');
   }
-  const mustHaveScripts = ['verify:phase1:contracts', 'verify:phase1:predecessors', 'verify:wp2.2', 'verify:wp5.3', 'test:api', 'test:workspace', 'test:wp6.1', 'test:bdd:phase1', 'test:login:api', 'test:wp5.5'];
+  if (!String(scripts['test:phase1:contracts']).includes('tests/tooling/phase1_scripts.test.ts')) {
+    errors.push('test:phase1:contracts must execute the WP7.1 script and command contract tests');
+  }
+  const mustHaveScripts = ['verify:phase1:contracts', 'verify:phase1:predecessors', 'verify:wp1.7', 'verify:wp2.2', 'verify:wp5.3', 'test:api', 'test:workspace', 'test:wp6.1', 'test:bdd:phase1', 'test:login:api', 'test:wp5.5'];
   for (const name of mustHaveScripts) if (!scripts[name]) errors.push(`mandatory npm script ${name} is missing`);
   const targetFiles = [
     'tools/phase1-contracts.js', 'tools/run_phase1_bdd.mjs', 'tools/phase1-command-contract-oracle.js',
+    'tools/run_phase1_gate.mjs', 'tools/phase1-gate-runner.mjs', 'tools/run_wp1_7_candidate_verifier.mjs',
     'tools/run_wp5_5_live_bdd.mjs',
     'tools/run_wp5_4_browser.mjs',
     'tools/run_wp6_1_routes.mjs', 'playwright.wp6.1.config.ts', 'tests/workspace/routes.spec.ts',
@@ -599,7 +605,7 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
     'tests/workspace/a11y.spec.ts', 'features/09_commands_audit_and_integrity.feature',
     'features/02_identity_privacy_and_access.feature', 'features/10_workspace_and_capabilities.feature',
     'apps/api/package.json', 'apps/workspace/package.json', 'tools/verify-trace.ts',
-    'docs/phase1/API_CONTRACT.md', 'docs/phase1/PHASE1_CONTRACT_BASELINE.md', 'evidence/phase1/runtime-mode-matrix.json',
+    'docs/phase1/API_CONTRACT.md', 'docs/phase1/PHASE1_CONTRACT_BASELINE.md', 'docs/phase1/PHASE1_GATE_COMMAND_INVENTORY.md', 'evidence/phase1/runtime-mode-matrix.json',
     'evidence/phase1/bdd-work-package-map.json', 'evidence/phase1/authority-dependency-inventory.json',
     'evidence/phase1/privacy-field-requirement-map.json', 'evidence/phase1/tenant-table-policy-matrix.json',
     'evidence/phase1/authentication-session-policy-matrix.json',
@@ -622,8 +628,15 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
     || routeSpec.includes('page.setContent(')) {
     errors.push('test:wp6.1 must run served route acceptance through its dedicated config without static-page substitution');
   }
-  if (!String(scripts['verify:phase1']).includes('npm run test:wp5.5')) errors.push('verify:phase1 must include the live WP5.5 auth BDD gate');
+  if (!runner.includes("'test:wp5.5'")) errors.push('verify:phase1 must include the live WP5.5 auth BDD gate');
   if (!String(scripts['test:bdd:phase1']).includes('tools/run_phase1_bdd.mjs')) errors.push('test:bdd:phase1 must enforce the frozen scenario manifest and zero-discovery failure');
+  const wp17Verifier = String(scripts['verify:wp1.7'] ?? '');
+  if (!wp17Verifier.includes('tools/run_wp1_7_candidate_verifier.mjs')) {
+    errors.push('verify:wp1.7 must invoke the exact-candidate verifier wrapper');
+  }
+  if (!runner.includes("'verify:wp1.7'")) {
+    errors.push('verify:phase1 must include the exact-candidate WP1.7 predecessor verifier');
+  }
 
   const workspaceApiScripts = readJson('apps/api/package.json').scripts ?? {};
   const workspaceScripts = readJson('apps/workspace/package.json').scripts ?? {};
@@ -632,10 +645,12 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
     [scripts['verify:phase0'], 'verify:archive-hygiene'],
     [scripts['verify:phase1:predecessors'], 'tools/verify_phase1_predecessors.mjs'],
     [scripts['typecheck:v4'], 'tsc --build --force'],
+    [scripts['build:workspace'], 'vite build'],
     [scripts['verify:arch'], 'depcruise'],
     [scripts['test:unit'], 'vitest run'],
     [scripts['test:db:migrations'], 'tools/run_migration_test_gate.mjs'],
-    [scripts['test:db'], 'vitest run'],
+    [scripts['verify:wp1.7'], 'tools/run_wp1_7_candidate_verifier.mjs'],
+    [scripts['test:db'], '@symphony/db'],
     [scripts['test:api'], '@symphony/api'],
     [workspaceApiScripts['test:api'], 'vitest run'],
     [scripts['test:workspace'], '@symphony/workspace'],
@@ -673,6 +688,87 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
       if (typeof scenario.proves !== 'string' || scenario.proves.trim().length < 20) errors.push(`${scenario.id} needs an observable acceptance purpose`);
     }
   } else errors.push('Phase 1 BDD scenario manifest is missing');
+  return [...new Set(errors)];
+}
+
+export function validateWp17CandidateVerifier(source) {
+  const errors = [];
+  if (!/assert\.match\(candidate\s*\?\?\s*'',\s*\/\^\[0-9a-f\]\{40\}/.test(source)) errors.push('WP1.7 verifier must reject a missing or malformed candidate SHA');
+  if (!/assert\.equal\(record\.commit,\s*candidate\)/.test(source)) errors.push('WP1.7 evidence must be bound to the requested candidate SHA');
+  if (!/assert\.equal\(command\.result,\s*'passed'/.test(source) || !/assert\.ok\(command\.artifact/.test(source)
+    || !/await access\(command\.artifact\)/.test(source)) errors.push('WP1.7 evidence must contain existing command output artifacts for passed checks');
+  if (!/summary\.candidate,\s*candidate/.test(source)) errors.push('WP1.7 BDD report must bind to the requested candidate SHA');
+  if (!/summary\.passed,\s*true/.test(source) || !/summary\.selected_scenario_ids,\s*\['BDD-AUD-004'\]/.test(source)
+    || !source.includes('All 1 selected REM-WP1') || !source.includes('scenarios were executed and passed')) {
+    errors.push('WP1.7 BDD evidence must include the complete required scenario set with passing steps');
+  }
+  return errors;
+}
+
+export function validatePhase1CommandContract(packageJson, workflowText, repoRoot = ROOT, runnerOverride) {
+  const errors = [...validatePhase1Gate(packageJson, repoRoot)];
+  const scripts = packageJson?.scripts ?? {};
+  const dbScript = String(scripts['test:db'] ?? '');
+  const dbWorkspace = JSON.parse(readFileSync(path.join(repoRoot, 'packages/db/package.json'), 'utf8'));
+  const workspaceDbScript = String(dbWorkspace.scripts?.['test:db'] ?? '');
+  const envFileFlags = ['--env-file-if-exists=../../.env.local', '--env-file-if-exists=../../.env'];
+  for (const flag of envFileFlags) {
+    if (!workspaceDbScript.includes(flag)) errors.push(`database suite must load root environment file ${flag} for direct and aggregate execution`);
+  }
+  if (!dbScript.includes('npm run test:db --workspace @symphony/db') || !/vitest(?:\.mjs)? run/.test(workspaceDbScript)) {
+    errors.push('test:db must execute the actual @symphony/db Vitest suite');
+  }
+  if (!String(scripts['test:db:migrations']).includes('--env-file-if-exists=.env.local')
+    || !String(scripts['test:db:migrations']).includes('--env-file-if-exists=.env')) {
+    errors.push('migration gate must load root .env.local and .env before starting');
+  }
+  const verifier = existsSync(path.join(repoRoot, 'tools/run_wp1_7_candidate_verifier.mjs'))
+    ? readFileSync(path.join(repoRoot, 'tools/run_wp1_7_candidate_verifier.mjs'), 'utf8') : '';
+  if (!verifier.includes('PHASE1_CANDIDATE_SHA') || !verifier.includes('verify_wp1_7_closure.mjs')
+    || !/\{40\}/.test(verifier)) {
+    errors.push('WP1.7 verifier wrapper must require a full candidate SHA and call the exact-SHA verifier');
+  }
+  const wp17SourcePath = path.join(repoRoot, 'tools/verify_wp1_7_closure.mjs');
+  const wp17Source = existsSync(wp17SourcePath) ? readFileSync(wp17SourcePath, 'utf8') : '';
+  errors.push(...validateWp17CandidateVerifier(wp17Source));
+  if (typeof workflowText !== 'string') errors.push('CI workflow source is missing');
+  else {
+    if (!/defaults:\s*\n\s+run:\s*\n\s+shell:\s*bash/m.test(workflowText)) errors.push('CI workflow must use bash with pipe-failure handling for required command logs');
+    if (!/push:[\s\S]*?branches:\s*\[[^\]]*'codex\/\*\*'/.test(workflowText)) errors.push('CI workflow must run on codex feature-branch pushes');
+    const job = workflowText.match(/  phase1-command-contract:[\s\S]*?(?=\n  [a-zA-Z0-9_-]+:|\s*$)/)?.[0] ?? '';
+    if (!job.includes('npm run verify:phase1:contracts')) errors.push('CI workflow must run the mandatory Phase 1 command-contract gate');
+    if (/continue-on-error\s*:\s*true/i.test(job)) errors.push('Phase 1 command-contract CI job may not continue after failure');
+    if (!/if:\s*always\(\)[\s\S]*?upload-artifact@v4/i.test(job)) errors.push('CI must retain Phase 1 command-contract logs even after failure');
+    if (!job.includes('artifacts/phase1-command-contract.raw.log')) errors.push('CI must retain the Phase 1 command-contract output log');
+    if (!job.includes('tee artifacts/phase1-command-contract.raw.log')) errors.push('CI must tee command output into the retained Phase 1 gate log');
+  }
+  const inventoryPath = path.join(repoRoot, 'docs/phase1/PHASE1_GATE_COMMAND_INVENTORY.md');
+  const inventory = existsSync(inventoryPath) ? readFileSync(inventoryPath, 'utf8') : '';
+  for (const required of ['Owner and purpose', 'Prerequisites and environment', 'Expected output/evidence', 'Safe execution', 'PHASE1_CANDIDATE_SHA', '.env.local', 'test:wp5.5']) {
+    if (!inventory.includes(required)) errors.push(`Phase 1 command inventory is missing ${required}`);
+  }
+  for (const required of [...MANDATORY_GATE_SCRIPTS, 'verify:wp1.6', 'test:wp5.5']) {
+    if (!inventory.includes(required)) errors.push(`Phase 1 command inventory omits ${required}`);
+  }
+  const runner = runnerOverride ?? (existsSync(path.join(repoRoot, 'tools/run_phase1_gate.mjs'))
+    ? readFileSync(path.join(repoRoot, 'tools/run_phase1_gate.mjs'), 'utf8') : '');
+  let last = -1;
+  for (const required of MANDATORY_GATE_SCRIPTS) {
+    const index = runner.indexOf(`'${required}'`);
+    if (index < 0) errors.push(`Phase 1 runner omits required command ${required}`);
+    else if (index <= last) errors.push(`Phase 1 runner orders ${required} before a required predecessor check`);
+    else last = index;
+  }
+  for (const forbidden of [/\|\|\s*true/, /continue-on-error/]) {
+    if (forbidden.test(runner)) errors.push('Phase 1 gate runner contains a failure-swallowing path');
+  }
+  if (runner.includes('.catch(') && !/process\.exitCode\s*=\s*1/.test(runner)) {
+    errors.push('Phase 1 runner may catch errors only when it sets a failing process exit code');
+  }
+  const typecheck = String(scripts['typecheck:v4'] ?? '');
+  for (const workspace of ['@symphony/domain', '@symphony/contracts', '@symphony/db', '@symphony/testkit', '@symphony/api', '@symphony/workspace']) {
+    if (!typecheck.includes(workspace)) errors.push(`typecheck:v4 omits required workspace ${workspace}`);
+  }
   return [...new Set(errors)];
 }
 
