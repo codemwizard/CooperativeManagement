@@ -52,6 +52,11 @@
       "result": "passed",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-62741c3347a273b9730fc0cc8f85c508b6675094/preflight-verifier.log",
       "command": "node tools/verify_wp1_7_closure.mjs 62741c3347a273b9730fc0cc8f85c508b6675094 --preflight"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- 62741c3347a273b9730fc0cc8f85c508b6675094",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-62741c3347a273b9730fc0cc8f85c508b6675094/final-verifier.log"
     }
   ],
   "claims": {
