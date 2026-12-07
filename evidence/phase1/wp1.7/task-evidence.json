@@ -52,6 +52,11 @@
       "result": "passed",
       "command": "node tools/verify_wp1_7_closure.mjs 7f45229764e2bb7e008468a7fc5f51011bb96796 --preflight",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-7f45229764e2bb7e008468a7fc5f51011bb96796/preflight-verifier.log"
+    },
+    {
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-07/candidate-7f45229764e2bb7e008468a7fc5f51011bb96796/final-verifier.log",
+      "command": "npm run verify:wp1.7 -- 7f45229764e2bb7e008468a7fc5f51011bb96796",
+      "result": "passed"
     }
   ],
   "claims": {
