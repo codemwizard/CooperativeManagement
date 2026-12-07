@@ -702,6 +702,13 @@ export function validateWp17CandidateVerifier(source) {
     || !source.includes('All 1 selected REM-WP1') || !source.includes('scenarios were executed and passed')) {
     errors.push('WP1.7 BDD evidence must include the complete required scenario set with passing steps');
   }
+    if (!/Object\.keys\(summary\.profile_exit_codes\),\s*\['default',\s*'live_auth',\s*'live_workspace',\s*'live_telemetry',\s*'live_purge'\]/.test(source)
+      || !/Object\.values\(summary\.profile_exit_codes\),\s*\[0,\s*0,\s*0,\s*0,\s*0\]/.test(source)) {
+      errors.push('WP1.7 BDD evidence must require all five named profile results to pass');
+    }
+    if (!source.includes('wp1.7-bdd.raw.log') || !/runnerRaw[\s\S]*?All 1 selected/.test(source)) {
+      errors.push('WP1.7 BDD verifier must inspect the retained runner log for its mapped scenario summary');
+    }
   return errors;
 }
 

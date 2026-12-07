@@ -76,6 +76,18 @@ describe('REM-WP7.1 gate command contract', () => {
     expect((await validateWp17(verifier)).join('\n')).toMatch(/BDD|scenario/i);
   });
 
+  it('requires all five current BDD profile results and the retained runner summary log', async () => {
+    const verifier = readText('tools/verify_wp1_7_closure.mjs');
+    expect(verifier).toMatch(/live_purge/);
+    expect(verifier).toMatch(/profile_exit_codes/);
+    expect(verifier).toMatch(/wp1\.7-bdd\.raw\.log/);
+    expect(await validateWp17(verifier)).toEqual([]);
+    const noProfiles = verifier.replace(/assert\.deepEqual\(Object\.keys\(summary\.profile_exit_codes\)[^;]+;/, '');
+    expect((await validateWp17(noProfiles)).join('\n')).toMatch(/five named profile/i);
+    const noRunnerLog = verifier.replace(/const runnerRaw = await readFile\([^;]+;/, '');
+    expect((await validateWp17(noRunnerLog)).join('\n')).toMatch(/runner log/i);
+  });
+
   it('requires mandatory CI gate execution and artifact retention on failure', async () => {
     const noGate = workflow.replace(/verify:phase1[^\n]*/g, '');
     expect((await validate(packageJson, noGate, root)).join('\n')).toMatch(/workflow|CI|gate/i);
