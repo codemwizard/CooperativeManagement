@@ -18,6 +18,7 @@ describe('REM-WP7.2 integrated CI composition', () => {
   it('runs the complete gate in one clean, pinned, isolated CI job', () => {
     const job = workflow.match(/  phase1-integrated:[\s\S]*?(?=\n  [a-z0-9-]+:|\s*$)/)?.[0] ?? '';
     expect(job).toContain('actions/checkout@v4');
+    expect(job).toMatch(/uses: actions\/checkout@v4\s+with:\s+fetch-depth: 0/);
     expect(job).toContain("node-version: '26.7.0'");
     expect(job).toContain('npm ci');
     expect(job).toContain('npm run db:test:start');

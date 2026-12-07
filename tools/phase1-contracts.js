@@ -749,6 +749,9 @@ export function validatePhase1CommandContract(packageJson, workflowText, repoRoo
     if (!job.includes('artifacts/phase1-command-contract.raw.log')) errors.push('CI must retain the Phase 1 command-contract output log');
     if (!job.includes('tee artifacts/phase1-command-contract.raw.log')) errors.push('CI must tee command output into the retained Phase 1 gate log');
     const integrated = workflowText.match(/  phase1-integrated:[\s\S]*?(?=\n  [a-zA-Z0-9_-]+:|\s*$)/)?.[0] ?? '';
+    if (!/uses:\s*actions\/checkout@v4\s*\n\s+with:\s*\n\s+fetch-depth:\s*0/.test(integrated)) {
+      errors.push('integrated Phase 1 CI must fetch full Git history for predecessor ancestry verification');
+    }
     if (!integrated.includes('npm run verify:phase1')) errors.push('CI must run the full Phase 1 aggregate in an integrated candidate job');
     if (!integrated.includes('PHASE1_CANDIDATE_SHA: ${{ github.sha }}')) errors.push('integrated Phase 1 CI must bind acceptance to the checked-out candidate SHA');
     if (!integrated.includes("node-version: '26.7.0'") || !integrated.includes('npm ci')) errors.push('integrated Phase 1 CI must use the pinned Node runtime and clean lockfile install');

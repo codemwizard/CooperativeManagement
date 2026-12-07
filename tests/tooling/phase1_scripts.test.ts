@@ -93,6 +93,14 @@ describe('REM-WP7.1 gate command contract', () => {
     expect((await validate(packageJson, noGate, root)).join('\n')).toMatch(/workflow|CI|gate/i);
   });
 
+  it('requires full Git history for the integrated predecessor ancestry gate', async () => {
+    const shallowIntegratedCheckout = workflow.replace(
+      /  phase1-integrated:([\s\S]*?)      - uses: actions\/checkout@v4\r?\n        with:\r?\n          fetch-depth: 0/,
+      '  phase1-integrated:$1      - uses: actions/checkout@v4',
+    );
+    expect((await validate(packageJson, shallowIntegratedCheckout, root)).join('\n')).toMatch(/full Git history|predecessor ancestry/i);
+  });
+
   it('requires CI checks to run for codex feature-branch pushes', async () => {
     const noFeaturePush = workflow.replace(", 'codex/**'", '');
     expect((await validate(packageJson, noFeaturePush, root)).join('\n')).toMatch(/codex feature-branch/);
