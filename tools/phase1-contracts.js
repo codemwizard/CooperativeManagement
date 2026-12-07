@@ -746,6 +746,11 @@ export function validatePhase1CommandContract(packageJson, workflowText, repoRoo
     if (!integrated.includes('PHASE1_CANDIDATE_SHA: ${{ github.sha }}')) errors.push('integrated Phase 1 CI must bind acceptance to the checked-out candidate SHA');
     if (!integrated.includes("node-version: '26.7.0'") || !integrated.includes('npm ci')) errors.push('integrated Phase 1 CI must use the pinned Node runtime and clean lockfile install');
     if (!integrated.includes('postgres:18.0-alpine') && !integrated.includes('npm run db:test:start')) errors.push('integrated Phase 1 CI must provision isolated PostgreSQL 18 test service');
+    const roleBootstrap = integrated.indexOf('node tools/bootstrap_wp1_5_database.mjs');
+    const migrationSetup = integrated.indexOf('npm run db:migrate:test');
+    const aggregateGate = integrated.indexOf('npm run verify:phase1');
+    if (roleBootstrap < 0 || migrationSetup <= roleBootstrap || aggregateGate <= migrationSetup) errors.push('integrated Phase 1 CI must bootstrap roles, apply candidate migrations and then run the aggregate in order');
+    if (!integrated.includes('artifacts/phase1-db-migrate.raw.log')) errors.push('integrated Phase 1 CI must retain candidate migration output');
     if (!integrated.includes('PHASE1_SERVICE_HEALTH') || !/service health[\s\S]*?(?:unavailable|failure|failed)/i.test(integrated)) errors.push('integrated Phase 1 CI must classify service health failures separately');
     if (!integrated.includes('tee artifacts/phase1-gate.raw.log')) errors.push('integrated Phase 1 CI must retain the complete raw gate log');
     if (!/if:\s*always\(\)[\s\S]*?write_phase1_ci_evidence\.mjs/.test(integrated)

@@ -1,6 +1,6 @@
 # REM-WP7.2 integrated CI gate
 
-WP7.2 adds a single clean-checkout GitHub Actions job that provisions isolated PostgreSQL 18 and OpenBao test services, installs the pinned Node/npm toolchain, installs Chromium, and runs `npm run verify:phase1`. The job retains `artifacts/phase1-gate.raw.log` and `artifacts/phase1-ci-evidence.json` for either result. The evidence writer and verifier use the REM-WP0.12 task evidence schema; service health is recorded separately from the aggregate gate outcome.
+WP7.2 adds a single clean-checkout GitHub Actions job that provisions isolated PostgreSQL 18 and OpenBao test services, installs the pinned Node/npm toolchain, provisions restricted roles, applies candidate migrations to the fresh test database, installs Chromium, and runs `npm run verify:phase1`. The job retains the migration and aggregate raw logs plus `artifacts/phase1-ci-evidence.json` for either result. The evidence writer and verifier use the REM-WP0.12 task evidence schema; migration setup, service health, aggregate, and role-finalizer outcomes are recorded separately.
 
 The WP7.1 hosted run is retained on SHA `59869e7edb7638488bed739b09e9e7c8a8d13397`, which is unavailable in this local Git object database after the PR integration. The predecessor verifier accepts only this documented hosted-CI case with its recorded passed command/artifact, and the integrated gate reruns the WP7.1 contract tests on the current candidate.
 

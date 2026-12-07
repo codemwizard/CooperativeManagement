@@ -161,6 +161,9 @@ jobs:
       - name: Provision isolated PostgreSQL test roles
         id: wp15-bootstrap
         run: node tools/bootstrap_wp1_5_database.mjs
+      - name: Apply candidate migrations to the isolated test database
+        id: phase1-migrations
+        run: npm run db:migrate:test 2>&1 | tee artifacts/phase1-db-migrate.raw.log
       - name: Install Chromium for browser acceptance
         run: npx playwright install --with-deps chromium
       - name: Run the complete Phase 1 acceptance gate
@@ -174,6 +177,7 @@ jobs:
         if: always()
         env:
           PHASE1_GATE_OUTCOME: ${{ steps.phase1-gate.outcome }}
+          PHASE1_MIGRATION_OUTCOME: ${{ steps.phase1-migrations.outcome }}
           PHASE1_SERVICE_STEP_OUTCOME: ${{ steps.phase1-services.outcome }}
           PHASE1_ROLE_FINALIZER_OUTCOME: ${{ steps.wp15-finalize.outcome }}
         run: node tools/write_phase1_ci_evidence.mjs
@@ -181,6 +185,7 @@ jobs:
         if: always()
         env:
           PHASE1_GATE_OUTCOME: ${{ steps.phase1-gate.outcome }}
+          PHASE1_MIGRATION_OUTCOME: ${{ steps.phase1-migrations.outcome }}
           PHASE1_SERVICE_HEALTH: ${{ steps.phase1-services.outputs.health }}
           PHASE1_ROLE_FINALIZER_OUTCOME: ${{ steps.wp15-finalize.outcome }}
         run: node tools/verify_phase1_ci_evidence.mjs
@@ -191,6 +196,7 @@ jobs:
           name: phase1-integrated-evidence-${{ github.sha }}
           path: |
             artifacts/phase1-gate.raw.log
+            artifacts/phase1-db-migrate.raw.log
             artifacts/phase1-ci-evidence.json
           if-no-files-found: error
           retention-days: 90

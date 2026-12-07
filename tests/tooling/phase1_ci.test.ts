@@ -33,8 +33,20 @@ describe('REM-WP7.2 integrated CI composition', () => {
     expect(job).toMatch(/if: always\(\)[\s\S]*?verify_phase1_ci_evidence\.mjs/);
     expect(job).toMatch(/if: always\(\)[\s\S]*?actions\/upload-artifact@v4/);
     expect(job).toContain('artifacts/phase1-gate.raw.log');
+    expect(job).toContain('artifacts/phase1-db-migrate.raw.log');
     expect(job).toContain('artifacts/phase1-ci-evidence.json');
     expect(ciEvidenceSchema.properties.task_id.pattern).toContain('REM-WP');
+  });
+
+  it('applies the candidate migrations to the fresh isolated DB before the aggregate gate', () => {
+    const job = workflow.match(/  phase1-integrated:[\s\S]*?(?=\n  [a-z0-9-]+:|\s*$)/)?.[0] ?? '';
+    const bootstrap = job.indexOf('node tools/bootstrap_wp1_5_database.mjs');
+    const migrate = job.indexOf('npm run db:migrate:test');
+    const gate = job.indexOf('npm run verify:phase1');
+    expect(bootstrap).toBeGreaterThanOrEqual(0);
+    expect(migrate).toBeGreaterThan(bootstrap);
+    expect(gate).toBeGreaterThan(migrate);
+    expect(job).toContain('artifacts/phase1-db-migrate.raw.log');
   });
 
   it('classifies service startup failures separately from gate failures', () => {
@@ -76,11 +88,12 @@ describe('REM-WP7.2 integrated CI composition', () => {
   });
 
   it.each([
-    ['success', 'healthy', 'success', 'passed', 'passed'],
-    ['failure', 'healthy', 'success', 'failed', 'failed'],
-    ['skipped', 'unavailable', 'skipped', 'blocked', 'blocked'],
-    ['success', 'healthy', 'failure', 'passed', 'failed'],
-  ])('writes and validates %s CI evidence against REM-WP0.12', async (outcome, health, finalizer, expectedResult, expectedGateStatus) => {
+    ['success', 'healthy', 'success', 'success', 'passed', 'passed', 'passed'],
+    ['failure', 'healthy', 'success', 'success', 'failed', 'passed', 'failed'],
+    ['skipped', 'unavailable', 'skipped', 'skipped', 'blocked', 'blocked', 'blocked'],
+    ['skipped', 'healthy', 'skipped', 'failure', 'blocked', 'failed', 'failed'],
+    ['success', 'healthy', 'failure', 'success', 'passed', 'passed', 'failed'],
+  ])('writes and validates %s CI evidence against REM-WP0.12', async (outcome, health, finalizer, migrationOutcome, expectedGateResult, expectedMigrationResult, expectedGateStatus) => {
     const relativeDirectory = `artifacts/wp7.2-evidence-test-${randomUUID()}`;
     const absoluteDirectory = path.join(root, relativeDirectory);
     mkdirSync(absoluteDirectory, { recursive: true });
@@ -90,11 +103,13 @@ describe('REM-WP7.2 integrated CI composition', () => {
         ? `${PHASE1_GATE_COMMANDS.map((command) => `> npm run ${command}`).join('\n')}\nAll 41 frozen Phase 1 BDD scenarios were executed and passed.\n`
         : '> npm run verify:phase0\nRequired child failed.\n';
       writeFileSync(path.join(absoluteDirectory, 'phase1-gate.raw.log'), log, 'utf8');
+      writeFileSync(path.join(absoluteDirectory, 'phase1-db-migrate.raw.log'), 'Schema: symphony\nNo new migrations to apply — database is up to date.\n', 'utf8');
       const env = {
         ...process.env,
         GITHUB_SHA: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
         DATA_MODE: 'test',
         PHASE1_GATE_OUTCOME: outcome,
+        PHASE1_MIGRATION_OUTCOME: migrationOutcome,
         PHASE1_SERVICE_HEALTH: health,
         PHASE1_SERVICE_STEP_OUTCOME: 'success',
         PHASE1_ROLE_FINALIZER_OUTCOME: finalizer,
@@ -107,7 +122,8 @@ describe('REM-WP7.2 integrated CI composition', () => {
       expect(verifier.status, verifier.stderr).toBe(0);
       const record = JSON.parse(readFileSync(path.join(absoluteDirectory, 'phase1-ci-evidence.json'), 'utf8'));
       expect(record.task_id).toBe('REM-WP7.2');
-      expect(record.commands[0].result).toBe(expectedResult);
+      expect(record.commands.find((command: { command: string }) => command.command === 'npm run verify:phase1').result).toBe(expectedGateResult);
+      expect(record.commands.find((command: { command: string }) => command.command === 'npm run db:migrate:test').result).toBe(expectedMigrationResult);
       expect(record.status.gate_verified).toBe(expectedGateStatus);
       expect(record.environment.database_role).toBe('not available');
     } finally {
