@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "policy": "Every listed scenario is Phase 1 acceptance. Owner-approved D-13 amendment v2 moves BDD-AUD-016 to the original Phase 6 acceptance manifest; no scenario is deleted. A @wip, missing, unmatched or non-passing listed scenario fails test:bdd:phase1.",
+  "policy": "This is the global BDD inventory. Only scenarios with phase=1 are mandatory in test:bdd:phase1. Owner instruction dated 2026-12-07 explicitly carries six privacy scenarios to their registered Phase 2, 3 and 5 tasks; they remain mandatory in those later phases and are not silently deleted. A @wip, missing, unmatched or non-passing Phase 1 scenario fails test:bdd:phase1. BDD-AUD-016 remains assigned to original Phase 6 by D-13.",
   "scenarios": [
     {
       "id": "BDD-ENR-004",
@@ -9,206 +9,261 @@
     },
     {
       "id": "BDD-PRV-001",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Personal data entry is rejected until required consent is recorded."
     },
     {
       "id": "BDD-PRV-002",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Withdrawal is recorded and starts the configured retention evaluation."
     },
     {
       "id": "BDD-PRV-003",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Identifier ciphertext and blind-index duplicate review do not silently merge people."
     },
     {
       "id": "BDD-PRV-004",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "A supported fallback identifier is retained and only existing indexes are used."
     },
     {
       "id": "BDD-PRV-005",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Identifier views are masked for officers and absent for union/TA/institutional audiences."
     },
     {
       "id": "BDD-PRV-006",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Events and application logs contain neither raw personal data nor NRC-shaped values."
     },
     {
       "id": "BDD-PRV-007",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Retention behavior preserves pseudonymous transaction facts and surfaces unresolved conflicts."
     },
     {
       "id": "BDD-PRV-008",
+      "phase": 2,
+      "deferred_to": ["IMP-P2-WP2.11"],
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Member inspection is read-only and logs no other members' personal data."
     },
     {
       "id": "BDD-PRV-009",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Test mode accepts only the documented synthetic identifier pattern."
     },
     {
       "id": "BDD-PRV-010",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Real-data startup rejects an unapproved residency region."
     },
     {
       "id": "BDD-PRV-011",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Purge-to-seed removes tenant data, restores seed data and writes audit evidence."
     },
     {
       "id": "BDD-PRV-015",
+      "phase": 3,
+      "deferred_to": ["IMP-P3-WP3.8"],
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Statutory register fields and consent-dependent identifiers retain distinct, reviewable basis behavior."
     },
     {
       "id": "BDD-PRV-016",
+      "phase": 3,
+      "deferred_to": ["IMP-P3-WP3.8"],
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Public register inspection exposes only configured statutory fields and records a privacy-safe session."
     },
     {
       "id": "BDD-PRV-018",
+      "phase": 2,
+      "deferred_to": ["IMP-P2-WP2.11"],
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Member inspection remains free and privacy-safe."
     },
     {
       "id": "BDD-PRV-019",
+      "phase": 3,
+      "deferred_to": ["IMP-P3-WP3.8"],
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "By-law inspection exposes the applicable version and no member data."
     },
     {
       "id": "BDD-PRV-020",
+      "phase": 5,
+      "deferred_to": ["IMP-P5-WP5.7"],
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Access to another member's account data requires the defined authority and scope."
     },
     {
       "id": "BDD-UNI-001",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "A Union TA sees the assigned cooperative's capability-gap workflow scope, receives no access to an unassigned cooperative, and sees no member names, identifiers, or sensitive PII in the complete trusted response."
     },
     {
       "id": "BDD-UNI-002",
+      "phase": 1,
       "feature": "features/02_identity_privacy_and_access.feature",
       "proves": "Programme-manager TA scope for one cooperative flows through the union's institutional TA assignment to the TA officer; revocation removes effective access in both read-before-revoke and revoke-before-read serial orders while immutable grant/revoke audit history remains."
     },
     {
       "id": "BDD-AUD-001",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "State, event and outbox commit atomically or all roll back."
     },
     {
       "id": "BDD-AUD-002",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "Same logical command ID and payload replays the original result once."
     },
     {
       "id": "BDD-AUD-003",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "Same command ID with changed semantic content is rejected."
     },
     {
       "id": "BDD-AUD-004",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "Stale writes preserve both inputs in the reconciliation path."
     },
     {
       "id": "BDD-AUD-005",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "A foreign-tenant command receives non-disclosing NOT_AUTHORIZED; the restricted PostgreSQL app identity cannot read or mutate the target evidence, and TENANT_MISMATCH is persisted for the authenticated tenant."
     },
     {
       "id": "BDD-AUD-006",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "Cross-tenant reads reveal no other organization's record."
     },
     {
       "id": "BDD-AUD-007",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "UI telemetry is separate from the append-only business audit trail."
     },
     {
       "id": "BDD-AUD-008",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "Institutional read-only roles cannot mutate cooperative source records."
     },
     {
       "id": "BDD-AUD-009",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "The client cannot assign approval, authority or verified state."
     },
     {
       "id": "BDD-AUD-010",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "Domain events are append-only at the database boundary."
     },
     {
       "id": "BDD-AUD-014",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "Server authorization ignores forged role headers."
     },
     {
       "id": "BDD-AUD-015",
+      "phase": 1,
       "feature": "features/09_commands_audit_and_integrity.feature",
       "proves": "Offline occurred time and server recorded time remain distinct."
     },
     {
       "id": "BDD-UXW-001",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Persisted session authority maps to fixed URL-addressable Cooperative member, Chairperson, Vice-Chairperson, Secretary, Treasurer, internal verifier, programme manager, Union TA and self-enroller workflow navigation; no client-selected persona grants authority."
     },
     {
       "id": "BDD-UXW-002",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Route navigation manages focus and preserves URL state across reload."
     },
     {
       "id": "BDD-UXW-003",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Rendered routes do not leak enum values or unsupported claims."
     },
     {
       "id": "BDD-UXW-004",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Verified status communicates scope, verifier, version and assurance class."
     },
     {
       "id": "BDD-UXW-005",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Status is communicated by shape, color and text together."
     },
     {
       "id": "BDD-UXW-009",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Blocked actions explain themselves accessibly and retain focus."
     },
     {
       "id": "BDD-UXW-010",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Demo controls remain separate from product screens and require confirmation."
     },
     {
       "id": "BDD-UXW-011",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Synthetic seed values are never presented as real records."
     },
     {
       "id": "BDD-UXW-013",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Provenance drawer is keyboard accessible and complete."
     },
     {
       "id": "BDD-UXW-015",
+      "phase": 1,
       "feature": "features/10_workspace_and_capabilities.feature",
       "proves": "Institution audience wording does not overstate cooperative verification."
     }
   ],
   "amendments": [
+    {
+      "decision_id": "D-09 owner instruction",
+      "owner_decision": "Carry forward six privacy acceptance scenarios to named original phase tasks",
+      "date": "2026-12-07",
+      "scenario_ids": ["BDD-PRV-008", "BDD-PRV-015", "BDD-PRV-016", "BDD-PRV-018", "BDD-PRV-019", "BDD-PRV-020"],
+      "from": "Phase 1 acceptance",
+      "to": "Phase 2 IMP-P2-WP2.11; Phase 3 IMP-P3-WP3.8; Phase 5 IMP-P5-WP5.7",
+      "reason": "The member-register inspection, statutory/public inspection rules, and member-account authority paths belong with the original member, legal catalogue and resolution product work. Keep the IDs and feature scenarios in the global inventory so these acceptance obligations are preserved."
+    },
     {
       "decision_id": "D-13",
       "owner_decision": "Option A",

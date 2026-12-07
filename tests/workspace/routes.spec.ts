@@ -188,3 +188,15 @@ test('provenance dialog has an accessible name, contains keyboard focus and rest
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
 });
+
+test('internal verifier can open its authorized Members route without a navigation link', async ({ page }) => {
+  await signIn(page);
+  const contextSelect = page.getByLabel('Current workflow', { exact: true });
+  const verifier = contextSelect.locator('option').filter({ hasText: /^Internal verifier/i }).first();
+  const contextId = await verifier.getAttribute('value');
+  expect(contextId).toBeTruthy();
+  await contextSelect.selectOption(contextId!);
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: /^Members/ })).toHaveCount(0);
+  await page.goto(`/coop/${organizationId}/members?context=${encodeURIComponent(contextId!)}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Members' })).toBeVisible();
+});

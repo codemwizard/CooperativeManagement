@@ -61,7 +61,10 @@ export function AppShell(): React.ReactElement {
   const requestedPath = location.pathname === basePath || location.pathname === `${basePath}/`
     ? ''
     : location.pathname.startsWith(`${basePath}/`) ? location.pathname.slice(basePath.length + 1) : '';
+  const directMembersAccessAllowed = requestedPath === 'members'
+    && (selectedContext?.persona === 'secretary' || selectedContext?.persona === 'internal_verifier');
   const requestedRouteAllowed = !registeredWorkspacePaths.has(requestedPath)
+    || directMembersAccessAllowed
     || Boolean(selectedContext?.navigation.some((area) => area.path === requestedPath));
   const closeProvenance = useCallback(() => {
     setDrawerOpen(false);

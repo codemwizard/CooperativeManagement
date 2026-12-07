@@ -50,4 +50,15 @@ describe('REM-WP6.2 demo authorization and controls contract', () => {
       expect(map.scenarios.find((entry) => entry.id === id)?.owner_tasks).toContain('REM-WP6.2');
     }
   });
+
+  it('runs migrations as the restricted migrator role instead of the database administrator', () => {
+    const runner = read('tools/run_wp6_2_demo_tests.mjs');
+    expect(runner).toContain('MIGRATION_TEST_DATABASE_URL');
+    expect(runner).toContain("migrationUrl.username = 'symphony_migrator'");
+    expect(runner).toContain('roleContractErrors');
+    expect(runner).toContain('rolbypassrls');
+    expect(runner).toContain("REVOKE symphony_outbox_writer FROM symphony_migrator");
+    expect(runner).toContain('previousMigratorPasswordVerifier');
+    expect(runner).not.toMatch(/const migrationUrl = setDatabase\(adminBase, database\);\s*const migration = run/);
+  });
 });

@@ -7,6 +7,7 @@ import { validatePhase1BddReport } from './phase1-contracts.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = path.join(root, 'evidence/phase1/bdd-scenarios.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+const phase1Scenarios = manifest.scenarios.filter((scenario) => (scenario.phase ?? 1) === 1);
 const bddMap = JSON.parse(readFileSync(path.join(root, 'evidence/phase1/bdd-work-package-map.json'), 'utf8'));
 function parseArguments(args) {
   let workPackage;
@@ -27,16 +28,16 @@ function parseArguments(args) {
 const workPackage = parseArguments(process.argv.slice(2));
 const wp1CumulativeIds = new Set(['BDD-AUD-001', 'BDD-AUD-002', 'BDD-AUD-003', 'BDD-AUD-004', 'BDD-AUD-005', 'BDD-AUD-006', 'BDD-AUD-010', 'BDD-AUD-015']);
 const selectedScenarios = workPackage === 'REM-WP1.6'
-  ? manifest.scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
+  ? phase1Scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
   : workPackage === 'REM-WP1.7'
-    ? manifest.scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
+    ? phase1Scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
   : workPackage === 'REM-WP2.5'
-    ? manifest.scenarios.filter((scenario) => ['BDD-UNI-001', 'BDD-UNI-002'].includes(scenario.id))
+    ? phase1Scenarios.filter((scenario) => ['BDD-UNI-001', 'BDD-UNI-002'].includes(scenario.id))
   : workPackage === 'REM-WP4.3'
-    ? manifest.scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
+    ? phase1Scenarios.filter((scenario) => bddMap.scenarios.find((entry) => entry.id === scenario.id)?.owner_tasks?.includes(workPackage))
   : workPackage === 'REM-WP1'
-    ? manifest.scenarios.filter((scenario) => wp1CumulativeIds.has(scenario.id))
-    : manifest.scenarios;
+    ? phase1Scenarios.filter((scenario) => wp1CumulativeIds.has(scenario.id))
+    : phase1Scenarios;
 const needsWp32PrivacyFixture = selectedScenarios.some((scenario) => ['BDD-PRV-003', 'BDD-PRV-004'].includes(scenario.id));
 if (workPackage && selectedScenarios.length === 0) throw new Error(`${workPackage} has no scenarios in the frozen Phase 1 manifest`);
 const runId = new Date().toISOString().replaceAll(':', '').replaceAll('.', '');
@@ -59,6 +60,11 @@ const liveWorkspaceIds = new Set(['BDD-UXW-001', 'BDD-UXW-002', 'BDD-UXW-003', '
 const liveAuthIds = new Set(['BDD-ENR-004']);
 const liveTelemetryIds = new Set(['BDD-AUD-007']);
 const livePurgeIds = new Set(['BDD-PRV-011']);
+const wp25Ids = ['BDD-UNI-001', 'BDD-UNI-002'];
+const wp35Ids = ['BDD-PRV-010'];
+const wp62Ids = ['BDD-UXW-010', 'BDD-UXW-011'];
+const wp63Ids = ['BDD-PRV-005', 'BDD-UXW-005', 'BDD-UXW-009', 'BDD-UXW-013', 'BDD-UXW-015'];
+const ownerProfileIds = new Set([...wp25Ids, ...wp35Ids, ...wp62Ids, ...wp63Ids]);
 const livePrivacyOwners = new Map([
   ['wp32', ['BDD-PRV-001', 'BDD-PRV-002', 'BDD-PRV-003', 'BDD-PRV-004']],
   ['wp31', ['BDD-PRV-006', 'BDD-PRV-009']],
@@ -66,7 +72,9 @@ const livePrivacyOwners = new Map([
 ]);
 const livePrivacyIds = new Set([...livePrivacyOwners.values()].flat());
 const defaultScenarioIds = selectedScenarios
-  .filter((scenario) => !liveWorkspaceIds.has(scenario.id) && !liveAuthIds.has(scenario.id) && !liveTelemetryIds.has(scenario.id) && !livePrivacyIds.has(scenario.id) && !livePurgeIds.has(scenario.id))
+  .filter((scenario) => !liveWorkspaceIds.has(scenario.id) && !liveAuthIds.has(scenario.id) && !liveTelemetryIds.has(scenario.id)
+    && !livePrivacyIds.has(scenario.id) && !livePurgeIds.has(scenario.id)
+    && (!ownerProfileIds.has(scenario.id) || (workPackage === 'REM-WP2.5' && wp25Ids.includes(scenario.id))))
   .map((scenario) => `@${scenario.id}`);
 const defaultTagExpression = workPackage === 'REM-WP2.5'
   ? `(${defaultScenarioIds.join(' or ')})`
@@ -79,6 +87,12 @@ const liveTelemetryArtifactDirectory = path.join(artifactDirectory, 'ui-telemetr
 const liveTelemetryReportPath = path.join(liveTelemetryArtifactDirectory, 'cucumber-report.json');
 const livePurgeArtifactDirectory = path.join(artifactDirectory, 'wp4.3');
 const livePurgeReportPath = path.join(livePurgeArtifactDirectory, 'cucumber-report.json');
+const wp25ReportPath = path.join(artifactDirectory, 'wp25-cucumber.json');
+const wp35ReportPath = path.join(artifactDirectory, 'wp35-cucumber.json');
+const wp62ArtifactDirectory = path.join(artifactDirectory, 'wp6.2');
+const wp62ReportPath = path.join(wp62ArtifactDirectory, 'cucumber-report.json');
+const wp63ArtifactDirectory = path.join(artifactDirectory, 'wp6.3');
+const wp63ReportPath = path.join(wp63ArtifactDirectory, 'cucumber-report.json');
 
 function retainProcessOutput(name, result) {
   writeFileSync(path.join(artifactDirectory, `${name}.stdout.log`), result.stdout ?? '', 'utf8');
@@ -187,6 +201,32 @@ function runLivePurgeBdd() {
   return result.status ?? (result.error ? 1 : 0);
 }
 
+function runLiveWp62Bdd() {
+  const runner = path.join(root, 'tools/run_wp6_2_demo_tests.mjs');
+  const result = spawnSync(process.execPath, [runner], {
+    cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
+    env: { ...process.env, WP6_2_EVIDENCE_DIR: path.relative(root, wp62ArtifactDirectory) },
+  });
+  retainProcessOutput('live-wp6.2', result);
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  if (result.error) console.error(`WP6.2 demo BDD runner could not start: ${result.error.message}`);
+  return result.status ?? (result.error ? 1 : 0);
+}
+
+function runLiveWp63Bdd() {
+  const runner = path.join(root, 'tools/run_wp6_3_bdd.mjs');
+  const result = spawnSync(process.execPath, [runner], {
+    cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
+    env: { ...process.env, WP6_3_EVIDENCE_DIR: path.relative(root, wp63ArtifactDirectory) },
+  });
+  retainProcessOutput('live-wp6.3', result);
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  if (result.error) console.error(`WP6.3 live BDD runner could not start: ${result.error.message}`);
+  return result.status ?? (result.error ? 1 : 0);
+}
+
 function runLivePrivacyBdd(profile, scenarioIds) {
   const reportPath = path.join(artifactDirectory, `${profile}-privacy-cucumber.json`);
   const tags = `(${scenarioIds.map((id) => `@${id}`).join(' or ')})`;
@@ -196,42 +236,62 @@ function runLivePrivacyBdd(profile, scenarioIds) {
 const validatorSummary = { ...runMetadata, profile_exit_codes: {}, validation_errors: [], passed: false };
 try {
   if (workPackage) console.log(`Running ${workPackage}: ${selectedScenarios.length} mapped scenarios [${selectedScenarios.map((scenario) => scenario.id).join(', ')}]. Artifacts: ${artifactDirectory}`);
-  const profile = workPackage === 'REM-WP2.5' ? 'wp25' : needsWp32PrivacyFixture ? 'phase1' : 'default';
-  const purgeStatus = workPackage === 'REM-WP4.3' ? runLivePurgeBdd() : 0;
+  const profile = workPackage === 'REM-WP2.5' ? 'wp25' : 'default';
+  const purgeStatus = !workPackage || workPackage === 'REM-WP4.3' ? runLivePurgeBdd() : 0;
   const defaultStatus = workPackage === 'REM-WP4.3' ? 0 : runCucumber(profile, defaultReportPath, defaultTagExpression);
   const authStatus = workPackage ? 0 : runLiveAuthBdd();
   const workspaceStatus = workPackage ? 0 : runLiveWorkspaceBdd();
   const telemetryStatus = workPackage ? 0 : runLiveTelemetryBdd();
   const privacyStatuses = workPackage ? {} : Object.fromEntries([...livePrivacyOwners].map(([profile, ids]) => [profile, runLivePrivacyBdd(profile, ids)]));
-  validatorSummary.profile_exit_codes = { default: defaultStatus, live_auth: authStatus, live_workspace: workspaceStatus, live_telemetry: telemetryStatus, live_purge: purgeStatus, ...privacyStatuses };
-  let reports;
-  try {
-    reports = [
-      ...(workPackage === 'REM-WP4.3' ? JSON.parse(readFileSync(livePurgeReportPath, 'utf8')) : JSON.parse(readFileSync(defaultReportPath, 'utf8'))),
-      ...Object.keys(privacyStatuses).flatMap((profile) => JSON.parse(readFileSync(path.join(artifactDirectory, `${profile}-privacy-cucumber.json`), 'utf8'))),
-      ...(workPackage ? [] : JSON.parse(readFileSync(liveAuthReportPath, 'utf8'))),
-      ...(workPackage ? [] : JSON.parse(readFileSync(liveWorkspaceReportPath, 'utf8'))),
-      ...(workPackage ? [] : JSON.parse(readFileSync(liveTelemetryReportPath, 'utf8'))),
-    ];
-  } catch (error) {
-    console.error(`Phase 1 BDD report missing or invalid: ${error instanceof Error ? error.message : String(error)}`);
-    validatorSummary.validation_errors.push(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  }
-  if (reports) {
-    const validationManifest = workPackage ? { ...manifest, scenarios: selectedScenarios } : manifest;
+  const ownerProfileStatuses = workPackage ? {} : {
+    wp25: runCucumber('wp25', wp25ReportPath, `(${wp25Ids.map((id) => `@${id}`).join(' or ')})`),
+    wp35: runCucumber('default', wp35ReportPath, `(${wp35Ids.map((id) => `@${id}`).join(' or ')})`),
+    wp62: runLiveWp62Bdd(),
+    wp63: runLiveWp63Bdd(),
+  };
+  validatorSummary.profile_exit_codes = {
+    default: defaultStatus, live_auth: authStatus, live_workspace: workspaceStatus,
+    live_telemetry: telemetryStatus, live_purge: purgeStatus, ...privacyStatuses, ...ownerProfileStatuses,
+  };
+  const reportLoadErrors = [];
+  const readCucumberReport = (reportPath) => {
+    try {
+      return JSON.parse(readFileSync(reportPath, 'utf8'));
+    } catch (error) {
+      const message = `Phase 1 BDD report missing or invalid at ${reportPath}: ${error instanceof Error ? error.message : String(error)}`;
+      console.error(message);
+      reportLoadErrors.push(message);
+      process.exitCode = 1;
+      return [];
+    }
+  };
+  const reports = [
+    ...(workPackage === 'REM-WP4.3' ? readCucumberReport(livePurgeReportPath) : readCucumberReport(defaultReportPath)),
+    ...(!workPackage ? readCucumberReport(livePurgeReportPath) : []),
+    ...(!workPackage ? readCucumberReport(wp25ReportPath) : []),
+    ...(!workPackage ? readCucumberReport(wp35ReportPath) : []),
+    ...(!workPackage ? readCucumberReport(wp62ReportPath) : []),
+    ...(!workPackage ? readCucumberReport(wp63ReportPath) : []),
+    ...Object.keys(privacyStatuses).flatMap((profile) => readCucumberReport(path.join(artifactDirectory, `${profile}-privacy-cucumber.json`))),
+    ...(workPackage ? [] : readCucumberReport(liveAuthReportPath)),
+    ...(workPackage ? [] : readCucumberReport(liveWorkspaceReportPath)),
+    ...(workPackage ? [] : readCucumberReport(liveTelemetryReportPath)),
+  ];
+  {
+    const validationManifest = workPackage ? { ...manifest, scenarios: selectedScenarios } : { ...manifest, scenarios: phase1Scenarios };
     const errors = validatePhase1BddReport(reports, validationManifest);
+    validatorSummary.validation_errors = [...reportLoadErrors, ...errors];
     if (errors.length) {
-      validatorSummary.validation_errors = errors;
       for (const error of errors) console.error(`FAIL ${error}`);
       process.exitCode = 1;
-    } else if (defaultStatus !== 0 || authStatus !== 0 || workspaceStatus !== 0 || telemetryStatus !== 0 || purgeStatus !== 0 || Object.values(privacyStatuses).some((status) => status !== 0)) {
+    } else if (reportLoadErrors.length || defaultStatus !== 0 || authStatus !== 0 || workspaceStatus !== 0 || telemetryStatus !== 0 || purgeStatus !== 0
+      || Object.values(privacyStatuses).some((status) => status !== 0) || Object.values(ownerProfileStatuses).some((status) => status !== 0)) {
       process.exitCode = 1;
     } else {
       validatorSummary.passed = true;
       console.log(workPackage
         ? `All ${selectedScenarios.length} selected ${workPackage} scenarios were executed and passed.`
-        : `All ${manifest.scenarios.length} frozen Phase 1 BDD scenarios were executed and passed.`);
+        : `All ${phase1Scenarios.length} mandatory Phase 1 BDD scenarios were executed and passed; ${manifest.scenarios.length - phase1Scenarios.length} approved later-phase scenarios remain in the global inventory.`);
     }
   }
 } finally {

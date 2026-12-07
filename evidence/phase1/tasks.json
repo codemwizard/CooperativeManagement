@@ -447,9 +447,9 @@
     "reviewer": "Gemini 3.8 Flash (High) - Independent Review Session 1fcbac00-0538-45bf-9355-7d7403ea4820",
     "deferred_followups": [
       {
-        "scope": "Execute all 41 owner-approved Phase 1 acceptance scenarios after their REM-WP1–REM-WP6 paths exist.",
+        "scope": "Execute all 35 Phase 1 acceptance scenarios after their REM-WP1–REM-WP6 paths exist; preserve the six owner-deferred privacy scenarios in their registered original Phase 2, 3 and 5 tasks.",
         "task_id": "REM-WP7.2",
-        "acceptance_evidence": "Strict final gate reports all 41 Phase 1 IDs passed with no @wip, skip, filter, missing scenario or zero discovery; BDD-AUD-016 is separately retained for original Phase 6."
+        "acceptance_evidence": "Strict final gate reports all 35 phase=1 IDs passed with no @wip, skip, filter, missing scenario or zero discovery. The global inventory retains all 41 IDs; BDD-PRV-008/018 are owned by IMP-P2-WP2.11, BDD-PRV-015/016/019 by IMP-P3-WP3.8, BDD-PRV-020 by IMP-P5-WP5.7, and BDD-AUD-016 by original Phase 6 IMP-P6-WP6.2."
       }
     ]
   },

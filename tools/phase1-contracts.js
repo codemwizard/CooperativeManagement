@@ -245,7 +245,7 @@ export function validatePhase1BddReport(report, manifest) {
   return errors;
 }
 
-export function validateBddOwnerMap(mapping, manifest, graph) {
+export function validateBddOwnerMap(mapping, manifest, graph, taskRegistry) {
   const errors = [];
   const expected = new Map((manifest?.scenarios ?? []).map((scenario) => [scenario.id, scenario]));
   const mapped = mapping?.scenarios ?? [];
@@ -258,7 +258,8 @@ export function validateBddOwnerMap(mapping, manifest, graph) {
     if (entry.feature !== scenario.feature) errors.push(`${id} feature path differs from the frozen manifest`);
     if (!Array.isArray(entry.requirements) || entry.requirements.length === 0) errors.push(`${id} has no normative requirement mapping`);
     if (!Array.isArray(entry.owner_tasks) || entry.owner_tasks.length === 0) errors.push(`${id} has no owning work package`);
-    for (const owner of entry.owner_tasks ?? []) if (!(owner in (graph?.tasks ?? {}))) errors.push(`${id} names unknown owner ${owner}`);
+    const registeredOriginalTasks = new Set((taskRegistry?.original_tasks ?? []).map((task) => task.id));
+    for (const owner of entry.owner_tasks ?? []) if (!(owner in (graph?.tasks ?? {})) && !registeredOriginalTasks.has(owner)) errors.push(`${id} names unknown owner ${owner}`);
     if (typeof entry.required_path !== 'string' || entry.required_path.trim().length < 20) errors.push(`${id} lacks a concrete required test path`);
     if (typeof entry.assertion_rule !== 'string' || !/observable assertions/i.test(entry.assertion_rule)) errors.push(`${id} does not require observable assertions`);
   }
@@ -833,7 +834,7 @@ function main() {
     ...validateTenantPolicyManifest(tenantPolicyManifest, tenantPolicyMatrix).map((error) => `tenant policy manifest: ${error}`),
     ...validateAuthorityDependencyInventory(authorityInventory, tenantInventory).map((error) => `authority inventory: ${error}`),
     ...validatePurgeTablePolicyMatrix(purgeMatrix, tenantInventory).map((error) => `purge matrix: ${error}`),
-    ...validateBddOwnerMap(bddOwnerMap, bddManifest, graph).map((error) => `BDD owner map: ${error}`),
+    ...validateBddOwnerMap(bddOwnerMap, bddManifest, graph, taskIdRegistry).map((error) => `BDD owner map: ${error}`),
   ];
   if (records.length !== WP0_IDS.length || WP0_IDS.some((id) => !records.some((record) => record.task_id === id))) {
     errors.push('task evidence must include exactly one common-schema record for every REM-WP0.1-REM-WP0.13 task');

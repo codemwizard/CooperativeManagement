@@ -19,46 +19,9 @@ import { Given, When, Then } from '@cucumber/cucumber';
 import type { SymphonyWorld } from './world.js';
 import { LocalDevKeyProvider } from '@symphony/domain/privacy/key-provider';
 import type { KeyProvider } from '@symphony/domain/privacy/key-provider';
+import { maskMemberRecord, type MemberRecord, type ViewerRole } from '../privacy/mask-member-record.js';
 
-// ─── Inline masking helpers (avoid cross-layer dependency on @symphony/api) ───
-
-type ViewerRole =
-  | 'union_ta' | 'pfi_analyst' | 'pfi_credit' | 'fund_manager' | 'ta' | 'external_verifier'
-  | 'secretary' | 'chairperson' | 'treasurer' | 'vice_chairperson'
-  | 'internal_verifier' | 'platform_admin' | 'platform_enroller' | 'public_inspection';
-
-type MemberRecord = Record<string, string | number | boolean | null>;
-
-const STATUTORY_FIELDS = new Set(['name', 'address', 'occupation', 'date_registered']);
-const INSTITUTIONAL_ROLES = new Set<ViewerRole>(['union_ta', 'pfi_analyst', 'pfi_credit', 'fund_manager', 'ta', 'external_verifier']);
-const NRC_REGEX = /\d{6}\/\d{2}\/\d/;
-const EMAIL_REGEX = /[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/;
-const MASKED = '[MASKED]';
-
-function looksLikePii(value: string): boolean {
-  return NRC_REGEX.test(value) || EMAIL_REGEX.test(value);
-}
-
-function maskMemberRecord(record: MemberRecord, viewerRole: ViewerRole): MemberRecord {
-  if (viewerRole === 'public_inspection') {
-    const result: MemberRecord = {};
-    for (const field of STATUTORY_FIELDS) result[field] = record[field] ?? null;
-    return result;
-  }
-  if (INSTITUTIONAL_ROLES.has(viewerRole)) {
-    const result: MemberRecord = {};
-    for (const [k, v] of Object.entries(record)) {
-      if (STATUTORY_FIELDS.has(k)) result[k] = typeof v === 'string' && looksLikePii(v) ? MASKED : v;
-    }
-    return result;
-  }
-  // officer / internal_verifier — mask PII fields
-  const result: MemberRecord = {};
-  for (const [k, v] of Object.entries(record)) {
-    result[k] = typeof v === 'string' && looksLikePii(v) ? MASKED : v;
-  }
-  return result;
-}
+const NRC_REGEX = /\d{6}\/\d{2}\/\d|TS\w+\/\d{2}\/\d/i;
 
 function scrubNrcFromString(input: string): string {
   return input.replace(NRC_REGEX, '[REDACTED_NRC]');

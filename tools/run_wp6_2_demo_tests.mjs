@@ -6,9 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { startTestOpenBao } from './test-openbao.mjs';
+import { roleContractErrors } from './phase0-migration-role.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const evidenceDir = path.join(root, 'evidence', 'phase1', 'wp6.2');
+const evidenceDir = path.resolve(root, process.env.WP6_2_EVIDENCE_DIR ?? path.join('evidence', 'phase1', 'wp6.2'));
 mkdirSync(evidenceDir, { recursive: true });
 rmSync(path.join(evidenceDir, 'disposable-cluster-error.log'), { force: true });
 const { Client } = pg;
@@ -62,19 +63,49 @@ let openBao;
 let created = false;
 let createdPurgerRole = false;
 let failed = false;
+let temporaryMigratorPassword;
+let previousMigratorPasswordVerifier;
+let migratorCredentialChanged = false;
+let migratorWriterMembershipAdded = false;
 
 try {
   await admin.connect();
   const roleCheck = await admin.query(
-    `SELECT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='symphony_migrator') AS migrator,
-            EXISTS(SELECT 1 FROM pg_roles WHERE rolname='symphony_app') AS app,
-            EXISTS(SELECT 1 FROM pg_roles WHERE rolname='symphony_phase1_purger') AS purger`,
+    `SELECT rolname, rolcanlogin, rolinherit, rolsuper, rolcreatedb, rolcreaterole, rolbypassrls,
+            CASE WHEN rolname='symphony_migrator'
+                      AND EXISTS(SELECT 1 FROM pg_catalog.pg_roles WHERE rolname='symphony_outbox_writer')
+              THEN pg_catalog.pg_has_role('symphony_migrator', 'symphony_outbox_writer', 'SET')
+              ELSE false END AS migrator_can_set_writer,
+            (SELECT rolpassword FROM pg_catalog.pg_authid WHERE rolname='symphony_migrator') AS migrator_password_verifier
+       FROM pg_catalog.pg_roles
+      WHERE rolname=ANY($1::text[])`,
+    [['symphony_migrator', 'symphony_app', 'symphony_outbox_writer', 'symphony_phase1_purger']],
   );
-  if (!roleCheck.rows[0]?.migrator || !roleCheck.rows[0]?.app) throw new Error('The configured test PostgreSQL endpoint is missing a required isolated migration/app role.');
-  if (!roleCheck.rows[0]?.purger) {
+  const roles = new Map(roleCheck.rows.map((role) => [role.rolname, role]));
+  for (const name of ['symphony_migrator', 'symphony_app', 'symphony_outbox_writer']) {
+    const role = roles.get(name);
+    if (!role) throw new Error(`The configured test PostgreSQL endpoint is missing required role ${name}.`);
+    const errors = roleContractErrors(name, role);
+    if (errors.length) throw new Error(`Configured database role contract is invalid: ${errors.join('; ')}.`);
+  }
+  if (!roles.has('symphony_phase1_purger')) {
     await admin.query(`CREATE ROLE symphony_phase1_purger LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(purgerPassword)}`);
     createdPurgerRole = true;
   }
+  const purgerRole = roles.get('symphony_phase1_purger');
+  if (purgerRole && (purgerRole.rolcanlogin !== true || purgerRole.rolinherit !== false || purgerRole.rolsuper !== false
+    || purgerRole.rolcreatedb !== false || purgerRole.rolcreaterole !== false || purgerRole.rolbypassrls !== false)) {
+    throw new Error('Configured symphony_phase1_purger role violates its restricted non-BYPASSRLS contract.');
+  }
+  const migrator = roles.get('symphony_migrator');
+  previousMigratorPasswordVerifier = migrator.migrator_password_verifier;
+  temporaryMigratorPassword = randomBytes(32).toString('base64url');
+  if (migrator.migrator_can_set_writer !== true) {
+    await admin.query('GRANT symphony_outbox_writer TO symphony_migrator');
+    migratorWriterMembershipAdded = true;
+  }
+  await admin.query(`ALTER ROLE symphony_migrator PASSWORD ${quoteLiteral(temporaryMigratorPassword)}`);
+  migratorCredentialChanged = true;
   const collision = await admin.query('SELECT 1 FROM pg_database WHERE datname=$1', [database]);
   if (collision.rowCount) throw new Error('Refusing to reuse an existing WP6.2 temporary database name.');
   await admin.query(`CREATE DATABASE ${quoteIdentifier(database)}`);
@@ -83,6 +114,8 @@ try {
   await admin.query(`GRANT CONNECT ON DATABASE ${quoteIdentifier(database)} TO symphony_app, symphony_phase1_purger`);
   await admin.query(`COMMENT ON DATABASE ${quoteIdentifier(database)} IS ${quoteLiteral(marker)}`);
   const migrationUrl = setDatabase(adminBase, database);
+  migrationUrl.username = 'symphony_migrator';
+  migrationUrl.password = temporaryMigratorPassword;
   const migration = run(process.execPath, ['--import', 'tsx', path.join(root, 'packages/db/src/migrate.ts')], {
     cwd: root, env: { ...process.env, DATABASE_URL: migrationUrl.toString(), DATABASE_SCHEMA: 'symphony' },
   });
@@ -193,7 +226,18 @@ try {
     console.error(`Could not drop temporary WP6.2 inspection role: ${error instanceof Error ? error.message : error}`);
     failed = true;
   });
+  if (migratorWriterMembershipAdded) await admin.query('REVOKE symphony_outbox_writer FROM symphony_migrator').catch((error) => {
+    console.error(`Could not restore the symphony_migrator membership state: ${error instanceof Error ? error.message : error}`);
+    failed = true;
+  });
+  if (migratorCredentialChanged) {
+    const previousPassword = previousMigratorPasswordVerifier === null ? 'NULL' : quoteLiteral(previousMigratorPasswordVerifier);
+    await admin.query(`ALTER ROLE symphony_migrator PASSWORD ${previousPassword}`).catch((error) => {
+      console.error(`Could not restore the symphony_migrator credential state: ${error instanceof Error ? error.message : error}`);
+      failed = true;
+    });
+  }
   await admin.end().catch(() => undefined);
-  writeFileSync(path.join(evidenceDir, 'focused-test-summary.json'), `${JSON.stringify({ task_id: 'REM-WP6.2', commands: results, disposable_database_created_and_dropped: database, database_marker: marker }, null, 2)}\n`);
+  writeFileSync(path.join(evidenceDir, 'focused-test-summary.json'), `${JSON.stringify({ task_id: 'REM-WP6.2', commands: results, disposable_database_created_and_dropped: database, database_marker: marker, migration_role: 'symphony_migrator', migration_role_bypasses_rls: false }, null, 2)}\n`);
 }
 if (failed) process.exit(1);

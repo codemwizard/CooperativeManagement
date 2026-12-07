@@ -27,7 +27,9 @@ Requirement (`03`, `03b`) → scenarios (`features/`) → pack invariant/scenari
 | PRV-003 | PRV-005 | 1 |
 | PRV-004 | PRV-006 | 1 |
 | PRV-005 | PRV-007 | 1 |
-| PRV-006 | PRV-008 | 2 |
+| PRV-006 | PRV-008, PRV-018 | 2 |
+| PRV-006 | PRV-019 | 3 |
+| PRV-011 | PRV-020 | 5 |
 | PRV-007 | PRV-009, PRV-010, PRV-011 | 1 |
 | PRV-008 | PRV-007 | 1 |
 | BYL-001 | BYL-001 | 3 |
@@ -95,7 +97,7 @@ Requirement (`03`, `03b`) → scenarios (`features/`) → pack invariant/scenari
 | BYL-010 | BYL-019 | 3 |
 | BYL-011 | BYL-020, BYL-021, BYL-022, BYL-024 | 3 |
 | PRV-009 | PRV-009, PRV-012, PRV-013, PRV-014 | 1 |
-| PRV-010 | PRV-015, PRV-016 (wip), PRV-017 (wip) | 2 |
+| PRV-010 | PRV-015, PRV-016 (wip) | 3 |
 | GOV-009 | GOV-016, GOV-017 | 4 |
 | ID-006 | BYL-023 | 3 |
 | MTG-007 | BYL-022, MTG-015, MTG-017 | 5 |

@@ -8,6 +8,7 @@ const readJson = (file: string) => JSON.parse(readFileSync(path.join(root, file)
 const readText = (file: string) => readFileSync(path.join(root, file), 'utf8');
 const packageJson = readJson('package.json');
 const workflow = readText('.github/workflows/ci.yml');
+const bddRunner = readText('tools/run_phase1_bdd.mjs');
 const validate = async (...args: Parameters<typeof import('../../tools/phase1-contracts.js')['validatePhase1CommandContract']>) => {
   const module = await import('../../tools/phase1-contracts.js');
   return module.validatePhase1CommandContract(...args);
@@ -26,6 +27,11 @@ const runGate = async (...args: Parameters<typeof import('../../tools/run_phase1
 };
 
 describe('REM-WP7.1 gate command contract', () => {
+  it('validates the Phase 1 BDD report against only Phase 1 manifest scenarios', () => {
+    expect(bddRunner).toContain("const phase1Scenarios = manifest.scenarios.filter((scenario) => (scenario.phase ?? 1) === 1)");
+    expect(bddRunner).toContain(": { ...manifest, scenarios: phase1Scenarios }");
+  });
+
   it('accepts the repository scripts, workflow, and intended check targets', async () => {
     expect(await validate(packageJson, workflow, root)).toEqual([]);
   });
@@ -182,5 +188,29 @@ describe('REM-WP7.1 gate command contract', () => {
   it('rejects a missing executable instead of reporting a successful check', async () => {
     const spawn = () => ({ status: null, signal: null, error: Object.assign(new Error('not found'), { code: 'ENOENT' }), pid: undefined });
     await expect(run('missing-required-check', [], { spawn })).rejects.toThrow(/ENOENT|not found/i);
+  });
+});
+
+describe('Phase 1 BDD profile composition', () => {
+  it('routes implemented scenarios through their owning acceptance runners and merges their reports', () => {
+    expect(bddRunner).toContain('BDD-UNI-001');
+    expect(bddRunner).toContain('BDD-PRV-010');
+    expect(bddRunner).toContain('BDD-PRV-011');
+    expect(bddRunner).toContain('BDD-UXW-010');
+    expect(bddRunner).toContain('BDD-UXW-005');
+    expect(bddRunner).toContain('tools/run_wp6_2_demo_tests.mjs');
+    expect(bddRunner).toContain('tools/run_wp6_3_bdd.mjs');
+    expect(bddRunner).toContain('tools/run_wp4_3_purge_bdd.mjs');
+    expect(bddRunner).toContain("runCucumber('wp25'");
+    expect(bddRunner).toContain("runCucumber('default'");
+    expect(bddRunner).toContain('wp25ReportPath');
+    expect(bddRunner).toContain('wp35ReportPath');
+    expect(bddRunner).toContain('wp62ReportPath');
+    expect(bddRunner).toContain('wp63ReportPath');
+  });
+
+  it('keeps isolated owner-runner artifacts under the current aggregate run directory', () => {
+    expect(readText('tools/run_wp6_2_demo_tests.mjs')).toContain('process.env.WP6_2_EVIDENCE_DIR');
+    expect(readText('tools/run_wp6_3_bdd.mjs')).toContain('process.env.WP6_3_EVIDENCE_DIR');
   });
 });

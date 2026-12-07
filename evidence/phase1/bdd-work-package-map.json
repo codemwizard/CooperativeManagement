@@ -128,13 +128,10 @@
         "REQ-PRV-006"
       ],
       "scenario": "A member may inspect the register read-only",
-      "owner_tasks": [
-        "REM-WP3.3",
-        "REM-WP6.3"
-      ],
-      "required_path": "REM-WP3.3 inspection-session and public-register policy plus REM-WP6.3 rendered member route",
+      "owner_tasks": ["IMP-P2-WP2.11"],
+      "required_path": "Phase 2 authenticated member-only read projection with no general member-list authority, privacy-safe inspection audit, and served read-only member route",
       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
-      "phase0_status": "mapped_and_deferred_to_owner_task"
+      "phase0_status": "explicitly_deferred_to_phase_2"
     },
     {
       "id": "BDD-PRV-009",
@@ -188,13 +185,10 @@
         "REQ-PRV-010"
       ],
       "scenario": "Statutory register fields rest on legal obligation, not consent",
-      "owner_tasks": [
-        "REM-WP3.3",
-        "REM-WP6.3"
-      ],
-      "required_path": "API/data-minimization contract plus browser inspection route and privacy-safe audit",
+      "owner_tasks": ["IMP-P3-WP3.8"],
+      "required_path": "Phase 3 source-backed field classification and browser inspection route proving statutory obligation is distinct from consent, with privacy-safe audit",
       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
-      "phase0_status": "mapped_and_deferred_to_owner_task"
+      "phase0_status": "explicitly_deferred_to_phase_3"
     },
     {
       "id": "BDD-PRV-016",
@@ -204,13 +198,10 @@
         "REQ-PRV-006"
       ],
       "scenario": "Public inspection on payment of the prescribed fee shows only statutory fields (Act s.21, s.28)",
-      "owner_tasks": [
-        "REM-WP3.3",
-        "REM-WP6.3"
-      ],
-      "required_path": "API/data-minimization contract plus browser inspection route and privacy-safe audit",
+      "owner_tasks": ["IMP-P3-WP3.8"],
+      "required_path": "Phase 3 configurable public inspection and legal-reviewed fee policy, statutory-field-only browser route, and privacy-safe session audit; K20 is fixture data only",
       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
-      "phase0_status": "mapped_and_deferred_to_owner_task"
+      "phase0_status": "explicitly_deferred_to_phase_3"
     },
     {
       "id": "BDD-PRV-018",
@@ -219,13 +210,10 @@
         "REQ-PRV-006"
       ],
       "scenario": "A member inspects free of charge and sees the same statutory fields",
-      "owner_tasks": [
-        "REM-WP3.3",
-        "REM-WP6.3"
-      ],
-      "required_path": "API/data-minimization contract plus browser inspection route and privacy-safe audit",
+      "owner_tasks": ["IMP-P2-WP2.11"],
+      "required_path": "Phase 2 member-only register inspection route proves free access, same eligible fields, and privacy-safe audit",
       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
-      "phase0_status": "mapped_and_deferred_to_owner_task"
+      "phase0_status": "explicitly_deferred_to_phase_2"
     },
     {
       "id": "BDD-PRV-019",
@@ -234,13 +222,10 @@
         "REQ-PRV-006"
       ],
       "scenario": "Inspection of by-laws and regulations needs no personal data",
-      "owner_tasks": [
-        "REM-WP3.3",
-        "REM-WP6.3"
-      ],
-      "required_path": "API/data-minimization contract plus browser inspection route and privacy-safe audit",
+      "owner_tasks": ["IMP-P3-WP3.8"],
+      "required_path": "Phase 3 versioned by-law/legal-document inspection route with no member-data query or response",
       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
-      "phase0_status": "mapped_and_deferred_to_owner_task"
+      "phase0_status": "explicitly_deferred_to_phase_3"
     },
     {
       "id": "BDD-PRV-020",
@@ -249,13 +234,10 @@
         "REQ-PRV-011"
       ],
       "scenario": "An individual member's accounts need that member's written consent (Act s.59(2))",
-      "owner_tasks": [
-        "REM-WP3.3",
-        "REM-WP6.3"
-      ],
-      "required_path": "API/data-minimization contract plus browser inspection route and privacy-safe audit",
+      "owner_tasks": ["IMP-P5-WP5.7"],
+      "required_path": "Phase 5 scoped account inspection command checks written member consent or an authenticated qualifying general-meeting resolution, and persists audit evidence",
       "assertion_rule": "Execute this exact tagged scenario with observable assertions on the specified product path; no mock, @wip, skip, tag removal, zero-step pass, or in-memory substitute.",
-      "phase0_status": "mapped_and_deferred_to_owner_task"
+      "phase0_status": "explicitly_deferred_to_phase_5"
     },
     {
       "id": "BDD-UNI-001",
