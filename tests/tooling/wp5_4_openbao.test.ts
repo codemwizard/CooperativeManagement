@@ -34,9 +34,13 @@ describe('WP5.4 test OpenBao selection', () => {
   });
 
   it('reports a missing local executable as a handled startup error', async () => {
+    vi.stubEnv('USE_CONFIGURED_TEST_OPENBAO', '0');
     vi.stubEnv('OPENBAO_BIN', 'missing-openbao-for-test');
-    await expect(startTestOpenBao()).rejects.toThrow(/OpenBao executable was not found/i);
-    vi.unstubAllEnvs();
+    try {
+      await expect(startTestOpenBao()).rejects.toThrow(/OpenBao executable was not found/i);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('enables configured OpenBao reuse in the WP5.4, WP5.5, and WP6.1 CI steps', () => {
