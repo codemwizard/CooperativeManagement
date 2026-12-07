@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "8185085d3f2b95b5c759c1c75e58a9f5d9007bc1",
   "environment": {
@@ -66,8 +66,8 @@
   "limitations": [
     "The retained pre-implementation red run is for earlier AUD-004 wording and is not a red run of the current supported-command/takeover scenario. The project owner approved a bounded deviation; no reconstructed historical red run is claimed.",
     "No production deployment, production data, or production key custody is claimed.",
-    "WP1.7 exact-candidate verification is pending; WP7.2 hosted integrated CI and WP8 independent closure review remain separate outstanding gates."
+    "WP7.2 hosted integrated CI and WP8 independent closure review remain separate outstanding gates."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Pending final exact-candidate verification."
+  "reviewer": "WP1.7 exact-candidate final verifier passed locally for the recorded implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
 }
