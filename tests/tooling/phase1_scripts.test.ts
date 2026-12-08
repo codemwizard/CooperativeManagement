@@ -36,6 +36,13 @@ describe('REM-WP7.1 gate command contract', () => {
     expect(await validate(packageJson, workflow, root)).toEqual([]);
   });
 
+  it('requires WP1.6 closure evidence to validate every named BDD profile emitted by the runner', () => {
+    const verifier = readText('tools/verify_wp1_6_closure.mjs');
+    expect(verifier).toContain("['default', 'live_auth', 'live_workspace', 'live_telemetry', 'live_purge']");
+    expect(verifier).toContain('Object.keys(summary.profile_exit_codes)');
+    expect(verifier).toContain('Object.values(summary.profile_exit_codes).every((status) => status === 0)');
+  });
+
   it('rejects an aggregate gate that omits the required database package suite', async () => {
     const runner = readText('tools/run_phase1_gate.mjs').replace("'test:db --workspace @symphony/db'", "'test:db --workspace @symphony/db OMITTED'");
     expect((await validate(packageJson, workflow, root, runner)).join('\n')).toMatch(/test:db|database/i);

@@ -88,7 +88,9 @@ for (const run of bdd) {
   assert.equal(summary.passed, true, `${run.selector} validator did not pass`);
   assert.equal(summary.exit_code, 0);
   assert.deepEqual(summary.selected_scenario_ids, run.ids);
-  assert.deepEqual(Object.values(summary.profile_exit_codes), [0, 0, 0, 0]);
+  assert.deepEqual(Object.keys(summary.profile_exit_codes), ['default', 'live_auth', 'live_workspace', 'live_telemetry', 'live_purge']);
+  assert.ok(Object.values(summary.profile_exit_codes).every((status) => status === 0),
+    `${run.selector} has a failing BDD profile`);
   const rawOutput = await readFile(path.join(path.dirname(command.artifact), 'cucumber-default.stdout.log'), 'utf8');
   assert.match(rawOutput, run.summary, `${run.selector} Cucumber counts differ from the mandatory acceptance set`);
   git('cat-file', '-e', `${head}:${path.join(path.dirname(command.artifact), 'run-metadata.json').replaceAll('\\', '/')}`);
