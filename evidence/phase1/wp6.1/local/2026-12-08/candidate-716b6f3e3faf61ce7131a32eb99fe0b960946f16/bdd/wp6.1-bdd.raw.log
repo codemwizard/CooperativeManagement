@@ -1,0 +1,14 @@
+npm notice run symphony-prototype@1.0.0 test:wp6.1:bdd
+npm notice run node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_wp6_1_bdd.mjs
+Re-optimizing dependencies because vite config has changed
+
+  VITE v5.4.21  ready in 2932 ms
+
+  ➜  Local:   http://127.0.0.1:5176/
+.........................................................................
+
+2 hooks (2 passed)
+12 scenarios (12 passed)
+71 steps (71 passed)
+0m 31.280s (0m 31.219s executing your code)
+WP6.1 live Cucumber PASS: 9 UXW-001 contexts and UXW-002–004 executed.
