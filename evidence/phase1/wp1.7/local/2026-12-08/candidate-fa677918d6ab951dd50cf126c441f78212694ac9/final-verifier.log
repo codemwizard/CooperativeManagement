@@ -1,0 +1,3 @@
+PASS REM-WP1.7 exact candidate fa677918d6ab951dd50cf126c441f78212694ac9; evidence HEAD e96bc0a33246b12f9b81600e78dfbe067a513dcd.
+PASS mapped BDD-AUD-004 real API/PostgreSQL path, five profile results, source ancestry and approved red-run deviation record.
+PASS final evidence record marked gate_verified=passed after all exact-candidate checks.
