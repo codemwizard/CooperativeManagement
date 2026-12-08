@@ -1,0 +1,1115 @@
+[
+  {
+    "description": "  Every write is a command that commits state, event and outbox atomically, is idempotent,\n  detects stale writes, isolates tenants and never trusts the client for standing or authority.",
+    "elements": [
+      {
+        "description": "",
+        "id": "commands,-audit-trail-and-integrity;the-same-command-id-with-the-same-payload-returns-the-original-result",
+        "keyword": "Scenario",
+        "line": 18,
+        "name": "The same command id with the same payload returns the original result",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 3560953300
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 426599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "two organisations \"Org A\" and \"Org B\" in separate tenants",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:324"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 287800
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "an authenticated Secretary in \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:340"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 167263300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "a persisted Chairperson session in \"Org A\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:168"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 328452200
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "a registered GrantCapacity command has been applied",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:435"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14891599
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "the same registered command is submitted again",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:448"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1072600
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "the HTTP result is a replay of the original command result",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:453"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1454200
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "no additional event is written for the replay",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:458"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 411036900
+            },
+            "keyword": "After",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 342399
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-AUD",
+            "line": 1
+          },
+          {
+            "name": "@REQ-AUD-002",
+            "line": 17
+          },
+          {
+            "name": "@BDD-AUD-002",
+            "line": 17
+          },
+          {
+            "name": "@hard",
+            "line": 17
+          },
+          {
+            "name": "@SC-016",
+            "line": 17
+          },
+          {
+            "name": "@wp16-live",
+            "line": 17
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "commands,-audit-trail-and-integrity;the-same-command-id-with-a-different-payload-is-rejected",
+        "keyword": "Scenario",
+        "line": 26,
+        "name": "The same command id with a different payload is rejected",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2797792499
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 137699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "two organisations \"Org A\" and \"Org B\" in separate tenants",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:324"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 81500
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "an authenticated Secretary in \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:340"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 104333699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 27,
+            "name": "a persisted Chairperson session in \"Org A\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:168"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 181030300
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 28,
+            "name": "a registered GrantCapacity command has been applied",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:435"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 13370700
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 29,
+            "name": "a registered command reuses the id with a different payload",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:462"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 175900
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 30,
+            "name": "the HTTP command result is \"IDEMPOTENCY_KEY_REUSED\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:467"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 326418900
+            },
+            "keyword": "After",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 86199
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-AUD",
+            "line": 1
+          },
+          {
+            "name": "@REQ-AUD-002",
+            "line": 25
+          },
+          {
+            "name": "@BDD-AUD-003",
+            "line": 25
+          },
+          {
+            "name": "@hard",
+            "line": 25
+          },
+          {
+            "name": "@SC-016",
+            "line": 25
+          },
+          {
+            "name": "@wp16-live",
+            "line": 25
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "commands,-audit-trail-and-integrity;a-command-cannot-touch-another-organisation",
+        "keyword": "Scenario",
+        "line": 46,
+        "name": "A command cannot touch another organisation",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2856241500
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 132499
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "two organisations \"Org A\" and \"Org B\" in separate tenants",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:324"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 59699
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "an authenticated Secretary in \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:340"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 202976899
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 47,
+            "name": "the Secretary in \"Org A\" submits GrantCapacity for \"Org B\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:472"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 83199
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 48,
+            "name": "the HTTP command result is \"NOT_AUTHORIZED\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:467"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1234300
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 49,
+            "name": "nothing in \"Org B\" changes",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:838"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2510299
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 50,
+            "name": "the tenant mismatch is recorded in the security-attempt audit",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:869"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 289637399
+            },
+            "keyword": "After",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 111000
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-AUD",
+            "line": 1
+          },
+          {
+            "name": "@REQ-AUD-004",
+            "line": 45
+          },
+          {
+            "name": "@BDD-AUD-005",
+            "line": 45
+          },
+          {
+            "name": "@hard",
+            "line": 45
+          },
+          {
+            "name": "@SC-015",
+            "line": 45
+          },
+          {
+            "name": "@wp16-live",
+            "line": 45
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "commands,-audit-trail-and-integrity;read-only-institutions-cannot-mutate-cooperative-source-records",
+        "keyword": "Scenario Outline",
+        "line": 71,
+        "name": "Read-only institutions cannot mutate cooperative source records",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2889598499
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 157699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "two organisations \"Org A\" and \"Org B\" in separate tenants",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:324"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 157299
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "an authenticated Secretary in \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:340"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 314000
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 65,
+            "name": "a \"pfi_analyst\" with read-only scope on \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\authz-steps.ts:553"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 317799799
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 66,
+            "name": "they submit the registered \"GrantCapacity\" command",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:482"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 84500
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 67,
+            "name": "the HTTP command result is \"NOT_AUTHORIZED\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:467"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 323971900
+            },
+            "keyword": "After",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 81699
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-AUD",
+            "line": 1
+          },
+          {
+            "name": "@REQ-AUD-006",
+            "line": 63
+          },
+          {
+            "name": "@BDD-AUD-008",
+            "line": 63
+          },
+          {
+            "name": "@hard",
+            "line": 63
+          },
+          {
+            "name": "@SC-019",
+            "line": 63
+          },
+          {
+            "name": "@wp16-live",
+            "line": 63
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "commands,-audit-trail-and-integrity;read-only-institutions-cannot-mutate-cooperative-source-records",
+        "keyword": "Scenario Outline",
+        "line": 72,
+        "name": "Read-only institutions cannot mutate cooperative source records",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 3037110599
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 90000
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "two organisations \"Org A\" and \"Org B\" in separate tenants",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:324"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 53499
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "an authenticated Secretary in \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:340"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 72199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 65,
+            "name": "a \"union_ta\" with read-only scope on \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\authz-steps.ts:553"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 347153600
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 66,
+            "name": "they submit the registered \"GrantCapacity\" command",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:482"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 86999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 67,
+            "name": "the HTTP command result is \"NOT_AUTHORIZED\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:467"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 278960399
+            },
+            "keyword": "After",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 58199
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-AUD",
+            "line": 1
+          },
+          {
+            "name": "@REQ-AUD-006",
+            "line": 63
+          },
+          {
+            "name": "@BDD-AUD-008",
+            "line": 63
+          },
+          {
+            "name": "@hard",
+            "line": 63
+          },
+          {
+            "name": "@SC-019",
+            "line": 63
+          },
+          {
+            "name": "@wp16-live",
+            "line": 63
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "commands,-audit-trail-and-integrity;read-only-institutions-cannot-mutate-cooperative-source-records",
+        "keyword": "Scenario Outline",
+        "line": 73,
+        "name": "Read-only institutions cannot mutate cooperative source records",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2790478900
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 117300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "two organisations \"Org A\" and \"Org B\" in separate tenants",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:324"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 113499
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "an authenticated Secretary in \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:340"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 93800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 65,
+            "name": "a \"fund_manager\" with read-only scope on \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\authz-steps.ts:553"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 320773700
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 66,
+            "name": "they submit the registered \"GrantCapacity\" command",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:482"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 89199
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 67,
+            "name": "the HTTP command result is \"NOT_AUTHORIZED\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:467"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 343351299
+            },
+            "keyword": "After",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 99200
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-AUD",
+            "line": 1
+          },
+          {
+            "name": "@REQ-AUD-006",
+            "line": 63
+          },
+          {
+            "name": "@BDD-AUD-008",
+            "line": 63
+          },
+          {
+            "name": "@hard",
+            "line": 63
+          },
+          {
+            "name": "@SC-019",
+            "line": 63
+          },
+          {
+            "name": "@wp16-live",
+            "line": 63
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "commands,-audit-trail-and-integrity;the-client-cannot-set-verified,-authority-or-approval-states",
+        "keyword": "Scenario",
+        "line": 76,
+        "name": "The client cannot set verified, authority or approval states",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2857622800
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 161100
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "two organisations \"Org A\" and \"Org B\" in separate tenants",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:324"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 98899
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "an authenticated Secretary in \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:340"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 98313599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 77,
+            "name": "a persisted Chairperson session in \"Org A\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:168"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 279641599
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 78,
+            "name": "a client submits a registered command with injected \"status\": \"approved_official\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:490"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 109900
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 79,
+            "name": "the client-supplied status is rejected by the command schema",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:501"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 11302700
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 80,
+            "name": "the persisted capacity remains linked to its committed domain event",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:505"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 295496799
+            },
+            "keyword": "After",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 83900
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-AUD",
+            "line": 1
+          },
+          {
+            "name": "@REQ-AUD-006",
+            "line": 75
+          },
+          {
+            "name": "@BDD-AUD-009",
+            "line": 75
+          },
+          {
+            "name": "@hard",
+            "line": 75
+          },
+          {
+            "name": "@INV-021",
+            "line": 75
+          },
+          {
+            "name": "@wp16-live",
+            "line": 75
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "commands,-audit-trail-and-integrity;authorisation-is-enforced-on-the-server-for-every-command",
+        "keyword": "Scenario",
+        "line": 108,
+        "name": "Authorisation is enforced on the server for every command",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2912387299
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 210199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "two organisations \"Org A\" and \"Org B\" in separate tenants",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:324"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 108499
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "an authenticated Secretary in \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:340"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 293853499
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 109,
+            "name": "a Secretary sends GrantCapacity with a forged platform-admin role header",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:532"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 42617700
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 110,
+            "name": "the same authenticated Secretary is denied without the forged header",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:538"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9203300
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 111,
+            "name": "no business command state was written",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:545"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 345106299
+            },
+            "keyword": "After",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 156199
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-AUD",
+            "line": 1
+          },
+          {
+            "name": "@REQ-AUD-008",
+            "line": 107
+          },
+          {
+            "name": "@BDD-AUD-014",
+            "line": 107
+          },
+          {
+            "name": "@hard",
+            "line": 107
+          },
+          {
+            "name": "@wp16-live",
+            "line": 107
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "commands,-audit-trail-and-integrity",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Commands, audit trail and integrity",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-AUD",
+        "line": 1
+      }
+    ],
+    "uri": "features\\09_commands_audit_and_integrity.feature"
+  }
+]

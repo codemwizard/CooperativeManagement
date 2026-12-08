@@ -1,0 +1,15 @@
+{
+  "candidate": "0dbd8aa0c7767692658a3807feb0604b1f7b403c",
+  "work_package": "REM-WP1.6",
+  "selected_scenario_ids": [
+    "BDD-AUD-002",
+    "BDD-AUD-003",
+    "BDD-AUD-005",
+    "BDD-AUD-008",
+    "BDD-AUD-009",
+    "BDD-AUD-014"
+  ],
+  "branch": "codex/phase1-wp7-2-integrated-ci-gate",
+  "worktree_clean": true,
+  "started_at": "2026-12-08T09:34:42.260Z"
+}
