@@ -1,0 +1,5 @@
+npm notice run symphony-prototype@1.0.0 verify:phase1:predecessors
+npm notice run node tools/verify_phase1_predecessors.mjs
+ACCEPTED REM-WP7.1 hosted CI candidate 59869e7edb7638488bed739b09e9e7c8a8d13397; its Actions commit is unavailable locally after integration. The WP7.1 contract is rerun on the integrated candidate by verify:phase1:contracts.
+PASS Phase 1 predecessor records and candidate ancestry at fa677918d6ab951dd50cf126c441f78212694ac9.
+PASS WP2.2 and WP5.3 historical exact-candidate final proofs are retained; their historical verifiers were not rerun against later commits.
