@@ -6,9 +6,9 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "passed"
+    "gate_verified": "pending"
   },
-  "commit": "15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a",
+  "commit": "716b6f3e3faf61ce7131a32eb99fe0b960946f16",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -21,32 +21,32 @@
     {
       "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_phase1_bdd.mjs --work-package REM-WP1.7 (BDD-AUD-004; 1 scenario, 16 steps; five profile exit codes)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/validator-summary.json"
     },
     {
       "command": "WP1.7 mapped BDD runner raw stdout",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/wp1.7-bdd.raw.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/wp1.7-bdd.raw.log"
     },
     {
       "command": "Cucumber default profile stdout (BDD-AUD-004 scenario and steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/cucumber-default.stdout.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-default.stdout.log"
     },
     {
       "command": "Cucumber default profile stderr",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/cucumber-default.stderr.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-default.stderr.log"
     },
     {
       "command": "Cucumber default profile structured report",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/default-cucumber.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/default-cucumber.json"
     },
     {
       "command": "BDD run metadata binds all profile runs to the clean exact candidate",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/run-metadata.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/run-metadata.json"
     },
     {
       "command": "API workspace Vitest suite (63 passed, 2 skipped)",
@@ -77,16 +77,6 @@
       "result": "passed",
       "command": "npm run verify:phase1:predecessors",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/predecessors.raw.log"
-    },
-    {
-      "result": "passed",
-      "command": "npm run verify:wp1.7 -- 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a --preflight",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/preflight-verifier.log"
-    },
-    {
-      "result": "passed",
-      "command": "npm run verify:wp1.7 -- 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a --finalize",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/final-verifier.log"
     }
   ],
   "claims": {
@@ -103,5 +93,5 @@
     "No production deployment, production data, or production key custody is claimed."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.7 exact-candidate final verifier passed locally for the recorded implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
+  "reviewer": "WP1.7 exact-candidate verification is pending for refreshed integrated candidate."
 }
