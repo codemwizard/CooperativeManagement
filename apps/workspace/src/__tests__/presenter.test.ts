@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { presentEvidence, type EvidenceStanding } from '../presenters/present-evidence.js';
 import { presentRequirement, type RequirementStatus } from '../presenters/present-requirement.js';
-import { presentWorkspaceContexts, selectWorkspaceContext, type PresentedWorkspaceContext } from '../presenters/present-workspace-context.js';
+import { presentWorkspaceContexts, selectWorkspaceContext, workspacePageTitle, type PresentedWorkspaceContext } from '../presenters/present-workspace-context.js';
 import { publishUiTelemetry, UI_TELEMETRY_EVENT } from '../telemetry/ui-telemetry.js';
 import type { WorkspaceContextFactsContract } from '@symphony/contracts';
 
@@ -34,6 +34,23 @@ describe('privacy-safe workspace UI telemetry', () => {
 
   it('does not expose an unrecognized route as telemetry', () => {
     expect(publishUiTelemetry('/coop/private-organization-id/private-route', new EventTarget()).screen).toBe('overview');
+  });
+});
+
+describe('workspace page title routing', () => {
+  it('labels the post-login /workspace root as Overview when a cooperative context supplies a scoped base path', () => {
+    const context = {
+      id: 'secretary:appointment-1', persona: 'secretary', label: 'Secretary', organizationId: 'coop-1',
+      organizationName: 'Example Cooperative', scopeOrganizationIds: [], scopeMode: 'tenant',
+      navigation: [{ label: 'Overview', path: 'overview' }],
+    } as unknown as PresentedWorkspaceContext;
+    expect(workspacePageTitle(context.navigation, '/workspace', '/coop/coop-1')).toBe('Overview');
+  });
+
+  it('uses the selected navigation label for a scoped route and preserves not-found titles for unknown routes', () => {
+    const navigation = [{ label: 'Overview', path: 'overview' }, { label: 'Evidence register', path: 'evidence' }];
+    expect(workspacePageTitle(navigation, '/coop/coop-1/evidence', '/coop/coop-1')).toBe('Evidence register');
+    expect(workspacePageTitle(navigation, '/coop/coop-1/missing', '/coop/coop-1')).toBe('Page not found');
   });
 });
 

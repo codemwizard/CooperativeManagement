@@ -18,7 +18,7 @@ import { DemoPanel } from '../demo/DemoPanel.js';
 import { readDemoResetAvailability, resetDemoFixture } from '../api/auth-client.js';
 import { publishUiTelemetry } from '../telemetry/ui-telemetry.js';
 import { readWorkspaceContext } from '../api/workspace-client.js';
-import { isOrganizationInContext, presentWorkspaceContexts, selectWorkspaceContext } from '../presenters/present-workspace-context.js';
+import { isOrganizationInContext, presentWorkspaceContexts, selectWorkspaceContext, workspacePageTitle } from '../presenters/present-workspace-context.js';
 import type { WorkspaceContextFactsContract } from '@symphony/contracts';
 import './workspace-shell.css';
 
@@ -83,9 +83,7 @@ export function AppShell(): React.ReactElement {
   }, []);
 
   useEffect(() => {
-    const area = selectedContext?.navigation.find((candidate) => location.pathname.endsWith(`/${candidate.path}`));
-    const isWorkspaceRoot = location.pathname === basePath || location.pathname === `${basePath}/`;
-    document.title = `${area?.label ?? (isWorkspaceRoot ? 'Overview' : 'Page not found')} | Symphony Workspace`;
+    document.title = `${workspacePageTitle(selectedContext?.navigation ?? [], location.pathname, basePath)} | Symphony Workspace`;
     document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
   }, [basePath, location.pathname, selectedContext?.id,
     selectedContext?.navigation.find((candidate) => location.pathname.endsWith(`/${candidate.path}`))?.label]);

@@ -18,6 +18,17 @@ export interface PresentedWorkspaceContext {
   readonly navigation: readonly WorkspaceNavigationItem[];
 }
 
+export function workspacePageTitle(
+  items: readonly WorkspaceNavigationItem[],
+  pathname: string,
+  basePath: string,
+): string {
+  const area = items.find((candidate) => pathname.endsWith(`/${candidate.path}`));
+  const isRoot = pathname === basePath || pathname === `${basePath}/`
+    || pathname === '/workspace' || pathname === '/workspace/';
+  return area?.label ?? (isRoot ? 'Overview' : 'Page not found');
+}
+
 const navigation: Record<WorkspacePersona, readonly WorkspaceNavigationItem[]> = {
   cooperative_member: [
     { label: 'Overview', path: 'overview' },
