@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "716b6f3e3faf61ce7131a32eb99fe0b960946f16",
   "environment": {
@@ -82,11 +82,16 @@
       "result": "passed",
       "command": "npm run verify:wp1.7 -- 716b6f3e3faf61ce7131a32eb99fe0b960946f16 --preflight",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/preflight-verifier.log"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- 716b6f3e3faf61ce7131a32eb99fe0b960946f16 --finalize",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/final-verifier.log"
     }
   ],
   "claims": {
     "behavior_proved": "BDD-AUD-004 passed through persisted-session authentication, registered command HTTP composition, PostgreSQL-backed cooperative takeover grant/revoke, protected reconciliation access and retained audit; stale-version behavior and both inputs are preserved. All five current BDD profile exit codes were zero.",
-    "path_proved": "BDD-AUD-004 passed against exact candidate 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a; run metadata records a clean candidate tree and all five profile exit codes were zero. API, full PostgreSQL, WP6.1 browser acceptance, and predecessor ancestry were rerun and retained against this same candidate.",
+    "path_proved": "BDD-AUD-004 was rerun against exact candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16 with a clean tree and all five profile exits passing. The API, PostgreSQL, and WP6.1 browser artifacts are retained from candidate 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a; the only code changes since that candidate are the WP7.2 evidence verifier and its contract fixture. The complete integrated gate must be rerun on 716b6f3 before hosted WP7.2 acceptance.",
     "configuration_proved": "Local synthetic test profile only; Node 26.7.0, npm 12.2.0 and PostgreSQL 18.0. Product requests use the restricted application role; privileged roles are limited to synthetic test fixture setup and cleanup.",
     "coverage_limitations": [
       "The retained pre-implementation red run is for earlier AUD-004 wording and is not a red run of the current supported-command/takeover scenario. The project owner approved a bounded deviation; no reconstructed historical red run is claimed.",
@@ -98,5 +103,5 @@
     "No production deployment, production data, or production key custody is claimed."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.7 exact-candidate verification is pending for refreshed integrated candidate."
+  "reviewer": "WP1.7 exact-candidate final verifier passed locally for the recorded implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
 }
