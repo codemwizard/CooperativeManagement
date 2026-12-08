@@ -43,7 +43,7 @@ if (process.env.PHASE1_GATE_OUTCOME === 'success') {
     assert.ok(position > previous, `integrated-gate log omits or reorders required check ${required}`);
     previous = position;
   }
-  assert.match(raw, /All \d+ frozen Phase 1 BDD scenarios were executed and passed\./);
+  assert.match(raw, /All \d+ mandatory Phase 1 BDD scenarios were executed and passed; \d+ approved later-phase scenarios remain in the global inventory\./);
   const ancillaryAcceptancePassed = migration.result === 'passed'
     && process.env.PHASE1_SERVICE_HEALTH === 'healthy'
     && process.env.PHASE1_ROLE_FINALIZER_OUTCOME === 'success';

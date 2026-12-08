@@ -101,7 +101,7 @@ describe('REM-WP7.2 integrated CI composition', () => {
     try {
       const { PHASE1_GATE_COMMANDS } = await import('../../tools/run_phase1_gate.mjs');
       const log = outcome === 'success'
-        ? `${PHASE1_GATE_COMMANDS.map((command) => `> npm run ${command}`).join('\n')}\nAll 41 frozen Phase 1 BDD scenarios were executed and passed.\n`
+        ? `${PHASE1_GATE_COMMANDS.map((command) => `> npm run ${command}`).join('\n')}\nAll 35 mandatory Phase 1 BDD scenarios were executed and passed; 6 approved later-phase scenarios remain in the global inventory.\n`
         : '> npm run verify:phase0\nRequired child failed.\n';
       writeFileSync(path.join(absoluteDirectory, 'phase1-gate.raw.log'), log, 'utf8');
       writeFileSync(path.join(absoluteDirectory, 'phase1-db-migrate.raw.log'), 'Schema: symphony\nNo new migrations to apply — database is up to date.\n', 'utf8');
