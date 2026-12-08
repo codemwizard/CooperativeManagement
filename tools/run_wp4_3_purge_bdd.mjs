@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import pg from 'pg';
 import { fileURLToPath } from 'node:url';
+import { localTestDatabaseUrl } from './phase0-migration-role.mjs';
 
 const { Client } = pg;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,13 +19,7 @@ const run = (command, args, options = {}) => {
   if (result.status !== 0) throw new Error(`${path.basename(command)} failed (${result.status ?? 'no exit code'}): ${(result.stderr ?? '').slice(-4000)}`);
   return result;
 };
-const readUrl = (name) => {
-  const raw = process.env[name];
-  if (!raw) throw new Error(`${name} is required; load the existing .env and .env.local files.`);
-  const url = new URL(raw);
-  if (!['postgres:', 'postgresql:'].includes(url.protocol) || decodeURIComponent(url.pathname.replace(/^\//, '')) !== 'symphony_phase1_test') throw new Error(`${name} must identify the approved disposable-test database.`);
-  return url;
-};
+const readUrl = (name) => localTestDatabaseUrl(process.env[name], name);
 const localUrl = (source, port, database) => { const url = new URL(source); url.hostname = '127.0.0.1'; url.port = String(port); url.pathname = `/${database}`; return url; };
 await mkdir(artifacts, { recursive: true });
 await writeFile(report, '[]\n', 'utf8');

@@ -51,6 +51,7 @@ describe('REM-WP4.3 purge CLI and live BDD contracts', () => {
     const disposableRunner = readFileSync(path.join(root, 'tools/run_wp4_3_purge_bdd.mjs'), 'utf8');
     expect(disposableRunner).toContain('db:seed:capabilities');
     expect(disposableRunner).not.toContain("adminRole !== 'postgres'");
+    expect(disposableRunner).toContain('localTestDatabaseUrl');
     expect(disposableRunner).toContain("writeFile(report, '[]\\n', 'utf8')");
   });
 });

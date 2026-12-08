@@ -2,12 +2,22 @@ import { describe, expect, it } from 'vitest';
 import {
   assertPhase0MigrationAdminIdentity,
   assertDisposableDatabaseAdministrator,
+  localTestDatabaseUrl,
   migrationRoleNeedsBootstrap,
   migrationRoleUrl,
   roleContractErrors,
 } from '../../tools/phase0-migration-role.mjs';
 
 describe('Phase 0 migration-role bootstrap contract', () => {
+  it('accepts the configured local symphony_test database while rejecting non-test and remote targets', () => {
+    expect(localTestDatabaseUrl('postgresql://symphony:test@localhost:5433/symphony_test', 'PHASE1_TEST_ADMIN_DATABASE_URL').pathname)
+      .toBe('/symphony_test');
+    expect(() => localTestDatabaseUrl('postgresql://symphony:test@localhost:5433/symphony', 'PHASE1_TEST_ADMIN_DATABASE_URL'))
+      .toThrow(/_test/);
+    expect(() => localTestDatabaseUrl('postgresql://symphony:test@example.com:5433/symphony_test', 'PHASE1_TEST_ADMIN_DATABASE_URL'))
+      .toThrow(/local/);
+  });
+
   it('authorizes the disposable-test administrator by PostgreSQL privilege, not username', () => {
     expect(() => assertDisposableDatabaseAdministrator({ rolname: 'symphony', rolsuper: true })).not.toThrow();
     expect(() => assertDisposableDatabaseAdministrator({ rolname: 'postgres', rolsuper: false })).toThrow(/superuser/);
