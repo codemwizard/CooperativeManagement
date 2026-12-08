@@ -72,6 +72,11 @@
       "result": "passed",
       "command": "npm run verify:phase1:predecessors",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-fa677918d6ab951dd50cf126c441f78212694ac9/predecessors.raw.log"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- fa677918d6ab951dd50cf126c441f78212694ac9 --preflight",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-fa677918d6ab951dd50cf126c441f78212694ac9/preflight-verifier.log"
     }
   ],
   "claims": {
