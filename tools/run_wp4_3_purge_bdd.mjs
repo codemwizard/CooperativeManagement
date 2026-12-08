@@ -32,13 +32,31 @@ if (process.env.DATA_MODE !== 'test') throw new Error('WP4.3 verifier requires D
 const adminBase = readUrl('PHASE1_TEST_ADMIN_DATABASE_URL');
 const migrationBase = readUrl('MIGRATION_TEST_DATABASE_URL');
 const appBase = readUrl('PHASE1_TEST_APP_DATABASE_URL');
+const configuredPurgerBase = process.env.PHASE1_PURGE_TEST_DATABASE_URL
+  ? readUrl('PHASE1_PURGE_TEST_DATABASE_URL')
+  : undefined;
 if (decodeURIComponent(appBase.username) !== 'symphony_app') throw new Error('Configured app database URL does not match the restricted app-role contract.');
 if (new Set([adminBase.host, migrationBase.host, appBase.host]).size !== 1) throw new Error('WP4.3 administrator, migration and app URLs must target the same PostgreSQL service.');
 if (adminBase.pathname !== migrationBase.pathname || adminBase.pathname !== appBase.pathname) throw new Error('WP4.3 administrator, migration and app URLs must identify the same configured test database.');
+if (configuredPurgerBase && (configuredPurgerBase.host !== adminBase.host
+  || configuredPurgerBase.pathname !== adminBase.pathname
+  || decodeURIComponent(configuredPurgerBase.username) !== 'symphony_phase1_purger')) {
+  throw new Error('Configured purger URL must target the same PostgreSQL service with the dedicated purger role.');
+}
 const configuredAdminDb = decodeURIComponent(adminBase.pathname.slice(1));
-const configuredMigrationPassword = decodeURIComponent(migrationBase.password);
+const configuredMigrationRole = decodeURIComponent(migrationBase.username);
+const migrationPassword = configuredMigrationRole === 'symphony_migrator'
+  ? decodeURIComponent(migrationBase.password)
+  : randomPassword();
+const migrationRoleName = 'symphony_migrator';
 const configuredAppPassword = decodeURIComponent(appBase.password);
-const purgerPassword = randomPassword();
+const purgerPassword = configuredPurgerBase ? decodeURIComponent(configuredPurgerBase.password) : randomPassword();
+if (process.env.GITHUB_ACTIONS === 'true' && !configuredPurgerBase) {
+  throw new Error('WP4.3 CI requires the pre-provisioned PHASE1_PURGE_TEST_DATABASE_URL credential.');
+}
+if (process.env.GITHUB_ACTIONS === 'true' && configuredMigrationRole !== 'symphony_migrator') {
+  throw new Error('WP4.3 CI requires the pre-provisioned MIGRATION_TEST_DATABASE_URL credential.');
+}
 const createdRoles = [];
 const roleState = new Map();
 const changedDatabaseAccess = [];
@@ -46,6 +64,7 @@ let targetCreated = false;
 let targetWasMarked = false;
 let replacedExistingTarget;
 let originalTargetOwner;
+let migrationWriterMembershipAdded = false;
 let admin;
 let cucumberResult;
 let failure;
@@ -82,7 +101,7 @@ try {
   }
 
   const roles = await admin.query(`SELECT r.rolname, r.rolcanlogin, r.rolinherit, r.rolsuper, r.rolcreatedb, r.rolcreaterole,
-      r.rolbypassrls, r.rolpassword, EXISTS (SELECT 1 FROM pg_auth_members m JOIN pg_roles g ON g.oid=m.roleid
+      r.rolbypassrls, EXISTS (SELECT 1 FROM pg_auth_members m JOIN pg_roles g ON g.oid=m.roleid
         WHERE m.member=r.oid AND g.rolname='symphony_outbox_writer') AS member_of_writer
       FROM pg_roles r WHERE r.rolname=ANY($1::text[])`, [roleNames]);
   for (const role of roles.rows) roleState.set(role.rolname, role);
@@ -91,7 +110,7 @@ try {
     if (name === 'symphony_outbox_writer') {
       await admin.query('CREATE ROLE symphony_outbox_writer NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS');
     } else {
-      const password = name === 'symphony_migrator' ? configuredMigrationPassword : name === 'symphony_app' ? configuredAppPassword : purgerPassword;
+      const password = name === 'symphony_migrator' ? migrationPassword : name === 'symphony_app' ? configuredAppPassword : purgerPassword;
       await admin.query(`CREATE ROLE ${quoteIdentifier(name)} LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(password)}`);
     }
     createdRoles.push(name);
@@ -101,12 +120,31 @@ try {
     if (prior && (prior.rolsuper || prior.rolcreatedb || prior.rolcreaterole || prior.rolbypassrls || prior.rolinherit || !prior.rolcanlogin)) {
       throw new Error(`Existing ${name} role has unsafe attributes; WP4.3 setup stopped.`);
     }
-    if (name === 'symphony_migrator' || name === 'symphony_phase1_purger') {
-      await admin.query(`ALTER ROLE ${quoteIdentifier(name)} PASSWORD ${quoteLiteral(name === 'symphony_migrator' ? configuredMigrationPassword : purgerPassword)}`);
+    if (name === 'symphony_phase1_purger' && !configuredPurgerBase) {
+      // Local bootstrap does not export the ephemeral CI credential. Rotating
+      // only this dedicated test role lets a local run authenticate without
+      // touching the migrator credential used by subsequent BDD packages.
+      await admin.query(`ALTER ROLE symphony_phase1_purger PASSWORD ${quoteLiteral(purgerPassword)}`);
     }
   }
-  const writerMember = roleState.get('symphony_migrator')?.member_of_writer === true;
-  if (!writerMember) await admin.query('GRANT symphony_outbox_writer TO symphony_migrator');
+  if (configuredMigrationRole !== 'symphony_migrator') {
+    // Local .env.local uses its own non-superuser migration login. Run the
+    // isolated fixture as the reviewed migrator role with a one-run local
+    // credential; CI uses the pre-provisioned URL and never alters its secret.
+    await admin.query(`ALTER ROLE symphony_migrator PASSWORD ${quoteLiteral(migrationPassword)}`);
+  }
+  const migrationRole = await admin.query('SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname=$1', [migrationRoleName]);
+  if (migrationRole.rowCount !== 1 || migrationRole.rows[0].rolsuper || migrationRole.rows[0].rolbypassrls) {
+    throw new Error('Configured migration login must exist and must not bypass row security.');
+  }
+  const migrationMembership = await admin.query(
+    "SELECT pg_catalog.pg_has_role($1::name, 'symphony_outbox_writer', 'SET') AS can_set_writer",
+    [migrationRoleName],
+  );
+  if (migrationMembership.rows[0]?.can_set_writer !== true) {
+    await admin.query(`GRANT symphony_outbox_writer TO ${quoteIdentifier(migrationRoleName)}`);
+    migrationWriterMembershipAdded = true;
+  }
 
   const databases = await admin.query(`SELECT d.datname,
       COALESCE(bool_or(a.grantee=0 AND a.privilege_type='CONNECT'), false) AS public_connect,
@@ -131,7 +169,7 @@ try {
 
   const migrationUrl = databaseUrl(migrationBase, targetName);
   migrationUrl.username = 'symphony_migrator';
-  migrationUrl.password = configuredMigrationPassword;
+  migrationUrl.password = migrationPassword;
   const migration = spawnSync(process.execPath, ['--import', 'tsx', 'packages/db/src/migrate.ts'], {
     cwd: root, env: { ...process.env, DATABASE_URL: migrationUrl.toString(), DATABASE_SCHEMA: 'symphony' }, encoding: 'utf8', windowsHide: true,
   });
@@ -152,8 +190,11 @@ try {
   await admin.query(`GRANT DELETE ON TABLE ${deletes.map((table) => `symphony.${quoteIdentifier(table)}`).join(', ')} TO symphony_phase1_purger`);
   await admin.end(); admin = undefined;
 
-  const purgerUrl = databaseUrl(adminBase, targetName);
-  purgerUrl.username = 'symphony_phase1_purger'; purgerUrl.password = purgerPassword;
+  const purgerUrl = databaseUrl(configuredPurgerBase ?? adminBase, targetName);
+  if (!configuredPurgerBase) {
+    purgerUrl.username = 'symphony_phase1_purger';
+    purgerUrl.password = purgerPassword;
+  }
   const reportPath = report.replaceAll('\\', '/');
   cucumberResult = spawnSync(process.execPath, [path.join(root, 'node_modules/@cucumber/cucumber/bin/cucumber.js'), '--config', 'cucumber.cjs', '--profile', 'wp43', '--tags', '@BDD-PRV-011', '--format', `json:"${reportPath}"`], {
     cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, windowsHide: true,
@@ -187,20 +228,33 @@ try {
       await admin.query(`ALTER DATABASE ${quoteIdentifier(replacedExistingTarget)} RENAME TO ${quoteIdentifier(targetName)}`);
       replacedExistingTarget = undefined;
     }
-    const state = roleState;
-    for (const name of ['symphony_migrator', 'symphony_phase1_purger']) {
-      const prior = state.get(name);
-      if (prior) await admin.query(`ALTER ROLE ${quoteIdentifier(name)} PASSWORD ${prior.rolpassword === null ? 'NULL' : quoteLiteral(prior.rolpassword)}`);
+    if (migrationWriterMembershipAdded) {
+      await admin.query(`REVOKE symphony_outbox_writer FROM ${quoteIdentifier(migrationRoleName)}`);
+      migrationWriterMembershipAdded = false;
     }
-    if (!state.get('symphony_migrator')?.member_of_writer) await admin.query('REVOKE symphony_outbox_writer FROM symphony_migrator');
     for (const name of createdRoles.reverse()) await admin.query(`DROP ROLE IF EXISTS ${quoteIdentifier(name)}`);
   } catch (cleanupError) {
     failure ??= new Error(`WP4.3 PostgreSQL service cleanup failed: ${cleanupError instanceof Error ? cleanupError.message : String(cleanupError)}`);
   } finally { await admin?.end().catch(() => undefined); }
+}
+if (configuredMigrationRole === 'symphony_migrator' && !createdRoles.includes('symphony_migrator')) {
+  try {
+    await verifyMigrationRoleStillAuthenticates(migrationBase, configuredAdminDb);
+  } catch (error) {
+    failure ??= new Error(`WP4.3 altered the provisioned migrator credential needed by subsequent BDD migrations: ${error instanceof Error ? error.message : String(error)}`);
+  }
 }
 if (failure) {
   const message = failure instanceof Error ? failure.stack ?? failure.message : String(failure);
   await writeFile(path.join(artifacts, 'runner-error.log'), `${message}\n`, 'utf8');
   console.error(message);
   process.exitCode = 1;
+}
+
+async function verifyMigrationRoleStillAuthenticates(configuredUrl, database) {
+  const client = await connect(databaseUrl(configuredUrl, database).toString());
+  try {
+    const identity = await client.query('SELECT current_user AS role_name');
+    if (identity.rows[0]?.role_name !== 'symphony_migrator') throw new Error('database login resolved to an unexpected role');
+  } finally { await client.end(); }
 }
