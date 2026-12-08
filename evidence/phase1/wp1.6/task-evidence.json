@@ -117,11 +117,16 @@
       "command": "Owner-approved BDD-AUD-004 contemporaneous red-run deviation",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md"
+    },
+    {
+      "command": "npm run verify:phase1 (complete integrated Phase 1 gate on candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; exit 0; 373 unit/tooling tests passed, 1 skipped, 35 E2E passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/phase1-integrated-gate.raw.log"
     }
   ],
   "claims": {
     "behavior_proved": "The mandatory cumulative REM-WP1 BDD set passed 8 scenarios/67 steps. WP1.6 six mapped IDs passed 8 expanded scenarios/69 steps. Revised BDD-AUD-004 passed 1 scenario/16 steps. All five named BDD profiles exited zero.",
-    "path_proved": "The cumulative REM-WP1 and mapped WP1.6/WP1.7 BDD reports were rerun and bound to exact candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16. API, PostgreSQL, unit, contracts, architecture and predecessor logs from candidate 15d2c03 remain historical and will be superseded by the complete integrated gate on 716b6f3e3faf61ce7131a32eb99fe0b960946f16.",
+    "path_proved": "Complete integrated Phase 1 gate rerun on exact candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; retained raw output shows the gate exited zero, 373 unit/tooling tests passed with 1 skipped, and all 35 E2E tests passed. Candidate-bound focused BDD and task-specific evidence is retained alongside this log.",
     "configuration_proved": "Node 26.7.0, npm 12.2.0, PostgreSQL 18.0, DATA_MODE=test. Restricted application paths use symphony_app; privileged PostgreSQL access is limited to isolated synthetic test fixtures and migration setup.",
     "coverage_limitations": [
       "A contemporaneous pre-implementation red run for revised BDD-AUD-004 wording was unavailable. The project owner approved the bounded deviation in evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md. The preserved historical red run covers earlier wording; no reconstructed historical failure is claimed.",
@@ -162,5 +167,5 @@
     "The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.6 exact-candidate preflight passed on 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a; final clean-tree verification is recorded in the refreshed evidence."
+  "reviewer": "WP1.6 exact-candidate verification passed on 716b6f3e3faf61ce7131a32eb99fe0b960946f16; complete local integrated Phase 1 gate passed and is retained in phase1-integrated-gate.raw.log. Hosted CI and WP8 independent review remain outstanding."
 }

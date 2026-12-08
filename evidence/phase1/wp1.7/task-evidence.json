@@ -87,11 +87,16 @@
       "result": "passed",
       "command": "npm run verify:wp1.7 -- 716b6f3e3faf61ce7131a32eb99fe0b960946f16 --finalize",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/final-verifier.log"
+    },
+    {
+      "command": "npm run verify:phase1 (complete integrated Phase 1 gate on candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; exit 0; 373 unit/tooling tests passed, 1 skipped, 35 E2E passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/phase1-integrated-gate.raw.log"
     }
   ],
   "claims": {
     "behavior_proved": "BDD-AUD-004 passed through persisted-session authentication, registered command HTTP composition, PostgreSQL-backed cooperative takeover grant/revoke, protected reconciliation access and retained audit; stale-version behavior and both inputs are preserved. All five current BDD profile exit codes were zero.",
-    "path_proved": "BDD-AUD-004 was rerun against exact candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16 with a clean tree and all five profile exits passing. The API, PostgreSQL, and WP6.1 browser artifacts are retained from candidate 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a; the only code changes since that candidate are the WP7.2 evidence verifier and its contract fixture. The complete integrated gate must be rerun on 716b6f3 before hosted WP7.2 acceptance.",
+    "path_proved": "Complete integrated Phase 1 gate rerun on exact candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; retained raw output shows the gate exited zero, 373 unit/tooling tests passed with 1 skipped, and all 35 E2E tests passed. Candidate-bound focused BDD and task-specific evidence is retained alongside this log.",
     "configuration_proved": "Local synthetic test profile only; Node 26.7.0, npm 12.2.0 and PostgreSQL 18.0. Product requests use the restricted application role; privileged roles are limited to synthetic test fixture setup and cleanup.",
     "coverage_limitations": [
       "The retained pre-implementation red run is for earlier AUD-004 wording and is not a red run of the current supported-command/takeover scenario. The project owner approved a bounded deviation; no reconstructed historical red run is claimed.",
@@ -103,5 +108,5 @@
     "No production deployment, production data, or production key custody is claimed."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.7 exact-candidate final verifier passed locally for the recorded implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
+  "reviewer": "WP1.7 exact-candidate verification passed on 716b6f3e3faf61ce7131a32eb99fe0b960946f16; complete local integrated Phase 1 gate passed and is retained in phase1-integrated-gate.raw.log. Hosted CI and WP8 independent review remain outstanding."
 }

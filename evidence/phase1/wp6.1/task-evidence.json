@@ -102,11 +102,16 @@
       "result": "passed",
       "command": "npm run verify:wp6.1 -- 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a --preflight",
       "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/closure-preflight.log"
+    },
+    {
+      "command": "npm run verify:phase1 (complete integrated Phase 1 gate on candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; exit 0; 373 unit/tooling tests passed, 1 skipped, 35 E2E passed)",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/phase1-integrated-gate.raw.log"
     }
   ],
   "claims": {
     "behavior_proved": "The real served workspace derives nine workflow contexts from authenticated persisted WP2.2 facts and renders their exact navigation. BDD-UXW-001–004 pass through a live Cucumber browser/API/PostgreSQL run: 12 scenarios and 71 steps, including all nine frozen UXW-001 examples, route focus/back/forward/query persistence, a nonempty route inventory and DOM vocabulary scan, and persisted finding provenance. A positive result additionally requires the evidence supplier to differ from the assigned verifier; a self-supplied supports_claim finding remains unverified.",
-    "path_proved": "The WP6.1 live BDD-UXW-001–004 run was refreshed on exact candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16: 12 scenarios and 71 steps passed through browser/API/PostgreSQL. Other route, RLS, API, unit, build and toolchain logs remain retained from prior accepted candidate 15d2c03 and will be rerun in the integrated gate on 716b6f3e3faf61ce7131a32eb99fe0b960946f16.",
+    "path_proved": "Complete integrated Phase 1 gate rerun on exact candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; retained raw output shows the gate exited zero, 373 unit/tooling tests passed with 1 skipped, and all 35 E2E tests passed. Candidate-bound focused BDD and task-specific evidence is retained alongside this log.",
     "configuration_proved": "Node v26.7.0, npm 12.2.0, PostgreSQL 18.0, DATA_MODE=test; local _test databases; symphony_app for runtime reads and test-admin only for setup/cleanup; local-test key provider.",
     "route_inventory": [
       "/components",
@@ -147,7 +152,7 @@
     "The integrated Phase 1 gate and WP8 independent review remain separate closure requirements."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP6.1 candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16 live BDD evidence refreshed; exact-candidate final check pending.",
+  "reviewer": "WP6.1 exact-candidate verification passed on 716b6f3e3faf61ce7131a32eb99fe0b960946f16; complete local integrated Phase 1 gate passed and is retained in phase1-integrated-gate.raw.log. Hosted CI and WP8 independent review remain outstanding.",
   "deferred_followups": [
     {
       "task_id": "REM-WP6.3",
