@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "f839b3f7b73c938729210678c324aed41efa203e",
   "candidate": {
@@ -159,9 +159,9 @@
     }
   },
   "limitations": [
-    "Exact-candidate WP1.6 gate verification remains pending; the refreshed BDD runs and Phase 1 contract tests passed.",
+    "Exact-candidate WP1.6 gate verification passed for f839b3f7b73c938729210678c324aed41efa203e.",
     "The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.6 candidate evidence refreshed; exact-candidate verifier remains pending because evidence commit could not be created."
-}\n
+  "reviewer": "WP1.6 exact-candidate verification passed for f839b3f7b73c938729210678c324aed41efa203e; refreshed BDD evidence is retained."
+}
