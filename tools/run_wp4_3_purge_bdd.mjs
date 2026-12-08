@@ -1,11 +1,11 @@
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
-import os from 'node:os';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import pg from 'pg';
 import { fileURLToPath } from 'node:url';
 import { localTestDatabaseUrl } from './phase0-migration-role.mjs';
+import { wp43PostgresDockerSpec } from './wp4_3_postgres_docker.mjs';
 
 const { Client } = pg;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,6 +21,23 @@ const run = (command, args, options = {}) => {
 };
 const readUrl = (name) => localTestDatabaseUrl(process.env[name], name);
 const localUrl = (source, port, database) => { const url = new URL(source); url.hostname = '127.0.0.1'; url.port = String(port); url.pathname = `/${database}`; return url; };
+const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+async function connectToReadyPostgres(connectionString) {
+  const deadline = Date.now() + 30_000;
+  let lastError;
+  while (Date.now() < deadline) {
+    const client = new Client({ connectionString, connectionTimeoutMillis: 1_000 });
+    try {
+      await client.connect();
+      return client;
+    } catch (error) {
+      lastError = error;
+      await client.end().catch(() => undefined);
+      await delay(500);
+    }
+  }
+  throw new Error(`Disposable PostgreSQL Docker service did not become ready: ${lastError instanceof Error ? lastError.message : 'connection timeout'}`);
+}
 await mkdir(artifacts, { recursive: true });
 await writeFile(report, '[]\n', 'utf8');
 if (process.env.DATA_MODE !== 'test') throw new Error('WP4.3 verifier requires DATA_MODE=test.');
@@ -31,22 +48,16 @@ const adminRole = decodeURIComponent(adminBase.username);
 if (decodeURIComponent(appBase.username) !== 'symphony_app') throw new Error('Configured app database URL does not match the restricted app-role contract.');
 const port = 55432 + randomBytes(2).readUInt16BE(0) % 1000;
 const purgerPassword = randomBytes(32).toString('base64url');
-const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'codex-wp4-3-pg-'));
-const dataDir = path.join(tempRoot, 'data');
-const passwordFile = path.join(tempRoot, 'initdb-password');
-const serverLog = path.join(tempRoot, 'postgres.log');
+const containerName = `codex-wp4-3-${randomBytes(6).toString('hex')}`;
 const adminPassword = decodeURIComponent(adminBase.password);
 let admin;
-let serverStarted = false;
+let containerStarted = false;
 let cucumberResult;
 try {
-  await writeFile(passwordFile, `${adminPassword}\n`, { mode: 0o600 });
-  run('initdb', ['--pgdata', dataDir, '--username', adminRole, '--encoding=UTF8', '--locale=C', '--auth-local=trust', '--auth-host=scram-sha-256', '--pwfile', passwordFile, '--no-instructions']);
-  run('pg_ctl', ['--pgdata', dataDir, '-o', `-h 127.0.0.1 -p ${port} -c listen_addresses=127.0.0.1`, '-l', serverLog, '-w', 'start'], { stdio: 'ignore' });
-  serverStarted = true;
-  await rm(passwordFile, { force: true });
-  admin = new Client({ connectionString: localUrl(adminBase, port, 'postgres').toString() });
-  await admin.connect();
+  const docker = wp43PostgresDockerSpec({ containerName, port, adminRole, adminPassword });
+  run('docker', docker.args, { env: { ...process.env, ...docker.environment } });
+  containerStarted = true;
+  admin = await connectToReadyPostgres(localUrl(adminBase, port, 'postgres').toString());
   const migrationPassword = decodeURIComponent(migrationBase.password);
   const appPassword = decodeURIComponent(appBase.password);
   await admin.query('CREATE ROLE symphony_outbox_writer NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS');
@@ -98,8 +109,14 @@ try {
   if (cucumberResult.status !== 0) process.exitCode = cucumberResult.status ?? 1;
 } finally {
   await admin?.end().catch(() => {});
-  if (serverStarted) { const status = spawnSync('pg_ctl', ['--pgdata', dataDir, 'status'], { stdio: 'ignore', windowsHide: true }); if (status.status === 0) run('pg_ctl', ['--pgdata', dataDir, '-m', 'immediate', '-w', 'stop'], { stdio: 'ignore' }); }
-  const absolute = path.resolve(tempRoot);
-  if (!absolute.startsWith(path.resolve(os.tmpdir()) + path.sep) || !path.basename(absolute).startsWith('codex-wp4-3-pg-')) throw new Error('Refusing cleanup outside generated WP4.3 temporary PostgreSQL directory.');
-  await rm(absolute, { recursive: true, force: true });
+  if (containerStarted) {
+    const stopped = spawnSync('docker', ['stop', containerName], { encoding: 'utf8', windowsHide: true });
+    if (stopped.error || stopped.status !== 0) {
+      const removed = spawnSync('docker', ['rm', '--force', containerName], { encoding: 'utf8', windowsHide: true });
+      if (removed.error || removed.status !== 0) {
+        process.exitCode = 1;
+        console.error(`WP4.3 disposable PostgreSQL container cleanup failed for ${containerName}.`);
+      }
+    }
+  }
 }

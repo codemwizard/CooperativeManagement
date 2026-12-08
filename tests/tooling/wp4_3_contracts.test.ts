@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { wp43PostgresDockerSpec } from '../../tools/wp4_3_postgres_docker.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const packageJson = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')) as {
@@ -8,6 +9,34 @@ const packageJson = JSON.parse(readFileSync(path.join(root, 'package.json'), 'ut
 };
 
 describe('REM-WP4.3 purge CLI and live BDD contracts', () => {
+  it('builds an isolated PostgreSQL 18 Docker command without exposing credentials in argv', () => {
+    const spec = wp43PostgresDockerSpec({
+      containerName: 'codex-wp4-3-0123456789ab',
+      port: 55_432,
+      adminRole: 'symphony',
+      adminPassword: 'private-test-password',
+    });
+    expect(spec.args).toContain('postgres:18.0-alpine');
+    expect(spec.args).toContain('127.0.0.1:55432:5432');
+    expect(spec.args).toContain('--rm');
+    expect(spec.args).not.toContain('private-test-password');
+    expect(spec.environment).toMatchObject({
+      POSTGRES_USER: 'symphony',
+      POSTGRES_PASSWORD: 'private-test-password',
+      POSTGRES_DB: 'postgres',
+      POSTGRES_INITDB_ARGS: '--encoding=UTF8 --locale=C',
+    });
+  });
+
+  it('rejects an unowned container name, invalid port and missing credentials', () => {
+    expect(() => wp43PostgresDockerSpec({ containerName: 'postgres', port: 55432, adminRole: 'symphony', adminPassword: 'secret' }))
+      .toThrow(/owned generated name/);
+    expect(() => wp43PostgresDockerSpec({ containerName: 'codex-wp4-3-0123456789ab', port: 0, adminRole: 'symphony', adminPassword: 'secret' }))
+      .toThrow(/port is invalid/);
+    expect(() => wp43PostgresDockerSpec({ containerName: 'codex-wp4-3-0123456789ab', port: 55432, adminRole: 'symphony', adminPassword: '' }))
+      .toThrow(/credentials are required/);
+  });
+
   it('exposes the real CLI and work-package acceptance commands', () => {
     expect(packageJson.scripts['purge:seed']).toContain('tools/purge_seed_cli.ts');
     expect(packageJson.scripts['test:bdd:wp4.3']).toContain('--work-package REM-WP4.3');
@@ -52,6 +81,11 @@ describe('REM-WP4.3 purge CLI and live BDD contracts', () => {
     expect(disposableRunner).toContain('db:seed:capabilities');
     expect(disposableRunner).not.toContain("adminRole !== 'postgres'");
     expect(disposableRunner).toContain('localTestDatabaseUrl');
+    expect(disposableRunner).toContain('wp43PostgresDockerSpec');
+    expect(disposableRunner).toContain("run('docker'");
+    expect(disposableRunner).toContain("spawnSync('docker', ['stop'");
+    expect(disposableRunner).not.toContain("run('initdb'");
+    expect(disposableRunner).not.toContain("run('pg_ctl'");
     expect(disposableRunner).toContain("writeFile(report, '[]\\n', 'utf8')");
   });
 });
