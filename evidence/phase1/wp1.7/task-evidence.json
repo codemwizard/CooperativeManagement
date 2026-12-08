@@ -6,9 +6,9 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "passed"
+    "gate_verified": "pending"
   },
-  "commit": "599847dabb4795dd83758c5a5af050d966041f37",
+  "commit": "67a9679df835a148359a1b3709bfcd713ee33b0f",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -21,67 +21,57 @@
     {
       "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_phase1_bdd.mjs --work-package REM-WP1.7 (BDD-AUD-004; 1 scenario, 16 steps; five profile exit codes)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/bdd/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-67a9679df835a148359a1b3709bfcd713ee33b0f/bdd/validator-summary.json"
     },
     {
       "command": "WP1.7 mapped BDD runner raw stdout",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/bdd/wp1.7-bdd.raw.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-67a9679df835a148359a1b3709bfcd713ee33b0f/wp1.7-bdd.raw.log"
     },
     {
       "command": "Cucumber default profile stdout (BDD-AUD-004 scenario and steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/bdd/cucumber-default.stdout.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-67a9679df835a148359a1b3709bfcd713ee33b0f/bdd/cucumber-default.stdout.log"
     },
     {
       "command": "Cucumber default profile stderr",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/bdd/cucumber-default.stderr.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-67a9679df835a148359a1b3709bfcd713ee33b0f/bdd/cucumber-default.stderr.log"
     },
     {
       "command": "Cucumber default profile structured report",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/bdd/default-cucumber.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-67a9679df835a148359a1b3709bfcd713ee33b0f/bdd/default-cucumber.json"
     },
     {
       "command": "BDD run metadata binds all profile runs to the clean exact candidate",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/bdd/run-metadata.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-67a9679df835a148359a1b3709bfcd713ee33b0f/bdd/run-metadata.json"
     },
     {
       "command": "API workspace Vitest suite (63 passed, 2 skipped)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/api-suite.raw.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-67a9679df835a148359a1b3709bfcd713ee33b0f/api-suite.raw.log"
     },
     {
       "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_migration_test_gate.mjs --full-db (114 passed, 6 skipped)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/postgres-db-suite.raw.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-67a9679df835a148359a1b3709bfcd713ee33b0f/postgres-db-suite.raw.log"
     },
     {
       "command": "npm run test:wp6.1 (4 browser route, accessibility and keyboard acceptance tests passed)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/wp6.1-routes.raw.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-67a9679df835a148359a1b3709bfcd713ee33b0f/wp6.1-routes.raw.log"
     },
     {
       "command": "owner-approved AUD-004 red-run deviation record",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md"
-    },
-    {
-      "command": "npm run verify:wp1.7 -- 599847dabb4795dd83758c5a5af050d966041f37 --preflight",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/preflight-verifier.log",
-      "result": "passed"
-    },
-    {
-      "result": "passed",
-      "command": "npm run verify:wp1.7 -- 599847dabb4795dd83758c5a5af050d966041f37 --finalize",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-599847dabb4795dd83758c5a5af050d966041f37/final-verifier.log"
     }
   ],
   "claims": {
     "behavior_proved": "BDD-AUD-004 passed through persisted-session authentication, registered command HTTP composition, PostgreSQL-backed cooperative takeover grant/revoke, protected reconciliation access and retained audit; stale-version behavior and both inputs are preserved. All five current BDD profile exit codes were zero.",
-    "path_proved": "BDD-AUD-004 passed against exact candidate 43ecb0c4d31fd6ea4b96909bc06e16ded493210b; run metadata binds the test to a clean candidate start. Retained evidence includes runner summary, raw runner output, per-profile Cucumber output and structured report.",
+    "path_proved": "BDD-AUD-004 passed against exact candidate 67a9679df835a148359a1b3709bfcd713ee33b0f; run metadata binds the test to a clean candidate start. Retained evidence includes runner summary, raw runner output, per-profile Cucumber output and structured report.",
     "configuration_proved": "Local synthetic test profile only; Node 26.7.0, npm 12.2.0 and PostgreSQL 18.0. Product requests use the restricted application role; privileged roles are limited to synthetic test fixture setup and cleanup.",
     "coverage_limitations": [
       "The retained pre-implementation red run is for earlier AUD-004 wording and is not a red run of the current supported-command/takeover scenario. The project owner approved a bounded deviation; no reconstructed historical red run is claimed.",
@@ -93,5 +83,5 @@
     "No production deployment, production data, or production key custody is claimed."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.7 exact-candidate final verifier passed locally for the recorded implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
+  "reviewer": "WP1.7 exact-candidate final verifier pending for the refreshed implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
 }
