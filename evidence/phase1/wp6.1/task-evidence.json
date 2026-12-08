@@ -97,6 +97,11 @@
       "result": "passed",
       "command": "npm run test:wp6.1:bdd raw runner stdout (12 scenarios, 71 steps)",
       "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/wp6.1-bdd.raw.log"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp6.1 -- 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a --preflight",
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/closure-preflight.log"
     }
   ],
   "claims": {
