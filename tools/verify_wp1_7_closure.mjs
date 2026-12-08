@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { finalizeWp17Evidence } from './wp1_7_evidence_finalizer.mjs';
+import { isPermittedPostCandidatePath } from './phase1_evidence_scope.mjs';
 
 const args = process.argv.slice(2);
 const candidate = args.find((arg) => /^[0-9a-f]{40}$/i.test(arg));
@@ -16,7 +17,7 @@ assert.equal(spawnSync('git', ['merge-base', '--is-ancestor', candidate, head], 
   'WP1.7 implementation candidate must be an ancestor of evidence HEAD');
 assert.equal(git('status', '--porcelain'), '', 'WP1.7 exact-candidate verification requires a clean worktree');
 for (const changed of git('diff', '--name-only', `${candidate}..${head}`).split(/\r?\n/).filter(Boolean)) {
-  assert.match(changed, /^evidence\/phase1\/(?:wp1\.5|wp1\.6|wp1\.7|wp2\.1|wp2\.2|wp2\.3|wp2\.4|wp2\.6)\//,
+  assert.ok(isPermittedPostCandidatePath('REM-WP1.7', changed),
     `post-candidate change is outside the reopened authority/acceptance evidence set: ${changed}`);
 }
 

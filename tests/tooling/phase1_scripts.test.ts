@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { isPermittedPostCandidatePath } from '../../tools/phase1_evidence_scope.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const readJson = (file: string) => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
@@ -27,6 +28,17 @@ const runGate = async (...args: Parameters<typeof import('../../tools/run_phase1
 };
 
 describe('REM-WP7.1 gate command contract', () => {
+  it('permits cross-task acceptance evidence while rejecting implementation changes after exact candidates', () => {
+    expect(isPermittedPostCandidatePath('REM-WP1.6', 'evidence/phase1/wp6.1/task-evidence.json')).toBe(true);
+    expect(isPermittedPostCandidatePath('REM-WP1.6', 'apps/api/src/routes/commands.ts')).toBe(false);
+    expect(isPermittedPostCandidatePath('REM-WP1.7', 'evidence/phase1/wp6.1/local/2026-12-08/routes.log')).toBe(true);
+    expect(isPermittedPostCandidatePath('REM-WP1.7', 'tools/verify_wp1_7_closure.mjs')).toBe(false);
+    expect(isPermittedPostCandidatePath('REM-WP6.1', 'evidence/phase1/wp1.6/task-evidence.json')).toBe(true);
+    expect(isPermittedPostCandidatePath('REM-WP6.1', 'evidence/phase1/wp1.7/task-evidence.json')).toBe(true);
+    expect(isPermittedPostCandidatePath('REM-WP6.1', 'evidence/phase1/wp6.2/task-evidence.json')).toBe(false);
+    expect(isPermittedPostCandidatePath('REM-WP6.1', 'apps/workspace/src/App.tsx')).toBe(false);
+  });
+
   it('validates the Phase 1 BDD report against only Phase 1 manifest scenarios', () => {
     expect(bddRunner).toContain("const phase1Scenarios = manifest.scenarios.filter((scenario) => (scenario.phase ?? 1) === 1)");
     expect(bddRunner).toContain(": { ...manifest, scenarios: phase1Scenarios }");

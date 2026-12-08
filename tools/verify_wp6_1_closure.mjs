@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { access, readFile } from 'node:fs/promises';
+import { isPermittedPostCandidatePath } from './phase1_evidence_scope.mjs';
 
 const suppliedCandidate = process.argv[2]?.startsWith('--') ? undefined : process.argv[2];
 const preflight = process.argv.includes('--preflight');
@@ -18,7 +19,7 @@ try {
 assert.equal(git('status', '--porcelain'), '', 'candidate worktree must be clean');
 const postCandidatePaths = git('diff', '--name-only', `${candidate}..${head}`).split(/\r?\n/).filter(Boolean);
 for (const changedPath of postCandidatePaths) {
-  assert.ok(/^evidence\/phase1\/wp6\.1\//.test(changedPath), `post-candidate change is outside WP6.1 evidence: ${changedPath}`);
+  assert.ok(isPermittedPostCandidatePath('REM-WP6.1', changedPath), `post-candidate change is outside WP6.1 evidence: ${changedPath}`);
 }
 
 const [graph, registry, mapping, manifest, evidence] = await Promise.all([
