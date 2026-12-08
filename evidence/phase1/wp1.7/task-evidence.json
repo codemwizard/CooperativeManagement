@@ -26,7 +26,7 @@
     {
       "command": "WP1.7 mapped BDD runner raw stdout",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-fa677918d6ab951dd50cf126c441f78212694ac9/wp1.7-bdd.raw.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-fa677918d6ab951dd50cf126c441f78212694ac9/bdd/wp1.7-bdd.raw.log"
     },
     {
       "command": "Cucumber default profile stdout (BDD-AUD-004 scenario and steps)",
