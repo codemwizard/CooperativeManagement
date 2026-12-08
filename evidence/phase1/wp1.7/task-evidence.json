@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "823c0e3b94e1bd78d11ec6a944c725013108a6d8",
   "environment": {
@@ -72,6 +72,11 @@
       "command": "npm run verify:wp1.7 -- 823c0e3b94e1bd78d11ec6a944c725013108a6d8 --preflight",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-823c0e3b94e1bd78d11ec6a944c725013108a6d8/preflight-verifier.log",
       "result": "passed"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- 823c0e3b94e1bd78d11ec6a944c725013108a6d8 --finalize",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-823c0e3b94e1bd78d11ec6a944c725013108a6d8/final-verifier.log"
     }
   ],
   "claims": {
@@ -88,5 +93,5 @@
     "No production deployment, production data, or production key custody is claimed."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.7 evidence refreshed for the final source candidate; exact-candidate preflight and final verification are pending."
+  "reviewer": "WP1.7 exact-candidate final verifier passed locally for the recorded implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
 }
