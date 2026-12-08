@@ -12,6 +12,7 @@ const compose = readFileSync(path.join(root, 'docker-compose.yml'), 'utf8');
 const workflow = readFileSync(path.join(root, '.github/workflows/ci.yml'), 'utf8').replace(/\r\n/g, '\n');
 const cucumber = readFileSync(path.join(root, 'cucumber.cjs'), 'utf8').replace(/\r\n/g, '\n');
 const phase1BddRunner = readFileSync(path.join(root, 'tools/run_phase1_bdd.mjs'), 'utf8');
+const e2eRunner = readFileSync(path.join(root, 'tools/run_e2e.mjs'), 'utf8');
 const tempDirectories: string[] = [];
 
 afterEach(() => {
@@ -60,12 +61,28 @@ describe('Phase 0 script contracts', () => {
   it('keeps OpenBao-backed WP3.2 hooks out of unrelated BDD profiles', () => {
     const defaultProfile = cucumber.split(/^  phase1:/m, 1)[0] ?? '';
     const phase1Profile = cucumber.split(/^  phase1:/m, 2)[1]?.split(/^  wp61:/m, 1)[0] ?? '';
+    const wp32Profile = cucumber.split(/^  wp32:/m, 2)[1]?.split(/^  wp31:/m, 1)[0] ?? '';
     expect(defaultProfile).not.toContain('tools/wp3_2-privacy-live-steps.ts');
     expect(phase1Profile).toContain('tools/wp3_2-privacy-live-steps.ts');
+    expect(wp32Profile).toContain('tools/wp3_2-privacy-live-steps.ts');
     expect(scripts['test:bdd']).toContain('--profile phase1');
-    expect(phase1BddRunner).toContain("needsWp32PrivacyFixture ? 'phase1' : 'default'");
+    expect(phase1BddRunner).toContain("['wp32', ['BDD-PRV-001', 'BDD-PRV-002', 'BDD-PRV-003', 'BDD-PRV-004']]");
+    expect(phase1BddRunner).toContain('!livePrivacyIds.has(scenario.id)');
+    expect(phase1BddRunner).toContain('runLivePrivacyBdd(profile, ids)');
     expect(scripts['test:bdd:phase0']).toContain('--profile default');
     expect(scripts['test:bdd:wp1.5']).toContain('--profile default');
+  });
+
+  it('pre-transforms both Vite app entrypoints before starting browser workers', () => {
+    expect(e2eRunner).toContain("await legacyServer?.transformRequest('/src/main.tsx')");
+    expect(e2eRunner).toContain("await workspaceServer.transformRequest('/src/main.tsx')");
+    expect(e2eRunner.indexOf("await legacyServer?.transformRequest('/src/main.tsx')"))
+      .toBeLessThan(e2eRunner.indexOf('exitCode = await runPlaywright()'));
+  });
+
+  it('uses one browser worker for the legacy end-to-end suite by default', () => {
+    const playwright = readFileSync(path.join(root, 'playwright.config.ts'), 'utf8');
+    expect(playwright).toMatch(/^\s*workers:\s*1,?\s*$/m);
   });
 
   it('preserves the Phase 0 gate exit code when tee captures its log', () => {
