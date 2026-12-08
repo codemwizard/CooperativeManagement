@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "e7b12d517609e5707fd9b6a690ee76599705330a",
   "environment": {
@@ -72,6 +72,11 @@
       "command": "npm run verify:wp1.7 -- e7b12d517609e5707fd9b6a690ee76599705330a --preflight",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-e7b12d517609e5707fd9b6a690ee76599705330a/preflight-verifier.log",
       "result": "passed"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- e7b12d517609e5707fd9b6a690ee76599705330a --finalize",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-e7b12d517609e5707fd9b6a690ee76599705330a/final-verifier.log"
     }
   ],
   "claims": {
@@ -85,9 +90,8 @@
   },
   "limitations": [
     "The retained pre-implementation red run is for earlier AUD-004 wording and is not a red run of the current supported-command/takeover scenario. The project owner approved a bounded deviation; no reconstructed historical red run is claimed.",
-    "No production deployment, production data, or production key custody is claimed.",
-    "WP1.7 exact-candidate verification is pending; the retained candidate evidence package must pass preflight and finalization before gate_verified can be marked passed."
+    "No production deployment, production data, or production key custody is claimed."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.7 acceptance suites passed locally for the recorded implementation candidate; exact-candidate preflight/finalization is pending; hosted WP7.2 integration and WP8 independent review remain outstanding."
+  "reviewer": "WP1.7 exact-candidate final verifier passed locally for the recorded implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
 }
