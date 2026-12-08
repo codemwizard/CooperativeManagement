@@ -6,13 +6,13 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "passed"
+    "gate_verified": "pending"
   },
-  "commit": "f839b3f7b73c938729210678c324aed41efa203e",
+  "commit": "835d17d8f27c4cbad1d62e3563ec9342d955aac0",
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "f66d06f18163807ade8dfe26e83c291750d408ff",
-    "implementation_commit": "f839b3f7b73c938729210678c324aed41efa203e"
+    "implementation_commit": "835d17d8f27c4cbad1d62e3563ec9342d955aac0"
   },
   "environment": {
     "node": "v26.7.0",
@@ -24,94 +24,94 @@
   },
   "commands": [
     {
-      "command": "npm run verify:wp1.6:dependencies -- --candidate=0dbd8aa0c7767692658a3807feb0604b1f7b403c",
+      "command": "npm run verify:wp1.6:dependencies -- --candidate=835d17d8f27c4cbad1d62e3563ec9342d955aac0",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/dependency-gate.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/dependency-gate.log"
     },
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1 (8 scenarios, 67 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/cumulative/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/cumulative/validator-summary.json"
     },
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (6 mapped IDs; 8 scenarios, 69 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/mapped-wp1.6/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/mapped-wp1.6/validator-summary.json"
     },
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.7 (BDD-AUD-004; 1 scenario, 16 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/mapped-wp1.7/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/mapped-wp1.7/validator-summary.json"
     },
     {
       "command": "npm run typecheck:v4",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/typecheck-v4.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/typecheck-v4.log"
     },
     {
       "command": "npm run test:unit (243 passed, 1 skipped)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/unit.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/unit.log"
     },
     {
-      "command": "npm run test:db:isolated (CI-equivalent bootstrap invokes npm run test:db --workspace @symphony/db; 114 passed, 6 skipped)",
+      "command": "npm run test:db:isolated (runs npm run test:db --workspace @symphony/db; 114 passed, 6 skipped)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/postgres-db-suite.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/postgres-db-suite.log"
     },
     {
       "command": "npm run test:api (63 passed, 2 skipped)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/api-suite.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/api-suite.log"
     },
     {
-      "command": "npm run verify:phase1:contracts (160 contract tests; feature sync and task graph)",
+      "command": "npm run verify:phase1:contracts (161 contract tests; feature sync and task graph)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/phase1-contracts.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/phase1-contracts.log"
     },
     {
       "command": "npm run verify:arch",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/architecture.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/architecture.log"
     },
     {
       "command": "npm run verify:trace",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/traceability.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/traceability.log"
     },
     {
       "command": "npm run verify:phase0 (full cumulative Phase 0 gate)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/phase0-gate.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/phase0-gate.log"
     },
     {
       "command": "npm run verify:wp2.1:matrix",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/wp2.1-matrix.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/wp2.1-matrix.log"
     },
     {
       "command": "npm run test:db:migrations (19 tests)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/migration-suite.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/migration-suite.log"
     },
     {
-      "command": "Guarded migration replay using .env.local MIGRATION_TEST_DATABASE_URL (test target; current through 0049)",
+      "command": "Guarded migration replay using .env.local MIGRATION_TEST_DATABASE_URL (symphony_phase1_test; current through 0049)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/migration-apply.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/migration-apply.log"
     },
     {
-      "command": "PostgreSQL takeover command persistence and serialization (17 focused tests)",
+      "command": "PostgreSQL takeover command persistence and serialization (included in candidate 835d17d8f27c4cbad1d62e3563ec9342d955aac0 isolated 114-pass database suite)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/postgres-capacity-ta-serialization.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/postgres-db-suite.log"
     },
     {
-      "command": "PostgreSQL canonical authority lock infrastructure (6 focused tests)",
+      "command": "PostgreSQL canonical authority lock infrastructure (included in candidate 835d17d8f27c4cbad1d62e3563ec9342d955aac0 isolated 114-pass database suite)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/postgres-authority-scope-infrastructure.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/postgres-db-suite.log"
     },
     {
-      "command": "PostgreSQL tenant RLS/app-role acceptance (5 tests)",
+      "command": "PostgreSQL tenant RLS/app-role acceptance (included in candidate 835d17d8f27c4cbad1d62e3563ec9342d955aac0 isolated 114-pass database suite)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-f839b3f7b73c938729210678c324aed41efa203e/tenant-rls.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/postgres-db-suite.log"
     },
     {
       "command": "Owner-approved BDD-AUD-004 contemporaneous red-run deviation",
@@ -121,7 +121,7 @@
   ],
   "claims": {
     "behavior_proved": "The mandatory cumulative REM-WP1 BDD set passed 8 scenarios/67 steps. WP1.6 six mapped IDs passed 8 expanded scenarios/69 steps. Revised BDD-AUD-004 passed 1 scenario/16 steps. All five named BDD profiles exited zero.",
-    "path_proved": "Cumulative REM-WP1, mapped WP1.6 and mapped WP1.7 BDD runs all passed against exact candidate f839b3f7b73c938729210678c324aed41efa203e; each started from a clean tree, with all five profile exits zero. Other candidate-bound acceptance logs were rerun on predecessor implementation 0dbd8aa0c7767692658a3807feb0604b1f7b403c; closure verifier and regression test changes are limited to evidence-validation tooling.",
+    "path_proved": "Cumulative REM-WP1, mapped WP1.6 and mapped WP1.7 BDD runs all passed against exact candidate 835d17d8f27c4cbad1d62e3563ec9342d955aac0; each started from a clean tree, and all five profile exits were zero. Candidate-bound unit, PostgreSQL, API, migration, contract, matrix, architecture, traceability and Phase 0 logs are retained.",
     "configuration_proved": "Node 26.7.0, npm 12.2.0, PostgreSQL 18.0, DATA_MODE=test. Restricted application paths use symphony_app; privileged PostgreSQL access is limited to isolated synthetic test fixtures and migration setup.",
     "coverage_limitations": [
       "A contemporaneous pre-implementation red run for revised BDD-AUD-004 wording was unavailable. The project owner approved the bounded deviation in evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md. The preserved historical red run covers earlier wording; no reconstructed historical failure is claimed.",
@@ -159,9 +159,8 @@
     }
   },
   "limitations": [
-    "Exact-candidate WP1.6 gate verification passed for f839b3f7b73c938729210678c324aed41efa203e.",
-    "The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
+    "Exact-candidate WP1.6 preflight and final verification for candidate 835d17d8f27c4cbad1d62e3563ec9342d955aac0 remain pending. The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.6 exact-candidate verification passed for f839b3f7b73c938729210678c324aed41efa203e; refreshed BDD evidence is retained."
+  "reviewer": "WP1.6 evidence refreshed against candidate 835d17d8f27c4cbad1d62e3563ec9342d955aac0; exact-candidate preflight pending."
 }
