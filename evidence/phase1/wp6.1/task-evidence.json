@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "6f2fb118f0d7aea63478ac0e9341a83429c60fbc",
   "environment": {
@@ -87,6 +87,11 @@
       "command": "npm run verify:phase1:predecessors",
       "result": "passed",
       "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-6f2fb118f0d7aea63478ac0e9341a83429c60fbc/predecessor-check.log"
+    },
+    {
+      "command": "npm run verify:wp6.1 -- 6f2fb118f0d7aea63478ac0e9341a83429c60fbc --preflight",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-6f2fb118f0d7aea63478ac0e9341a83429c60fbc/closure-preflight.log"
     }
   ],
   "claims": {
@@ -132,7 +137,7 @@
     "The integrated Phase 1 gate and WP8 independent review remain separate closure requirements."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP6.1 acceptance rerun on current integrated candidate 6f2fb118f0d7aea63478ac0e9341a83429c60fbc; exact-candidate preflight pending.",
+  "reviewer": "WP6.1 exact-candidate preflight passed for 6f2fb118f0d7aea63478ac0e9341a83429c60fbc; final clean-tree verification is next.",
   "deferred_followups": [
     {
       "task_id": "REM-WP6.3",
