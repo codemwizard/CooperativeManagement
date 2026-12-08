@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "835d17d8f27c4cbad1d62e3563ec9342d955aac0",
   "candidate": {
@@ -117,6 +117,11 @@
       "command": "Owner-approved BDD-AUD-004 contemporaneous red-run deviation",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.6/deviations/AUD-004-red-run-deviation.md"
+    },
+    {
+      "command": "npm run verify:wp1.6 -- 835d17d8f27c4cbad1d62e3563ec9342d955aac0 --preflight",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-835d17d8f27c4cbad1d62e3563ec9342d955aac0/preflight-verifier.log"
     }
   ],
   "claims": {
@@ -159,8 +164,8 @@
     }
   },
   "limitations": [
-    "Exact-candidate WP1.6 preflight and final verification for candidate 835d17d8f27c4cbad1d62e3563ec9342d955aac0 remain pending. The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
+    "The approved AUD-004 red-run deviation is limited to contemporaneous red evidence for revised scenario wording. Cumulative and mapped green acceptance remains mandatory."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.6 evidence refreshed against candidate 835d17d8f27c4cbad1d62e3563ec9342d955aac0; exact-candidate preflight pending."
+  "reviewer": "WP1.6 exact-candidate preflight passed for 835d17d8f27c4cbad1d62e3563ec9342d955aac0; final verification uses the committed evidence snapshot."
 }
