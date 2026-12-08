@@ -8,7 +8,7 @@
     "bdd_ui_test": "passed",
     "gate_verified": "passed"
   },
-  "commit": "15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a",
+  "commit": "716b6f3e3faf61ce7131a32eb99fe0b960946f16",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -71,17 +71,17 @@
     {
       "command": "npm run test:wp6.1:bdd (live browser/API/PostgreSQL Cucumber; 12 scenarios, 71 steps; BDD-UXW-001–004)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/cucumber-report.json"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-report.json"
     },
     {
       "command": "WP6.1 dedicated Cucumber runner stdout/stderr",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/cucumber-run.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-run.log"
     },
     {
       "command": "WP6.1 redacted API server log for live BDD",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/cucumber-api-redacted.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-api-redacted.log"
     },
     {
       "command": "npm run verify:phase1:predecessors",
@@ -96,17 +96,17 @@
     {
       "result": "passed",
       "command": "npm run test:wp6.1:bdd raw runner stdout (12 scenarios, 71 steps)",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/bdd/wp6.1-bdd.raw.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/wp6.1-bdd.raw.log"
     },
     {
       "result": "passed",
-      "command": "npm run verify:wp6.1 -- 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a --preflight",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/closure-preflight.log"
+      "command": "npm run verify:wp6.1 -- 716b6f3e3faf61ce7131a32eb99fe0b960946f16 --preflight",
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/closure-preflight.log"
     }
   ],
   "claims": {
     "behavior_proved": "The real served workspace derives nine workflow contexts from authenticated persisted WP2.2 facts and renders their exact navigation. BDD-UXW-001–004 pass through a live Cucumber browser/API/PostgreSQL run: 12 scenarios and 71 steps, including all nine frozen UXW-001 examples, route focus/back/forward/query persistence, a nonempty route inventory and DOM vocabulary scan, and persisted finding provenance. A positive result additionally requires the evidence supplier to differ from the assigned verifier; a self-supplied supports_claim finding remains unverified.",
-    "path_proved": "WP6.1 mandatory predecessor gates, UXW-001–004 live BDD, served route E2E, API/PostgreSQL, RLS, workspace unit/build, contracts, architecture and toolchain checks passed on shared exact candidate 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a.",
+    "path_proved": "The WP6.1 live BDD-UXW-001–004 run was refreshed on exact candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16: 12 scenarios and 71 steps passed through browser/API/PostgreSQL. Other route, RLS, API, unit, build and toolchain logs remain retained from prior accepted candidate 15d2c03 and will be rerun in the integrated gate on 716b6f3e3faf61ce7131a32eb99fe0b960946f16.",
     "configuration_proved": "Node v26.7.0, npm 12.2.0, PostgreSQL 18.0, DATA_MODE=test; local _test databases; symphony_app for runtime reads and test-admin only for setup/cleanup; local-test key provider.",
     "route_inventory": [
       "/components",
@@ -147,7 +147,7 @@
     "The integrated Phase 1 gate and WP8 independent review remain separate closure requirements."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP6.1 exact-candidate preflight passed on 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a; final clean-tree verification is recorded in the refreshed evidence.",
+  "reviewer": "WP6.1 candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16 live BDD evidence refreshed; exact-candidate final check pending.",
   "deferred_followups": [
     {
       "task_id": "REM-WP6.3",
