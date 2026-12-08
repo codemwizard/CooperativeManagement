@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { isPermittedPostCandidatePath } from './phase1_evidence_scope.mjs';
 
 const candidateArg = process.argv.find((arg) => /^[0-9a-f]{40}$/i.test(arg));
 const preflight = process.argv.includes('--preflight');
@@ -13,10 +14,8 @@ const head = git('rev-parse', 'HEAD');
 assert.equal(spawnSync('git', ['merge-base', '--is-ancestor', candidate, head], { stdio: 'ignore' }).status, 0,
   'WP1.6 implementation candidate must be an ancestor of the evidence HEAD');
 assert.equal(git('status', '--porcelain'), '', 'WP1.6 exact-candidate verification requires a clean worktree');
-const evidenceRoots = ['wp1.5', 'wp1.6', 'wp1.7', 'wp2.1', 'wp2.2', 'wp2.3', 'wp2.4', 'wp2.6'];
 for (const changed of git('diff', '--name-only', `${candidate}..${head}`).split(/\r?\n/).filter(Boolean)) {
-  assert.ok(evidenceRoots.some((root) => changed.startsWith(`evidence/phase1/${root}/`))
-    || changed === 'tools/verify_wp1_6_closure.mjs',
+  assert.ok(isPermittedPostCandidatePath('REM-WP1.6', changed),
     `post-candidate change is outside the mapped predecessor/evidence set: ${changed}`);
 }
 
@@ -88,7 +87,9 @@ for (const run of bdd) {
   assert.equal(summary.passed, true, `${run.selector} validator did not pass`);
   assert.equal(summary.exit_code, 0);
   assert.deepEqual(summary.selected_scenario_ids, run.ids);
-  assert.deepEqual(Object.values(summary.profile_exit_codes), [0, 0, 0, 0]);
+  assert.deepEqual(Object.keys(summary.profile_exit_codes), ['default', 'live_auth', 'live_workspace', 'live_telemetry', 'live_purge']);
+  assert.ok(Object.values(summary.profile_exit_codes).every((status) => status === 0),
+    `${run.selector} has a failing BDD profile`);
   const rawOutput = await readFile(path.join(path.dirname(command.artifact), 'cucumber-default.stdout.log'), 'utf8');
   assert.match(rawOutput, run.summary, `${run.selector} Cucumber counts differ from the mandatory acceptance set`);
   git('cat-file', '-e', `${head}:${path.join(path.dirname(command.artifact), 'run-metadata.json').replaceAll('\\', '/')}`);

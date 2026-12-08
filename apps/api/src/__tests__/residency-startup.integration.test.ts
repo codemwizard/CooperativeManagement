@@ -185,6 +185,8 @@ async function launch(overrides: NodeJS.ProcessEnv): Promise<{ code: number | nu
     cwd: process.cwd(),
     env: {
       ...process.env,
+      // Startup tests only use a database when a case explicitly supplies one.
+      DATABASE_URL: '',
       PUBLIC_ORIGIN: 'http://127.0.0.1', HOST: '127.0.0.1',
       AUTH_THROTTLE_HMAC_KEY: Buffer.alloc(32, 0x61).toString('base64'),
       ...overrides,

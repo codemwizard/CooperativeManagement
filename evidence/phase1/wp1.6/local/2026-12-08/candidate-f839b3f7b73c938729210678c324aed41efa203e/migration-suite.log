@@ -1,0 +1,28 @@
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/packages/db
+
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > serializes concurrent clean installs and makes replay a no-op 5379ms
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > backfills legacy authority intervals across tenants while restoring forced RLS 7554ms
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > repairs the original recorded TA index without rebuilding an already-correct index 2446ms
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > upgrades from migration 0012 and rolls every migration 0013 effect back before a successful retry 1956ms
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > rolls back a failed PostgreSQL migration without a ledger row and safely retries it
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > retains required schema invariants and applies the Phase 0 global seeds 1189ms
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > installs the WP1.1 receipt schema constraints
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > installs the minimized WP1.2 security-attempt table without business-command binding
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > installs separate tenant-bound credential tables with fixed expiry, Argon2id hashes and no delete grant
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > proves secret redaction while atomically consuming temporary credentials and establishing permanent passwords 998ms
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > installs only encrypted reconciliation payload and forced tenant RLS
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > persists opaque sessions, revokes all sessions at password change, and serializes shared throttle delays across pools 708ms
+ ✓ src/__tests__/migration-runner.integration.test.ts > PostgreSQL migration runner integration > aborts WP1.1 migration on a non-empty legacy receipt table without changing it
+ ✓ src/__tests__/migration-executor.test.ts > executeSqlMigration > commits the SQL and migration ledger row in one transaction
+ ✓ src/__tests__/migration-executor.test.ts > executeSqlMigration > rolls back a failed migration and never records it as applied
+ ✓ src/__tests__/migration-runner-config.test.ts > migration runner configuration safety > accepts and safely quotes only the canonical schema
+ ✓ src/__tests__/migration-runner-config.test.ts > migration runner configuration safety > rejects schema "public" before opening a database connection
+ ✓ src/__tests__/migration-runner-config.test.ts > migration runner configuration safety > rejects schema "symphony; DROP SCHEMA public CASCADE" before opening a database connection 399ms
+ ✓ src/__tests__/migration-runner-config.test.ts > migration runner configuration safety > rejects schema "\"symphony\"" before opening a database connection 362ms
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  11:49:35
+   Duration  29.13s (transform 1.36s, setup 0ms, collect 2.45s, tests 25.02s, environment 1ms, prepare 664ms)
+

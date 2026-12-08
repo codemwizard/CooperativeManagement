@@ -147,12 +147,19 @@ Then('each item opens a route with one h1 and a document title', async function 
     assert.ok(href?.startsWith('/'), 'Every navigation item must have an application URL.');
     await link.click();
     await page.waitForURL(new RegExp(`${escapeRegExp(href!)}$`));
+    const expectedLabel: string = expectedLabels[index]!;
+    await page.waitForFunction((label) => {
+      const heading = document.querySelector<HTMLElement>('#main-content h1');
+      return heading?.innerText === label
+        && document.activeElement === heading
+        && document.title === `${label} | Symphony Workspace`;
+    }, expectedLabel);
     const heading = page.locator('#main-content h1');
     assert.equal(await heading.count(), 1, `${href} must render exactly one h1.`);
     await heading.waitFor({ state: 'visible' });
-    assert.equal(await heading.innerText(), expectedLabels[index], `Unexpected heading for ${href}.`);
+    assert.equal(await heading.innerText(), expectedLabel, `Unexpected heading for ${href}.`);
     assert.equal(await heading.evaluate((element) => document.activeElement === element), true, `${href} must focus its h1.`);
-    assert.equal(await page.title(), `${expectedLabels[index]} | Symphony Workspace`);
+    assert.equal(await page.title(), `${expectedLabel} | Symphony Workspace`);
   }
 });
 

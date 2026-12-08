@@ -11,8 +11,9 @@
 import { describe, it, expect } from 'vitest';
 import { presentEvidence, type EvidenceStanding } from '../presenters/present-evidence.js';
 import { presentRequirement, type RequirementStatus } from '../presenters/present-requirement.js';
-import { selectWorkspaceContext, type PresentedWorkspaceContext } from '../presenters/present-workspace-context.js';
+import { presentWorkspaceContexts, selectWorkspaceContext, workspacePageTitle, type PresentedWorkspaceContext } from '../presenters/present-workspace-context.js';
 import { publishUiTelemetry, UI_TELEMETRY_EVENT } from '../telemetry/ui-telemetry.js';
+import type { WorkspaceContextFactsContract } from '@symphony/contracts';
 
 describe('privacy-safe workspace UI telemetry', () => {
   it('emits only an allowlisted screen category and timestamp, never path identifiers', () => {
@@ -33,6 +34,23 @@ describe('privacy-safe workspace UI telemetry', () => {
 
   it('does not expose an unrecognized route as telemetry', () => {
     expect(publishUiTelemetry('/coop/private-organization-id/private-route', new EventTarget()).screen).toBe('overview');
+  });
+});
+
+describe('workspace page title routing', () => {
+  it('labels the post-login /workspace root as Overview when a cooperative context supplies a scoped base path', () => {
+    const context = {
+      id: 'secretary:appointment-1', persona: 'secretary', label: 'Secretary', organizationId: 'coop-1',
+      organizationName: 'Example Cooperative', scopeOrganizationIds: [], scopeMode: 'tenant',
+      navigation: [{ label: 'Overview', path: 'overview' }],
+    } as unknown as PresentedWorkspaceContext;
+    expect(workspacePageTitle(context.navigation, '/workspace', '/coop/coop-1')).toBe('Overview');
+  });
+
+  it('uses the selected navigation label for a scoped route and preserves not-found titles for unknown routes', () => {
+    const navigation = [{ label: 'Overview', path: 'overview' }, { label: 'Evidence register', path: 'evidence' }];
+    expect(workspacePageTitle(navigation, '/coop/coop-1/evidence', '/coop/coop-1')).toBe('Evidence register');
+    expect(workspacePageTitle(navigation, '/coop/coop-1/missing', '/coop/coop-1')).toBe('Page not found');
   });
 });
 
@@ -191,6 +209,38 @@ describe('workspace context selection', () => {
       pathname: '/coop/6f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039/institutional-findings',
       cooperativeId: '6f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
     })).toBeUndefined();
+  });
+
+  it('keeps Members out of chairperson and internal verifier navigation', () => {
+    const shared: WorkspaceContextFactsContract = {
+      tenantId: '1f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+      userId: '2f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039',
+      resolvedAt: '2026-11-25T10:00:00.000Z',
+      personId: null,
+      facts: [
+        {
+          sourceId: '4f15a1b0-8c9c-4a4f-a0b6-4c3a0b9d9039', kind: 'appointment', authority: 'chairperson',
+          organizationId: '3f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', organizationName: 'Synthetic Cooperative',
+          organizationKind: 'cooperative', personId: null, membershipId: null,
+          scopeOrganizationIds: ['3f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039'], scopeMode: 'organization',
+          sourceRef: 'synthetic-chairperson', effectiveAt: '2026-11-25T09:00:00.000Z', expiresAt: null,
+        },
+        {
+          sourceId: '5f15a1b0-8c9c-4a4f-a0b6-4c3a0b9d9039', kind: 'capacity', authority: 'internal_verifier',
+          organizationId: '3f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039', organizationName: 'Synthetic Cooperative',
+          organizationKind: 'cooperative', personId: null, membershipId: null,
+          scopeOrganizationIds: ['3f15a1b0-8c9c-4a4f-a0b6-4c3a0b5d9039'], scopeMode: 'organization',
+          sourceRef: 'synthetic-verifier', effectiveAt: '2026-11-25T09:00:00.000Z', expiresAt: null,
+        },
+      ],
+    };
+    const contexts = presentWorkspaceContexts(shared);
+    const chairperson = contexts.find((context) => context.persona === 'chairperson');
+    const verifier = contexts.find((context) => context.persona === 'internal_verifier');
+    expect(chairperson).toBeDefined();
+    expect(verifier).toBeDefined();
+    expect(chairperson!.navigation.map((item) => item.label)).not.toContain('Members');
+    expect(verifier!.navigation.map((item) => item.label)).not.toContain('Members');
   });
 });
 

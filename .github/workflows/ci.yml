@@ -98,6 +98,116 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  phase1-integrated:
+    name: Integrated Phase 1 gate and evidence
+    runs-on: ubuntu-latest
+    env:
+      DATA_MODE: test
+      NODE_ENV: test
+      SYNTHETIC_ONLY: 'true'
+      USE_CONFIGURED_TEST_OPENBAO: '1'
+      PHASE1_CANDIDATE_SHA: ${{ github.sha }}
+      PHASE1_SERVICE_HEALTH: not_started
+      PHASE1_TEST_ADMIN_DATABASE_URL: postgresql://symphony:symphony_dev@localhost:5433/symphony_test
+      OPENBAO_ADDR: http://127.0.0.1:8200
+      OPENBAO_TOKEN: phase1-ci-openbao-token
+      OPENBAO_TRANSIT_ENCRYPTION_KEY: phase1-identifiers-encryption
+      OPENBAO_TRANSIT_HMAC_KEY: phase1-identifiers-hmac
+      OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION: '1'
+      OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.7.0'
+          cache: npm
+      - name: Prepare the pinned npm CLI in the runner temp directory
+        run: bash tools/prepare_ci_npm.sh
+      - name: Verify installed Node and npm
+        run: |
+          node --version
+          test "$(command -v npm)" = "$NPM_BIN"
+          npm --version
+      - run: npm ci
+      - name: Prepare retained integrated-gate evidence
+        run: mkdir -p artifacts
+      - name: Start isolated PostgreSQL and OpenBao test services
+        id: phase1-services
+        run: |
+          echo 'PHASE1_SERVICE_HEALTH=unavailable' >> "$GITHUB_ENV"
+          echo 'health=unavailable' >> "$GITHUB_OUTPUT"
+          npm run db:test:start
+          docker run --detach --rm --name phase1-openbao -p 8200:8200 \
+            -e BAO_DEV_ROOT_TOKEN_ID="$OPENBAO_TOKEN" \
+            -e BAO_DEV_LISTEN_ADDRESS=0.0.0.0:8200 ghcr.io/openbao/openbao:2.7.3
+          healthy=false
+          for attempt in {1..60}; do
+            if pg_isready -h localhost -p 5433 -U symphony -d symphony_test >/dev/null \
+              && curl --silent --fail "$OPENBAO_ADDR/v1/sys/health" >/dev/null; then healthy=true; break; fi
+            sleep 1
+          done
+          if [ "$healthy" != true ]; then
+            echo 'PostgreSQL or OpenBao service health unavailable; integrated gate was not started.'
+            exit 1
+          fi
+          echo 'PHASE1_SERVICE_HEALTH=healthy' >> "$GITHUB_ENV"
+          echo 'health=healthy' >> "$GITHUB_OUTPUT"
+          curl --fail --silent --show-error -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"transit"}' "$OPENBAO_ADDR/v1/sys/mounts/transit" >/dev/null
+          curl --fail --silent --show-error -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"aes256-gcm96"}' "$OPENBAO_ADDR/v1/transit/keys/$OPENBAO_TRANSIT_ENCRYPTION_KEY" >/dev/null
+          curl --fail --silent --show-error -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"hmac","key_size":32}' "$OPENBAO_ADDR/v1/transit/keys/$OPENBAO_TRANSIT_HMAC_KEY" >/dev/null
+      - name: Provision isolated PostgreSQL test roles
+        id: wp15-bootstrap
+        run: node tools/bootstrap_wp1_5_database.mjs
+      - name: Apply candidate migrations to the isolated test database
+        id: phase1-migrations
+        run: npm run db:migrate:test 2>&1 | tee artifacts/phase1-db-migrate.raw.log
+      - name: Install Chromium for browser acceptance
+        run: npx playwright install --with-deps chromium
+      - name: Run the complete Phase 1 acceptance gate
+        id: phase1-gate
+        run: npm run verify:phase1 2>&1 | tee artifacts/phase1-gate.raw.log
+      - name: Revoke temporary migration membership and verify test roles
+        if: always() && steps.wp15-bootstrap.outcome == 'success'
+        id: wp15-finalize
+        run: node tools/finalize_wp1_5_database.mjs
+      - name: Write REM-WP7.2 CI evidence
+        if: always()
+        env:
+          PHASE1_GATE_OUTCOME: ${{ steps.phase1-gate.outcome }}
+          PHASE1_MIGRATION_OUTCOME: ${{ steps.phase1-migrations.outcome }}
+          PHASE1_SERVICE_STEP_OUTCOME: ${{ steps.phase1-services.outcome }}
+          PHASE1_ROLE_FINALIZER_OUTCOME: ${{ steps.wp15-finalize.outcome }}
+        run: node tools/write_phase1_ci_evidence.mjs
+      - name: Validate REM-WP0.12 schema and retained gate evidence
+        if: always()
+        env:
+          PHASE1_GATE_OUTCOME: ${{ steps.phase1-gate.outcome }}
+          PHASE1_MIGRATION_OUTCOME: ${{ steps.phase1-migrations.outcome }}
+          PHASE1_SERVICE_HEALTH: ${{ steps.phase1-services.outputs.health }}
+          PHASE1_ROLE_FINALIZER_OUTCOME: ${{ steps.wp15-finalize.outcome }}
+        run: node tools/verify_phase1_ci_evidence.mjs
+      - name: Retain integrated Phase 1 CI evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-integrated-evidence-${{ github.sha }}
+          path: |
+            artifacts/phase1-gate.raw.log
+            artifacts/phase1-db-migrate.raw.log
+            artifacts/phase1-ci-evidence.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Stop isolated test services
+        if: always()
+        run: |
+          docker stop phase1-openbao >/dev/null 2>&1 || true
+          npm run db:test:stop
+
   db-integration:
     name: Restricted-role DB integration and WP1.5 tenant isolation
     runs-on: ubuntu-latest

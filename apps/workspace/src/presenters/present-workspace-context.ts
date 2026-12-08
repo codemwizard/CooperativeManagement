@@ -18,6 +18,17 @@ export interface PresentedWorkspaceContext {
   readonly navigation: readonly WorkspaceNavigationItem[];
 }
 
+export function workspacePageTitle(
+  items: readonly WorkspaceNavigationItem[],
+  pathname: string,
+  basePath: string,
+): string {
+  const area = items.find((candidate) => pathname.endsWith(`/${candidate.path}`));
+  const isRoot = pathname === basePath || pathname === `${basePath}/`
+    || pathname === '/workspace' || pathname === '/workspace/';
+  return area?.label ?? (isRoot ? 'Overview' : 'Page not found');
+}
+
 const navigation: Record<WorkspacePersona, readonly WorkspaceNavigationItem[]> = {
   cooperative_member: [
     { label: 'Overview', path: 'overview' },
@@ -31,7 +42,6 @@ const navigation: Record<WorkspacePersona, readonly WorkspaceNavigationItem[]> =
     { label: 'By-laws and requirements', path: 'bylaws' },
     { label: 'Evidence register', path: 'evidence' },
     { label: 'Findings and next actions', path: 'findings' },
-    { label: 'Members', path: 'members' },
   ],
   vice_chairperson: [
     { label: 'Overview', path: 'overview' },
@@ -62,7 +72,6 @@ const navigation: Record<WorkspacePersona, readonly WorkspaceNavigationItem[]> =
     { label: 'Evidence register', path: 'evidence' },
     { label: 'Verification queue', path: 'verification-queue' },
     { label: 'Findings and next actions', path: 'findings' },
-    { label: 'Members', path: 'members' },
   ],
   programme_manager: [
     { label: 'Pipeline', path: 'pipeline' },

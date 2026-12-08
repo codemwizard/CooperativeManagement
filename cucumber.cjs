@@ -119,6 +119,18 @@ module.exports = {
     tags: '(@BDD-PRV-006 or @BDD-PRV-009)',
     parallel: 1,
   },
+  wp34: {
+    paths: ['features/02_identity_privacy_and_access.feature'],
+    requireModule: [],
+    import: [
+      'packages/testkit/src/step-definitions/world.ts',
+      'tools/wp3_2-privacy-live-steps.ts',
+      'packages/testkit/src/step-definitions/wp3_4-privacy-live-steps.ts',
+    ],
+    format: ['progress'],
+    tags: '@BDD-PRV-007',
+    parallel: 1,
+  },
   wp43: {
     paths: ['features/02_identity_privacy_and_access.feature'],
     requireModule: [],

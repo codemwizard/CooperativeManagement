@@ -36,10 +36,11 @@ try {
 
   const migratorPassword = password();
   const appPassword = password();
+  const purgerPassword = password();
   await db.query(`CREATE ROLE symphony_migrator LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(migratorPassword)}`);
   await db.query(`CREATE ROLE symphony_app LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(appPassword)}`);
   await db.query('CREATE ROLE symphony_outbox_writer NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS');
-  await db.query(`CREATE ROLE symphony_phase1_purger LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(password())}`);
+  await db.query(`CREATE ROLE symphony_phase1_purger LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(purgerPassword)}`);
   await db.query(`GRANT CONNECT, CREATE ON DATABASE ${quoteIdentifier(databaseName)} TO symphony_migrator`);
   await db.query(`GRANT CONNECT ON DATABASE ${quoteIdentifier(databaseName)} TO symphony_app`);
   // PostgreSQL requires temporary membership for ALTER FUNCTION OWNER. The CI finalizer revokes it before the gate is recorded.
@@ -57,6 +58,7 @@ try {
       `MIGRATION_TEST_DATABASE_URL=${makeUrl('symphony_migrator', migratorPassword)}`,
       `DATABASE_URL=${makeUrl('symphony_migrator', migratorPassword)}`,
       `PHASE1_TEST_APP_DATABASE_URL=${makeUrl('symphony_app', appPassword)}`,
+      `PHASE1_PURGE_TEST_DATABASE_URL=${makeUrl('symphony_phase1_purger', purgerPassword)}`,
     ].join('\n') + '\n', { encoding: 'utf8', mode: 0o600 });
   } else {
     throw new Error('GITHUB_ENV is required; role URLs are not printed or written to workspace files.');

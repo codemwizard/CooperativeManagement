@@ -53,6 +53,18 @@ describe('WP3.2 BDD evidence path', () => {
     expect(profile).toContain('tools/wp3_2-privacy-live-steps.ts');
   });
 
+  it('maps WP3.4 to its live retention steps and shared cross-platform OpenBao fixture', () => {
+    const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
+    const config = readFileSync(`${repositoryRoot}/cucumber.cjs`, 'utf8');
+    const profile = config.slice(config.indexOf('wp34:'), config.indexOf('\n  },', config.indexOf('wp34:')));
+    const steps = readFileSync(`${repositoryRoot}/tools/wp3_2-privacy-live-steps.ts`, 'utf8');
+    expect(profile).toContain('@BDD-PRV-007');
+    expect(profile).toContain('tools/wp3_2-privacy-live-steps.ts');
+    expect(profile).toContain('packages/testkit/src/step-definitions/wp3_4-privacy-live-steps.ts');
+    expect(steps).toContain("from './test-openbao.mjs'");
+    expect(steps).not.toContain("C:\\\\OpenBao\\\\2.7.3\\\\bao.exe");
+  });
+
   it('keeps WP3.1 candidate BDD evidence unique and resolves the installed Cucumber CLI', () => {
     const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
     const runner = readFileSync(`${repositoryRoot}/tools/run_wp3_1_privacy_bdd.mjs`, 'utf8');

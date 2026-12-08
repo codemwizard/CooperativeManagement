@@ -4,6 +4,11 @@ export interface Phase0MigrationAdminIdentity {
   rolsuper: boolean;
 }
 
+export interface DisposableDatabaseAdministratorRole {
+  rolname: string;
+  rolsuper: boolean;
+}
+
 export interface Phase0MigrationRoleBootstrapState {
   migrationUrlUsername: string;
   migratorCanSetWriter: boolean;
@@ -24,6 +29,8 @@ export type Phase0DatabaseRoleName =
   | 'symphony_outbox_writer';
 
 export function assertPhase0MigrationAdminIdentity(identity: Phase0MigrationAdminIdentity | undefined): void;
+export function assertDisposableDatabaseAdministrator(role: DisposableDatabaseAdministratorRole | undefined): void;
+export function localTestDatabaseUrl(raw: string | undefined, name: string): URL;
 export function migrationRoleNeedsBootstrap(state: Phase0MigrationRoleBootstrapState): boolean;
 export function migrationRoleUrl(adminUrl: string, password: string): string;
 export function roleContractErrors(

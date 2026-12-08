@@ -28,7 +28,6 @@ let admin;
 let childStatus = 1;
 let bootstrapNeeded = false;
 let temporaryPassword;
-let previousPasswordVerifier;
 let migratorExisted = false;
 let membershipAdded = false;
 const createdRoles = [];
@@ -64,8 +63,7 @@ try {
                AND EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'symphony_outbox_writer')
               THEN pg_catalog.pg_has_role('symphony_migrator', 'symphony_outbox_writer', 'SET')
               ELSE false
-            END AS migrator_can_set_writer,
-            (SELECT rolpassword FROM pg_catalog.pg_authid WHERE rolname = 'symphony_migrator') AS migrator_password_verifier
+            END AS migrator_can_set_writer
      FROM pg_catalog.pg_roles
      WHERE rolname = ANY($1::text[])`,
     [roleNames],
@@ -108,6 +106,10 @@ try {
     migratorCanSetWriter: canSetWriter,
   }) || missingRole || requiredPrivileges.rows[0]?.can_connect !== true || requiredPrivileges.rows[0]?.can_create !== true;
 
+  if (env.GITHUB_ACTIONS === 'true' && bootstrapNeeded) {
+    throw new Error('CI requires the pre-provisioned symphony_migrator role and credential from the WP1.5 database bootstrap.');
+  }
+
   if (bootstrapNeeded) {
     for (const name of roleNames) {
       if (rolesByName.has(name)) continue;
@@ -123,8 +125,10 @@ try {
     }
 
     if (migratorExisted) {
-      const verifier = migratorRole.migrator_password_verifier;
-      previousPasswordVerifier = verifier === null ? null : verifier;
+      // Local .env files may select a different login. Use a generated secret
+      // for the dedicated migrator test role instead of trying to restore a
+      // PostgreSQL verifier as plaintext. Hosted CI must use its provisioned
+      // migrator login and is rejected above if bootstrap is needed.
       temporaryPassword = safePassword();
       await admin.query(`ALTER ROLE symphony_migrator PASSWORD ${temporaryPassword === null ? 'NULL' : quoteLiteral(temporaryPassword)}`);
     }
@@ -175,10 +179,6 @@ try {
     const databaseName = decodeURIComponent(new URL(adminUrl).pathname.replace(/^\//, ''));
     for (const privilege of temporaryDatabaseGrants.reverse()) {
       await cleanup(() => admin.query(`REVOKE ${privilege} ON DATABASE ${quoteIdentifier(databaseName)} FROM symphony_migrator`));
-    }
-    if (migratorExisted && temporaryPassword !== undefined) {
-      const restoredPassword = previousPasswordVerifier === null ? 'NULL' : quoteLiteral(previousPasswordVerifier);
-      await cleanup(() => admin.query(`ALTER ROLE symphony_migrator PASSWORD ${restoredPassword}`));
     }
     for (const role of [...createdRoles].reverse()) {
       await cleanup(() => admin.query(`DROP ROLE IF EXISTS ${quoteIdentifier(role)}`));

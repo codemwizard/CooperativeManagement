@@ -1,0 +1,54 @@
+Running migrations from: C:\Workspace\GitHub\Prototype\migrations
+Schema: symphony
+
+  ⏭  0001_kernel.sql — already applied
+  ⏭  0002_identity.sql — already applied
+  ⏭  0003_policy.sql — already applied
+  ⏭  0004_enrolment.sql — already applied
+  ⏭  0005_evidence.sql — already applied
+  ⏭  0006_legal.sql — already applied
+  ⏭  0006b_governance_stub.sql — already applied
+  ⏭  0007_aggregate_states.sql — already applied
+  ⏭  0008_rls_tenant_isolation.sql — already applied
+  ⏭  0009_command_receipts_v2.sql — already applied
+  ⏭  0010_security_attempts.sql — already applied
+  ⏭  0012_reconciliation_inbox.sql — already applied
+  ⏭  0013_tenant_rls_app_role.sql — already applied
+  ⏭  0014_auth_credentials.sql — already applied
+  ⏭  0015_auth_sessions_and_throttling.sql — already applied
+  ⏭  0016_trusted_authority_context.sql — already applied
+  ⏭  0017_verified_finding_attribution.sql — already applied
+  ⏭  0018_wp6_1_attribution_policy_names.sql — already applied
+  ⏭  0019_authority_scope_versions.sql — already applied
+  ⏭  0020_authority_scope_frozen_lock_policy.sql — already applied
+  ⏭  0021_wp2_3_capacity_delegation_commands.sql — already applied
+  ⏭  0022_backfill_all_actor_authority_scopes.sql — already applied
+  ⏭  0022_wp2_3_ta_semantic_identity.sql — already applied
+  ⏭  0023_wp2_3_event_binding_privilege.sql — already applied
+  ⏭  0024_wp2_3_ta_command_source_comment.sql — already applied
+  ⏭  0025_wp2_3_immediate_event_foreign_keys.sql — already applied
+  ⏭  0026_wp2_3_assisted_ifv_authority_source.sql — already applied
+  ⏭  0027_wp2_3_assisted_ifv_recorded_negative_attestations.sql — already applied
+  ⏭  0028_wp2_3_acting_appointment_source_records.sql — already applied
+  ⏭  0029_wp2_3_acting_appointment_event_binding.sql — already applied
+  ⏭  0030_wp2_3_acting_appointment_rls_policy_manifest.sql — already applied
+  ⏭  0031_wp2_3_acting_appointment_trigger_privileges.sql — already applied
+  ⏭  0032_wp2_3_acting_appointment_decision_and_termination_records.sql — already applied
+  ⏭  0033_wp2_3_acting_appointment_ending_policy_names.sql — already applied
+  ⏭  0034_preserve_legacy_ta_semantic_identity.sql — already applied
+  ⏭  0035_reconciliation_takeover_assignments.sql — already applied
+  ⏭  0036_wp3_2_identifier_key_versions.sql — already applied
+  ⏭  0037_wp3_2_identifier_review_audit_limit.sql — already applied
+  ⏭  0038_wp3_2_review_audit_key_overlap.sql — already applied
+  ⏭  0039_wp3_2_identifier_rotation_audit.sql — already applied
+  ⏭  0040_wp3_1_member_api_insert.sql — already applied
+  ⏭  0041_wp3_4_transaction_evidence_retention.sql — already applied
+  ⏭  0042_wp3_4_policy_manifest_alignment.sql — already applied
+  ⏭  0043_wp3_4_scope_policy_names.sql — already applied
+  ⏭  0044_wp3_4_retention_conflict_state.sql — already applied
+  ⏭  0045_wp4_1_purge_audit_ledger.sql — already applied
+  ⏭  0046_wp4_2_transactional_purge.sql — already applied
+  ⏭  0047_auth_session_lookup_rls.sql — already applied
+  ⏭  0048_wp6_3_institutional_read_scope.sql — already applied
+  ⏭  0049_auth_session_lookup_owner.sql — already applied
+No new migrations to apply — database is up to date.

@@ -30,7 +30,7 @@ if (new Set([targetDatabase(adminUrl), targetDatabase(migrationUrl), targetDatab
 const workspacePort = Number(process.env.WP6_3_WORKSPACE_PORT ?? 5179);
 const apiPort = Number(process.env.WP6_3_API_PORT ?? 3003);
 const origin = `http://127.0.0.1:${workspacePort}`;
-const evidenceDirectory = path.resolve(root, 'evidence/phase1/wp6.3');
+const evidenceDirectory = path.resolve(root, process.env.WP6_3_EVIDENCE_DIR ?? 'evidence/phase1/wp6.3');
 mkdirSync(evidenceDirectory, { recursive: true });
 const reportPath = path.join(evidenceDirectory, 'cucumber-report.json');
 const runLogPath = path.join(evidenceDirectory, 'cucumber-run.log');

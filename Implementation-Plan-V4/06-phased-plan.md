@@ -44,11 +44,11 @@ Vertical slices, cooperative process first. Sizes: S ≤ 3 days, M ≤ 2 weeks, 
 | 1.4 | `testkit`, in-memory repository, repository contract suite on PostgreSQL | — | M |
 | 1.5 | Authentication: users, sessions, temporary credentials, authentication events | ENR-010, ENR-004 | M |
 | 1.6 | Authorisation engine; default role/position/capacity catalogue (`03` §2.1); capacity grants including **Internal Field Verifier** and Field Agent; delegations | VER-001, VER-007, UNI-001 | L |
-| 1.7 | PII vault, KeyProvider (local), blind index, consent, masking serializer, retention policy table | PRV-001..005, PRV-008 | L |
+| 1.7 | PII vault, KeyProvider (local), blind index, consent, masking serializer, retention policy table | PRV-001..005 | L |
 | 1.8 | Test-data mode, purge-to-seed, residency switch, identifier guard | PRV-007 | M |
 | 1.9 | Workspace shell, routing, context bar, persona navigation, DemoPanel, login and password-change, `presentEvidence` skeleton, CapabilityGap, capability registry | UXW-001..004, EXT-001 | L |
 
-**Gate 1:** all 41 scenarios in the owner-approved Phase 1 BDD manifest pass with no skip, filter, `@wip`, or zero discovery. This includes the mapped feature 09 and privacy scenarios; `@phase6` BDD-AUD-016 is excluded from this gate by D-13 Option A and remains mandatory under original Phase 6 WP6.2. Roles and IFV capacity are grantable and revocable with audit; no PII in any union/TA response; purge-to-seed works; `/components` is accessible.
+**Gate 1 (owner scope amendment recorded 2026-12-07):** all Phase 1 scenarios (`phase: 1`) in `evidence/phase1/bdd-scenarios.json` pass with no skip, filter, `@wip`, or zero discovery. The global inventory retains 41 IDs; six inspection/account scenarios are explicitly assigned to Phase 2 WP2.11, Phase 3 WP3.8 and Phase 5 WP5.7 and are excluded from this gate until those phases. `@phase6` BDD-AUD-016 remains excluded by D-13 Option A and mandatory under original Phase 6 WP6.2. Roles and IFV capacity are grantable and revocable with audit; no PII in any union/TA response; purge-to-seed works; `/components` is accessible.
 
 ## Phase 2 — Cooperative enrolment and evidence core, with the IFV
 
@@ -66,12 +66,16 @@ Walking skeleton: self-enroller records certificate details → creates a Secret
 | 2.8 | Persons, identifiers, NRC duplicate review, fallback identifiers | ID-005 | M |
 | 2.9 | Screens: enrolment, Setup Path, Evidence register, Provenance drawer v2, IFV workbench, status strip | UXW-002, UXW-005 | L |
 | 2.10 | Offline-tolerant replay test (design check only) | ENR-008 | S |
+| 2.11 | Member register inspection: authenticated member read-only route, privacy-safe inspection session/audit, free member access, no member-list privilege expansion | PRV-006 | L |
 
 **Gate 2:** features 01, 03, 05 and claim scenarios of 04 pass in both modes; walking skeleton demonstrated; SC-009..013 equivalents green; all HARD invariants in scope tested.
+
+WP2.11 owns BDD-PRV-008 and BDD-PRV-018. It depends on the Phase 2 person/member model (WP2.8) and workspace route (WP2.9), and must preserve D-24's no-general-member-list boundary: provide only the minimum authenticated member inspection projection and audit evidence required by the scenarios.
 
 ## Phase 3 — By-laws, legal catalogue, requirements
 
 WPs: 3.1 by-law documents and versions with statuses; 3.2 provisions (manual, import, AI-assisted) with confirmation; 3.3 precedence policy and `held_draft`; 3.4 legal catalogue with programme-manager validation and TA/union advisory routing and the disclaimer; 3.5 requirement definitions and dimensions; 3.6 meeting/membership/resolution rules extraction; 3.7 screens. REQ: BYL-001..009, GOV-008, ID-002..004.
+**3.8 — Privacy and statutory inspection rules:** owns BDD-PRV-015, BDD-PRV-016 and BDD-PRV-019: source-backed statutory field classification, configurable public inspection/fee policy, by-law inspection without member data, and privacy-safe session audit. It depends on WPs 3.1, 3.4 and 3.7. The scenario's K20 value is a test fixture only; production fee policy must remain configurable and receive legal validation before use.
 **Gate 3:** feature 06 passes; amendment not operative until released; legal entries never block; precedence reversed rule demonstrated.
 
 ## Phase 4 — Governance
@@ -83,6 +87,8 @@ WPs: 4.1 governance profile versions, bodies, positions; 4.2 appointments and ev
 
 WPs: 5.1 meetings, eligible-population and rule snapshots, attendance, quorum computation; 5.2 Track R duty process (author/submit/adopt/approve), minutes versions and approvals; 5.3 resolutions, `held_draft`, effects idempotent and atomic; 5.4 by-law amendment flow to submitted state; 5.5 action items; 5.6 screens with DutyProcessTimeline. REQ: MTG-001..006, EVD-008.
 **Gate 5:** features 04 (records) and 08 pass; SC-006..008 equivalents green; Duty Matrix rows exercised by table tests.
+
+**5.7 — Member-account inspection authority:** owns BDD-PRV-020. It depends on the Phase 2 member/account model (WP2.8) and Phase 5 resolution/audit path (WP5.3); access must require the member's written consent or a qualifying recorded general-meeting resolution, with tenant and record scope enforced.
 
 ## Phase 6 — Compliance, findings, next actions
 

@@ -1,0 +1,5 @@
+npm notice run symphony-prototype@1.0.0 verify:wp1.7
+npm notice run node tools/run_wp1_7_candidate_verifier.mjs e7b12d517609e5707fd9b6a690ee76599705330a --preflight
+PREFLIGHT PASS REM-WP1.7 exact candidate e7b12d517609e5707fd9b6a690ee76599705330a; evidence HEAD 14d87271c1a22c5c1d52a0101afe14e4fdef46da.
+PASS mapped BDD-AUD-004 real API/PostgreSQL path, five profile results, source ancestry and approved red-run deviation record.
+WP1.7 gate remains pending until final exact-candidate verification.

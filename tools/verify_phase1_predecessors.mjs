@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
+import { allowsHostedCandidateWithoutLocalObject, closureProofArtifact } from './phase1-predecessor-policy.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const head = git('rev-parse', 'HEAD');
@@ -33,18 +34,25 @@ async function verify(taskId) {
   try {
     execFileSync('git', ['merge-base', '--is-ancestor', candidate, head], { stdio: 'ignore' });
   } catch {
-    assert.fail(`${taskId} candidate ${candidate} is not an ancestor of ${head}`);
+    const candidateObjectMissing = spawnSync('git', ['cat-file', '-e', `${candidate}^{commit}`], { stdio: 'ignore' }).status !== 0;
+    const acceptedHostedCiEvidence = candidateObjectMissing && allowsHostedCandidateWithoutLocalObject(taskId, evidence);
+    assert.ok(acceptedHostedCiEvidence, `${taskId} candidate ${candidate} is not an ancestor of ${head}`);
+    git('cat-file', '-e', `${head}:tests/tooling/phase1_scripts.test.ts`);
+    console.log(`ACCEPTED ${taskId} hosted CI candidate ${candidate}; its Actions commit is unavailable locally after integration. The WP7.1 contract is rerun on the integrated candidate by verify:phase1:contracts.`);
   }
   for (const predecessor of graph.tasks[taskId].depends_on ?? []) await verify(predecessor);
 }
 
-for (const taskId of ['REM-WP2.2', 'REM-WP5.3']) await verify(taskId);
+for (const taskId of graph.tasks['REM-WP7.2'].depends_on) await verify(taskId);
 
-for (const [taskId, path] of [
-  ['REM-WP2.2', 'evidence/phase1/wp2.2/closure-verification.log'],
-  ['REM-WP5.3', 'evidence/phase1/wp5.3/closure-final.log'],
+for (const [taskId, verifier] of [
+  ['REM-WP2.2', 'verify_wp2_2_closure.mjs'],
+  ['REM-WP5.3', 'verify_wp5_3_closure.mjs'],
 ]) {
-  const output = await readFile(path, 'utf8');
+  const evidence = await evidenceFor(taskId);
+  const proofPath = closureProofArtifact(evidence, verifier);
+  assert.ok(proofPath, `${taskId} evidence does not identify its final exact-candidate verifier artifact`);
+  const output = await readFile(proofPath, 'utf8');
   const recorded = output.match(new RegExp(`PASS ${taskId.replace('.', '\\.')} exact candidate ([0-9a-f]{40})\\.`));
   assert.ok(recorded, `${taskId} historical final closure proof is not retained`);
   assert.equal(recorded[1], candidates.get(taskId), `${taskId} final proof SHA differs from its approved evidence record`);

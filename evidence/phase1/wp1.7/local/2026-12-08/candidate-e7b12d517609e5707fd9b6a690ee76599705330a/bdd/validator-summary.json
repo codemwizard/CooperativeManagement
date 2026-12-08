@@ -1,0 +1,21 @@
+{
+  "candidate": "e7b12d517609e5707fd9b6a690ee76599705330a",
+  "work_package": "REM-WP1.7",
+  "selected_scenario_ids": [
+    "BDD-AUD-004"
+  ],
+  "branch": "codex/phase1-wp7-2-integrated-ci-gate",
+  "worktree_clean": true,
+  "started_at": "2026-12-08T05:21:22.700Z",
+  "profile_exit_codes": {
+    "default": 0,
+    "live_auth": 0,
+    "live_workspace": 0,
+    "live_telemetry": 0,
+    "live_purge": 0
+  },
+  "validation_errors": [],
+  "passed": true,
+  "finished_at": "2026-12-08T05:21:47.102Z",
+  "exit_code": 0
+}

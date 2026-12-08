@@ -245,7 +245,7 @@ export function validatePhase1BddReport(report, manifest) {
   return errors;
 }
 
-export function validateBddOwnerMap(mapping, manifest, graph) {
+export function validateBddOwnerMap(mapping, manifest, graph, taskRegistry) {
   const errors = [];
   const expected = new Map((manifest?.scenarios ?? []).map((scenario) => [scenario.id, scenario]));
   const mapped = mapping?.scenarios ?? [];
@@ -258,7 +258,8 @@ export function validateBddOwnerMap(mapping, manifest, graph) {
     if (entry.feature !== scenario.feature) errors.push(`${id} feature path differs from the frozen manifest`);
     if (!Array.isArray(entry.requirements) || entry.requirements.length === 0) errors.push(`${id} has no normative requirement mapping`);
     if (!Array.isArray(entry.owner_tasks) || entry.owner_tasks.length === 0) errors.push(`${id} has no owning work package`);
-    for (const owner of entry.owner_tasks ?? []) if (!(owner in (graph?.tasks ?? {}))) errors.push(`${id} names unknown owner ${owner}`);
+    const registeredOriginalTasks = new Set((taskRegistry?.original_tasks ?? []).map((task) => task.id));
+    for (const owner of entry.owner_tasks ?? []) if (!(owner in (graph?.tasks ?? {})) && !registeredOriginalTasks.has(owner)) errors.push(`${id} names unknown owner ${owner}`);
     if (typeof entry.required_path !== 'string' || entry.required_path.trim().length < 20) errors.push(`${id} lacks a concrete required test path`);
     if (typeof entry.assertion_rule !== 'string' || !/observable assertions/i.test(entry.assertion_rule)) errors.push(`${id} does not require observable assertions`);
   }
@@ -593,14 +594,14 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
   const mustHaveScripts = ['verify:phase1:contracts', 'verify:phase1:predecessors', 'verify:wp1.7', 'verify:wp2.2', 'verify:wp5.3', 'test:api', 'test:workspace', 'test:wp6.1', 'test:bdd:phase1', 'test:login:api', 'test:wp5.5'];
   for (const name of mustHaveScripts) if (!scripts[name]) errors.push(`mandatory npm script ${name} is missing`);
   const targetFiles = [
-    'tools/phase1-contracts.js', 'tools/run_phase1_bdd.mjs', 'tools/phase1-command-contract-oracle.js',
+    'tools/phase1-contracts.js', 'tools/phase1-predecessor-policy.mjs', 'tools/run_phase1_bdd.mjs', 'tools/phase1-command-contract-oracle.js',
     'tools/run_phase1_gate.mjs', 'tools/phase1-gate-runner.mjs', 'tools/run_wp1_7_candidate_verifier.mjs',
     'tools/run_wp5_5_live_bdd.mjs',
     'tools/run_wp5_4_browser.mjs',
     'tools/run_wp6_1_routes.mjs', 'playwright.wp6.1.config.ts', 'tests/workspace/routes.spec.ts',
     'apps/workspace/src/routes/ComponentsPage.tsx', 'apps/workspace/src/styles/workspace-accessibility.css',
     'tools/run_migration_test_gate.mjs',
-    'tests/tooling/phase1_contracts.test.ts', 'evidence/phase1/command-contract-vectors.json',
+    'tests/tooling/phase1_contracts.test.ts', 'tests/tooling/phase1_ci.test.ts', 'evidence/phase1/command-contract-vectors.json',
     'tests/workspace/login.spec.ts', 'tests/workspace/login-api.spec.ts', 'playwright.phase1.config.ts',
     'tests/workspace/a11y.spec.ts', 'features/09_commands_audit_and_integrity.feature',
     'features/02_identity_privacy_and_access.feature', 'features/10_workspace_and_capabilities.feature',
@@ -695,6 +696,10 @@ export function validateWp17CandidateVerifier(source) {
   const errors = [];
   if (!/assert\.match\(candidate\s*\?\?\s*'',\s*\/\^\[0-9a-f\]\{40\}/.test(source)) errors.push('WP1.7 verifier must reject a missing or malformed candidate SHA');
   if (!/assert\.equal\(record\.commit,\s*candidate\)/.test(source)) errors.push('WP1.7 evidence must be bound to the requested candidate SHA');
+  if (!source.includes("args.includes('--finalize')") || !source.includes('finalizeWp17Evidence({')
+    || !source.includes('verificationPassed: true') || !source.includes("record.status.gate_verified, preflight || finalize ? 'pending' : 'passed'")) {
+    errors.push('WP1.7 must finalize pending evidence only after exact-candidate validation succeeds');
+  }
   if (!/assert\.equal\(command\.result,\s*'passed'/.test(source) || !/assert\.ok\(command\.artifact/.test(source)
     || !/await access\(command\.artifact\)/.test(source)) errors.push('WP1.7 evidence must contain existing command output artifacts for passed checks');
   if (!/summary\.candidate,\s*candidate/.test(source)) errors.push('WP1.7 BDD report must bind to the requested candidate SHA');
@@ -702,6 +707,13 @@ export function validateWp17CandidateVerifier(source) {
     || !source.includes('All 1 selected REM-WP1') || !source.includes('scenarios were executed and passed')) {
     errors.push('WP1.7 BDD evidence must include the complete required scenario set with passing steps');
   }
+    if (!/Object\.keys\(summary\.profile_exit_codes\),\s*\['default',\s*'live_auth',\s*'live_workspace',\s*'live_telemetry',\s*'live_purge'\]/.test(source)
+      || !/Object\.values\(summary\.profile_exit_codes\),\s*\[0,\s*0,\s*0,\s*0,\s*0\]/.test(source)) {
+      errors.push('WP1.7 BDD evidence must require all five named profile results to pass');
+    }
+    if (!source.includes('wp1.7-bdd.raw.log') || !/runnerRaw[\s\S]*?All 1 selected/.test(source)) {
+      errors.push('WP1.7 BDD verifier must inspect the retained runner log for its mapped scenario summary');
+    }
   return errors;
 }
 
@@ -741,6 +753,27 @@ export function validatePhase1CommandContract(packageJson, workflowText, repoRoo
     if (!/if:\s*always\(\)[\s\S]*?upload-artifact@v4/i.test(job)) errors.push('CI must retain Phase 1 command-contract logs even after failure');
     if (!job.includes('artifacts/phase1-command-contract.raw.log')) errors.push('CI must retain the Phase 1 command-contract output log');
     if (!job.includes('tee artifacts/phase1-command-contract.raw.log')) errors.push('CI must tee command output into the retained Phase 1 gate log');
+    const integrated = workflowText.match(/  phase1-integrated:[\s\S]*?(?=\n  [a-zA-Z0-9_-]+:|\s*$)/)?.[0] ?? '';
+    if (!/uses:\s*actions\/checkout@v4\s*\n\s+with:\s*\n\s+fetch-depth:\s*0/.test(integrated)) {
+      errors.push('integrated Phase 1 CI must fetch full Git history for predecessor ancestry verification');
+    }
+    if (!integrated.includes('npm run verify:phase1')) errors.push('CI must run the full Phase 1 aggregate in an integrated candidate job');
+    if (!integrated.includes('PHASE1_CANDIDATE_SHA: ${{ github.sha }}')) errors.push('integrated Phase 1 CI must bind acceptance to the checked-out candidate SHA');
+    if (!integrated.includes("node-version: '26.7.0'") || !integrated.includes('npm ci')) errors.push('integrated Phase 1 CI must use the pinned Node runtime and clean lockfile install');
+    if (!integrated.includes('postgres:18.0-alpine') && !integrated.includes('npm run db:test:start')) errors.push('integrated Phase 1 CI must provision isolated PostgreSQL 18 test service');
+    const roleBootstrap = integrated.indexOf('node tools/bootstrap_wp1_5_database.mjs');
+    const migrationSetup = integrated.indexOf('npm run db:migrate:test');
+    const aggregateGate = integrated.indexOf('npm run verify:phase1');
+    if (roleBootstrap < 0 || migrationSetup <= roleBootstrap || aggregateGate <= migrationSetup) errors.push('integrated Phase 1 CI must bootstrap roles, apply candidate migrations and then run the aggregate in order');
+    if (!integrated.includes('artifacts/phase1-db-migrate.raw.log')) errors.push('integrated Phase 1 CI must retain candidate migration output');
+    if (!integrated.includes('PHASE1_SERVICE_HEALTH') || !/service health[\s\S]*?(?:unavailable|failure|failed)/i.test(integrated)) errors.push('integrated Phase 1 CI must classify service health failures separately');
+    if (!integrated.includes('tee artifacts/phase1-gate.raw.log')) errors.push('integrated Phase 1 CI must retain the complete raw gate log');
+    if (!/if:\s*always\(\)[\s\S]*?write_phase1_ci_evidence\.mjs/.test(integrated)
+      || !/if:\s*always\(\)[\s\S]*?verify_phase1_ci_evidence\.mjs/.test(integrated)
+      || !/if:\s*always\(\)[\s\S]*?upload-artifact@v4/.test(integrated)) errors.push('integrated Phase 1 CI must write, validate and retain evidence after either gate outcome');
+    for (const relativePath of ['tools/write_phase1_ci_evidence.mjs', 'tools/verify_phase1_ci_evidence.mjs']) {
+      if (!existsSync(path.join(repoRoot, relativePath))) errors.push(`integrated Phase 1 CI evidence tool is missing: ${relativePath}`);
+    }
   }
   const inventoryPath = path.join(repoRoot, 'docs/phase1/PHASE1_GATE_COMMAND_INVENTORY.md');
   const inventory = existsSync(inventoryPath) ? readFileSync(inventoryPath, 'utf8') : '';
@@ -801,7 +834,7 @@ function main() {
     ...validateTenantPolicyManifest(tenantPolicyManifest, tenantPolicyMatrix).map((error) => `tenant policy manifest: ${error}`),
     ...validateAuthorityDependencyInventory(authorityInventory, tenantInventory).map((error) => `authority inventory: ${error}`),
     ...validatePurgeTablePolicyMatrix(purgeMatrix, tenantInventory).map((error) => `purge matrix: ${error}`),
-    ...validateBddOwnerMap(bddOwnerMap, bddManifest, graph).map((error) => `BDD owner map: ${error}`),
+    ...validateBddOwnerMap(bddOwnerMap, bddManifest, graph, taskIdRegistry).map((error) => `BDD owner map: ${error}`),
   ];
   if (records.length !== WP0_IDS.length || WP0_IDS.some((id) => !records.some((record) => record.task_id === id))) {
     errors.push('task evidence must include exactly one common-schema record for every REM-WP0.1-REM-WP0.13 task');

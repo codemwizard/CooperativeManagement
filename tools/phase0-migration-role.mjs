@@ -16,6 +16,29 @@ export function assertPhase0MigrationAdminIdentity(identity) {
   }
 }
 
+export function assertDisposableDatabaseAdministrator(role) {
+  if (!role || role.rolsuper !== true) {
+    throw new Error('Disposable database administrator must be a PostgreSQL superuser for isolated database and role setup.');
+  }
+}
+
+export function localTestDatabaseUrl(raw, name) {
+  if (!raw) throw new Error(`${name} is required.`);
+  const url = new URL(raw);
+  if (!['postgres:', 'postgresql:'].includes(url.protocol)) {
+    throw new Error(`${name} must be a PostgreSQL URL.`);
+  }
+  const databaseName = decodeURIComponent(url.pathname.replace(/^\//, '')).toLowerCase();
+  if (!databaseName.endsWith('_test')) {
+    throw new Error(`${name} must identify a local *_test database.`);
+  }
+  const hostname = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+  if (!['localhost', '127.0.0.1', '::1'].includes(hostname)) {
+    throw new Error(`${name} must use a local PostgreSQL test endpoint.`);
+  }
+  return url;
+}
+
 export function migrationRoleNeedsBootstrap({ migrationUrlUsername, migratorCanSetWriter }) {
   return migrationUrlUsername !== 'symphony_migrator' || migratorCanSetWriter !== true;
 }

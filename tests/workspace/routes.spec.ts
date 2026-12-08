@@ -45,7 +45,7 @@ test('served component, login and workspace routes have titles, landmarks and ke
   const workflowRoutes = [
     { label: 'Cooperative member', items: ['Overview', 'My activities', 'My household'] },
     { label: 'Secretary', items: ['Overview', 'Identity', 'By-laws and requirements', 'Governance', 'Meetings and resolutions', 'Evidence register', 'Findings and next actions'] },
-    { label: 'Internal verifier', items: ['Overview', 'Evidence register', 'Verification queue', 'Findings and next actions', 'Members'] },
+    { label: 'Internal verifier', items: ['Overview', 'Evidence register', 'Verification queue', 'Findings and next actions'] },
     { label: 'Programme manager', items: ['Pipeline', 'Cohort', 'Directory', 'Legal catalogue review', 'Delegations'] },
     { label: 'Union TA', items: ['Cohort', 'Capability gaps'] },
     { label: 'Self-enroller', items: ['Certificate details', 'Create officer accounts', 'Hand over'] },
@@ -68,8 +68,8 @@ test('served component, login and workspace routes have titles, landmarks and ke
       expect(href).toBeTruthy();
       await expect(page).toHaveURL(new URL(href!, page.url()).href);
       const heading = page.getByRole('heading', { level: 1, name: label });
-    await expect(heading).toBeFocused();
-    await expect(page.locator('h1')).toHaveCount(1);
+      await expect(heading).toBeFocused();
+      await expect(page.locator('h1')).toHaveCount(1);
       await expect(page).toHaveTitle(`${label} | Symphony Workspace`);
       if (workflow.label === 'Secretary' && label === 'Evidence register') {
         await page.getByText('Cooperative-verified (internal)', { exact: true }).click();
@@ -88,7 +88,7 @@ test('served component, login and workspace routes have titles, landmarks and ke
   }
 
   const officeWorkflows = [
-    { persona: 'Chairperson', items: ['Overview', 'Governance', 'Meetings and resolutions', 'By-laws and requirements', 'Evidence register', 'Findings and next actions', 'Members'] },
+    { persona: 'Chairperson', items: ['Overview', 'Governance', 'Meetings and resolutions', 'By-laws and requirements', 'Evidence register', 'Findings and next actions'] },
     { persona: 'Vice-Chairperson', items: ['Overview', 'Governance', 'Meetings and resolutions', 'By-laws and requirements', 'Evidence register', 'Findings and next actions'] },
     { persona: 'Treasurer', items: ['Overview', 'Financial records', 'Meetings and resolutions', 'Evidence register', 'Findings and next actions'] },
   ];
@@ -187,4 +187,16 @@ test('provenance dialog has an accessible name, contains keyboard focus and rest
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
+});
+
+test('internal verifier can open its authorized Members route without a navigation link', async ({ page }) => {
+  await signIn(page);
+  const contextSelect = page.getByLabel('Current workflow', { exact: true });
+  const verifier = contextSelect.locator('option').filter({ hasText: /^Internal verifier/i }).first();
+  const contextId = await verifier.getAttribute('value');
+  expect(contextId).toBeTruthy();
+  await contextSelect.selectOption(contextId!);
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: /^Members/ })).toHaveCount(0);
+  await page.goto(`/coop/${organizationId}/members?context=${encodeURIComponent(contextId!)}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Members' })).toBeVisible();
 });

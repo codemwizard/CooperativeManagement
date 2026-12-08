@@ -4,7 +4,8 @@ export function runRequiredCommand(command, args = [], { spawn = nodeSpawn, cwd 
   return new Promise((resolve, reject) => {
     let child;
     try {
-      child = spawn(command, args, { cwd, env, stdio: 'inherit', shell: process.platform === 'win32' });
+      const shell = process.platform === 'win32' && command.toLowerCase() === 'npm';
+      child = spawn(command, args, { cwd, env, stdio: 'inherit', shell });
     } catch (error) {
       reject(new Error(`Required command could not start: ${command}: ${error.message}`, { cause: error }));
       return;

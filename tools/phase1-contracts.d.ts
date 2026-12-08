@@ -18,7 +18,7 @@ export function validatePhase1CommandContract(
 ): string[];
 export function validateWp17CandidateVerifier(source: string): string[];
 export function validatePhase1BddReport(report: unknown, manifest: unknown): string[];
-export function validateBddOwnerMap(mapping: unknown, manifest: unknown, graph: unknown): string[];
+export function validateBddOwnerMap(mapping: unknown, manifest: unknown, graph: unknown, taskRegistry?: unknown): string[];
 export function validateRuntimeMode(matrix: unknown, config: unknown): string[];
 export function validateTenantTableInventory(inventory: unknown, migrationTexts: string[]): string[];
 export function validateTenantPolicyMatrix(matrix: unknown, inventory: unknown): string[];

@@ -72,7 +72,7 @@
   "claims": {
     "behavior_proved": "The frozen BDD-ENR-004 temporary-credential journey exercises actual persisted credentials, expiry and forced-change behavior, browser navigation, password establishment, revoked temporary login, fresh permanent-password login, session cookie and refresh; no API route interception or in-memory repository is used. Authentication events and captured API logs are checked for unique password canaries.",
     "path_proved": "BDD-ENR-004 passed through the actual Vite workspace, Fastify API and PostgreSQL path on candidate c18e634281a0c9d552be34c507fe766d9639bfa0; all three required login Playwright cases and verify:trace passed. Candidate-bound runner metadata and report are retained.",
-    "scope_limit": "Focused WP5.5 BDD evidence only; not all 41 Phase 1 scenarios, not the aggregate REM-WP7.2 gate, and not a full integrated regression suite.",
+    "scope_limit": "Focused WP5.5 BDD evidence only; not all 35 Phase 1 scenarios, not the aggregate REM-WP7.2 gate, and not a full integrated regression suite.",
     "predecessors": {
       "REM-WP5.2": "Closed evidence is recorded in evidence/phase1/wp5.2/task-evidence.json.",
       "REM-WP5.3": "Gate passed for implementation candidate 6ba1885035b330122570bf4602d88bcd19f73fc1; see evidence/phase1/wp5.3/task-evidence.json.",

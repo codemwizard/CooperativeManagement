@@ -1,7 +1,7 @@
 
  RUN  v2.1.9 C:/Workspace/GitHub/Prototype/apps/workspace
 
- ✓ src/demo/DemoPanel.test.tsx > WP6.2 demo panel controls > requires confirmation, calls the server reset only on confirm, and announces success 328ms
+ ✓ src/demo/DemoPanel.test.tsx > WP6.2 demo panel controls > requires confirmation, calls the server reset only on confirm, and announces success
  ✓ src/demo/DemoPanel.test.tsx > WP6.2 demo panel controls > announces a denied server reset and never claims success
  ✓ src/api/demo-client.test.ts > WP6.2 demo reset client > shows controls only when the authenticated server reports configured reset authority
  ✓ src/api/demo-client.test.ts > WP6.2 demo reset client > hides controls when the server denies the configured reset scope
@@ -10,6 +10,6 @@
 
  Test Files  2 passed (2)
       Tests  6 passed (6)
-   Start at  08:33:50
-   Duration  6.75s (transform 427ms, setup 0ms, collect 2.21s, tests 390ms, environment 6.29s, prepare 1.06s)
+   Start at  16:20:25
+   Duration  7.53s (transform 331ms, setup 0ms, collect 826ms, tests 226ms, environment 11.31s, prepare 1.04s)
 

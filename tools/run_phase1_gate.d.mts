@@ -8,5 +8,6 @@ export const PHASE1_GATE_COMMANDS: readonly string[];
 
 export function runPhase1Gate(options?: {
   candidateSha?: string;
+  wp17CandidateSha?: string;
   run?: Phase1GateRunner;
 }): Promise<void>;

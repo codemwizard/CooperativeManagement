@@ -167,6 +167,31 @@ describe('REM-WP0.1 executable command contract vectors', () => {
   });
 });
 
+describe('approved later-phase privacy scenario deferrals', () => {
+  it('excludes only explicitly phase-assigned privacy scenarios from Phase 1 BDD acceptance', () => {
+    const manifest = readJson('evidence/phase1/bdd-scenarios.json');
+    const deferred = ['BDD-PRV-008', 'BDD-PRV-015', 'BDD-PRV-016', 'BDD-PRV-018', 'BDD-PRV-019', 'BDD-PRV-020'];
+    const phase1 = manifest.scenarios.filter((scenario: { phase?: number }) => (scenario.phase ?? 1) === 1);
+    expect(phase1).toHaveLength(35);
+    expect(phase1.map((scenario: { id: string }) => scenario.id)).not.toEqual(expect.arrayContaining(deferred));
+    expect(deferred.every((id) => manifest.scenarios.some((scenario: { id: string; deferred_to?: string[] }) => scenario.id === id && scenario.deferred_to?.length))).toBe(true);
+    const report = [{ elements: [] }];
+    expect(validatePhase1BddReport(report, { ...manifest, scenarios: phase1 })).toEqual(phase1.map((scenario: { id: string }) => `${scenario.id} was not executed (missing, filtered, or still @wip)`));
+  });
+
+  it('retains an explicit Phase 2, 3 and 5 task assignment for each deferred scenario', () => {
+    const registry = readJson('Implementation-Plan-V4/task-id-registry.json');
+    const ids = new Set(registry.original_tasks.map((task: { id: string }) => task.id));
+    const manifest = readJson('evidence/phase1/bdd-scenarios.json');
+    for (const id of ['BDD-PRV-008', 'BDD-PRV-015', 'BDD-PRV-016', 'BDD-PRV-018', 'BDD-PRV-019', 'BDD-PRV-020']) {
+      const scenario = manifest.scenarios.find((entry: { id: string }) => entry.id === id);
+      expect(scenario.phase).not.toBe(1);
+      expect(scenario.deferred_to?.length).toBeGreaterThan(0);
+      expect(scenario.deferred_to.every((taskId: string) => ids.has(taskId))).toBe(true);
+    }
+  });
+});
+
 describe('REM-WP0.2 executable reconciliation contract vectors', () => {
   const vectors = readJson('evidence/phase1/reconciliation-contract-vectors.json');
 
@@ -613,7 +638,8 @@ describe('Phase 1 BDD discovery', () => {
     const manifest = readJson('evidence/phase1/bdd-scenarios.json');
     const mapping = readJson('evidence/phase1/bdd-work-package-map.json');
     const graph = readJson('evidence/phase1/task-dependencies.yml');
-    expect(validateBddOwnerMap(mapping, manifest, graph)).toEqual([]);
+    const registry = readJson('Implementation-Plan-V4/task-id-registry.json');
+    expect(validateBddOwnerMap(mapping, manifest, graph, registry)).toEqual([]);
     const owners = new Map(mapping.scenarios.map((scenario: { id: string; owner_tasks: string[] }) => [scenario.id, scenario.owner_tasks]));
     for (const id of ['BDD-UXW-001', 'BDD-UXW-002', 'BDD-UXW-003', 'BDD-UXW-004']) {
       expect(owners.get(id)).toContain('REM-WP6.1');
@@ -621,7 +647,7 @@ describe('Phase 1 BDD discovery', () => {
     for (const id of ['BDD-UXW-005', 'BDD-UXW-009', 'BDD-UXW-013']) {
       expect(owners.get(id)).toEqual(['REM-WP6.3']);
     }
-    expect(owners.get('BDD-PRV-008')).toEqual(['REM-WP3.3', 'REM-WP6.3']);
+    expect(owners.get('BDD-PRV-008')).toEqual(['IMP-P2-WP2.11']);
   });
 
   it('fails closed if a frozen scenario is omitted or its owner is not in the task graph', () => {

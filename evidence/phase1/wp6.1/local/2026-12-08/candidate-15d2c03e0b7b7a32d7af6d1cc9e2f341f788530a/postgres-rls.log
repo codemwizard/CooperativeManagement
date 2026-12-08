@@ -1,0 +1,15 @@
+npm notice run @symphony/db@0.1.0 test:db
+npm notice run node --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env ../../node_modules/vitest/vitest.mjs run --reporter=verbose --no-file-parallelism src/__tests__/tenant-rls-app-role.integration.test.ts
+
+ RUN  v2.1.9 C:/Workspace/GitHub/Prototype/packages/db
+
+ ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > matches all migrated tables, all manifested PostgreSQL tenant policy expressions, the frozen manifest, and effective grants 1443ms
+ ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > fails closed for missing, empty, mismatched, and cross-tenant inherited scopes 548ms
+ ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > uses unfiltered app-role reads to cover every distinct manifested tenant-parent chain 782ms
+ ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > keeps app.tenant_id transaction-local across pool reuse and rollback
+ ✓ src/__tests__/tenant-rls-app-role.integration.test.ts > WP1.5 actual restricted-role tenant isolation > denies direct outbox access and keeps command event/outbox writes atomic through the real repository adapter
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:04:04
+   Duration  5.66s (transform 524ms, setup 0ms, collect 1.79s, tests 3.38s, environment 0ms, prepare 188ms)

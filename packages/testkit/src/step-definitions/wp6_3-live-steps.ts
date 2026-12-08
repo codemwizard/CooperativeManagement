@@ -172,22 +172,25 @@ When('a {string} requests the member list', async function (this: SymphonyWorld,
   else if (role === 'member_of_other_coop') await chooseContext(page, /Secretary/i);
   else throw new Error(`Unsupported WP6.3 member-list role: ${role}`);
   const targetOrganization = role === 'member_of_other_coop' ? outsideOrganizationId : organizationId;
+  const contextId = await page.evaluate(() => new URLSearchParams(location.search).get('context'));
+  assert.ok(contextId, 'The selected workflow context must be retained when opening a direct route.');
+  const routeWithContext = (route: string) => `${this.baseUrl}${route}?${new URLSearchParams({ context: contextId })}`;
   this.memberListRequestRole = role;
   this.memberListPayload = await page.evaluate(async (organizationId) => {
     const response = await fetch(`/privacy/members?${new URLSearchParams({ organizationId })}`, { credentials: 'same-origin', cache: 'no-store' });
     return { status: response.status, body: await response.json().catch(() => null) };
   }, targetOrganization);
   if (role === 'secretary' || role === 'internal_verifier') {
-    await page.goto(`${this.baseUrl}/coop/${organizationId}/members`);
+    await page.goto(routeWithContext(`/coop/${organizationId}/members`));
     await page.getByRole('heading', { level: 1, name: 'Members' }).waitFor({ state: 'visible' });
   } else if (role === 'pfi_analyst') {
-    await page.goto(`${this.baseUrl}/coop/${organizationId}/institutional-findings`);
+    await page.goto(routeWithContext(`/coop/${organizationId}/institutional-findings`));
     await page.getByRole('heading', { level: 1, name: 'Institutional findings' }).waitFor({ state: 'visible' });
   } else if (role === 'union_ta') {
-    await page.goto(`${this.baseUrl}/coop/${organizationId}/capability-gaps`);
+    await page.goto(routeWithContext(`/coop/${organizationId}/capability-gaps`));
     await page.getByRole('heading', { level: 1, name: 'Capability gaps' }).waitFor({ state: 'visible' });
   } else {
-    await page.goto(`${this.baseUrl}/coop/${outsideOrganizationId}/members`);
+    await page.goto(routeWithContext(`/coop/${outsideOrganizationId}/members`));
     await page.getByRole('heading', {
       level: 1,
       name: /^(Workspace context unavailable|No active workspace context)$/,

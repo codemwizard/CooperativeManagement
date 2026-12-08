@@ -1,0 +1,255 @@
+[
+  {
+    "description": "  Every write is a command that commits state, event and outbox atomically, is idempotent,\n  detects stale writes, isolates tenants and never trusts the client for standing or authority.",
+    "elements": [
+      {
+        "description": "",
+        "id": "commands,-audit-trail-and-integrity;a-stale-supported-command-is-rejected-and-both-inputs-are-preserved",
+        "keyword": "Scenario",
+        "line": 33,
+        "name": "A stale supported command is rejected and both inputs are preserved",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 4362879000
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 423899
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "two organisations \"Org A\" and \"Org B\" in separate tenants",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:324"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 237199
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "an authenticated Secretary in \"Org A\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\kernel-steps.ts:340"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 3524099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 34,
+            "name": "a supported capacity aggregate has no prior version",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:172"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 517830800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 35,
+            "name": "the Chairperson and Vice-Chairperson submit capacity grants both expecting version 0",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:181"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7786200
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 36,
+            "name": "the first edit is applied",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:201"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1201299
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 37,
+            "name": "the second is rejected with reason \"VERSION_CONFLICT\"",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:217"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14662200
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 38,
+            "name": "the rejected input is stored for reconciliation",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:235"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 127880600
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 39,
+            "name": "the rejected-command submitter opens their reconciliation item",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:255"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 3140800
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 40,
+            "name": "the current authorized submitter can read the item",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:262"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 137838600
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 41,
+            "name": "the Chairperson grants cooperative reconciliation takeover to a current member",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:270"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 118440800
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 42,
+            "name": "the assigned member can read the item and the access is audited",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:284"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 136529499
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 43,
+            "name": "the Chairperson revokes that reconciliation takeover",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:294"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 111920799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 44,
+            "name": "the former assignee cannot read the item",
+            "match": {
+              "location": "tools\\wp16-command-live-steps.ts:304"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1597901800
+            },
+            "keyword": "After",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 293600
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-AUD",
+            "line": 1
+          },
+          {
+            "name": "@REQ-AUD-003",
+            "line": 32
+          },
+          {
+            "name": "@BDD-AUD-004",
+            "line": 32
+          },
+          {
+            "name": "@hard",
+            "line": 32
+          },
+          {
+            "name": "@SC-017",
+            "line": 32
+          },
+          {
+            "name": "@wp16-live",
+            "line": 32
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "commands,-audit-trail-and-integrity",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Commands, audit trail and integrity",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-AUD",
+        "line": 1
+      }
+    ],
+    "uri": "features\\09_commands_audit_and_integrity.feature"
+  }
+]

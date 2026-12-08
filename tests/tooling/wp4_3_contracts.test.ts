@@ -50,5 +50,25 @@ describe('REM-WP4.3 purge CLI and live BDD contracts', () => {
     expect(runner).toContain('BDD-PRV-011');
     const disposableRunner = readFileSync(path.join(root, 'tools/run_wp4_3_purge_bdd.mjs'), 'utf8');
     expect(disposableRunner).toContain('db:seed:capabilities');
+    expect(disposableRunner).not.toContain("adminRole !== 'postgres'");
+    expect(disposableRunner).toContain('localTestDatabaseUrl');
+    expect(disposableRunner).not.toContain('docker');
+    expect(disposableRunner).not.toContain('initdb');
+    expect(disposableRunner).not.toContain('pg_ctl');
+    expect(disposableRunner).toContain('CREATE DATABASE');
+    expect(disposableRunner).toContain('PHASE1_TEST_ADMIN_DATABASE_URL');
+    expect(disposableRunner).toContain('REVOKE CONNECT ON DATABASE');
+    expect(disposableRunner).toContain('postgresService');
+    expect(disposableRunner).toContain("writeFile(report, '[]\\n', 'utf8')");
+  });
+
+  it('preserves pre-provisioned PostgreSQL login credentials for later BDD migrations', () => {
+    const runner = readFileSync(path.join(root, 'tools/run_wp4_3_purge_bdd.mjs'), 'utf8');
+    const bootstrap = readFileSync(path.join(root, 'tools/bootstrap_wp1_5_database.mjs'), 'utf8');
+    expect(runner).not.toContain('rolpassword');
+    expect(runner).not.toContain('ALTER ROLE ${quoteIdentifier(name)} PASSWORD');
+    expect(runner).toContain('PHASE1_PURGE_TEST_DATABASE_URL');
+    expect(runner).toContain('verifyMigrationRoleStillAuthenticates');
+    expect(bootstrap).toContain('PHASE1_PURGE_TEST_DATABASE_URL');
   });
 });

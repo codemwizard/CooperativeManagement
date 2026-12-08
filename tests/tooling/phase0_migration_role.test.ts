@@ -1,12 +1,37 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import {
   assertPhase0MigrationAdminIdentity,
+  assertDisposableDatabaseAdministrator,
+  localTestDatabaseUrl,
   migrationRoleNeedsBootstrap,
   migrationRoleUrl,
   roleContractErrors,
 } from '../../tools/phase0-migration-role.mjs';
 
 describe('Phase 0 migration-role bootstrap contract', () => {
+  it('never treats PostgreSQL password verifiers as restorable plaintext credentials', () => {
+    const runner = readFileSync(path.resolve('tools/run_migration_test_gate.mjs'), 'utf8');
+    expect(runner).not.toContain('rolpassword');
+    expect(runner).not.toContain('previousPasswordVerifier');
+    expect(runner).not.toContain('restoredPassword');
+  });
+
+  it('accepts the configured local symphony_test database while rejecting non-test and remote targets', () => {
+    expect(localTestDatabaseUrl('postgresql://symphony:test@localhost:5433/symphony_test', 'PHASE1_TEST_ADMIN_DATABASE_URL').pathname)
+      .toBe('/symphony_test');
+    expect(() => localTestDatabaseUrl('postgresql://symphony:test@localhost:5433/symphony', 'PHASE1_TEST_ADMIN_DATABASE_URL'))
+      .toThrow(/_test/);
+    expect(() => localTestDatabaseUrl('postgresql://symphony:test@example.com:5433/symphony_test', 'PHASE1_TEST_ADMIN_DATABASE_URL'))
+      .toThrow(/local/);
+  });
+
+  it('authorizes the disposable-test administrator by PostgreSQL privilege, not username', () => {
+    expect(() => assertDisposableDatabaseAdministrator({ rolname: 'symphony', rolsuper: true })).not.toThrow();
+    expect(() => assertDisposableDatabaseAdministrator({ rolname: 'postgres', rolsuper: false })).toThrow(/superuser/);
+  });
+
   it('requires an isolated PostgreSQL 18 test database and superuser administrator', () => {
     expect(() => assertPhase0MigrationAdminIdentity({ database_name: 'symphony', server_version_num: '180000', rolsuper: true }))
       .toThrow(/_test/);

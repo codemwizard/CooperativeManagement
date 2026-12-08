@@ -43,6 +43,11 @@ let exitCode = 1;
 try {
   await legacyServer?.listen();
   await workspaceServer.listen();
+  // Transform each application's entry module before Playwright starts parallel
+  // browser workers, so a cold Vite dependency scan cannot consume their first
+  // navigation timeout.
+  await legacyServer?.transformRequest('/src/main.tsx');
+  await workspaceServer.transformRequest('/src/main.tsx');
   exitCode = await runPlaywright();
 } finally {
   await workspaceServer.close();
