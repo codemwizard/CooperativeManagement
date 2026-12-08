@@ -16,6 +16,12 @@ export function assertPhase0MigrationAdminIdentity(identity) {
   }
 }
 
+export function assertDisposableDatabaseAdministrator(role) {
+  if (!role || role.rolsuper !== true) {
+    throw new Error('Disposable database administrator must be a PostgreSQL superuser for isolated database and role setup.');
+  }
+}
+
 export function migrationRoleNeedsBootstrap({ migrationUrlUsername, migratorCanSetWriter }) {
   return migrationUrlUsername !== 'symphony_migrator' || migratorCanSetWriter !== true;
 }

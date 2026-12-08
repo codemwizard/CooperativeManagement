@@ -20,6 +20,10 @@ afterEach(() => {
 });
 
 describe('Phase 0 script contracts', () => {
+  it('runs the database administrator privilege contract test in the phase zero check', () => {
+    expect(scripts['test:phase0-contract']).toContain('tests/tooling/phase0_migration_role.test.ts');
+  });
+
   it('resolves BDD workspace fixtures relative to the checkout on any operating system', () => {
     const appRoot = path.join(root, 'apps', 'workspace');
     expect(workspacePath()).toBe(appRoot);

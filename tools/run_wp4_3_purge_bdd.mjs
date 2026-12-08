@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const { Client } = pg;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const artifacts = path.resolve(process.env.WP4_3_ARTIFACT_DIR ?? path.join(root, 'artifacts/phase1/wp4.3'));
+const report = path.join(artifacts, 'cucumber-report.json');
 const quoteIdentifier = (value) => `"${value.replaceAll('"', '""')}"`;
 const quoteLiteral = (value) => `'${value.replaceAll("'", "''")}'`;
 const run = (command, args, options = {}) => {
@@ -25,12 +26,14 @@ const readUrl = (name) => {
   return url;
 };
 const localUrl = (source, port, database) => { const url = new URL(source); url.hostname = '127.0.0.1'; url.port = String(port); url.pathname = `/${database}`; return url; };
+await mkdir(artifacts, { recursive: true });
+await writeFile(report, '[]\n', 'utf8');
 if (process.env.DATA_MODE !== 'test') throw new Error('WP4.3 verifier requires DATA_MODE=test.');
 const adminBase = readUrl('PHASE1_TEST_ADMIN_DATABASE_URL');
 const migrationBase = readUrl('MIGRATION_TEST_DATABASE_URL');
 const appBase = readUrl('PHASE1_TEST_APP_DATABASE_URL');
 const adminRole = decodeURIComponent(adminBase.username);
-if (adminRole !== 'postgres' || decodeURIComponent(appBase.username) !== 'symphony_app') throw new Error('Configured database URLs do not match the isolated administrator and app-role contract.');
+if (decodeURIComponent(appBase.username) !== 'symphony_app') throw new Error('Configured app database URL does not match the restricted app-role contract.');
 const port = 55432 + randomBytes(2).readUInt16BE(0) % 1000;
 const purgerPassword = randomBytes(32).toString('base64url');
 const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'codex-wp4-3-pg-'));
@@ -41,7 +44,6 @@ const adminPassword = decodeURIComponent(adminBase.password);
 let admin;
 let serverStarted = false;
 let cucumberResult;
-await mkdir(artifacts, { recursive: true });
 try {
   await writeFile(passwordFile, `${adminPassword}\n`, { mode: 0o600 });
   run('initdb', ['--pgdata', dataDir, '--username', adminRole, '--encoding=UTF8', '--locale=C', '--auth-local=trust', '--auth-host=scram-sha-256', '--pwfile', passwordFile, '--no-instructions']);
@@ -87,7 +89,6 @@ try {
   await admin.end(); admin = undefined;
   const targetUrl = localUrl(adminBase, port, 'symphony_phase1_test');
   const purgerUrl = new URL(targetUrl); purgerUrl.username = 'symphony_phase1_purger'; purgerUrl.password = purgerPassword;
-  const report = path.join(artifacts, 'cucumber-report.json');
   cucumberResult = spawnSync(process.execPath, [path.join(root, 'node_modules/@cucumber/cucumber/bin/cucumber.js'), '--config', 'cucumber.cjs', '--profile', 'wp43', '--tags', '@BDD-PRV-011', '--format', `json:"${report.replaceAll('\\', '/')}"`], {
     cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, windowsHide: true,
     env: { ...process.env, PHASE1_PURGE_TEST_ADMIN_DATABASE_URL: targetUrl.toString(), PHASE1_PURGE_TEST_DATABASE_URL: purgerUrl.toString(), PHASE1_PURGE_EXPECTED_HOST: '127.0.0.1', PHASE1_PURGE_EXPECTED_PORT: String(port), PHASE1_PURGE_ACTOR_IDENTITY: 'BDD-PRV-011', RUNTIME_PROFILE: 'test', DATA_MODE: 'test', SYNTHETIC_ONLY: 'true', NODE_OPTIONS: [process.env.NODE_OPTIONS, '--import=tsx'].filter(Boolean).join(' ') },

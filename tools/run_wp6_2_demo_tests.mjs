@@ -6,12 +6,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { startTestOpenBao } from './test-openbao.mjs';
-import { roleContractErrors } from './phase0-migration-role.mjs';
+import { assertDisposableDatabaseAdministrator, roleContractErrors } from './phase0-migration-role.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const evidenceDir = path.resolve(root, process.env.WP6_2_EVIDENCE_DIR ?? path.join('evidence', 'phase1', 'wp6.2'));
 mkdirSync(evidenceDir, { recursive: true });
 rmSync(path.join(evidenceDir, 'disposable-cluster-error.log'), { force: true });
+const reportPath = path.join(evidenceDir, 'cucumber-report.json');
+writeFileSync(reportPath, '[]\n', 'utf8');
 const { Client } = pg;
 const quoteIdentifier = (value) => `"${value.replaceAll('"', '""')}"`;
 const quoteLiteral = (value) => `'${value.replaceAll("'", "''")}'`;
@@ -42,8 +44,8 @@ if (process.env.DATA_MODE !== 'test') throw new Error('WP6.2 requires DATA_MODE=
 const adminBase = requiredUrl('PHASE1_TEST_ADMIN_DATABASE_URL');
 const migrationBase = requiredUrl('MIGRATION_TEST_DATABASE_URL');
 const appBase = requiredUrl('PHASE1_TEST_APP_DATABASE_URL');
-if (decodeURIComponent(adminBase.username) !== 'postgres' || decodeURIComponent(appBase.username) !== 'symphony_app') {
-  throw new Error('Configured test URLs do not match the isolated admin and app-role contract.');
+if (decodeURIComponent(appBase.username) !== 'symphony_app') {
+  throw new Error('Configured test app URL does not match the restricted app-role contract.');
 }
 for (const url of [migrationBase, appBase]) {
   if (url.hostname !== adminBase.hostname || url.port !== adminBase.port) throw new Error('Configured migration/app URLs must use the same local test PostgreSQL endpoint.');
@@ -70,6 +72,10 @@ let migratorWriterMembershipAdded = false;
 
 try {
   await admin.connect();
+  const administratorResult = await admin.query(
+    'SELECT rolname, rolsuper FROM pg_catalog.pg_roles WHERE rolname=current_user',
+  );
+  assertDisposableDatabaseAdministrator(administratorResult.rows[0]);
   const roleCheck = await admin.query(
     `SELECT rolname, rolcanlogin, rolinherit, rolsuper, rolcreatedb, rolcreaterole, rolbypassrls,
             CASE WHEN rolname='symphony_migrator'
@@ -183,8 +189,8 @@ try {
     }
     await Promise.all([waitFor(`http://127.0.0.1:${apiPort}/health/live`, api), waitFor(`${origin}/login`, workspace)]);
     const cucumberCli = path.join(root, 'node_modules', '@cucumber', 'cucumber', 'bin', 'cucumber.js');
-    const reportPath = path.join(evidenceDir, 'cucumber-report.json').replaceAll('\\', '/');
-    const cucumber = start([cucumberCli, '--config', 'cucumber.cjs', '--profile', 'wp62', '--format', `json:"${reportPath}"`]);
+    const cucumberReportPath = reportPath.replaceAll('\\', '/');
+    const cucumber = start([cucumberCli, '--config', 'cucumber.cjs', '--profile', 'wp62', '--format', `json:"${cucumberReportPath}"`]);
     let stdout = '';
     let stderr = '';
     cucumber.stdout.setEncoding('utf8').on('data', (chunk) => { stdout += chunk; process.stdout.write(chunk); });
@@ -197,7 +203,7 @@ try {
     results.push({ command: 'test:bdd:wp6.2', result: cucumberCode === 0 ? 'passed' : 'failed', exit_code: cucumberCode });
     if (cucumberCode !== 0) failed = true;
     else {
-      const report = JSON.parse(readFileSync(path.join(evidenceDir, 'cucumber-report.json'), 'utf8'));
+      const report = JSON.parse(readFileSync(reportPath, 'utf8'));
       const elements = report.flatMap((feature) => feature.elements ?? []);
       for (const id of ['BDD-UXW-010', 'BDD-UXW-011']) {
         const scenarios = elements.filter((scenario) => (scenario.tags ?? []).some((tag) => tag.name === `@${id}`));

@@ -192,6 +192,10 @@ describe('REM-WP7.1 gate command contract', () => {
 });
 
 describe('Phase 1 BDD profile composition', () => {
+  it('includes report-retention regression coverage in the phase one contract suite', () => {
+    expect(packageJson.scripts['test:phase1:contracts']).toContain('tests/tooling/phase1_bdd_report.test.ts');
+  });
+
   it('routes implemented scenarios through their owning acceptance runners and merges their reports', () => {
     expect(bddRunner).toContain('BDD-UNI-001');
     expect(bddRunner).toContain('BDD-PRV-010');

@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
   assertPhase0MigrationAdminIdentity,
+  assertDisposableDatabaseAdministrator,
   migrationRoleNeedsBootstrap,
   migrationRoleUrl,
   roleContractErrors,
 } from '../../tools/phase0-migration-role.mjs';
 
 describe('Phase 0 migration-role bootstrap contract', () => {
+  it('authorizes the disposable-test administrator by PostgreSQL privilege, not username', () => {
+    expect(() => assertDisposableDatabaseAdministrator({ rolname: 'symphony', rolsuper: true })).not.toThrow();
+    expect(() => assertDisposableDatabaseAdministrator({ rolname: 'postgres', rolsuper: false })).toThrow(/superuser/);
+  });
+
   it('requires an isolated PostgreSQL 18 test database and superuser administrator', () => {
     expect(() => assertPhase0MigrationAdminIdentity({ database_name: 'symphony', server_version_num: '180000', rolsuper: true }))
       .toThrow(/_test/);
