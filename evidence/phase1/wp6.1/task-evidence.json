@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a",
   "environment": {
@@ -147,7 +147,7 @@
     "The integrated Phase 1 gate and WP8 independent review remain separate closure requirements."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP6.1 acceptance refreshed on shared candidate; exact-candidate preflight and final verification pending.",
+  "reviewer": "WP6.1 exact-candidate preflight passed on 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a; final clean-tree verification is recorded in the refreshed evidence.",
   "deferred_followups": [
     {
       "task_id": "REM-WP6.3",
