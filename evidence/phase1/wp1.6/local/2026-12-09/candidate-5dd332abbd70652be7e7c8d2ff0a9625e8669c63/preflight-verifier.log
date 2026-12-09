@@ -1,0 +1,5 @@
+npm notice run symphony-prototype@1.0.0 verify:wp1.6
+npm notice run node tools/verify_wp1_6_closure.mjs 5dd332abbd70652be7e7c8d2ff0a9625e8669c63 --preflight
+PREFLIGHT PASS REM-WP1.6 exact candidate 5dd332abbd70652be7e7c8d2ff0a9625e8669c63; evidence HEAD a5241364863b3d1b1fbe0866dd132b097f961134.
+PASS cumulative REM-WP1, mapped WP1.6 and WP1.7 live BDD acceptance, PostgreSQL/unit/API/contract/architecture checks, predecessor ancestry and retained pre-implementation red evidence.
+WP1.6 gate remains pending until final exact-candidate verification.

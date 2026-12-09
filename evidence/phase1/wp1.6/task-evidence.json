@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "5dd332abbd70652be7e7c8d2ff0a9625e8669c63",
   "candidate": {
@@ -122,6 +122,11 @@
       "command": "npm run verify:phase1 (complete integrated Phase 1 gate on candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; exit 0; 373 unit/tooling tests passed, 1 skipped, 35 E2E passed)",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.6/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/phase1-integrated-gate.raw.log"
+    },
+    {
+      "command": "npm run verify:wp1.6 -- 5dd332abbd70652be7e7c8d2ff0a9625e8669c63 --preflight",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-09/candidate-5dd332abbd70652be7e7c8d2ff0a9625e8669c63/preflight-verifier.log"
     }
   ],
   "claims": {
