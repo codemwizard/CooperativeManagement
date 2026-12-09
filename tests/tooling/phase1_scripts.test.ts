@@ -240,4 +240,13 @@ describe('Phase 1 BDD profile composition', () => {
     expect(readText('tools/run_wp6_2_demo_tests.mjs')).toContain('process.env.WP6_2_EVIDENCE_DIR');
     expect(readText('tools/run_wp6_3_bdd.mjs')).toContain('process.env.WP6_3_EVIDENCE_DIR');
   });
+
+  it('provisions local OpenBao and test-only outbox-writer membership outside GitHub Actions', () => {
+    const gateScript = readText('tools/run_phase1_gate.mjs');
+    expect(gateScript).toContain('withLocalPhase1GateEnvironment');
+    expect(gateScript).toContain("baseEnv.GITHUB_ACTIONS === 'true'");
+    expect(gateScript).toContain('startTestOpenBao');
+    expect(gateScript).toContain('GRANT symphony_outbox_writer TO');
+    expect(gateScript).toContain('REVOKE symphony_outbox_writer FROM');
+  });
 });
