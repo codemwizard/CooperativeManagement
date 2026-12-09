@@ -112,6 +112,11 @@
       "command": "npm run verify:wp6.1 -- 5dd332abbd70652be7e7c8d2ff0a9625e8669c63 --preflight",
       "result": "passed",
       "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-5dd332abbd70652be7e7c8d2ff0a9625e8669c63/closure-preflight.log"
+    },
+    {
+      "command": "npm run verify:wp6.1 -- 5dd332abbd70652be7e7c8d2ff0a9625e8669c63",
+      "result": "passed",
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-5dd332abbd70652be7e7c8d2ff0a9625e8669c63/final-verifier.log"
     }
   ],
   "claims": {
