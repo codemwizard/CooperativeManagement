@@ -8,7 +8,7 @@
     "bdd_ui_test": "passed",
     "gate_verified": "pending"
   },
-  "commit": "a216c82ad3e03dcaf7b208ecabe902427f886e81",
+  "commit": "5dd332abbd70652be7e7c8d2ff0a9625e8669c63",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -71,7 +71,7 @@
     {
       "command": "npm run test:wp6.1:bdd (live browser/API/PostgreSQL Cucumber; 12 scenarios, 71 steps; BDD-UXW-001–004)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-a216c82ad3e03dcaf7b208ecabe902427f886e81/bdd/cucumber-report.json"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-5dd332abbd70652be7e7c8d2ff0a9625e8669c63/bdd/cucumber-report.json"
     },
     {
       "command": "WP6.1 dedicated Cucumber runner stdout/stderr",
@@ -81,7 +81,7 @@
     {
       "command": "WP6.1 redacted API server log for live BDD",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-a216c82ad3e03dcaf7b208ecabe902427f886e81/bdd/cucumber-api-redacted.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-5dd332abbd70652be7e7c8d2ff0a9625e8669c63/bdd/cucumber-api-redacted.log"
     },
     {
       "command": "npm run verify:phase1:predecessors",
@@ -96,7 +96,7 @@
     {
       "result": "passed",
       "command": "npm run test:wp6.1:bdd raw runner stdout (12 scenarios, 71 steps)",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-a216c82ad3e03dcaf7b208ecabe902427f886e81/bdd/cucumber-run.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-5dd332abbd70652be7e7c8d2ff0a9625e8669c63/bdd/cucumber-run.log"
     },
     {
       "result": "passed",
