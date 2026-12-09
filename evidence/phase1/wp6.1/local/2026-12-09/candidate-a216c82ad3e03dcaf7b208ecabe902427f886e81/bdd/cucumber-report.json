@@ -1,0 +1,1217 @@
+[
+  {
+    "description": "  The workspace shows exactly what the model supports. It never shows a score on readiness surfaces,\n  never leaks enum text, never claims more than the evidence shows, and always makes capability gaps visible.",
+    "elements": [
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;navigation-is-scoped-to-the-persona-and-every-screen-has-a-url",
+        "keyword": "Scenario Outline",
+        "line": 17,
+        "name": "Navigation is scoped to the persona and every screen has a URL",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 704855100
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 606600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1213953899
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "\"cooperative member\" signs in",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 36898300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the primary navigation shows \"Overview, My activities, My household\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:131"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 217827800
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "each item opens a route with one h1 and a document title",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 80934499
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@BDD-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@ui",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;navigation-is-scoped-to-the-persona-and-every-screen-has-a-url",
+        "keyword": "Scenario Outline",
+        "line": 18,
+        "name": "Navigation is scoped to the persona and every screen has a URL",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 430578700
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 187399
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 628129699
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "\"chairperson\" signs in",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24871800
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the primary navigation shows \"Overview, Governance, Meetings and resolutions, By-laws and requirements, Evidence register, Findings and next actions\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:131"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 454533900
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "each item opens a route with one h1 and a document title",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 63837099
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@BDD-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@ui",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;navigation-is-scoped-to-the-persona-and-every-screen-has-a-url",
+        "keyword": "Scenario Outline",
+        "line": 19,
+        "name": "Navigation is scoped to the persona and every screen has a URL",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 429911200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 203199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 628772500
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "\"vice-chairperson\" signs in",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24684999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the primary navigation shows \"Overview, Governance, Meetings and resolutions, By-laws and requirements, Evidence register, Findings and next actions\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:131"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 466743200
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "each item opens a route with one h1 and a document title",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73519399
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@BDD-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@ui",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;navigation-is-scoped-to-the-persona-and-every-screen-has-a-url",
+        "keyword": "Scenario Outline",
+        "line": 20,
+        "name": "Navigation is scoped to the persona and every screen has a URL",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 409152500
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 152500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 730792199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "\"secretary\" signs in",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24835300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the primary navigation shows \"Overview, Identity, By-laws and requirements, Governance, Meetings and resolutions, Evidence register, Findings and next actions\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:131"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 499375000
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "each item opens a route with one h1 and a document title",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 61469900
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@BDD-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@ui",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;navigation-is-scoped-to-the-persona-and-every-screen-has-a-url",
+        "keyword": "Scenario Outline",
+        "line": 21,
+        "name": "Navigation is scoped to the persona and every screen has a URL",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 433229199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 135599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 612484699
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "\"treasurer\" signs in",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 25489400
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the primary navigation shows \"Overview, Financial records, Meetings and resolutions, Evidence register, Findings and next actions\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:131"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 388507999
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "each item opens a route with one h1 and a document title",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 64714800
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@BDD-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@ui",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;navigation-is-scoped-to-the-persona-and-every-screen-has-a-url",
+        "keyword": "Scenario Outline",
+        "line": 22,
+        "name": "Navigation is scoped to the persona and every screen has a URL",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 475186899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 112699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 625344100
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "\"internal verifier\" signs in",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 25491000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the primary navigation shows \"Overview, Evidence register, Verification queue, Findings and next actions\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:131"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 323037199
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "each item opens a route with one h1 and a document title",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 74692299
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@BDD-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@ui",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;navigation-is-scoped-to-the-persona-and-every-screen-has-a-url",
+        "keyword": "Scenario Outline",
+        "line": 23,
+        "name": "Navigation is scoped to the persona and every screen has a URL",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 457381700
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 121800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 597396199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "\"programme manager\" signs in",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 34373900
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the primary navigation shows \"Pipeline, Cohort, Directory, Legal catalogue review, Delegations\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:131"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 385943800
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "each item opens a route with one h1 and a document title",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69858499
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@BDD-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@ui",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;navigation-is-scoped-to-the-persona-and-every-screen-has-a-url",
+        "keyword": "Scenario Outline",
+        "line": 24,
+        "name": "Navigation is scoped to the persona and every screen has a URL",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 457501299
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 172399
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 625307199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "\"union ta\" signs in",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24597299
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the primary navigation shows \"Cohort, Capability gaps\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:131"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 153743900
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "each item opens a route with one h1 and a document title",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 71415699
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@BDD-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@ui",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;navigation-is-scoped-to-the-persona-and-every-screen-has-a-url",
+        "keyword": "Scenario Outline",
+        "line": 25,
+        "name": "Navigation is scoped to the persona and every screen has a URL",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 437400900
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 146799
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 586629300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 11,
+            "name": "\"self-enroller\" signs in",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26158199
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the primary navigation shows \"Certificate details, Create officer accounts, Hand over\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:131"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 228424599
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "each item opens a route with one h1 and a document title",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 61474899
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@BDD-UXW-001",
+            "line": 9
+          },
+          {
+            "name": "@ui",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;route-changes-move-focus-and-survive-reload",
+        "keyword": "Scenario",
+        "line": 28,
+        "name": "Route changes move focus and survive reload",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 414131600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 175299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1643599499
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 29,
+            "name": "the user opens \"/coop/org-1/evidence\" and presses Back and Forward",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:166"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 298300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 30,
+            "name": "focus moves to the page h1 each time",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:188"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 562300
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "filters and sort order persist in the URL query",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:194"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 98172299
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-001",
+            "line": 27
+          },
+          {
+            "name": "@BDD-UXW-002",
+            "line": 27
+          },
+          {
+            "name": "@ui",
+            "line": 27
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;no-enum-text-reaches-the-user",
+        "keyword": "Scenario",
+        "line": 34,
+        "name": "No enum text reaches the user",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 448270700
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 123600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 3686288599
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 35,
+            "name": "every route is rendered with seed data",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:200"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 663599
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 36,
+            "name": "no rendered text contains snake_case enum values",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:214"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 939899
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 37,
+            "name": "no rendered text contains the phrases \"compliant\", \"approved\" without authority or a bare \"Verified\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:219"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73835600
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-002",
+            "line": 33
+          },
+          {
+            "name": "@BDD-UXW-003",
+            "line": 33
+          },
+          {
+            "name": "@ui",
+            "line": 33
+          },
+          {
+            "name": "@hard",
+            "line": 33
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "workspace,-status-vocabulary-and-extension-capabilities;verified-chips-carry-scope,-verifier,-version-and-class",
+        "keyword": "Scenario",
+        "line": 40,
+        "name": "Verified chips carry scope, verifier, version and class",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 447266200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 107799
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "the workspace is running with seed data in test mode",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:102"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 945487300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 41,
+            "name": "an item verified by the internal verifier is expanded",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:227"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 160486599
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 42,
+            "name": "the chip text includes the verifier, scope, version and \"cooperative-internal\"",
+            "match": {
+              "location": "packages\\testkit\\src\\step-definitions\\workspace-live-steps.ts:240"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 79025399
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@phase1",
+            "line": 1
+          },
+          {
+            "name": "@area-UXW",
+            "line": 1
+          },
+          {
+            "name": "@REQ-UXW-002",
+            "line": 39
+          },
+          {
+            "name": "@BDD-UXW-004",
+            "line": 39
+          },
+          {
+            "name": "@ui",
+            "line": 39
+          },
+          {
+            "name": "@hard",
+            "line": 39
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "workspace,-status-vocabulary-and-extension-capabilities",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Workspace, status vocabulary and extension capabilities",
+    "tags": [
+      {
+        "name": "@phase1",
+        "line": 1
+      },
+      {
+        "name": "@area-UXW",
+        "line": 1
+      }
+    ],
+    "uri": "features\\10_workspace_and_capabilities.feature"
+  }
+]

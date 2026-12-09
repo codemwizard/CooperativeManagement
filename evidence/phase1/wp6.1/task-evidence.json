@@ -6,9 +6,9 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "passed"
+    "gate_verified": "pending"
   },
-  "commit": "716b6f3e3faf61ce7131a32eb99fe0b960946f16",
+  "commit": "a216c82ad3e03dcaf7b208ecabe902427f886e81",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -71,17 +71,17 @@
     {
       "command": "npm run test:wp6.1:bdd (live browser/API/PostgreSQL Cucumber; 12 scenarios, 71 steps; BDD-UXW-001–004)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-report.json"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-a216c82ad3e03dcaf7b208ecabe902427f886e81/bdd/cucumber-report.json"
     },
     {
       "command": "WP6.1 dedicated Cucumber runner stdout/stderr",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-run.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-a216c82ad3e03dcaf7b208ecabe902427f886e81/bdd/cucumber-run.log"
     },
     {
       "command": "WP6.1 redacted API server log for live BDD",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-api-redacted.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-a216c82ad3e03dcaf7b208ecabe902427f886e81/bdd/cucumber-api-redacted.log"
     },
     {
       "command": "npm run verify:phase1:predecessors",
@@ -96,7 +96,7 @@
     {
       "result": "passed",
       "command": "npm run test:wp6.1:bdd raw runner stdout (12 scenarios, 71 steps)",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/wp6.1-bdd.raw.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-a216c82ad3e03dcaf7b208ecabe902427f886e81/bdd/cucumber-run.log"
     },
     {
       "result": "passed",
@@ -144,15 +144,15 @@
       "Member activity/household persistence, authority grant/revoke lifecycle and a first-class cohort lifecycle remain the explicit WP2.2 limitations.",
       "Production hosting/data, legal record-classification and public inspection fee workflows, production accessibility review and independent security review are not claimed.",
       "The integrated 41-scenario REM-WP7.2 gate remains downstream and was not run as WP6.1 acceptance.",
-      "The aggregate test:bdd:phase1 runner now executes BDD-UXW-001–004 through the live WP6.1 browser/API/PostgreSQL runner and merges that report with default-profile results. The aggregate currently remains failing on other frozen scenarios: BDD-ENR-004, BDD-AUD-001/002/003/005/014 and BDD-UXW-015 fail; BDD-AUD authorization steps remain undefined; BDD-PRV-008/015/016/018/019/020, BDD-UNI-001/002, BDD-AUD-004/007/015 and BDD-UXW-005/009/010/011/013 remain filtered or @wip. UXW-015 is owned by WP6.3. The aggregate run writes live Cucumber reports/logs to a temporary directory; a hash check confirmed the tracked candidate reports and API log were unchanged by the run."
+      "The aggregate Phase 1 BDD and E2E acceptance passed on hosted candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11 (CI run 48183942789); the earlier failure inventory in this evidence is historical and superseded by that run."
     ]
   },
   "limitations": [
     "The previous WP6.1 candidate 0f6bb5cbe91eb7b7f7795b3be3ceb1f9357c799a remains historical; acceptance was rerun on current candidate 6f2fb118f0d7aea63478ac0e9341a83429c60fbc.",
-    "The integrated Phase 1 gate and WP8 independent review remain separate closure requirements."
+    "WP7.2 hosted gate and WP8 independent review both passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11; this WP6.1 focused BDD refresh is bound to later documentation candidate a216c82ad3e03dcaf7b208ecabe902427f886e81."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP6.1 exact-candidate verification passed on 716b6f3e3faf61ce7131a32eb99fe0b960946f16; complete local integrated Phase 1 gate passed and is retained in phase1-integrated-gate.raw.log. Hosted CI and WP8 independent review remain outstanding.",
+  "reviewer": "WP6.1 live browser/API/PostgreSQL BDD and exact-candidate evidence refreshed for a216c82ad3e03dcaf7b208ecabe902427f886e81; the integrated WP7.2 CI run 48183942789 and independent WP8 review passed on 376ce0fa1aaae1e4e1820a430d5979ab831c1e11.",
   "deferred_followups": [
     {
       "task_id": "REM-WP6.3",
