@@ -1,0 +1,1409 @@
+{
+  "format": "phase1-review-sha256-manifest-v1",
+  "candidate_commit": "376ce0fa1aaae1e4e1820a430d5979ab831c1e11",
+  "clean_worktree": true,
+  "review_index": "evidence/phase1/review-document-index.json",
+  "review_index_sha256": "ba815721cae68442d94ad22100e5d9cd7f34280cd99afb12d606d15e42c6f42f",
+  "files": [
+    {
+      "path": "CI-Results/phase0-evidence-c70d3f439907e5ff37aee3953704e29d899e0032/phase0-ci-evidence.json",
+      "role": "Final preserved Phase 0 CI evidence JSON",
+      "bytes": 392,
+      "sha256": "6f80e8c2660bac8acbd8688f45ddd54d6a6c4c1d12c639ce3cd5ca711047fb9d"
+    },
+    {
+      "path": "Implementation-Plan-V4/01-current-state-and-readiness-gap.md",
+      "role": "Baseline state and prior readiness gap",
+      "bytes": 8272,
+      "sha256": "0a2062a61f1acf371639fee6966201e88bc3e3ba96d3500f754e30001207f741"
+    },
+    {
+      "path": "Implementation-Plan-V4/02-decision-register.md",
+      "role": "Decision authority and historical/current decisions",
+      "bytes": 68196,
+      "sha256": "2d09d3c5b43a9a2b17ce371e6731c4397c5c0c703a3b6e0737a2eaa7c39b7748"
+    },
+    {
+      "path": "Implementation-Plan-V4/03-specification-delta.md",
+      "role": "Normative requirements and specification deltas",
+      "bytes": 42463,
+      "sha256": "151c8752e348e4989551158d83b183ddb46c929b4428a3dae02a8a4eab4a1c44"
+    },
+    {
+      "path": "Implementation-Plan-V4/03b-evidence-standing-model.md",
+      "role": "Evidence and standing model",
+      "bytes": 16823,
+      "sha256": "9ed65cf1ba08645d008e2a7c3ee09fc2c880dc36f88d5dc67d60d77ac92f6f06"
+    },
+    {
+      "path": "Implementation-Plan-V4/04-architecture.md",
+      "role": "Architecture constraints",
+      "bytes": 11562,
+      "sha256": "9ee23757681841c12568dc6f0f2c06ee8e20c1caf229724030244c1d49feec0a"
+    },
+    {
+      "path": "Implementation-Plan-V4/05-tdd-strategy.md",
+      "role": "TDD and test-quality requirements",
+      "bytes": 7022,
+      "sha256": "dc6426e7e5f15e071bccc7fcb58e0ba5f5fe3e4e0959135efbee8701f55ad930"
+    },
+    {
+      "path": "Implementation-Plan-V4/06-phased-plan.md",
+      "role": "Phase/work-package scope and order",
+      "bytes": 14884,
+      "sha256": "7b432ed31ed8126acfcbefdf3a270722c8f329414c2af0def78ff038a8a94b3e"
+    },
+    {
+      "path": "Implementation-Plan-V4/07-extension-framework.md",
+      "role": "Extension constraints",
+      "bytes": 9081,
+      "sha256": "68fae3714f8b55c3c5285b120a038ef524849639ca7c3ecbd76455b8d268798a"
+    },
+    {
+      "path": "Implementation-Plan-V4/08-eqs-and-esg-index-preservation.md",
+      "role": "Index preservation constraints",
+      "bytes": 6718,
+      "sha256": "336a41641afe541d92b31faaa3d9095f82b07867c1ed968b315ff1c951a92a60"
+    },
+    {
+      "path": "Implementation-Plan-V4/09-ui-ux-implementation.md",
+      "role": "UI and UX requirements",
+      "bytes": 12474,
+      "sha256": "817b90bdc62ef61f68c04b716ec0608ee9923d820da7e48ebcd3192f5b349471"
+    },
+    {
+      "path": "Implementation-Plan-V4/AI-Secure-Coding-Policy.md",
+      "role": "Secure coding policy",
+      "bytes": 1333,
+      "sha256": "4fede724d70c453348702578d96ecb22381a33321bf172ac1d0dc8b3fc1aaabe"
+    },
+    {
+      "path": "Implementation-Plan-V4/README.md",
+      "role": "Plan set navigation and authority",
+      "bytes": 5300,
+      "sha256": "1cf776caf5a30f0cc4252b230fe39775c47a02004a61478fcf34bde015586072"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/01_enrollment_and_handover.feature",
+      "role": "Canonical BDD source",
+      "bytes": 7521,
+      "sha256": "b1a41092118ec3fedd54020e87f7f6c91a6ccf6b6932566aaba1a0f217ab7639"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/02_identity_privacy_and_access.feature",
+      "role": "Canonical BDD source",
+      "bytes": 11804,
+      "sha256": "719730ef1057f94171a623857070be43c6a4fb639f4c3fa9af07d0d7066317bd"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/03_evidence_standing.feature",
+      "role": "Canonical BDD source",
+      "bytes": 7964,
+      "sha256": "4c7d2c71cbad339d267e476da2229a5380598a6522d925b926424111dd473324"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/04_duty_process_records.feature",
+      "role": "Canonical BDD source",
+      "bytes": 6123,
+      "sha256": "a8c5ea12e0c194bf2fe74fabdb277cdfeba14e6458dbc22be287ee677630e275"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/05_internal_field_verifier.feature",
+      "role": "Canonical BDD source",
+      "bytes": 6781,
+      "sha256": "10b7c6580de5a329ca595fae69049f61b21c8a3a31b7dbce2746720266ec0a23"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/06_bylaws_precedence_and_requirements.feature",
+      "role": "Canonical BDD source",
+      "bytes": 11928,
+      "sha256": "f53b3b6052f2b94e02666980603f599ed79c873fdc8ef31eba5a05f8722eec53"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/07_governance_positions_and_appointments.feature",
+      "role": "Canonical BDD source",
+      "bytes": 12144,
+      "sha256": "32f1241b833db6b56ee42f8a01b50bdf914edd94981aec4beba86a754f296372"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/08_meetings_and_resolutions.feature",
+      "role": "Canonical BDD source",
+      "bytes": 10389,
+      "sha256": "0c1fb4fd21de46a932122c140bd5bbe6e8dba9c5dc4a4d4aee487c69b9619e1a"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/09_commands_audit_and_integrity.feature",
+      "role": "Canonical BDD source",
+      "bytes": 6047,
+      "sha256": "070b4b2b71890aea8b12e817861565e9f68f56f70975d54dc54845e1a0a7030d"
+    },
+    {
+      "path": "Implementation-Plan-V4/features/10_workspace_and_capabilities.feature",
+      "role": "Canonical BDD source",
+      "bytes": 9198,
+      "sha256": "cfaa745e5cc095809ad82818cc8ef86241e0d3a82f6ef2749bda65dbaccbf475"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/PHASE-0-IMPLEMENTATION.md",
+      "role": "Phase 0 implementation baseline and carry-forward context",
+      "bytes": 36025,
+      "sha256": "12e8d825da89fe3380868e3014a6b80679ddcfd22fab43f1e1eb4ba682a26c27"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/PHASE-0-REMEDIATION-IMPLEMENTATION.md",
+      "role": "Phase 0 remediation history and carry-forward context",
+      "bytes": 28042,
+      "sha256": "e98d94bfccb730e8e3cabff7498e5ed025bc2f72434a08c29b6b840d5950804e"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/PHASE-1-CLOSURE-DECISIONS-AND-ACTIONS.md",
+      "role": "Historical decision/action register; superseded only where explicitly stated by current baseline",
+      "bytes": 21613,
+      "sha256": "70513c92156334e0bffea3d980c5df31a1034cf0c7abbb908ba946d7e18da412"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/PHASE-1-IMPLEMENTATION.md",
+      "role": "Historical Phase 1 implementation outline; reconcile against current v2.1.4 plan",
+      "bytes": 34174,
+      "sha256": "d82c8b62cd0aa5b36133a738cfdf00a64818e2d9b410e1b44594db8168b02b42"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN-v2.md",
+      "role": "Current Phase 1 execution baseline; WP1.6 prerequisites are graph-defined and include command/serialization prerequisites; owner-approved D-13 Option A assigns BDD-AUD-016 to original Phase 6 WP6.2",
+      "bytes": 212732,
+      "sha256": "00dff90b50812172352d1a5256fc63ad09937d414afdf1cf0ced5eb110d72659"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-PLAN.md",
+      "role": "Historical initial remediation plan; superseded by the v2.1 targeted amendment and current v2.1.4 execution plan",
+      "bytes": 52059,
+      "sha256": "c65ba0016b8a3234079bfbfe1b48529163fa76ae002fadfabfb8de8199c13924"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/PHASE-1-REMEDIATION-ROADMAP-FROM-WP1.6.md",
+      "role": "Corrected execution order after REM-WP1.5; separates original product phases from remediation workstream IDs and records the owner-approved D-13 Option A transfer of BDD-AUD-016 to Phase 6",
+      "bytes": 16347,
+      "sha256": "a2b028f878aa2faa82a77f990219a59af95f5c570a7567173d44950d50eac8d8"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/PROTOTYPE-14-REMEDIATION-RESYNCHRONIZATION-PLAN.md",
+      "role": "Cross-artifact correction plan for Prototype-14 dependency, BDD ownership, feature synchronization and evidence-tooling findings",
+      "bytes": 10270,
+      "sha256": "60298a1f186af5bb1348b8d83db7615dc1dfa8c4afbcd58827db43cec77b610a"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/README.md",
+      "role": "Implementation plan directory navigation",
+      "bytes": 5261,
+      "sha256": "abbea6ff28277561185a6339165e539aaafc2a6d3c9dab178ff1d299b5c1dd14"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/WP1.5-CI-REMEDIATION-AND-CLOSEOUT-PLAN.md",
+      "role": "Historical CI evidence for candidate d7fbf5851b11b07b65bde36f062db7b21f487947 / run 43683206104; task status is in the REM-WP1.5 task record and later candidate reconciliation is in the Phase 1 closure register",
+      "bytes": 25917,
+      "sha256": "1bb0e86e8353aa71f78e303c5988329b2d0a963dd671db35438d167357d19e11"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/WP1.5-FINAL-CLOSEOUT-IMPLEMENTATION-PLAN.md",
+      "role": "Historical REM-WP1.5 closeout work sequence; task status is in evidence/phase1/wp1.5/task-evidence.json and later candidate reconciliation is in PHASE-1-CLOSURE-DECISIONS-AND-ACTIONS.md",
+      "bytes": 31234,
+      "sha256": "eaf982d2f8992014345ce86ea8484bb2ec59d10ceac2e2ba1ee1cb9cefc2f713"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/WP1.6-REMEDIATION-IMPLEMENTATION-PLAN.md",
+      "role": "REM-WP1.6 detailed specification, graph-derived technical predecessor gate, raw-byte parser and the amended Phase 1 BDD-AUD-016 exclusion",
+      "bytes": 44927,
+      "sha256": "c501c1b50995d549c59691b8c97bf80776aa1972c85e940351bbffeb732c2cf6"
+    },
+    {
+      "path": "Implementation-Plan-V4/implementation/WP2-WP5-IMPLEMENTATION-READINESS-PLAN.md",
+      "role": "Normative specification readiness, entry criteria and acceptance gates for REM-WP2.1–REM-WP2.6 and REM-WP5.1–REM-WP5.5; assigns D-16 infrastructure to WP2.6 and race/history proof to WP2.4",
+      "bytes": 37717,
+      "sha256": "5b650cff46e09632b428d26929cd1821983b52ad4d44c79db3267959f69e1642"
+    },
+    {
+      "path": "Implementation-Plan-V4/remediation/Prototype_V4_Phase0_Phase1_Review_and_Remediation_Plan.md",
+      "role": "Original Phase 0/Phase 1 findings and remediation source",
+      "bytes": 34030,
+      "sha256": "87a6a0d1063f1478101b3c080ec22f16c7cd26ec346d3883f252c207c9f95c8e"
+    },
+    {
+      "path": "Implementation-Plan-V4/task-id-registry.json",
+      "role": "Canonical IMP-Px-WPy.z and REM-WPy.z identifiers, task meanings, and authoritative source documents",
+      "bytes": 25063,
+      "sha256": "089224b14278a413845ef273a60623d9d98aa4daef4b11a4dcfc7539071cc0ac"
+    },
+    {
+      "path": "Implementation-Plan-V4/traceability-matrix.md",
+      "role": "Requirement-to-feature/work-package traceability",
+      "bytes": 7858,
+      "sha256": "03b0e3765c67a886bc427a15add48c5a1e10192d92206522a0dcf8d86b6eae82"
+    },
+    {
+      "path": "apps/api/src/__tests__/consent-routes.postgres.integration.test.ts",
+      "role": "REM-WP3.3 authenticated consent API and PostgreSQL integration test",
+      "bytes": 5352,
+      "sha256": "13123806bdfcd6de0b8c7b31f06588c09dfc55b829ccac82b0c55feb757db203"
+    },
+    {
+      "path": "apps/api/src/routes/consent.ts",
+      "role": "REM-WP3.3 authenticated consent grant/withdraw API; actor and tenant come from the trusted session",
+      "bytes": 3291,
+      "sha256": "15c85e294aff1cc38b18393ec81132ee95a2e6182f49a010ebe5f08628cbb29a"
+    },
+    {
+      "path": "cucumber.cjs",
+      "role": "BDD execution configuration and feature path",
+      "bytes": 5037,
+      "sha256": "26af57b94040aa98676c184f0ce02f100e7a6932c7762827ee8954a935e2933f"
+    },
+    {
+      "path": "docs/Independent-Review-Report-Phase-1_Remediation-Plan_v2.md",
+      "role": "Prior independent REM-WP0 closure review; candidate SHA f1fa5f9413747c0ac3cbd73413179101d33f653e",
+      "bytes": 16613,
+      "sha256": "9803901780f0eff172d1eb7774ea8b64e312c061867ce7c5bd6968457c5fd4a7"
+    },
+    {
+      "path": "docs/PHASE0_COMMAND_MAP.md",
+      "role": "Phase 0 mandatory command map",
+      "bytes": 5855,
+      "sha256": "805a871ed6af9a14685952aaaa22889de49f1075c64f8a7ad40a398fc41cb020"
+    },
+    {
+      "path": "docs/PHASE0_VERIFICATION_REPORT.md",
+      "role": "Phase 0 CI/gate report",
+      "bytes": 10517,
+      "sha256": "fd145d7cbda5ebb0a2b93739e98736f5a857a59ad81c43e13550ed210bd0dde5"
+    },
+    {
+      "path": "docs/phase1.zip",
+      "role": "Source document archive considered by the prior review; compare its snapshot with current indexed repository documents",
+      "bytes": 76211,
+      "sha256": "e659055eb4dc06c1e1df9ad760439f1acd7215d2994154ff19f9bd51858d0ca6"
+    },
+    {
+      "path": "docs/phase1/API_CONTRACT.md",
+      "role": "HTTP contract",
+      "bytes": 12340,
+      "sha256": "b5292e604b379af65b51fc0f9e5f2927f587a28bdb4342a279b04604f2b38e64"
+    },
+    {
+      "path": "docs/phase1/AUTHENTICATION_CONTRACT.md",
+      "role": "Authentication/session contract",
+      "bytes": 9224,
+      "sha256": "b4c6880152bfd673bc2ec11faa030650a24650046006befaa2257e369fc30a5a"
+    },
+    {
+      "path": "docs/phase1/AUTHORIZATION_CAPACITY_CONTRACT.md",
+      "role": "D-16 v3 authority scope, row-lock modes, canonical ordering and Phase 1/Phase 2 boundary",
+      "bytes": 4574,
+      "sha256": "ffbd4b4c9f6176433d214f724f093616ab03c4574a6c796159ca6a527410a26d"
+    },
+    {
+      "path": "docs/phase1/COMMAND_TRANSACTION_CONTRACT.md",
+      "role": "Command identity, receipt, atomicity and audit contract",
+      "bytes": 13873,
+      "sha256": "97d1f91556910a184b41cdd0c9fc852e0ec0ca6352447d8b642ded86c3d13432"
+    },
+    {
+      "path": "docs/phase1/DEMO_AUTHORIZATION_CONTRACT.md",
+      "role": "Demo authorization contract",
+      "bytes": 2833,
+      "sha256": "0e636d1da84236d2e28f5f0d1cc147bb989fe941226c746735f04d06d9fe130f"
+    },
+    {
+      "path": "docs/phase1/INDEPENDENT_REVIEW_GUIDE.md",
+      "role": "Normative review navigation, independence and evidence protocol",
+      "bytes": 6703,
+      "sha256": "f62ef99ab247c726d8f18c726dfaf6a703c377a06f887820fa907f118b496283"
+    },
+    {
+      "path": "docs/phase1/PHASE1_CONTRACT_BASELINE.md",
+      "role": "REM-WP0 closure boundary, decision baseline, sources and carry-forward",
+      "bytes": 18288,
+      "sha256": "1e11e730845c6db5a66f1b63eb49980730f0ea909eac91f404d7a4884dbb2553"
+    },
+    {
+      "path": "docs/phase1/PRIVACY_CONTROL_CONTRACT.md",
+      "role": "Privacy/control contract",
+      "bytes": 9398,
+      "sha256": "a83d20c26dace9f2a1e75f62d4738beebe7c028331e586dc319c07b441853f5e"
+    },
+    {
+      "path": "docs/phase1/PURGE_OPERATION_CONTRACT.md",
+      "role": "Purge and forced-RLS contract",
+      "bytes": 4586,
+      "sha256": "792469244a6229aadbce62f1c856d3f0b60321d2fc8bf090b70a811bf7fbb798"
+    },
+    {
+      "path": "docs/phase1/RECONCILIATION_CONTRACT.md",
+      "role": "Inbox persistence and authorization contract",
+      "bytes": 3477,
+      "sha256": "5a0fe71bfb4a067018e325fcf20b3790bc37270f609b69fa7eaada1c7f9470ab"
+    },
+    {
+      "path": "docs/phase1/TENANT_ISOLATION_CONTRACT.md",
+      "role": "Tenant classification, grants and RLS contract; full 55-table actual-role verification passed in REM-WP1.5 CI run 43683206104",
+      "bytes": 5673,
+      "sha256": "34fe325f8bf7ce6a41f8fb4f1543f198c35b51cb35f7f0a38ec49e03d380fa26"
+    },
+    {
+      "path": "evidence/phase1/authentication-session-policy-matrix.json",
+      "role": "Session policy decision vectors",
+      "bytes": 3570,
+      "sha256": "3c98dd05701c32439ab2859f583ca1144fda8edfb88285236301fdb3b30dafee"
+    },
+    {
+      "path": "evidence/phase1/authority-dependency-inventory.json",
+      "role": "Version 2 D-16 authority scope and lock model; supported race cases, frozen-writer proofs and explicit Phase 2 identity carry-forward",
+      "bytes": 22937,
+      "sha256": "3ef0cf0d81c81bfb92d65fcb3574b808dbdbebc747004de9580da980a9ea89ec"
+    },
+    {
+      "path": "evidence/phase1/bdd-scenarios.json",
+      "role": "Frozen scenario inventory",
+      "bytes": 11664,
+      "sha256": "3971359e02190176afdd6b5ca6ac6b68295b725bc615b8e3ecab38cd4370439e"
+    },
+    {
+      "path": "evidence/phase1/bdd-work-package-map.json",
+      "role": "Scenario-to-task ownership map",
+      "bytes": 30654,
+      "sha256": "7897c6cff4a3f6579e3892957fce18c62d151faca2ba5dcb911827eff9a1ebf1"
+    },
+    {
+      "path": "evidence/phase1/command-contract-vectors.json",
+      "role": "Command contract vectors",
+      "bytes": 6357,
+      "sha256": "0d033e22d7220b523c36d69094cfbfb36cb8e6e08767331603d5035372a2ed1f"
+    },
+    {
+      "path": "evidence/phase1/database-capability-check.md",
+      "role": "Observed local PostgreSQL capabilities and limits",
+      "bytes": 1532,
+      "sha256": "30a80afacbb913625d81d632f4d7502e904556d322fb9cab5b2bb4660031cb69"
+    },
+    {
+      "path": "evidence/phase1/examples/wp0-12.example.json",
+      "role": "Common evidence record example",
+      "bytes": 1100,
+      "sha256": "7659d0af94c97396e89b4f68a59c96c07a1b7d797d0b5b5f450c7de41a1353c0"
+    },
+    {
+      "path": "evidence/phase1/phase0-candidate-verification.md",
+      "role": "Phase 0 exact candidate verification evidence",
+      "bytes": 2935,
+      "sha256": "89394f841e6db1ff90d0e62288989a429f988db77ecb08effe772742bb4ea6a0"
+    },
+    {
+      "path": "evidence/phase1/privacy-field-requirement-map.json",
+      "role": "Privacy requirement-to-field map",
+      "bytes": 17461,
+      "sha256": "036baabc054bebdf1eb13137037521cfe36803da2bf4eeb0625d563a8a25ef58"
+    },
+    {
+      "path": "evidence/phase1/purge-table-policy-matrix.json",
+      "role": "Purge allowlist/row policy",
+      "bytes": 30257,
+      "sha256": "5f5e323d413909928c88b6ac1fb72d955a20c1022b048a59f20e24b0c87e97b9"
+    },
+    {
+      "path": "evidence/phase1/reconciliation-contract-vectors.json",
+      "role": "Reconciliation contract vectors",
+      "bytes": 2691,
+      "sha256": "d58660535622b73a9863bb3a7602f45018eac6f57803fff9d27f42c51db812d2"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.1/2026-11-26/README.md",
+      "role": "WP3.1 test-first runner/profile corrections and candidate-current revalidation outputs",
+      "bytes": 774,
+      "sha256": "1db2aca96047fdfcc174af95f008aa61ac24012b9a18b9d5b5e88346b8e2300d"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-api-regression.log",
+      "role": "WP3.1 current-candidate full API package revalidation",
+      "bytes": 34630,
+      "sha256": "20bd4bcfeda9573b000a9e59f224513a8601b0c3f2c400f8166d211af56bbdee"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-contracts-post-evidence.log",
+      "role": "Post-evidence WP3.1 Phase 1 contracts, graph, feature-sync and gate-manifest validation",
+      "bytes": 1746,
+      "sha256": "3186cad7c83e66d26d41bf659d8dad199c380c4aad8cd0711fcea729db46d1c4"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-profile-green.log",
+      "role": "WP3.1 profile regression green result after removing duplicate simulated consent steps",
+      "bytes": 597,
+      "sha256": "66a96cf01c3fbec4c195e9063b6e6ed8039cb973c6f61760fafa4ead5c32c384"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-profile-red.log",
+      "role": "WP3.1 profile regression red result demonstrating duplicate simulated consent step definitions",
+      "bytes": 2108,
+      "sha256": "37738c42295b4a80fe728bc8db0d141eecbf52cf2d5ab58cbdbf04a19777ba60"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.1/2026-11-26/wp3.1-runner-typecheck.log",
+      "role": "Typecheck after WP3.1 runner correction",
+      "bytes": 1071,
+      "sha256": "210ca8284f5332a14d73d1a511ef359639b5e97cf1882bade52e102b32de7bf2"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.1/candidates/3828824f715cb977ff8b780135f1eb1e59a6ae83/runs/20261126T071752631Z/live-bdd/execution-summary.json",
+      "role": "Clean-start WP3.1 BDD evidence for PRV-006/009 on exact revalidation candidate",
+      "bytes": 610,
+      "sha256": "6d7f796ffa27597d447062d695cd5b400cc58e726ad25bf6d7faf34a0dfba92f"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/README.md",
+      "role": "WP3.2 implementation audit, test-first runner regression and full-suite result index, including retained initial fixture-teardown failure",
+      "bytes": 1430,
+      "sha256": "b889a13ef8385c894651dc063959191e125398b3abfd7dbff837c94517ba8223"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.2/2026-11-26/final-5721b/verify-phase1-contracts-post-evidence.log",
+      "role": "Post-evidence WP3.2 contract, graph, feature-sync and gate-manifest validation",
+      "bytes": 1746,
+      "sha256": "6addf4bc6dae6da97c97172967b66529a26bfed89a564d8b46e32bb801b82c1d"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.2/candidates/cb28de2d0516655f5ba47c4c3b5638a98c008f8e/runs/20261126T060211589Z/live-bdd/execution-summary.json",
+      "role": "Clean-start live WP3.2 BDD evidence for PRV-001/002/003/004 on the exact candidate",
+      "bytes": 550,
+      "sha256": "18915b25b3da15122969aab8b6e6c5a60870ddf7eff18a7170492fdecaf17f42"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.3/2026-11-26/architecture.log",
+      "role": "REM-WP3.3 architecture dependency verification output",
+      "bytes": 524,
+      "sha256": "73809ceb60e8bafab5e41fde9a7321f558692f9ca768a0b4012df036491a630d"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.3/2026-11-26/consent-api.log",
+      "role": "REM-WP3.3 authenticated Fastify/PostgreSQL consent API output",
+      "bytes": 837,
+      "sha256": "3356e161a99936fce6ca775dc6d1d02290b7ff3a66864737ca5bb12bf738ba8d"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.3/2026-11-26/consent-db.log",
+      "role": "REM-WP3.3 restricted-role PostgreSQL repository integration output",
+      "bytes": 676,
+      "sha256": "8b55e28bc8fe13a3c70f3c5663d10c3bc3bfbc08f89de68e7905bfc2a9bce9d3"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.3/2026-11-26/consent-domain.log",
+      "role": "REM-WP3.3 focused consent unit-test output",
+      "bytes": 740,
+      "sha256": "500a45965f281ea8c41c55077f8930ed6498d0e11190d659add2fd36373892b8"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.3/2026-11-26/full-api.log",
+      "role": "REM-WP3.3 candidate-local full API suite; 12 files/36 tests passed",
+      "bytes": 34778,
+      "sha256": "8724d5b482e1260196a577e7ccb1f1dfa55d2f5dece48cee06c6b223a567038e"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.3/2026-11-26/full-db.log",
+      "role": "REM-WP3.3 candidate-local isolated full database suite; 16 files/92 tests passed",
+      "bytes": 20215,
+      "sha256": "734d7a42bcbb03cb3f527d89bfb89dbd1704fbabb079ff0beec6d8b9d28feebb"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.3/2026-11-26/phase1-contracts.log",
+      "role": "REM-WP3.3 Phase 1 contracts, dependency graph and manifest validation output",
+      "bytes": 1746,
+      "sha256": "055ae18ca36d3b9680416f8ec233aceb064a549414dcdd0990ce4f8a2ca0b537"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.3/2026-11-26/trace.log",
+      "role": "REM-WP3.3 scenario traceability verification output",
+      "bytes": 687,
+      "sha256": "4ffd3e7fcb00ba2c3f26128b7e4779c04bf15624c128be7dc3c269f50b80d59f"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.3/2026-11-26/typecheck-v4.log",
+      "role": "REM-WP3.3 full workspace typecheck output",
+      "bytes": 1071,
+      "sha256": "210ca8284f5332a14d73d1a511ef359639b5e97cf1882bade52e102b32de7bf2"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.4/2026-11-26/blocker-assessment.md",
+      "role": "REM-WP3.4 predecessor, provider and persistence-path audit; exact owner decision needed before product implementation",
+      "bytes": 3139,
+      "sha256": "40d5bc1364a84f946294d4fdc91b081bd637ef9153be615910e62b77a88515f4"
+    },
+    {
+      "path": "evidence/phase1/remediation/wp3.4/2026-11-26/key-provider-lifecycle-characterization.log",
+      "role": "Focused WP3.4 lifecycle boundary characterization output; 2 tests passed",
+      "bytes": 846,
+      "sha256": "3c857a384b152502d7e5e388a836ad466c8b9ed4eb1cf767b7ebd3478226cd0c"
+    },
+    {
+      "path": "evidence/phase1/reviews/6ce5b0d8d88d/sha256-manifest.json",
+      "role": "Immutable historical candidate manifest for 6ce5b0d88d; not evidence for later source or document versions",
+      "bytes": 30261,
+      "sha256": "1261baa3613ad7dcc908c8b6d4e231dcfa7bfb356011b57962d6e989d717b7a2"
+    },
+    {
+      "path": "evidence/phase1/reviews/phase1-review-6ce5b0d8d88d-gemini-3.8-flash-v1.md",
+      "role": "Historical independent Phase 1 plan review for candidate 6ce5b0d88d; accepted/implementation authorized; does not review later amendments",
+      "bytes": 25678,
+      "sha256": "876ee8c47952ea35da04c17a2098c9bd03dff7cf39a9b5e1c4523677057749bf"
+    },
+    {
+      "path": "evidence/phase1/reviews/phase1-v2.1-review-disposition.md",
+      "role": "Disposition of supplied 2026-11-08 review findings",
+      "bytes": 6992,
+      "sha256": "3667461dca494e48a745a00d7c6baae0b4f365daff90b876bfe10b0378f6368e"
+    },
+    {
+      "path": "evidence/phase1/reviews/prototype7-current-worktree/SHA256SUMS.txt",
+      "role": "SHA-256 verification for Prototype-7 dirty-worktree raw evidence",
+      "bytes": 452,
+      "sha256": "eb0962505d4dc6ef71dae3c5d5282bc2da884fe632dc86f8a94be34a95a49df3"
+    },
+    {
+      "path": "evidence/phase1/reviews/prototype7-current-worktree/phase1-contracts.raw.log",
+      "role": "Current dirty-worktree focused contract test output; 112 passing tests, not candidate-pinned",
+      "bytes": 696,
+      "sha256": "6f2b5ada975456bcfbc7cfe499fa8ad1a521e3ed881548ab1dc920e4d117c2b4"
+    },
+    {
+      "path": "evidence/phase1/reviews/prototype7-current-worktree/phase1-structural-validator.raw.log",
+      "role": "Current dirty-worktree structural validator output; graph and contract structure only, not product behavior",
+      "bytes": 757,
+      "sha256": "0aea62b36a202b0a8eaa1d9bbfc4bf1cc587530ed6f546d35be8483497605091"
+    },
+    {
+      "path": "evidence/phase1/reviews/prototype7-current-worktree/runtime-and-candidate-context.txt",
+      "role": "Observed Node/npm versions, HEAD and dirty-worktree limitation for Prototype-7 local validation",
+      "bytes": 387,
+      "sha256": "5e640c7d7360906249ed188442d18312e08c02d76d5613fe88c629a7e967f593"
+    },
+    {
+      "path": "evidence/phase1/reviews/prototype7-final-readiness-reconciliation.md",
+      "role": "Prototype-7/8 bounded roadmap/readiness rulings, WP2/WP5 entry gates, D-16 provisioning correction, validation evidence and explicit implementation boundaries",
+      "bytes": 11616,
+      "sha256": "1a322176b1323980c3fdb5fb6e24519bc52bf65d51fc49f9912bbd8b9c5986eb"
+    },
+    {
+      "path": "evidence/phase1/reviews/wp1.2-plan-review-disposition.md",
+      "role": "Disposition and implementation mapping for the supplied 2026-11-09 REM-WP1.2 review",
+      "bytes": 11208,
+      "sha256": "5e89b8f43c1dca9925fd4678e67eaff3f905b10a4efce9a8287b4d65be6d7a93"
+    },
+    {
+      "path": "evidence/phase1/reviews/wp1.6-plan-review-disposition.md",
+      "role": "Disposition of user-supplied REM-WP1.6 plan review; maps requested findings to plan amendments and unresolved pre-implementation gates",
+      "bytes": 9987,
+      "sha256": "ea702cc2addc24aefccc482eff545910286042f0cd1ae4e3e0aea2d61f3359c9"
+    },
+    {
+      "path": "evidence/phase1/runtime-mode-matrix.json",
+      "role": "Runtime profile contract",
+      "bytes": 1987,
+      "sha256": "0292c61bad5afbe406d711f28e8dc982fb92e5e6c6e54c2d11747bea3d57043b"
+    },
+    {
+      "path": "evidence/phase1/task-dependencies.yml",
+      "role": "Normative task graph; JSON parsing is normative",
+      "bytes": 29954,
+      "sha256": "f698a0dbe54f1cf1ad97e744f706f801c76ee351cb3345a716670ff9896d5403"
+    },
+    {
+      "path": "evidence/phase1/task-evidence.schema.json",
+      "role": "Task record schema",
+      "bytes": 11115,
+      "sha256": "9ffdcb3e96bb310b8335adcc207d3f7d12afea819e398ab0610f6c824ddc39b8"
+    },
+    {
+      "path": "evidence/phase1/tasks.json",
+      "role": "Common task completion records and carry-forward evidence",
+      "bytes": 29593,
+      "sha256": "6fcdaff7ba2f16376b276b54c2405464ba94c48352666da50285e944474fa8b4"
+    },
+    {
+      "path": "evidence/phase1/tenant-table-inventory.json",
+      "role": "55-table migration inventory preserving pre-0013 baseline RLS fields and linking completed REM-WP1.5 runtime verification",
+      "bytes": 18716,
+      "sha256": "ca37b8afcedfa515f5194cf481ad5e4f9627210a007507631dc56d2b8b7a35ed"
+    },
+    {
+      "path": "evidence/phase1/tenant-table-policy-matrix.json",
+      "role": "Normative 55-table RLS/grant matrix with REM-WP1.5 actual-role CI verification status and restricted outbox capability",
+      "bytes": 89411,
+      "sha256": "c02994ca6f66642296741dfb0a104ea01e679d15052aafa39af2ae9b0ec6578f"
+    },
+    {
+      "path": "evidence/phase1/wp0-closure-readiness.json",
+      "role": "REM-WP0 closure evidence summary",
+      "bytes": 1602,
+      "sha256": "856d540e1dfc41fa3900c8f55998dbf5edefa33476ac159486fe6233f99141e2"
+    },
+    {
+      "path": "evidence/phase1/wp0.1-command-id-digest-tdd.md",
+      "role": "REM-WP0.1 contract TDD evidence",
+      "bytes": 2992,
+      "sha256": "a856b68e8f92feead0fd2459d0628fdd8bffe776ecf5b07503dd01bf7fd3b30a"
+    },
+    {
+      "path": "evidence/phase1/wp0.8-boundary-tdd.md",
+      "role": "REM-WP0.8 boundary TDD evidence",
+      "bytes": 1103,
+      "sha256": "1d3b06e511b2642ff483bebefa021624204da04f651707d3a286a21f900c50a4"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/domain-tests-npm12.2.log",
+      "role": "REM-WP1.1 focused domain tests rerun under npm 12.2.0",
+      "bytes": 2398,
+      "sha256": "cb195e05e368a5d9e3a48a0068b16b0b17fe0d2803e179abf2a5aa92be2946ea"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/domain-tests.log",
+      "role": "Raw REM-WP1.1 domain contract and digest test output",
+      "bytes": 2207,
+      "sha256": "950fad17125a6b6b7b950fba82792a912511ed92b1f12f3233d2ac9e7cf488af"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/migration-test-npm12.2.log",
+      "role": "REM-WP1.1 PostgreSQL migration gate rerun under npm 12.2.0 against isolated symphony_phase1_test; 3 files / 11 tests passed",
+      "bytes": 2504,
+      "sha256": "4a805035c9c94934f47a8322e3687e12ddcf3a3bb6b861f191f69f987f9bbefd"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/migration-test.log",
+      "role": "Raw PostgreSQL migration test output for REM-WP1.1",
+      "bytes": 2432,
+      "sha256": "4a731a410970954b51ca1d1edec06a468a70972153d23d2399ed144e389cd925"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/npm-version-npm12.2.txt",
+      "role": "Direct npm CLI version output: 12.2.0",
+      "bytes": 8,
+      "sha256": "9c53c3fb8889a004fbbd5feef5653e22df04022c8500bbc4ba12aba70b58893d"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/phase1-contracts-npm12.2.log",
+      "role": "Phase 1 contract validator rerun under npm 12.2.0 after gate-status correction",
+      "bytes": 1516,
+      "sha256": "24cb861fe1ff439bd99b5894a07bab3fe5bbd3c70a09c2419cacc42454cdb090"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/phase1-contracts.log",
+      "role": "Raw Phase 1 contract-validator tests and current REM-WP0.13/REM-WP1 gate status output",
+      "bytes": 1276,
+      "sha256": "284bca22407e3a5f898d0f7c216e466d2ac610ff7560c8ed3ad6f1b5d48a4463"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/task-evidence.json",
+      "role": "REM-WP1.1 closed task record; implementation, focused checks, PostgreSQL integration and task gate passed",
+      "bytes": 4457,
+      "sha256": "02e78bafb75a1cbfa96dfb4e76627a82eaefa4c7492c49bd8f7e7b401b0cb737"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/typecheck-v4-npm12.2.log",
+      "role": "Workspace typecheck rerun under npm 12.2.0",
+      "bytes": 1071,
+      "sha256": "210ca8284f5332a14d73d1a511ef359639b5e97cf1882bade52e102b32de7bf2"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/typecheck-v4.log",
+      "role": "Raw repository typecheck output for REM-WP1.1 candidate",
+      "bytes": 772,
+      "sha256": "b34b946f44342bb94ba82b02c204b24fe9b5d017e6fc84b4c30df450dfd74f7e"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/verify-arch-npm12.2.log",
+      "role": "Architecture check rerun under npm 12.2.0",
+      "bytes": 524,
+      "sha256": "eef5c491a9fd3e26ca1da20fd178d5dce56cd89865ab6a185c262b0638708033"
+    },
+    {
+      "path": "evidence/phase1/wp1.1/verify-arch.log",
+      "role": "Raw architecture dependency validation output for REM-WP1.1 candidate",
+      "bytes": 286,
+      "sha256": "93eb0340b1490a10f9c64281bc53d8cfaa1ec2e6280e245c58de4e3d8ded05fb"
+    },
+    {
+      "path": "evidence/phase1/wp1.2/task-evidence.json",
+      "role": "REM-WP1.2 completed task evidence; REM-WP1.2-A and REM-WP1.2-B passed against source commit 29317ff15dbb8010aa8768bb9ae451b54476875d using installed Node 26.7.0/npm 12.2.0 and PostgreSQL 18.0 (package build 18.0-2); no independent closure review claimed",
+      "bytes": 6366,
+      "sha256": "127f71ba9a8bcfaee9b90be1c85fa0918919ea44869ef2a9d27512e7a31b6597"
+    },
+    {
+      "path": "evidence/phase1/wp1.3/task-evidence.json",
+      "role": "REM-WP1.3 predecessor regression evidence pinned to tested source commit fb3d4f2cf6b1023cca5e90f2768783c892c96d13; local pass only, no hosted CI or independent review claim",
+      "bytes": 6468,
+      "sha256": "1f869ec561ff2ee189c0e1e645064674d7ab6ec9f2f5d502c2ebd57607e2d52d"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/app-role-reconciliation-tests.log",
+      "role": "REM-WP1.4 restricted symphony_app PostgreSQL run proving grants, forced RLS, denied DELETE, tenant isolation and pooled context reset",
+      "bytes": 2613,
+      "sha256": "3333641dd46692f2f77285a83a69d8efdbc90e9a18de1256d4ffd44b4e8ab557"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/domain-tests.log",
+      "role": "REM-WP1.4 command-bus and REM-WP3.6 generic encryption focused domain tests",
+      "bytes": 11688,
+      "sha256": "d7c5216d860c913da2279383a3bccf60acd52f60457394ebe80fd6ac9dc8a70f"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/migration-tests.log",
+      "role": "REM-WP1.4 forward migration integration suite, including schema/RLS assertions",
+      "bytes": 2817,
+      "sha256": "d75c670d02b426f3c39567722cc20f38cf6d234758143e88ecf081f4c25b598c"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/phase1-contracts.log",
+      "role": "Phase 1 contract and task graph validation including the updated tenant inventory",
+      "bytes": 1663,
+      "sha256": "8e6394debf98cd99654610fd816cfc463c06c6c0cf97f4d73179e4d88fd54ddb"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/postgres-reconciliation-tests.log",
+      "role": "REM-WP1.4 PostgreSQL receipt/inbox and real TCP COMMIT-loss results",
+      "bytes": 1946,
+      "sha256": "387e5cd2116ffd38b86b08e3a328c82813b34fe4f69ac10be143ac52f11a85b9"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/red-test-record.md",
+      "role": "REM-WP1.4 observed red assertion and explicit missing raw-output limitation",
+      "bytes": 798,
+      "sha256": "9be87b6b9298c9ddb2eaab50f34a35675036911e1c03e72fe661d82a0c2d7a00"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/task-evidence.json",
+      "role": "REM-WP1.4 closure evidence; restricted app-role reconciliation integration and focused gates passed",
+      "bytes": 5638,
+      "sha256": "df07c6b99a68c141fed74c5eeea440ba55ccda45f84afc8abbafbb184a1b742d"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/typecheck-v4.log",
+      "role": "Workspace typecheck after REM-WP1.4 implementation",
+      "bytes": 1030,
+      "sha256": "435842d3f0731a323423ef4c6b299ea8242f52a00aa6d42d75dd3ef6a4314c41"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/verify-arch.log",
+      "role": "Architecture/dependency gate after REM-WP1.4 implementation",
+      "bytes": 544,
+      "sha256": "da5a6a78b2e0b87114c22cdfe50e6d2e5601909fcdc826e8552c7c67a3f5e783"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/verify-trace.log",
+      "role": "Traceability gate after REM-WP1.4 implementation",
+      "bytes": 832,
+      "sha256": "c517ca70dcb08db7032924f5ce3990ccdccf3e0e894eda147b74d62453303642"
+    },
+    {
+      "path": "evidence/phase1/wp1.4/wp13-wp12-regression-tests.log",
+      "role": "REM-WP1.2/REM-WP1.3 PostgreSQL regressions after the shared tenant-context runner change",
+      "bytes": 5255,
+      "sha256": "e539bd50ab666fbcb6eee87dd4a27a88e19dbae84bd4ab443bbf235beca12597"
+    },
+    {
+      "path": "evidence/phase1/wp1.5-tenant-policy-manifest.json",
+      "role": "Frozen REM-WP1.5 table-by-table policy specification; see the REM-WP1.5 task record and candidate-bound CI/local artifacts for the exact verification scope and SHA",
+      "bytes": 90800,
+      "sha256": "e5226a0337a0137f8f29563e0b347073a225bfb59171a21058fd3cd8cbbdfb18"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/ci/d7fbf5851b11b07b65bde36f062db7b21f487947/SHA256SUMS.txt",
+      "role": "Checksums for retained candidate-pinned REM-WP1.5 CI raw logs and metadata",
+      "bytes": 943,
+      "sha256": "4e3166c9d75ff803916857aab769cd119dcd7a5c84babdb3dcde0a5ca6a1d934"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/ci/d7fbf5851b11b07b65bde36f062db7b21f487947/run-summary.md",
+      "role": "REM-WP1.5 CI run 43683206104 acceptance summary with gate mapping, prerequisite reconciliation, and explicit scope boundary",
+      "bytes": 3077,
+      "sha256": "e987b7ad2193d70dda1feb29a0de70804d416e2f573a8c8457d803422cfc7db2"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local-verification.md",
+      "role": "Historical and current local REM-WP1.5 results, including 2026-11-15 implementation tests; current worktree is not a CI-passed candidate",
+      "bytes": 7864,
+      "sha256": "0bd86857b03f0e74f7b259edca243e6e62404a9b81dee3f31e8ba46721a41746"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-14/BDD-AUD-005-contract-and-path.md",
+      "role": "BDD-AUD-005 public denial contract rationale and the real PostgreSQL app-role, RLS, audit and cleanup assertions",
+      "bytes": 3043,
+      "sha256": "73fae02a637cd92367a74350058ef326fc9a247987355a8a7b927969b35dbfa9"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-14/implementation-verification.md",
+      "role": "Historical local execution results, raw artifact checksums, and mapped Phase 1/Phase 2 failures; superseded for REM-WP1.5 closure by the candidate-bound CI run",
+      "bytes": 9158,
+      "sha256": "9204763f98728ec0c1a9880135baef70d25807067dbdf9d97aca7a7b5c5b7024"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-14/raw-log-sha256.txt",
+      "role": "Complete SHA-256 manifest for all retained local REM-WP1.5 raw logs",
+      "bytes": 2394,
+      "sha256": "754468a1397dc523ea77cb4c4f87a83c7f60eef4778affe1d2dc4cd71f4b8e7b"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/archive-independent-verifier.red.raw.log",
+      "role": "TDD red-phase evidence: generated source review ZIP did not yet invoke the independent archive verifier",
+      "bytes": 1328,
+      "sha256": "8da31b26d0ca90dffb63ff42edd11b3c17b1bfe494fd6abab0b6dc979f842679"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/archive-nested-container.red.raw.log",
+      "role": "TDD red-phase evidence: the initial source-review builder included a tracked ZIP that could hide prohibited nested members",
+      "bytes": 1268,
+      "sha256": "57f3296b0d64f6829c56385d4b6529aec1847a4db75e178d00ae1e3a1e6f756f"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/ci-follow-up-review.md",
+      "role": "Review and remediation record for the runner npm 11.19 mismatch and tee pipeline exit masking; local tests only, no GitHub query or CI pass claimed",
+      "bytes": 10674,
+      "sha256": "7d3a87d93544584e2c32a8195c461fc15dea9f8e1b0cbb5f4d77ed74ddde164b"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-archive-hygiene.raw.log",
+      "role": "Current-worktree archive safety unit tests and independent archive hygiene verifier",
+      "bytes": 1511,
+      "sha256": "b9e0b74b312b72db62b4a446a9e6a68046c24a458e17733a8374f7b2f3f94224"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-bdd-wp1.5.raw.log",
+      "role": "Current-worktree BDD-AUD-005 PostgreSQL-backed tenant-isolation scenario; 1 scenario and 7 steps passed",
+      "bytes": 97,
+      "sha256": "54e47f429c34117804ee77d7fd128cfc26d3f8a1d94f3b1efeaada7a1d4910b7"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-closeout-sha256.txt",
+      "role": "SHA-256 manifest for local REM-WP1.5 raw logs, source-review ZIP/member report, sanitized role metadata, and REM-WP1.3 task evidence",
+      "bytes": 2843,
+      "sha256": "04f74529501d9fcf1101bb844d6007e9eea6531cc18259cca1569f06589326d1"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-contracts.raw.log",
+      "role": "Earlier current-worktree npm 12.2.0 Phase 1 contract/structural run; 109 tests passed before adding the app-role wiring regression",
+      "bytes": 1560,
+      "sha256": "66578bcf1a6237f322030331f7552552751b068fbfa44f1e6b4949b2625c6a92"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-db-role-state.json",
+      "role": "Sanitized post-run database/role identity confirmation; migration membership was restored and app role remains restricted",
+      "bytes": 288,
+      "sha256": "93db4f7e85452be369bc8b5bde5ff88106f54425044930ac778df04b0b0fa6e6"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-db-suite-bootstrapped.raw.log",
+      "role": "Current-worktree PostgreSQL 18 database regression suite; 62 tests passed using the separate migrator identity",
+      "bytes": 12948,
+      "sha256": "5e3bef23cce02b0eb0dce5d736dce9e5873cd5ef32f194464615ed7a51924059"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-db-suite.raw.log",
+      "role": "Superseded first local DB-suite attempt showing migration-role URL bootstrap mismatch; final corrected run is final-db-suite-bootstrapped.raw.log",
+      "bytes": 15700,
+      "sha256": "f3419019cca04e0ea4b4504963d0a12e7a63952050e9437a1b0b380d67c2a2e3"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-domain-unit.raw.log",
+      "role": "Current-worktree REM-WP1.3 domain unit regression suite; 92 tests passed",
+      "bytes": 11349,
+      "sha256": "a2fd84e0d8ec8e759bf0e6f0fcf9d8f9a7713f5cc1461286fc311e5b52fbe3fc"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-phase1-contract-tests.raw.log",
+      "role": "Current-worktree Phase 1 contract regression output; 110 tests passed",
+      "bytes": 692,
+      "sha256": "484eb5c7c7ef9b727c24a9f65eb3f909b0795fa69c3ee9c6512187ae9358c79d"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-phase1-structural-validator.raw.log",
+      "role": "Current-worktree Phase 1 task/dependency/BDD and tenant-inventory structural validation",
+      "bytes": 745,
+      "sha256": "aa63ddb9247d1754b7a4ed3f5797a46f33e90a57063cccfa00897b108c145255"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-typecheck-v4.raw.log",
+      "role": "Current-worktree project-reference build and six workspace typecheck output",
+      "bytes": 180,
+      "sha256": "f1962d6734e45479391ec1ca598ec9d408f2fe12e150bde8f07c9f5f2139bba4"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-verify-arch.raw.log",
+      "role": "Current-worktree architecture dependency check; 134 modules and 266 dependencies",
+      "bytes": 80,
+      "sha256": "65acfa9e7f6637ef772fd77d957ae1288e45d003fd47af4e067d976427a53deb"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/final-verify-trace.raw.log",
+      "role": "Current-worktree traceability gate; all 26 hard non-WIP scenarios are mapped",
+      "bytes": 500,
+      "sha256": "8fb5a2c451e3c81354ce3c1da2590f4f24005a1b6e1708b8134a4e34940553a8"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/security-audit-app-role.raw.log",
+      "role": "Restricted symphony_app security-attempt persistence integration; identity and database/version preconditions passed",
+      "bytes": 1118,
+      "sha256": "7fe24e32821204f288c70ad8828db6d9e458d0520edc92711f98db3335cc7ece"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/security-audit-role-contract.red.raw.log",
+      "role": "TDD red-phase evidence for the REM-WP1.2 security-audit test incorrectly using the migration role",
+      "bytes": 6368,
+      "sha256": "5fd7f532ad2446a45924f3b39124f6826b11d03c38e1d9d4d51f59c378dda0a3"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/source-review-archive-builder.raw.log",
+      "role": "Raw source-review archive builder output including the exact commit, independent verifier pass, and excluded opaque archive paths",
+      "bytes": 421,
+      "sha256": "0eacde80fcc7fbd5d11fd2fda432533299c18f194fd581bee7d8c6f2b92175a8"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/source-review-fb3d4f2.members.txt",
+      "role": "Complete member-name listing for the source-review archive; no member contents are included",
+      "bytes": 55067,
+      "sha256": "3622bf50bfda89266f7cc1661f8a80e8948fde3bbcf23fbef53a77493f43380b"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/source-review-fb3d4f2.report.json",
+      "role": "Source-review archive commit, member count, SHA-256 hashes, exclusion list, and verifier result",
+      "bytes": 584,
+      "sha256": "f9523dd8572bd92404d86b9cb2853a488325e0ab0c68876d0e35d44d1eaacec6"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/local/2026-11-15/source-review-fb3d4f2.zip",
+      "role": "Safe source-review archive of commit fb3d4f2cf6b1023cca5e90f2768783c892c96d13; independent archive verifier passed and three nested archives were excluded",
+      "bytes": 6996539,
+      "sha256": "dcf650bee80683c3f42cfb63da0c89155d345c29a9e6c5bf2bfbe305df9df86f"
+    },
+    {
+      "path": "evidence/phase1/wp1.5/task-evidence.json",
+      "role": "Historical REM-WP1.5 record pinned to candidate d7fbf5851b11b07b65bde36f062db7b21f487947; retain as candidate-specific CI evidence and do not treat it as proof for the reopened final-closeout worktree",
+      "bytes": 12204,
+      "sha256": "2e48ab448b0659528785d9907ac53df27251fca31cdbfa72a3aae5c34ece3a1b"
+    },
+    {
+      "path": "evidence/phase1/wp2.3/README.md",
+      "role": "REM-WP2.3 bounded command scope and required contract artifact; no command IDs or completion evidence are invented",
+      "bytes": 5574,
+      "sha256": "f49bb08e9b6909eb292942692b5936a9b7814777fe4a97345e8c49a75a32d09f"
+    },
+    {
+      "path": "evidence/phase1/wp2.4/authority-scope-serialization-spec.md",
+      "role": "Normative shared D-16 contract; REM-WP2.6 implements scope infrastructure and frozen-writer enforcement, while REM-WP2.4 proves mutation serial orders and immutable history",
+      "bytes": 23044,
+      "sha256": "6c31031b9a2a4dd5f2f03dbb3629cf6a3f149ed938bf39b48a7b09ff9ff0e1a6"
+    },
+    {
+      "path": "evidence/phase1/wp2.6/README.md",
+      "role": "REM-WP2.6 infrastructure boundary, candidate-bound acceptance evidence, verified results and remaining boundary",
+      "bytes": 3519,
+      "sha256": "f72c8c25effe983762a43292b7ee52a3111933123af15dd5e5979526c6b04e96"
+    },
+    {
+      "path": "evidence/phase1/wp2.6/local/2026-11-20/working-tree-verification.json",
+      "role": "Local REM-WP2.6 verification summary and raw-log hashes; explicitly uncommitted and not task-gate evidence",
+      "bytes": 1970,
+      "sha256": "ed997fe4bc72d5c1e88d7d08ca4307dc82b3e1ecf10582f266ddadc7b2f9c8a5"
+    },
+    {
+      "path": "evidence/phase1/wp3.1/task-evidence.json",
+      "role": "REM-WP3.1 implementation acceptance plus clean-candidate revalidation on 3828824f715cb977ff8b780135f1eb1e59a6ae83",
+      "bytes": 7222,
+      "sha256": "969dc0a78b71c0747f911922c4314b84aeed865ef5e234d13bd0f013d7f6cfd0"
+    },
+    {
+      "path": "evidence/phase1/wp3.2/task-evidence.json",
+      "role": "Candidate-bound REM-WP3.2 acceptance evidence for clean candidate cb28de2d0516655f5ba47c4c3b5638a98c008f8e",
+      "bytes": 9117,
+      "sha256": "68e76c38c0aa5f1f9f8c3658988dc08297aed15a16cfbf811ee41c11ea9cf628"
+    },
+    {
+      "path": "evidence/phase1/wp3.3/task-evidence.json",
+      "role": "Candidate-bound REM-WP3.3 acceptance evidence for source candidate 60c5aa319eb51306f08750a45d51c3e883fbccdd",
+      "bytes": 8758,
+      "sha256": "24ce6be245c0b59161b6e1ea1afae0789ddd204a46376b1fb8f54b121b469288"
+    },
+    {
+      "path": "evidence/phase1/wp3.6/provider-contract-tests.log",
+      "role": "Focused REM-WP3.6 provider contract test result",
+      "bytes": 343,
+      "sha256": "1d4ef8b05bdd115d18dfeed8e7b80f52f26d7a291f79f5fc99e94d7d7fbbeb4b"
+    },
+    {
+      "path": "evidence/phase1/wp3.6/task-evidence.json",
+      "role": "Standalone REM-WP3.6 provider contract and typecheck gate evidence",
+      "bytes": 2413,
+      "sha256": "fddde14df9545353d522c505ae37c8d80ceab761aa5653e8ca87360fb38844fa"
+    },
+    {
+      "path": "evidence/phase1/wp3.6/typecheck.log",
+      "role": "REM-WP3.6 full workspace typecheck result",
+      "bytes": 127,
+      "sha256": "c62007d1c06d9154bb14943dfc6b894f279d89135974a5670273c0a0cd852991"
+    },
+    {
+      "path": "evidence/phase6/bdd-scenarios.json",
+      "role": "Original Phase 6 BDD acceptance manifest; preserves BDD-AUD-016 under owner-approved D-13 Option A",
+      "bytes": 619,
+      "sha256": "820cc4f0b199622d676707152a563fee1718848c3d5de2576ac53e755282cd76"
+    },
+    {
+      "path": "evidence/phase6/bdd-work-package-map.json",
+      "role": "Maps BDD-AUD-016 to REQ-AUD-007, IMP-P6-WP6.2 and the real validation-run/rule-update persistence path",
+      "bytes": 1111,
+      "sha256": "f61ad14366cf567ea32459f7d2229375af8a4d46d5015404ae7483807d596d49"
+    },
+    {
+      "path": "features/01_enrollment_and_handover.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 7581,
+      "sha256": "8c1a7ebe64ad5039e40faaa43b78958765182caa6fe8f9a54c2d4d25a9be6202"
+    },
+    {
+      "path": "features/02_identity_privacy_and_access.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 11874,
+      "sha256": "1fe4d07094c266580639df1176cf5474e3ead3bd92fcb1c6812b90c7fe811a01"
+    },
+    {
+      "path": "features/03_evidence_standing.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 8202,
+      "sha256": "dab7225279ca5f6d0c6202e7a00e77f8341230b4d108b190a62678281b8b8165"
+    },
+    {
+      "path": "features/04_duty_process_records.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 6318,
+      "sha256": "6ded42bc07e7211188f34af007e7d1c15ca4c881acec4d0ad2d2f8f2413c5009"
+    },
+    {
+      "path": "features/05_internal_field_verifier.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 6983,
+      "sha256": "1d6109d925b8324f37b9b3b582bcee9675dd0dfcc0d6e42698144c3bf04084e8"
+    },
+    {
+      "path": "features/06_bylaws_precedence_and_requirements.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 12290,
+      "sha256": "a5d4c313eb05884ed025f9dea7cbae3003929c30aabecff5b5db86c7a2fd8d77"
+    },
+    {
+      "path": "features/07_governance_positions_and_appointments.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 12504,
+      "sha256": "b60d63c0910efe8ea251c7b665a8d8e4565fce0c6607a58f48d140f281699e6f"
+    },
+    {
+      "path": "features/08_meetings_and_resolutions.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 10704,
+      "sha256": "f465b9ec7bfa26da1726391ac76be36cf27683209408896d6e72848ab9c5abcf"
+    },
+    {
+      "path": "features/09_commands_audit_and_integrity.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 6062,
+      "sha256": "17a77b59d796d4a8189fc30296e2d6fbfa320d7c2766460f3767810b62ca7116"
+    },
+    {
+      "path": "features/10_workspace_and_capabilities.feature",
+      "role": "Runnable BDD copy consumed by repository cucumber configuration; compare with canonical source",
+      "bytes": 9258,
+      "sha256": "cc2882e299bab02dfb86b3629ef07b7953f2695dccb9baa181476340b5ca6dc1"
+    },
+    {
+      "path": "migrations/0001_kernel.sql",
+      "role": "Current historical database schema and receipt baseline",
+      "bytes": 5564,
+      "sha256": "fcbd29cd88044a498b3b72cde768a69e735dd7bcd0d394747b8550d54cd76c5f"
+    },
+    {
+      "path": "migrations/0002_identity.sql",
+      "role": "Current historical database schema",
+      "bytes": 12267,
+      "sha256": "35f8cf5b57321b3d43da5edcd00827bf20f0cde342a21f11e5412542421b5192"
+    },
+    {
+      "path": "migrations/0003_policy.sql",
+      "role": "Current historical database schema",
+      "bytes": 8887,
+      "sha256": "e9b25ebfd34fedccfd50c4068b34753adecbd7e8666bfb4c31b3cfab58be1124"
+    },
+    {
+      "path": "migrations/0004_enrolment.sql",
+      "role": "Current historical database schema",
+      "bytes": 5556,
+      "sha256": "e234c671b9747f77227372c14aa625e71829c3074c8f8d50aea2e56bd6286c82"
+    },
+    {
+      "path": "migrations/0005_evidence.sql",
+      "role": "Current historical database schema",
+      "bytes": 15176,
+      "sha256": "0c5e5265ed99646e279804bf1a4017e1baa6192c60d1c2fe44ef2a9c227907eb"
+    },
+    {
+      "path": "migrations/0006_legal.sql",
+      "role": "Current historical database schema",
+      "bytes": 11087,
+      "sha256": "0a214fc7e28e69606d9be1f519f786da5ac58135585c3af5cd97080dad1b045a"
+    },
+    {
+      "path": "migrations/0006b_governance_stub.sql",
+      "role": "Current historical database schema",
+      "bytes": 1871,
+      "sha256": "94f6ed6bae5e548c565998922a31b8b678671aaca632ec6944aa671876af3bbc"
+    },
+    {
+      "path": "migrations/0007_aggregate_states.sql",
+      "role": "Current historical database schema",
+      "bytes": 831,
+      "sha256": "94e4d83100aa41f1d24f55e094c68aeb3594980371cd913ea1a66ab058a5542a"
+    },
+    {
+      "path": "migrations/0008_rls_tenant_isolation.sql",
+      "role": "Current historical RLS setup and transition context",
+      "bytes": 2176,
+      "sha256": "de27da20e8061b86470f3806188717af9a3db1d77f868c610a43ccdd2828345f"
+    },
+    {
+      "path": "migrations/0009_command_receipts_v2.sql",
+      "role": "REM-WP1.1 forward migration for the composite, versioned command receipt schema only",
+      "bytes": 1885,
+      "sha256": "f81573de4b367856b20fa68157e4bb0a3a7ca81613470bb07888fdd8038e60e6"
+    },
+    {
+      "path": "migrations/0012_reconciliation_inbox.sql",
+      "role": "REM-WP1.4 encrypted reconciliation inbox schema, expiry tombstone invariant and forced tenant RLS; REM-WP1.5 migration 0013 owns runtime grants",
+      "bytes": 1943,
+      "sha256": "8940a9688034ca5a6d814cb281141bca8584e7212775a7a8d4ef11184b7891ca"
+    },
+    {
+      "path": "migrations/0013_tenant_rls_app_role.sql",
+      "role": "REM-WP1.5 tenant RLS policy and application grant migration; verification claims are candidate-specific and recorded in evidence/phase1/wp1.5/task-evidence.json plus its linked artifacts",
+      "bytes": 25606,
+      "sha256": "f92f2fdbd98f5660b07e8b709d814d2af43d29319f2ab082e2512129c28ed8d7"
+    },
+    {
+      "path": "migrations/0019_authority_scope_versions.sql",
+      "role": "REM-WP2.6 D-16 authority-scope version table, RLS, grants and bootstrap migration; applied and exercised by the retained PostgreSQL 18 candidate evidence",
+      "bytes": 7849,
+      "sha256": "fe17e8bc602ef945e8ea3a0e988e03e175a480091b5d5b397dcbd4a66864ddc5"
+    },
+    {
+      "path": "migrations/0020_authority_scope_frozen_lock_policy.sql",
+      "role": "REM-WP2.6 RLS visibility policy that permits locking frozen global/actor scopes while denying app-role updates",
+      "bytes": 434,
+      "sha256": "8e76b04ddc03c65d3f3917e487c7a4a29f122c0a4d85c4ea0935a1de5b5abb65"
+    },
+    {
+      "path": "package-lock.json",
+      "role": "Resolved dependency versions and integrity data for canonicalization packages",
+      "bytes": 220549,
+      "sha256": "d14febd347651130d55b4adac6a329cf10fa61e0cdc651d03160071583f34786"
+    },
+    {
+      "path": "package.json",
+      "role": "Exact runnable verification command set and toolchain scripts",
+      "bytes": 9587,
+      "sha256": "73958580efb3ef2013774db66aed4d31ba53f8c7d96ce52b542ae5881101b83d"
+    },
+    {
+      "path": "packages/contracts/src/command-receipt.ts",
+      "role": "Strict shared receipt and command-result schemas and types",
+      "bytes": 4145,
+      "sha256": "d20931f7f735c6f0fc64bcbcf96ecad184a976afb35ef5ada39ac913b768a1bf"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "role": "Shared contract exports including REM-WP1.1 receipt schemas",
+      "bytes": 484,
+      "sha256": "6aba427d880b0cca0caf91588f333568241edad05db5d9d6bd1e11a3f2924c03"
+    },
+    {
+      "path": "packages/db/src/__tests__/command-bus-concurrency.integration.test.ts",
+      "role": "REM-WP1.3 PostgreSQL regression coverage using the integrated terminal-conflict persistence dependencies",
+      "bytes": 22043,
+      "sha256": "fb6da6725fae18d0b5298462ae4d54eb583cc6bd24351cd75b04e36a1676a0d1"
+    },
+    {
+      "path": "packages/db/src/__tests__/command-reconciliation.integration.test.ts",
+      "role": "REM-WP1.4 PostgreSQL persistence, lifecycle, tenant predicate and actual TCP COMMIT-loss integration tests",
+      "bytes": 25965,
+      "sha256": "8b924141d5bd6bf96c2b84a4c9b2ab595091d8b50f489b2e3fae1b370d7b4396"
+    },
+    {
+      "path": "packages/db/src/__tests__/migration-runner.integration.test.ts",
+      "role": "REM-WP1.1 PostgreSQL catalog and non-empty legacy receipt refusal tests",
+      "bytes": 93359,
+      "sha256": "c2f1f2ab86cbfe1e05f65504c5e5500ba74ce9ca1143e57211e5346ff79c0615"
+    },
+    {
+      "path": "packages/db/src/__tests__/postgres-authority-scope-locks.integration.test.ts",
+      "role": "REM-WP2.6 PostgreSQL 18 app-role acceptance for context, scope ordering/provisioning, frozen-source denial, atomic version changes and reader/mutator blocking",
+      "bytes": 21644,
+      "sha256": "a4d10321287984b02d5313571bb929b2acf5996d82c4c9cb81b6f89e37847360"
+    },
+    {
+      "path": "packages/db/src/__tests__/postgres-consent-repository.integration.test.ts",
+      "role": "REM-WP3.3 PostgreSQL persistence, fresh-connection, tenant, replay, concurrency and lawful-basis integration tests",
+      "bytes": 8178,
+      "sha256": "50d462d2010c90d91e19db80a052b31024bed46f1275513912e6be2d9e4ad7df"
+    },
+    {
+      "path": "packages/db/src/repositories/postgres-authority-scope-locks.ts",
+      "role": "REM-WP2.6 typed persisted-scope resolver, canonical row-lock service, and mutation version increment boundary",
+      "bytes": 10449,
+      "sha256": "84fba4a1c86ef39e809157f19a2d1838b5f93c985b7bbaea2cbb0470860ba7e6"
+    },
+    {
+      "path": "packages/db/src/repositories/postgres-authority-scope-readiness.ts",
+      "role": "REM-WP2.6 fail-closed runtime readiness check for schema, RLS, bootstrap singleton, grants, trigger and frozen authority sources",
+      "bytes": 11098,
+      "sha256": "f7d538678f2bb23655a14f3272201cc598eaf992fe93e0a143f8534fc1505499"
+    },
+    {
+      "path": "packages/db/src/repositories/postgres-command-transaction.ts",
+      "role": "PostgreSQL transaction/recovery runner with shared tenant context and uncertain-COMMIT recovery",
+      "bytes": 5504,
+      "sha256": "45c9648f48ccabfaf6ddff5cc2a2c53bd6681015de8cfc9cf5e5273b8b0fb832"
+    },
+    {
+      "path": "packages/db/src/repositories/postgres-consent-repository.ts",
+      "role": "REM-WP3.3 tenant-scoped durable consent persistence and transition rules",
+      "bytes": 6913,
+      "sha256": "f649bfdff7d0494c6994afaad58d6e6412ad5d44b68fcf915c6fdb8bcd49c0e2"
+    },
+    {
+      "path": "packages/db/src/repositories/postgres-reconciliation-inbox-store.ts",
+      "role": "REM-WP1.4 tenant-filtered persistence, lifecycle transitions and ciphertext expiry",
+      "bytes": 4039,
+      "sha256": "c022f1e7a34e4ad81bfff786b7c08fcd48c73f9a3936dc8b72597b907f9d9a70"
+    },
+    {
+      "path": "packages/db/src/types/database.ts",
+      "role": "Kysely table mapping for encrypted reconciliation inbox rows",
+      "bytes": 11530,
+      "sha256": "0e8878669b527e642ee33fb18bedf1d8cfa1de33d6c9afea68ae31f1e201d947"
+    },
+    {
+      "path": "packages/domain/package.json",
+      "role": "Pinned workspace dependency on the RFC 8785 canonicalization implementation",
+      "bytes": 1256,
+      "sha256": "03c1bd5a4ccef4875b699def85f012ea9b721786e27354eff89a9263ad667098"
+    },
+    {
+      "path": "packages/domain/src/index.ts",
+      "role": "Domain package exports including the REM-WP1.1 digest operation",
+      "bytes": 1483,
+      "sha256": "9e2fca7188b3d96a07bdb05de20d69fd0ce9a596d92d3576f3bc32923a9efc15"
+    },
+    {
+      "path": "packages/domain/src/kernel/__tests__/command-bus.test.ts",
+      "role": "REM-WP1.4 terminal conflict unit assertions and rollback/replay behavior",
+      "bytes": 15842,
+      "sha256": "d9ced826c95113eb2538185f424c53612c5c875a2ace5676c9c9b006a7488b6b"
+    },
+    {
+      "path": "packages/domain/src/kernel/__tests__/command-digest.test.ts",
+      "role": "REM-WP1.1 approved canonicalization/HMAC vectors, metadata exclusion, key version and fail-closed tests",
+      "bytes": 5391,
+      "sha256": "654a667e5c2504fa71fec5f0f46df2c052c3622fed7dd5d8f4bb5ea5c1f9ca2f"
+    },
+    {
+      "path": "packages/domain/src/kernel/__tests__/command-receipt-contract.test.ts",
+      "role": "REM-WP1.1 receipt and safe-result schema red/green tests",
+      "bytes": 4761,
+      "sha256": "c8a595ef11c70dceb564a835efdbd5d437ad9be71ba7fcc2a77c94e0a56c3bba"
+    },
+    {
+      "path": "packages/domain/src/kernel/command-bus.ts",
+      "role": "Terminal conflict receipt/inbox orchestration in the shared transaction",
+      "bytes": 20430,
+      "sha256": "289127304f2a97e3a3eec6e28c21df22305aa0ecb707162229aff9c2e5a8ff03"
+    },
+    {
+      "path": "packages/domain/src/kernel/command-digest.ts",
+      "role": "REM-WP1.1 RFC 8785 semantic projection, versioned HMAC operation, and constant-time digest verification",
+      "bytes": 6804,
+      "sha256": "1e1da41b8385e72e4a2d69646bf3c71efb3d94512a3121e552963d04521b41ce"
+    },
+    {
+      "path": "packages/domain/src/kernel/ports.ts",
+      "role": "Versioned command digest key-provider port, separate from field encryption",
+      "bytes": 7025,
+      "sha256": "abc2c4824506028b0615054ad09cd9efc326b8a59b065632feb965f24632b179"
+    },
+    {
+      "path": "packages/domain/src/privacy/__tests__/key-provider-lifecycle.test.ts",
+      "role": "REM-WP3.4 characterization of local key deletion, process-restart limits, truthful provider scope and unrelated-key isolation; not acceptance",
+      "bytes": 2038,
+      "sha256": "dbf86dd0c6a9f2f3668e2b5e3fe4d70cd27537dee22737def13f15fe889bf2fd"
+    },
+    {
+      "path": "packages/domain/src/privacy/__tests__/pii-vault.test.ts",
+      "role": "REM-WP3.6 generic provider contract tests for round-trip, randomized encryption, truthful metadata, wrong-key and tamper rejection",
+      "bytes": 7856,
+      "sha256": "b8b02d91a633eb1ab13dab4fca18b94938b9141458d836331c4a18087911affb"
+    },
+    {
+      "path": "packages/domain/src/privacy/key-provider.ts",
+      "role": "Versioned LocalDevKeyProvider ciphertext format and explicit not_for_production metadata",
+      "bytes": 8893,
+      "sha256": "a80e8475611479417681ca52e348b94ae29295231dba8df46e5265207b19b5e8"
+    },
+    {
+      "path": "tests/tooling/phase1_contracts.test.ts",
+      "role": "REM-WP0 contract/dependency/BDD evidence validator tests",
+      "bytes": 61659,
+      "sha256": "88e33edd198f03295a29624f6aad18afd91dac6157d9654bae2c52459926ae54"
+    },
+    {
+      "path": "tools/create_phase1_review_manifest.mjs",
+      "role": "Candidate-pinned review path hash generator",
+      "bytes": 3296,
+      "sha256": "7c868ab62eb26f15f8cca270d0714c86b2216a388a2e78f0d69f68914a40ab94"
+    },
+    {
+      "path": "tools/phase1-contracts.js",
+      "role": "REM-WP0 contract/dependency/BDD evidence validator implementation",
+      "bytes": 66943,
+      "sha256": "c830178a53314c009924f088346e568bd5c25de4c7da4d4de1b81e03f490f958"
+    },
+    {
+      "path": "tools/run_phase1_bdd.mjs",
+      "role": "BDD manifest execution and no-skip/no-empty runner",
+      "bytes": 16817,
+      "sha256": "0bb3f44b848de9a7d74c9231d3665952fdf38e28db2bb3ecd348cac9cc16fd2c"
+    },
+    {
+      "path": "tools/verify-trace.ts",
+      "role": "Requirement/feature trace validator",
+      "bytes": 8335,
+      "sha256": "d8aa44faa7a1984f7aea2e48266033a2bc0f57a17abce5d9b31a65dc2711036d"
+    },
+    {
+      "path": "tools/verify_wp2_6_closure.mjs",
+      "role": "REM-WP2.6 exact-candidate verifier for predecessor evidence, migration and PostgreSQL acceptance artifacts, candidate ancestry and gate status",
+      "bytes": 7299,
+      "sha256": "cdac0894491e241d0a8a8a050a46976ce33249936f68bd9a8cbe4529fef61f6a"
+    }
+  ],
+  "implementation_diff_files": [
+    {
+      "path": "evidence/phase1/wp1.7/local/2026-12-08/integrated-candidate-3a0f9979227db3658ae90ca353e72ca19ae30b00/phase1-integrated-gate.raw.log",
+      "role": "Changed by the reviewed candidate commit; inspect diff and relevant surrounding code/tests.",
+      "bytes": 241090,
+      "sha256": "0ce7bf69f21b7e5b2109bde2619ca6e0d77652c6d8e14b022721219f1c58f9f6"
+    },
+    {
+      "path": "evidence/phase1/wp1.7/task-evidence.json",
+      "role": "Changed by the reviewed candidate commit; inspect diff and relevant surrounding code/tests.",
+      "bytes": 7233,
+      "sha256": "f107cb8e3d15a7e7fdeb91c0ffb7b308c54d314a23ddfa1403839244f45c21b8"
+    }
+  ]
+}

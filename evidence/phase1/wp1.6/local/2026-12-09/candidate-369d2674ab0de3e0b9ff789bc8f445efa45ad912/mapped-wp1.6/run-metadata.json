@@ -1,0 +1,15 @@
+{
+  "candidate": "369d2674ab0de3e0b9ff789bc8f445efa45ad912",
+  "work_package": "REM-WP1.6",
+  "selected_scenario_ids": [
+    "BDD-AUD-002",
+    "BDD-AUD-003",
+    "BDD-AUD-005",
+    "BDD-AUD-008",
+    "BDD-AUD-009",
+    "BDD-AUD-014"
+  ],
+  "branch": "codex/phase1-wp8-nonblocking-findings",
+  "worktree_clean": false,
+  "started_at": "2026-12-09T02:41:06.260Z"
+}

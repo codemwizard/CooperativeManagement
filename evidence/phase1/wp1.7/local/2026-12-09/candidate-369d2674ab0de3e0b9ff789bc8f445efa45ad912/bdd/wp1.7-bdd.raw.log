@@ -1,0 +1,66 @@
+npm notice run symphony-prototype@1.0.0 test:bdd:phase1
+npm notice run node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_phase1_bdd.mjs --work-package REM-WP1.7
+Running REM-WP1.7: 1 mapped scenarios [BDD-AUD-004]. Artifacts: C:\Workspace\GitHub\Prototype\evidence\phase1\wp1.7\local\2026-12-09\candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912\bdd
+....{"level":30,"time":1796784216123,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-1","req":{"method":"GET","url":"/auth/csrf","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784216152,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-1","res":{"statusCode":200},"responseTime":23.528800000000047,"msg":"request completed"}
+{"level":30,"time":1796784216154,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-2","req":{"method":"POST","url":"/auth/login","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784216363,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-2","res":{"statusCode":200},"responseTime":208.3588000000018,"msg":"request completed"}
+{"level":30,"time":1796784216364,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-3","req":{"method":"GET","url":"/auth/session","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784216380,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-3","res":{"statusCode":200},"responseTime":15.40480000000025,"msg":"request completed"}
+{"level":30,"time":1796784216381,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-4","req":{"method":"POST","url":"/commands","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784216785,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-4","res":{"statusCode":200},"responseTime":403.7785999999978,"msg":"request completed"}
+{"level":30,"time":1796784216787,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-5","req":{"method":"GET","url":"/auth/csrf","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784216794,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-5","res":{"statusCode":200},"responseTime":6.999400000000605,"msg":"request completed"}
+{"level":30,"time":1796784216795,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-6","req":{"method":"POST","url":"/auth/login","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217190,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-6","res":{"statusCode":200},"responseTime":394.7305000000015,"msg":"request completed"}
+{"level":30,"time":1796784217191,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-7","req":{"method":"GET","url":"/auth/session","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217212,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-7","res":{"statusCode":200},"responseTime":21.256900000000314,"msg":"request completed"}
+{"level":30,"time":1796784217213,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-8","req":{"method":"POST","url":"/commands","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217381,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-8","res":{"statusCode":409},"responseTime":167.77440000000206,"msg":"request completed"}
+....{"level":30,"time":1796784217426,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-9","req":{"method":"GET","url":"/auth/csrf","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217434,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-9","res":{"statusCode":200},"responseTime":7.617799999999988,"msg":"request completed"}
+{"level":30,"time":1796784217435,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-a","req":{"method":"POST","url":"/auth/login","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217773,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-a","res":{"statusCode":200},"responseTime":337.41189999999915,"msg":"request completed"}
+{"level":30,"time":1796784217773,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-b","req":{"method":"GET","url":"/auth/session","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217792,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-b","res":{"statusCode":200},"responseTime":18.408300000002782,"msg":"request completed"}
+{"level":30,"time":1796784217793,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-c","req":{"method":"GET","url":"/reconciliation/d0fc9203-bcd4-46be-857c-0138a9f5dddb","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217859,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-c","res":{"statusCode":200},"responseTime":65.59069999999701,"msg":"request completed"}
+..{"level":30,"time":1796784217868,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-d","req":{"method":"GET","url":"/auth/csrf","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217875,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-d","res":{"statusCode":200},"responseTime":7.23660000000018,"msg":"request completed"}
+{"level":30,"time":1796784217876,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-e","req":{"method":"POST","url":"/auth/login","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217979,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-e","res":{"statusCode":200},"responseTime":102.90829999999914,"msg":"request completed"}
+{"level":30,"time":1796784217979,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-f","req":{"method":"GET","url":"/auth/session","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784217994,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-f","res":{"statusCode":200},"responseTime":14.424299999998766,"msg":"request completed"}
+{"level":30,"time":1796784217995,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-g","req":{"method":"POST","url":"/commands","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218111,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-g","res":{"statusCode":200},"responseTime":116.2531999999992,"msg":"request completed"}
+.{"level":30,"time":1796784218112,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-h","req":{"method":"GET","url":"/auth/csrf","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218120,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-h","res":{"statusCode":200},"responseTime":7.171099999999569,"msg":"request completed"}
+{"level":30,"time":1796784218120,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-i","req":{"method":"POST","url":"/auth/login","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218238,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-i","res":{"statusCode":200},"responseTime":117.47420000000056,"msg":"request completed"}
+{"level":30,"time":1796784218238,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-j","req":{"method":"GET","url":"/auth/session","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218256,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-j","res":{"statusCode":200},"responseTime":17.169099999999162,"msg":"request completed"}
+{"level":30,"time":1796784218256,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-k","req":{"method":"GET","url":"/reconciliation/d0fc9203-bcd4-46be-857c-0138a9f5dddb","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218321,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-k","res":{"statusCode":200},"responseTime":64.46319999999832,"msg":"request completed"}
+.{"level":30,"time":1796784218323,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-l","req":{"method":"GET","url":"/auth/csrf","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218330,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-l","res":{"statusCode":200},"responseTime":6.657199999997829,"msg":"request completed"}
+{"level":30,"time":1796784218331,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-m","req":{"method":"POST","url":"/auth/login","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218447,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-m","res":{"statusCode":200},"responseTime":116.67060000000129,"msg":"request completed"}
+{"level":30,"time":1796784218448,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-n","req":{"method":"GET","url":"/auth/session","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218467,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-n","res":{"statusCode":200},"responseTime":18.641199999998207,"msg":"request completed"}
+{"level":30,"time":1796784218467,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-o","req":{"method":"POST","url":"/commands","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218568,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-o","res":{"statusCode":200},"responseTime":100.9197000000022,"msg":"request completed"}
+.{"level":30,"time":1796784218570,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-p","req":{"method":"GET","url":"/auth/csrf","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218577,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-p","res":{"statusCode":200},"responseTime":6.99120000000039,"msg":"request completed"}
+{"level":30,"time":1796784218578,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-q","req":{"method":"POST","url":"/auth/login","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218693,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-q","res":{"statusCode":200},"responseTime":115.56429999999818,"msg":"request completed"}
+{"level":30,"time":1796784218694,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-r","req":{"method":"GET","url":"/auth/session","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218710,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-r","res":{"statusCode":200},"responseTime":16.387300000002142,"msg":"request completed"}
+{"level":30,"time":1796784218711,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-s","req":{"method":"GET","url":"/reconciliation/d0fc9203-bcd4-46be-857c-0138a9f5dddb","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796784218782,"pid":9444,"hostname":"DESKTOP-VV0116A","reqId":"req-s","res":{"statusCode":404},"responseTime":70.6827000000012,"msg":"request completed"}
+...
+
+1 scenario (1 passed)
+16 steps (16 passed)
+0m 10.456s (0m 10.345s executing your code)
+All 1 selected REM-WP1.7 scenarios were executed and passed.
+BDD artifacts retained at C:\Workspace\GitHub\Prototype\evidence\phase1\wp1.7\local\2026-12-09\candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912\bdd

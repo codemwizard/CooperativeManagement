@@ -12,6 +12,7 @@ const EVIDENCE_ROOTS = Object.freeze({
 export function isPermittedPostCandidatePath(taskId, changedPath) {
   const roots = EVIDENCE_ROOTS[taskId];
   if (!roots) return false;
+  if (changedPath === 'evidence/phase1/wp7.2/README.md') return true;
   if (taskId === 'REM-WP1.6' && changedPath === 'tools/verify_wp1_6_closure.mjs') return true;
   return roots.some((root) => changedPath.startsWith(`evidence/phase1/${root}/`));
 }

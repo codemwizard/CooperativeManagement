@@ -8,7 +8,7 @@
     "bdd_ui_test": "passed",
     "gate_verified": "passed"
   },
-  "commit": "716b6f3e3faf61ce7131a32eb99fe0b960946f16",
+  "commit": "b156da33e908162e75a1d77cabc2dbf4843cce20",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -21,32 +21,32 @@
     {
       "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_phase1_bdd.mjs --work-package REM-WP1.7 (BDD-AUD-004; 1 scenario, 16 steps; five profile exit codes)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/bdd/validator-summary.json"
     },
     {
       "command": "WP1.7 mapped BDD runner raw stdout",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/wp1.7-bdd.raw.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/bdd/wp1.7-bdd.raw.log"
     },
     {
       "command": "Cucumber default profile stdout (BDD-AUD-004 scenario and steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-default.stdout.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/bdd/cucumber-default.stdout.log"
     },
     {
       "command": "Cucumber default profile stderr",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/cucumber-default.stderr.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/bdd/cucumber-default.stderr.log"
     },
     {
       "command": "Cucumber default profile structured report",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/default-cucumber.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/bdd/default-cucumber.json"
     },
     {
       "command": "BDD run metadata binds all profile runs to the clean exact candidate",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/bdd/run-metadata.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/bdd/run-metadata.json"
     },
     {
       "command": "API workspace Vitest suite (63 passed, 2 skipped)",
@@ -79,16 +79,6 @@
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/predecessors.raw.log"
     },
     {
-      "result": "passed",
-      "command": "npm run verify:wp1.7 -- 716b6f3e3faf61ce7131a32eb99fe0b960946f16 --preflight",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/preflight-verifier.log"
-    },
-    {
-      "result": "passed",
-      "command": "npm run verify:wp1.7 -- 716b6f3e3faf61ce7131a32eb99fe0b960946f16 --finalize",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/final-verifier.log"
-    },
-    {
       "command": "npm run verify:phase1 (complete integrated Phase 1 gate on candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; exit 0; 373 unit/tooling tests passed, 1 skipped, 35 E2E passed)",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/phase1-integrated-gate.raw.log"
@@ -97,11 +87,26 @@
       "command": "npm run verify:phase1 (complete integrated Phase 1 gate on clean local-main candidate 3a0f9979227db3658ae90ca353e72ca19ae30b00; 373 unit/tooling tests passed, 1 skipped; all 35 mandatory Phase 1 BDD scenarios and 35 E2E tests passed; exit 0)",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/integrated-candidate-3a0f9979227db3658ae90ca353e72ca19ae30b00/phase1-integrated-gate.raw.log"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- b156da33e908162e75a1d77cabc2dbf4843cce20 --preflight",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/bdd/preflight-verifier.log"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- b156da33e908162e75a1d77cabc2dbf4843cce20 --finalize",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/final-verifier.log"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- b156da33e908162e75a1d77cabc2dbf4843cce20 --finalize",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/final-verifier.log"
     }
   ],
   "claims": {
-    "behavior_proved": "BDD-AUD-004 passed through persisted-session authentication, registered command HTTP composition, PostgreSQL-backed cooperative takeover grant/revoke, protected reconciliation access and retained audit; stale-version behavior and both inputs are preserved. All five current BDD profile exit codes were zero.",
-    "path_proved": "The mapped BDD-AUD-004 run and all five profiles passed on WP1.7 source candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16. In addition, the complete integrated Phase 1 gate passed against clean local-main candidate 3a0f9979227db3658ae90ca353e72ca19ae30b00 and is retained with the passing 373-test/1-skip, 35 mandatory BDD, and 35 E2E results. Hosted WP7.2 CI on the refreshed branch and WP8 independent review remain outstanding.",
+    "behavior_proved": "Mapped BDD-AUD-004 passed through the persisted-session, registered command and PostgreSQL takeover paths on exact candidate a216c82ad3e03dcaf7b208ecabe902427f886e81; all five profiles exited zero. The hosted Phase 1 gate and WP8 review were separately completed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11.",
+    "path_proved": "The mapped BDD-AUD-004 run was refreshed on exact candidate a216c82ad3e03dcaf7b208ecabe902427f886e81. The integrated hosted Phase 1 gate passed on 376ce0fa1aaae1e4e1820a430d5979ab831c1e11 in run 48183942789; independent WP8 disposition for that same hosted candidate is PASS.",
     "configuration_proved": "Local synthetic test profile only; Node 26.7.0, npm 12.2.0 and PostgreSQL 18.0. Product requests use the restricted application role; privileged roles are limited to synthetic test fixture setup and cleanup.",
     "coverage_limitations": [
       "The retained pre-implementation red run is for earlier AUD-004 wording and is not a red run of the current supported-command/takeover scenario. The project owner approved a bounded deviation; no reconstructed historical red run is claimed.",
@@ -113,5 +118,5 @@
     "No production deployment, production data, or production key custody is claimed."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.7 exact-candidate verifier passed for 716b6f3e3faf61ce7131a32eb99fe0b960946f16; integrated local gate passed on clean local-main candidate 3a0f9979227db3658ae90ca353e72ca19ae30b00. Hosted WP7.2 CI and the separate WP8 review remain outstanding."
+  "reviewer": "WP1.7 exact-candidate final verifier passed locally for the recorded implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
 }

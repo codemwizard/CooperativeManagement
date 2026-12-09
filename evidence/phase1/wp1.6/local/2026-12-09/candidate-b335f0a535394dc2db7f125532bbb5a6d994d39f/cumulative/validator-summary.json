@@ -1,0 +1,28 @@
+{
+  "candidate": "b335f0a535394dc2db7f125532bbb5a6d994d39f",
+  "work_package": "REM-WP1",
+  "selected_scenario_ids": [
+    "BDD-AUD-001",
+    "BDD-AUD-002",
+    "BDD-AUD-003",
+    "BDD-AUD-004",
+    "BDD-AUD-005",
+    "BDD-AUD-006",
+    "BDD-AUD-010",
+    "BDD-AUD-015"
+  ],
+  "branch": "codex/phase1-wp8-nonblocking-findings",
+  "worktree_clean": true,
+  "started_at": "2026-12-09T02:46:40.313Z",
+  "profile_exit_codes": {
+    "default": 0,
+    "live_auth": 0,
+    "live_workspace": 0,
+    "live_telemetry": 0,
+    "live_purge": 0
+  },
+  "validation_errors": [],
+  "passed": true,
+  "finished_at": "2026-12-09T02:47:40.650Z",
+  "exit_code": 0
+}

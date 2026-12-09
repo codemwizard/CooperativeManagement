@@ -37,6 +37,10 @@ describe('REM-WP7.1 gate command contract', () => {
     expect(isPermittedPostCandidatePath('REM-WP6.1', 'evidence/phase1/wp1.7/task-evidence.json')).toBe(true);
     expect(isPermittedPostCandidatePath('REM-WP6.1', 'evidence/phase1/wp6.2/task-evidence.json')).toBe(false);
     expect(isPermittedPostCandidatePath('REM-WP6.1', 'apps/workspace/src/App.tsx')).toBe(false);
+    for (const taskId of ['REM-WP1.6', 'REM-WP1.7', 'REM-WP6.1'] as const) {
+      expect(isPermittedPostCandidatePath(taskId, 'evidence/phase1/wp7.2/README.md')).toBe(true);
+      expect(isPermittedPostCandidatePath(taskId, 'evidence/phase1/wp7.2/task-evidence.json')).toBe(false);
+    }
   });
 
   it('validates the Phase 1 BDD report against only Phase 1 manifest scenarios', () => {
@@ -235,5 +239,14 @@ describe('Phase 1 BDD profile composition', () => {
   it('keeps isolated owner-runner artifacts under the current aggregate run directory', () => {
     expect(readText('tools/run_wp6_2_demo_tests.mjs')).toContain('process.env.WP6_2_EVIDENCE_DIR');
     expect(readText('tools/run_wp6_3_bdd.mjs')).toContain('process.env.WP6_3_EVIDENCE_DIR');
+  });
+
+  it('provisions local OpenBao and test-only outbox-writer membership outside GitHub Actions', () => {
+    const gateScript = readText('tools/run_phase1_gate.mjs');
+    expect(gateScript).toContain('withLocalPhase1GateEnvironment');
+    expect(gateScript).toContain("baseEnv.GITHUB_ACTIONS === 'true'");
+    expect(gateScript).toContain('startTestOpenBao');
+    expect(gateScript).toContain('GRANT symphony_outbox_writer TO');
+    expect(gateScript).toContain('REVOKE symphony_outbox_writer FROM');
   });
 });
