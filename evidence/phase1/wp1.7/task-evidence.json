@@ -87,6 +87,11 @@
       "command": "npm run verify:phase1 (complete integrated Phase 1 gate on clean local-main candidate 3a0f9979227db3658ae90ca353e72ca19ae30b00; 373 unit/tooling tests passed, 1 skipped; all 35 mandatory Phase 1 BDD scenarios and 35 E2E tests passed; exit 0)",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/integrated-candidate-3a0f9979227db3658ae90ca353e72ca19ae30b00/phase1-integrated-gate.raw.log"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- b335f0a535394dc2db7f125532bbb5a6d994d39f --preflight",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/preflight-verifier.log"
     }
   ],
   "claims": {
