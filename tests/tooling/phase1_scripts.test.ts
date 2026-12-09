@@ -37,7 +37,7 @@ describe('REM-WP7.1 gate command contract', () => {
     expect(isPermittedPostCandidatePath('REM-WP6.1', 'evidence/phase1/wp1.7/task-evidence.json')).toBe(true);
     expect(isPermittedPostCandidatePath('REM-WP6.1', 'evidence/phase1/wp6.2/task-evidence.json')).toBe(false);
     expect(isPermittedPostCandidatePath('REM-WP6.1', 'apps/workspace/src/App.tsx')).toBe(false);
-    for (const taskId of ['REM-WP1.6', 'REM-WP1.7', 'REM-WP6.1']) {
+    for (const taskId of ['REM-WP1.6', 'REM-WP1.7', 'REM-WP6.1'] as const) {
       expect(isPermittedPostCandidatePath(taskId, 'evidence/phase1/wp7.2/README.md')).toBe(true);
       expect(isPermittedPostCandidatePath(taskId, 'evidence/phase1/wp7.2/task-evidence.json')).toBe(false);
     }
