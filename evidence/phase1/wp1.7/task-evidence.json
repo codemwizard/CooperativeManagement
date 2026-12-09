@@ -6,7 +6,7 @@
     "unit_test": "passed",
     "integration_test": "passed",
     "bdd_ui_test": "passed",
-    "gate_verified": "pending"
+    "gate_verified": "passed"
   },
   "commit": "5dd332abbd70652be7e7c8d2ff0a9625e8669c63",
   "environment": {
@@ -97,6 +97,11 @@
       "command": "npm run verify:phase1 (complete integrated Phase 1 gate on clean local-main candidate 3a0f9979227db3658ae90ca353e72ca19ae30b00; 373 unit/tooling tests passed, 1 skipped; all 35 mandatory Phase 1 BDD scenarios and 35 E2E tests passed; exit 0)",
       "result": "passed",
       "artifact": "evidence/phase1/wp1.7/local/2026-12-08/integrated-candidate-3a0f9979227db3658ae90ca353e72ca19ae30b00/phase1-integrated-gate.raw.log"
+    },
+    {
+      "result": "passed",
+      "command": "npm run verify:wp1.7 -- 5dd332abbd70652be7e7c8d2ff0a9625e8669c63 --finalize",
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-5dd332abbd70652be7e7c8d2ff0a9625e8669c63/final-verifier.log"
     }
   ],
   "claims": {
@@ -113,5 +118,5 @@
     "No production deployment, production data, or production key custody is claimed."
   ],
   "unresolved_decisions": [],
-  "reviewer": "WP1.7 mapped live BDD and exact-candidate evidence refreshed for a216c82ad3e03dcaf7b208ecabe902427f886e81; the later WP7.2 hosted run 48183942789 and WP8 independent review both passed on 376ce0fa1aaae1e4e1820a430d5979ab831c1e11."
+  "reviewer": "WP1.7 exact-candidate final verifier passed locally for the recorded implementation candidate; hosted WP7.2 integration and WP8 independent review remain outstanding."
 }
