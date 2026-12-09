@@ -81,7 +81,7 @@
     {
       "result": "passed",
       "command": "npm run verify:wp1.7 -- 5dd332abbd70652be7e7c8d2ff0a9625e8669c63 --preflight",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-08/candidate-716b6f3e3faf61ce7131a32eb99fe0b960946f16/preflight-verifier.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-5dd332abbd70652be7e7c8d2ff0a9625e8669c63/bdd/preflight-verifier.log"
     },
     {
       "result": "passed",

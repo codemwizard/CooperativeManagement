@@ -101,7 +101,7 @@
     {
       "result": "passed",
       "command": "npm run verify:wp6.1 -- 15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a --preflight",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-08/candidate-15d2c03e0b7b7a32d7af6d1cc9e2f341f788530a/closure-preflight.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-5dd332abbd70652be7e7c8d2ff0a9625e8669c63/closure-preflight.log"
     },
     {
       "command": "npm run verify:phase1 (complete integrated Phase 1 gate on candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; exit 0; 373 unit/tooling tests passed, 1 skipped, 35 E2E passed)",
