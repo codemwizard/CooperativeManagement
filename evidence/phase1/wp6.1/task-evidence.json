@@ -8,7 +8,7 @@
     "bdd_ui_test": "passed",
     "gate_verified": "pending"
   },
-  "commit": "369d2674ab0de3e0b9ff789bc8f445efa45ad912",
+  "commit": "b335f0a535394dc2db7f125532bbb5a6d994d39f",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -71,17 +71,17 @@
     {
       "command": "npm run test:wp6.1:bdd (live browser/API/PostgreSQL Cucumber; 12 scenarios, 71 steps; BDD-UXW-001–004)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/cucumber-report.json"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/cucumber-report.json"
     },
     {
       "command": "WP6.1 dedicated Cucumber runner stdout/stderr",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/cucumber-run.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/cucumber-run.log"
     },
     {
       "command": "WP6.1 redacted API server log for live BDD",
       "result": "passed",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/cucumber-api-redacted.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/cucumber-api-redacted.log"
     },
     {
       "command": "npm run verify:phase1:predecessors",
@@ -96,7 +96,7 @@
     {
       "result": "passed",
       "command": "npm run test:wp6.1:bdd raw runner stdout (12 scenarios, 71 steps)",
-      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/cucumber-run.log"
+      "artifact": "evidence/phase1/wp6.1/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/cucumber-run.log"
     },
     {
       "command": "npm run verify:phase1 (complete integrated Phase 1 gate on candidate 716b6f3e3faf61ce7131a32eb99fe0b960946f16; exit 0; 373 unit/tooling tests passed, 1 skipped, 35 E2E passed)",

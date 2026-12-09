@@ -8,7 +8,7 @@
     "bdd_ui_test": "passed",
     "gate_verified": "pending"
   },
-  "commit": "369d2674ab0de3e0b9ff789bc8f445efa45ad912",
+  "commit": "b335f0a535394dc2db7f125532bbb5a6d994d39f",
   "environment": {
     "node": "v26.7.0",
     "npm": "12.2.0",
@@ -21,32 +21,32 @@
     {
       "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_phase1_bdd.mjs --work-package REM-WP1.7 (BDD-AUD-004; 1 scenario, 16 steps; five profile exit codes)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/validator-summary.json"
     },
     {
       "command": "WP1.7 mapped BDD runner raw stdout",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/wp1.7-bdd.raw.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/wp1.7-bdd.raw.log"
     },
     {
       "command": "Cucumber default profile stdout (BDD-AUD-004 scenario and steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/cucumber-default.stdout.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/cucumber-default.stdout.log"
     },
     {
       "command": "Cucumber default profile stderr",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/cucumber-default.stderr.log"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/cucumber-default.stderr.log"
     },
     {
       "command": "Cucumber default profile structured report",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/default-cucumber.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/default-cucumber.json"
     },
     {
       "command": "BDD run metadata binds all profile runs to the clean exact candidate",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-369d2674ab0de3e0b9ff789bc8f445efa45ad912/bdd/run-metadata.json"
+      "artifact": "evidence/phase1/wp1.7/local/2026-12-09/candidate-b335f0a535394dc2db7f125532bbb5a6d994d39f/bdd/run-metadata.json"
     },
     {
       "command": "API workspace Vitest suite (63 passed, 2 skipped)",
