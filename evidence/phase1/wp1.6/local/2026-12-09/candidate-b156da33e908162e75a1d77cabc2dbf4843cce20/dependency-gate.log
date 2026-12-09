@@ -1,0 +1,4 @@
+﻿npm notice run symphony-prototype@1.0.0 verify:wp1.6:dependencies
+npm notice run node tools/verify_wp1_6_dependencies.mjs --candidate=b156da33e908162e75a1d77cabc2dbf4843cce20
+PASS REM-WP1.6 predecessor gate at b156da33e908162e75a1d77cabc2dbf4843cce20.
+PASS 28 direct/transitive task records, schema, artifacts and candidate ancestry.
