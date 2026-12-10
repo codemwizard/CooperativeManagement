@@ -143,7 +143,7 @@
       "The /coop/:cooperativeId shell and finding projection enforce current persisted context/tenant scope; unrelated tenant-specific directory and other business-record workflows remain outside this task.",
       "Member activity/household persistence, authority grant/revoke lifecycle and a first-class cohort lifecycle remain the explicit WP2.2 limitations.",
       "Production hosting/data, legal record-classification and public inspection fee workflows, production accessibility review and independent security review are not claimed.",
-      "The integrated 41-scenario REM-WP7.2 gate remains downstream and was not run as WP6.1 acceptance.",
+      "The integrated Phase 1 gate is a separate WP7.2 acceptance, not part of WP6.1's focused acceptance. The hosted WP7.2 gate later passed all 35 mandatory Phase 1 scenarios in run 48183942789 on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md.",
       "The aggregate Phase 1 BDD and E2E acceptance passed on hosted candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11 (CI run 48183942789); the earlier failure inventory in this evidence is historical and superseded by that run."
     ]
   },

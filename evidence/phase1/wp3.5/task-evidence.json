@@ -86,7 +86,7 @@
   },
   "limitations": [
     "Implementation was already committed as 97773d9 and merged into the current branch; this closure revalidated the exact current candidate instead of repeating implementation.",
-    "WP3.5 acceptance does not close Phase 1; WP7.2 integrated acceptance and WP8 independent closure review remain required."
+    "At the time of this WP3.5 task record, WP7.2 and WP8 were still required. They later passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. This WP3.5 task record remains limited to its own acceptance."
   ],
   "unresolved_decisions": [],
   "reviewer": "Implementation self-verification on clean exact candidate c15cb59eaa14e5cac3450496a8156885df36f8ec; independent review not performed."

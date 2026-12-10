@@ -92,7 +92,7 @@
       "Hosted artifact metadata identifies CI candidate SHA 59869e7edb7638488bed739b09e9e7c8a8d13397. Local HEAD at evidence review is 0324f8e343a1374792a29ebfb441cc4368daf27f, and the CI SHA is not present in the local Git object database; this record is bound to the CI-reported candidate and does not claim local hash equality.",
       "The integrated npm run verify:phase1 aggregate and its candidate-bound predecessor refresh belong to WP7.2 and were not part of this WP7.1 CI run.",
       "The original contemporaneous raw TDD red transcript is not retained; the historical red summary remains at evidence/phase1/wp7.1/red-test-first-summary.md. The separately retained red-run.raw.log is a later baseline reconstruction, not that original run.",
-      "Phase 1 remains open through WP7.2 integrated acceptance and the separate WP8 independent review."
+      "At the time of this WP7.1 record, Phase 1 still required WP7.2 and the independent WP8 review. Both later passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md."
     ],
     "predecessors": {
       "REM-WP0.9": {
@@ -120,7 +120,7 @@
     {
       "task_id": "REM-WP8",
       "scope": "Independent Phase 1 closure review.",
-      "acceptance_evidence": "A separate reviewer records the review after WP7.2 passes."
+      "acceptance_evidence": "A separate reviewer records WP8 after WP7.2 passes; this condition was fulfilled by the report on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11."
     }
   ]
 }

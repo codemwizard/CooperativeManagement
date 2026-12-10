@@ -66,7 +66,7 @@
     "coverage_limitations": [
       "BDD-PRV-011 verifies the CLI and persisted PostgreSQL state; it is not a browser/UI scenario.",
       "The WP4.2 regression verifies its established six scenarios; its prior canonical WP4.2 evidence remains bound to candidate 41f69be1367958beebe8b275dea36f1591e4f81e.",
-      "WP6.2, WP6.3, WP7.1, candidate-bound predecessor refresh, WP7.2 and the independent WP8 closure review remain outstanding; Phase 1 is still open."
+      "This status describes the point when WP4.3 evidence was recorded. WP7.2 later passed in hosted run 48183942789 and WP8 later passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11; the WP4.3 acceptance remains limited to its own scope. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md."
     ],
     "predecessors": {
       "REM-WP4.2": {
