@@ -136,7 +136,7 @@
   },
   "limitations": [
     "The first full DB run in this revalidation failed one shared repository-contract assertion because the exact-candidate testkit dependency resolved from the main checkout. Candidate-local workspace junctions corrected the source resolution; the focused contract retry and complete DB suite then passed. The initial failure and successful retry are both retained.",
-    "No independent Phase 1 review is claimed; that remains REM-WP8 after REM-WP7.2."
+    "This WP3.3 acceptance does not claim to be an independent Phase 1 review. The separate WP8 review later passed after WP7.2 on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md."
   ],
   "unresolved_decisions": [],
   "reviewer": "Implementation self-verification on exact candidate c15cb59eaa14e5cac3450496a8156885df36f8ec; independent review not performed."

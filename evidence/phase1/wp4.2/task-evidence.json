@@ -9,7 +9,7 @@
     "gate_verified": "passed"
   },
   "commit": "41f69be1367958beebe8b275dea36f1591e4f81e",
-    "candidate": {
+  "candidate": {
     "status": "exact implementation and acceptance candidate",
     "implementation_commit": "a0f19326e44f61b5d4f6b8aaca1a943a4f922852",
     "acceptance_test_commit": "41f69be1367958beebe8b275dea36f1591e4f81e"
@@ -91,7 +91,7 @@
     "coverage_limitations": [
       "The verifier intentionally exercised destructive operations only in the disposable PostgreSQL cluster; it did not run against the shared test database or production.",
       "CLI and BDD acceptance are assigned to REM-WP4.3 and are not claimed here.",
-      "Independent Phase 1 closure review remains assigned to REM-WP8."
+      "At the time of this WP4.2 record, independent Phase 1 closure review remained assigned to REM-WP8. The separate WP8 review later passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md."
     ]
   },
   "unresolved_decisions": [],

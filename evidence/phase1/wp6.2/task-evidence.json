@@ -108,7 +108,7 @@
     "coverage_limitations": [
       "The accepted operation resets a single non-business control fixture row; it is not a business-data purge or general seed restoration.",
       "No deployment actor/tenant values are populated in .env or .env.local. A deployment must explicitly supply trusted demo scope and a marked _demo target; otherwise server authorization denies and controls remain hidden.",
-      "The retained browser scenarios cover the mapped UXW-010/011 acceptance only. WP6.3 capability/presentation acceptance and Phase 1 integrated WP7.2/WP8 remain open."
+      "The retained browser scenarios cover the mapped UXW-010/011 acceptance only. WP6.3 capability/presentation acceptance remains separate. At the time of this task record WP7.2/WP8 were open; the integrated WP7.2 gate and WP8 review later passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md."
     ]
   },
   "limitations": [
@@ -116,7 +116,7 @@
     "No remote push or merge was performed."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Implementation and focused acceptance recorded by Codex; independent Phase 1 closure review remains assigned to REM-WP8.",
+  "reviewer": "Implementation and focused acceptance recorded by Codex; this is not the independent Phase 1 closure review. The separate WP8 review later passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md.",
   "deferred_followups": [
     {
       "task_id": "REM-WP6.3",

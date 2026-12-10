@@ -8,11 +8,11 @@
     "bdd_ui_test": "passed",
     "gate_verified": "passed"
   },
-  "commit": "b156da33e908162e75a1d77cabc2dbf4843cce20",
+  "commit": "6a637ba7964b8a50daf4938f53473e6151bcbd86",
   "candidate": {
     "status": "immutable implementation candidate",
     "head_commit_before_implementation": "f66d06f18163807ade8dfe26e83c291750d408ff",
-    "implementation_commit": "b156da33e908162e75a1d77cabc2dbf4843cce20"
+    "implementation_commit": "6a637ba7964b8a50daf4938f53473e6151bcbd86"
   },
   "environment": {
     "node": "v26.7.0",
@@ -24,24 +24,24 @@
   },
   "commands": [
     {
-      "command": "npm run verify:wp1.6:dependencies -- --candidate=b156da33e908162e75a1d77cabc2dbf4843cce20",
+      "command": "npm run verify:wp1.6:dependencies -- --candidate=6a637ba7964b8a50daf4938f53473e6151bcbd86",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/dependency-gate.log"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-10/candidate-6a637ba7964b8a50daf4938f53473e6151bcbd86/dependency-gate.log"
     },
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1 (8 scenarios, 67 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/cumulative/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-10/candidate-6a637ba7964b8a50daf4938f53473e6151bcbd86/cumulative/validator-summary.json"
     },
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.6 (6 mapped IDs; 8 scenarios, 69 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/mapped-wp1.6/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-10/candidate-6a637ba7964b8a50daf4938f53473e6151bcbd86/mapped-wp1.6/validator-summary.json"
     },
     {
       "command": "npm run test:bdd:phase1 -- --work-package REM-WP1.7 (BDD-AUD-004; 1 scenario, 16 steps)",
       "result": "passed",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/mapped-wp1.7/validator-summary.json"
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-10/candidate-6a637ba7964b8a50daf4938f53473e6151bcbd86/mapped-wp1.7/validator-summary.json"
     },
     {
       "command": "npm run typecheck:v4",
@@ -125,8 +125,8 @@
     },
     {
       "result": "passed",
-      "command": "npm run verify:wp1.6 -- b156da33e908162e75a1d77cabc2dbf4843cce20 --preflight",
-      "artifact": "evidence/phase1/wp1.6/local/2026-12-09/candidate-b156da33e908162e75a1d77cabc2dbf4843cce20/preflight-verifier.log"
+      "command": "npm run verify:wp1.6 -- 6a637ba7964b8a50daf4938f53473e6151bcbd86 --preflight",
+      "artifact": "evidence/phase1/wp1.6/local/2026-12-10/candidate-6a637ba7964b8a50daf4938f53473e6151bcbd86/preflight-verifier.log"
     }
   ],
   "claims": {

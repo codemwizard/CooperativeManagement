@@ -79,7 +79,7 @@
     "path_proved": "The 16 mapped scenarios run through the served workspace, persisted authentication, Fastify API and a disposable PostgreSQL database. The PFI context derives from a persisted institutional role plus active persisted cooperative read-scope assignment. Migration 0048 enforces tenant and target cooperative scope; migration 0049 permits the trusted session lookup function owner through FORCE RLS without granting general app-role session reads. The migration runner applied all 50 migrations successfully, and the disposable database was removed after the run.",
     "configuration_proved": "Only synthetic test actors, organizations, evidence, credentials and identifier canaries were used. Local test OpenBao supplied the identifier key provider. No caller-provided actor, tenant or institutional scope is trusted. Test database URLs were constrained to local _test databases by the runner.",
     "coverage_limitations": [
-      "Phase 1 remains open. WP7.1, candidate refresh for older predecessor evidence, integrated WP7.2 and independent WP8 review remain.",
+      "This status describes the time when WP6.3 task evidence was recorded. The integrated WP7.2 gate and independent WP8 review later passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md.",
       "The live BDD covers the frozen WP6.3 mapped scenarios and the five shared PRV-005 examples. It does not claim acceptance for later-phase workflows or real cooperative data."
     ],
     "predecessors": {
@@ -104,7 +104,7 @@
     "This acceptance is not the independent Phase 1 closure review assigned to REM-WP8."
   ],
   "unresolved_decisions": [],
-  "reviewer": "Implementation and acceptance recorded by Codex; separate independent Phase 1 closure review remains assigned to REM-WP8.",
+  "reviewer": "Implementation and acceptance recorded by Codex; at that time, separate WP8 closure review remained assigned. It later passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md.",
   "deferred_followups": [
     {
       "task_id": "REM-WP7.1",

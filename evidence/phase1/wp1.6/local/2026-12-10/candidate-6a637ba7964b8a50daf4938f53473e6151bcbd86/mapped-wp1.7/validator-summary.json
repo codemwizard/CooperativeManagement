@@ -1,0 +1,21 @@
+{
+  "candidate": "6a637ba7964b8a50daf4938f53473e6151bcbd86",
+  "work_package": "REM-WP1.7",
+  "selected_scenario_ids": [
+    "BDD-AUD-004"
+  ],
+  "branch": "codex/phase1-wp8-closeout",
+  "worktree_clean": true,
+  "started_at": "2026-12-10T07:01:20.486Z",
+  "profile_exit_codes": {
+    "default": 0,
+    "live_auth": 0,
+    "live_workspace": 0,
+    "live_telemetry": 0,
+    "live_purge": 0
+  },
+  "validation_errors": [],
+  "passed": true,
+  "finished_at": "2026-12-10T07:01:36.892Z",
+  "exit_code": 0
+}

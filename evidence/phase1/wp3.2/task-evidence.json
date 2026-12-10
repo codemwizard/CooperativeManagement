@@ -132,7 +132,7 @@
   "limitations": [
     "A first development BDD run exposed fixture teardown ordering that left a linked synthetic test account. Teardown was fixed, the affected test fixtures were removed from the isolated _test database, and the corrected live run plus final clean-candidate BDD run passed. The failed and successful outputs are retained.",
     "The initial working-tree BDD run exposed ambiguous duplicate background steps from importing both testkit auth steps and WP3 live steps. Commit c15cb59 removes the redundant auth-step imports from WP3.1/WP3.2 profiles; clean exact-candidate reruns pass. Three non-task API tests are skipped by the full suite in this environment; the mapped live and focused API acceptance paths pass.",
-    "Independent Phase 1 review remains REM-WP8 after the integrated REM-WP7.2 gate."
+    "At the time of this task record, independent Phase 1 review was pending after WP7.2. The WP7.2 gate and WP8 review later passed on candidate 376ce0fa1aaae1e4e1820a430d5979ab831c1e11. See evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md."
   ],
   "unresolved_decisions": [],
   "reviewer": "Implementation self-verification on clean exact candidate c15cb59eaa14e5cac3450496a8156885df36f8ec; independent review not performed."

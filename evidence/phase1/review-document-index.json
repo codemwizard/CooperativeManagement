@@ -243,7 +243,13 @@
     {"id":"evidence_and_results","path":"evidence/phase1/reviews/prototype7-current-worktree/phase1-contracts.raw.log","role":"Current dirty-worktree focused contract test output; 112 passing tests, not candidate-pinned"},
     {"id":"evidence_and_results","path":"evidence/phase1/reviews/prototype7-current-worktree/phase1-structural-validator.raw.log","role":"Current dirty-worktree structural validator output; graph and contract structure only, not product behavior"},
     {"id":"evidence_and_results","path":"evidence/phase1/reviews/prototype7-current-worktree/runtime-and-candidate-context.txt","role":"Observed Node/npm versions, HEAD and dirty-worktree limitation for Prototype-7 local validation"},
-    {"id":"evidence_and_results","path":"evidence/phase1/reviews/prototype7-current-worktree/SHA256SUMS.txt","role":"SHA-256 verification for Prototype-7 dirty-worktree raw evidence"}
+    {"id":"evidence_and_results","path":"evidence/phase1/reviews/prototype7-current-worktree/SHA256SUMS.txt","role":"SHA-256 verification for Prototype-7 dirty-worktree raw evidence"},
+    {"id":"review_disposition","path":"evidence/phase1/reviews/wp8-closure-disposition-2026-12-10.md","role":"REM-WP8 closure disposition and scoped post-review regression record"},
+    {"id":"evidence_and_results","path":"evidence/phase1/reviews/wp8-follow-up-2026-12-10/phase1-integrated-local-fea3b18.raw.log","role":"WP8 scoped follow-up verification output; see closure disposition for candidate and limitations"},
+    {"id":"evidence_and_results","path":"evidence/phase1/reviews/wp8-follow-up-2026-12-10/wp1.6-exact-b156da3.log","role":"WP8 scoped follow-up verification output; see closure disposition for candidate and limitations"},
+    {"id":"evidence_and_results","path":"evidence/phase1/reviews/wp8-follow-up-2026-12-10/wp1.7-exact-b156da3.log","role":"WP8 scoped follow-up verification output; see closure disposition for candidate and limitations"},
+    {"id":"evidence_and_results","path":"evidence/phase1/reviews/wp8-follow-up-2026-12-10/wp6.1-exact-b156da3.log","role":"WP8 scoped follow-up verification output; see closure disposition for candidate and limitations"},
+    {"id":"evidence_and_results","path":"evidence/phase1/reviews/wp8-follow-up-2026-12-10/wp7.2-hosted-evidence-376ce0f.log","role":"WP8 scoped follow-up verification output; see closure disposition for candidate and limitations"}
   ],
   "required_artifacts": [
     {"id":"wp1.6_plan_review_attachment","attachment_id":"wp1.6_plan_review_2026-11-15","sha256":"6924337e41d80c960bd55fa5d5d8de177317a92890196e920ac2cec748f9203e","status":"provided outside repository; disposition captured in evidence/phase1/reviews/wp1.6-plan-review-disposition.md","required_for":"Original REM-WP1.6 implementation plan review findings"},
@@ -264,6 +270,7 @@
     "npm run verify:phase1:contracts"
   ],
   "review_ledger": [
-    {"candidate_sha":"6ce5b0d8d88d2cd8ae057f9ebb93858c28eeb8c1","review_report":"evidence/phase1/reviews/phase1-review-6ce5b0d8d88d-gemini-3.8-flash-v1.md","candidate_manifest":"evidence/phase1/reviews/6ce5b0d8d88d/sha256-manifest.json","review_date":"2026-11-08","reviewer":"gemini-3.8-flash","disposition":"ACCEPTED / PHASE 1 IMPLEMENTATION AUTHORIZED","historical":true,"note":"Review applies only to candidate 6ce5b0d88d and its 94-document manifest; later plan/index versions require a new candidate manifest and review."}
+    {"candidate_sha":"6ce5b0d8d88d2cd8ae057f9ebb93858c28eeb8c1","review_report":"evidence/phase1/reviews/phase1-review-6ce5b0d8d88d-gemini-3.8-flash-v1.md","candidate_manifest":"evidence/phase1/reviews/6ce5b0d8d88d/sha256-manifest.json","review_date":"2026-11-08","reviewer":"gemini-3.8-flash","disposition":"ACCEPTED / PHASE 1 IMPLEMENTATION AUTHORIZED","historical":true,"note":"Review applies only to candidate 6ce5b0d88d and its 94-document manifest; later plan/index versions require a new candidate manifest and review."},
+    {"candidate_sha":"376ce0fa1aaae1e4e1820a430d5979ab831c1e11","review_report":"evidence/phase1/reviews/phase1-review-376ce0fa1aaa-gemini-4-hydrogen-v1.md","candidate_manifest":"evidence/phase1/reviews/376ce0fa1aaa/sha256-manifest.json","review_date":"2026-12-10","reviewer":"gemini-4-hydrogen-v1","disposition":"PASS","historical":false,"note":"Independent REM-WP8 PASS applies to hosted WP7.2 candidate 376ce0f and run 48183942789. Later local regression evidence and documentation are scoped follow-up only; they do not claim a new independent review or hosted run."}
   ]
 }
