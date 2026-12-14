@@ -1,0 +1,792 @@
+{
+  "manifest_name": "PACK_MANIFEST_v2.0.json",
+  "package": "Symphony V5 Downstream Specification Pack",
+  "version": "2.0",
+  "generated_date": "2026-12-14",
+  "package_status": "DRAFT_PENDING_REVIEW",
+  "source_archive": {
+    "filename": "Prototype.zip",
+    "sha256": "90275941d36d734ba0ba46280a8f01122c9fea1c988e74979d9141d380815330",
+    "hash_status": "Observed fingerprint of the archive supplied for this revision. Historical SDD snapshot fingerprint differs. Provenance only; non-blocking during draft revision and not the canonical approved-pack checksum."
+  },
+  "core_baseline_sha256": {
+    "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md": "49d5702c703892c70dbd43fe3f0c5d8dacc21bf6aa98598eff433c6d1c3e6416",
+    "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md": "7d328008b10ea445a9547c018ebf8c0cbbe30db7e0acc4af4bbe5b7ff6bf6191",
+    "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md": "89aa47e5c65de03aa67b1f093a3f8af070844cebc22f68425a840cb6c4265ae7",
+    "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv": "8ef930e292573422e789e7680f0ca1d49cc5663971d39eb71d91794593e52530",
+    "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.md": "6624fc9f6cfb6026ef5196cb766788449bb13b71a9ce700ad55de761ccce2774",
+    "V2.0_RECONCILIATION_AND_VALIDATION_NOTES.md": "aae233b8246945b0279bf97951bde98d002c5aaffa293f6eece16a2cee7f305c"
+  },
+  "file_count_excluding_manifest": 60,
+  "manifest_self_hash_excluded": true,
+  "manifest_self_hash_exclusion_reason": "A manifest cannot include its own final SHA-256 without recursive mutation; the canonical approved-pack checksum is deferred until the full pack is approved and frozen.",
+  "files": [
+    {
+      "path": "00_RECONCILIATION_AND_CHANGE_LOG_v2.0_DRAFT.md",
+      "sha256": "960644ba2b4c47a6b8ebda8d1f216da6ff7f17aca29d2950f860bb6024b0d21e",
+      "size_bytes": 8267,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+        "V2.0_RECONCILIATION_AND_VALIDATION_NOTES.md"
+      ]
+    },
+    {
+      "path": "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+      "sha256": "49d5702c703892c70dbd43fe3f0c5d8dacc21bf6aa98598eff433c6d1c3e6416",
+      "size_bytes": 93975,
+      "document_class": "Core specification / traceability baseline",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": []
+    },
+    {
+      "path": "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+      "sha256": "7d328008b10ea445a9547c018ebf8c0cbbe30db7e0acc4af4bbe5b7ff6bf6191",
+      "size_bytes": 171885,
+      "document_class": "Core specification / traceability baseline",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": []
+    },
+    {
+      "path": "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+      "sha256": "89aa47e5c65de03aa67b1f093a3f8af070844cebc22f68425a840cb6c4265ae7",
+      "size_bytes": 193217,
+      "document_class": "Core specification / traceability baseline",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": []
+    },
+    {
+      "path": "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+      "sha256": "8ef930e292573422e789e7680f0ca1d49cc5663971d39eb71d91794593e52530",
+      "size_bytes": 166896,
+      "document_class": "Core specification / traceability baseline",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": []
+    },
+    {
+      "path": "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.md",
+      "sha256": "6624fc9f6cfb6026ef5196cb766788449bb13b71a9ce700ad55de761ccce2774",
+      "size_bytes": 6859,
+      "document_class": "Core specification / traceability baseline",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": []
+    },
+    {
+      "path": "05_CONSOLIDATED_DECISION_REGISTER_v2.0_DRAFT.md",
+      "sha256": "125103bdaf0d669dcd285058fe80258fe1bd363a971dfc8a8eabcae7c27da55a",
+      "size_bytes": 18707,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+        "V2.0_RECONCILIATION_AND_VALIDATION_NOTES.md"
+      ]
+    },
+    {
+      "path": "06_NFR_ACCEPTANCE_SCHEDULE_v2.0_DRAFT.csv",
+      "sha256": "e533cd03f1a660187cf33ad3e93a4c2b174fca7be048918fececf07d3afd023b",
+      "size_bytes": 14850,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "06_NFR_ACCEPTANCE_SCHEDULE_v2.0_DRAFT.md",
+      "sha256": "882a79ac3bd629188179b5a73a56e496585475cb51488004f93f2d4de6bc375d",
+      "size_bytes": 22083,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "07_V5_WORK_PACKAGE_AND_ACCEPTANCE_COVERAGE_PLAN_v2.0_DRAFT.md",
+      "sha256": "6dd2d7978e791afbb79fa82b2bf44dc961173638d004d2fdb649b7888e2b3a73",
+      "size_bytes": 9042,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "08_SPECIFICATION_README_v2.0_DRAFT.md",
+      "sha256": "1f8841975d47ffc29485bdc6490047df7e2b80ca6eafcc7fdcc058d6cf40b296",
+      "size_bytes": 5389,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+        "V2.0_RECONCILIATION_AND_VALIDATION_NOTES.md"
+      ]
+    },
+    {
+      "path": "09_SOURCE_AND_VERSION_LINEAGE_REGISTER_v2.0_DRAFT.md",
+      "sha256": "1b8a605a5b34f70c3a2c059a5ddfaef03effbf487f7782285b3086777a7bd8d1",
+      "size_bytes": 4761,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+        "V2.0_RECONCILIATION_AND_VALIDATION_NOTES.md"
+      ]
+    },
+    {
+      "path": "10_EVIDENCE_GOVERNANCE_AND_ASSURANCE_ARCHITECTURE_v2.0_DRAFT.md",
+      "sha256": "30ac41af9eff62c46e58d9aeb0eddfaad1e217806954e5ab14b5c82815c85823",
+      "size_bytes": 7527,
+      "document_class": "Architecture/domain/legal/retention supplement",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "11_MULTI_SITE_PROJECT_AND_ACTIVITY_ARCHITECTURE_v2.0_DRAFT.md",
+      "sha256": "ab13a14f36884606f0d48738d9f3c3a91e07326e6cb400159b9f451f930753ad",
+      "size_bytes": 8852,
+      "document_class": "Architecture/domain/legal/retention supplement",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "12_MEMBER_CONTRIBUTION_SCOPE_AND_ASSIGNMENT_SPECIFICATION_v2.0_DRAFT.md",
+      "sha256": "f0e26bfc33170470f1637cc4a0e5d1f3d6973138a5da506e3417e41a50d6faf1",
+      "size_bytes": 6321,
+      "document_class": "Architecture/domain/legal/retention supplement",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "13_TENANT_ISOLATION_AND_CONTROLLED_INFORMATION_EXCHANGE_v2.0_DRAFT.md",
+      "sha256": "1ed972791804e45872126d2e39c842dce0629db92443dc7707385abbfcd5e9d1",
+      "size_bytes": 10213,
+      "document_class": "Architecture/domain/legal/retention supplement",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "14_LEGAL_FORM_GOVERNANCE_AND_AUTHORITY_SPECIFICATION_v2.0_DRAFT.md",
+      "sha256": "6712099494bc41a61ef1e0a4476b2ce140ffc3a7468917679c8fccecad3d27c3",
+      "size_bytes": 4468,
+      "document_class": "Architecture/domain/legal/retention supplement",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "15_DOCUMENT_COMPLETENESS_AND_RETENTION_REPORT_v2.0_DRAFT.md",
+      "sha256": "2d87a7a9029f5a5470b00059d5fc2cf5883b20aa93ab42c5499f23fc541e5659",
+      "size_bytes": 4422,
+      "document_class": "Architecture/domain/legal/retention supplement",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "16_CROSS_DOCUMENT_CONSISTENCY_REPORT_v2.0_DRAFT.md",
+      "sha256": "a0897f3f067ed7952597365760d2db7db164040a043893fa94916a7f6221b7a1",
+      "size_bytes": 4715,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "17_TRACEABILITY_VALIDATION_REPORT_v2.0_DRAFT.md",
+      "sha256": "1c892a0a0783e923db14a5a41a8c4d5df095021121be1c007fae5074c12df6f7",
+      "size_bytes": 3880,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "18_ARCHITECTURE_DECISIONS_AND_OUTSTANDING_ISSUES_v2.0_DRAFT.md",
+      "sha256": "cce95aa1da90c2a3c8828753bfd9548a3754184d9f50934fcd1476c2c959428b",
+      "size_bytes": 14700,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+        "V2.0_RECONCILIATION_AND_VALIDATION_NOTES.md"
+      ]
+    },
+    {
+      "path": "19_FINAL_REVISION_AND_CHANGE_SUMMARY_v2.0_DRAFT.md",
+      "sha256": "e901ff64e0b1e6a4d72ed7a644c5fb513f5c81e8a56eaa69221aab607affbb41",
+      "size_bytes": 4441,
+      "document_class": "Pack-level register, plan or validation report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "AUDIT_REMEDIATION_CLOSURE_REPORT_v2.0.md",
+      "sha256": "303900cbbd0e48a08c89e2f46abd82c2ece90cfb0fa83d4d8a2f0989ddef5cee",
+      "size_bytes": 7153,
+      "document_class": "Audit remediation and disposition report",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "AUDIT_REPORT.md",
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "AUDIT_REPORT.md",
+      "sha256": "ad78e2185ed0e816524d5a31a81ffadde9e980526bf810387458f104bf38e4b5",
+      "size_bytes": 37292,
+      "document_class": "Source audit report",
+      "version": "2026-12-14",
+      "status": "REFERENCE",
+      "source_dependencies": [
+        "AUDIT_REPORT.md",
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "GENERATION_VALIDATION_RESULTS_v2.0.md",
+      "sha256": "ddbd3e3b5b85fac0cd15fd9a9b8a0d59d132e7407583fc747604f1cf4d40fe48",
+      "size_bytes": 6224,
+      "document_class": "Generation validation results",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "GREENFIELD_AGENT_DOWNSTREAM_DOCUMENT_CREATION_GUIDE_v2.0.md",
+      "sha256": "8c0d764b13d29ddbfb69ac5ccc45a29023562f66e260d2afc40c9b7ef8dd7c29",
+      "size_bytes": 41268,
+      "document_class": "Agent generation guide",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.md",
+        "V2.0_RECONCILIATION_AND_VALIDATION_NOTES.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/APPLY_NOTES.md",
+      "sha256": "4db88fd6c4897a47e60b1a4163bcf02f7ddb8fce4e978d030605aaef05b438ba",
+      "size_bytes": 2382,
+      "document_class": "Implementation control/planning document",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/IMPLEMENTATION_SEQUENCE.md",
+      "sha256": "50f78a899f2dc029a0f0d24fcf1af1a48c99344df98e1b1b91f4acca2965dca5",
+      "size_bytes": 3035,
+      "document_class": "Implementation control/planning document",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/README.md",
+      "sha256": "8ee989f3b73e7239d61e3fbef53628e8636af52c0e446754bd65dbb75ecc316b",
+      "size_bytes": 2060,
+      "document_class": "Implementation control/planning document",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/REPOSITORY_BASELINE.md",
+      "sha256": "4c5d6af73b463c90b49f2e6f08421581bc498d23161560976df77aab027c5eff",
+      "size_bytes": 4755,
+      "document_class": "Implementation control/planning document",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/TARGET_SOURCE_TREE.md",
+      "sha256": "5150d1a425c3355a0c4dba13d0212f800108b5a70ded1b874959ad563df3ff69",
+      "size_bytes": 7990,
+      "document_class": "Implementation control/planning document",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/TRACEABILITY_MATRIX.md",
+      "sha256": "15428d3440b20b5bb6675022b9485e6652f0f5035703ef6b652224867d5d1d3a",
+      "size_bytes": 100397,
+      "document_class": "Implementation control/planning document",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/WORK_PACKAGE_TEMPLATE.md",
+      "sha256": "8ba5df6c23be2735f552c30a56f4767b6f30dc28123f058ab4eebae24e9b6f8a",
+      "size_bytes": 1691,
+      "document_class": "Implementation control/planning document",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/a01_acceptance.feature",
+      "sha256": "bf9840f88816fb69bf9ac8f4d9d5d22586d5cdfe38d1df2ae6364652194b62dc",
+      "size_bytes": 2653,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/b01_acceptance.feature",
+      "sha256": "c599000407c230619cc12c6fcaae401de664d9e46095f703846c77bdce2232a9",
+      "size_bytes": 2400,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/b02_acceptance.feature",
+      "sha256": "e8b954c79ce963adfc1cb857e0a11f0221054ee1b9f8af8e13a728a32b48e894",
+      "size_bytes": 3743,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/b03_acceptance.feature",
+      "sha256": "6fc82a5aa6e9766b3379bf243f6c2e227c547892b8b727bdd471d3802e4c8867",
+      "size_bytes": 1627,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/c01_acceptance.feature",
+      "sha256": "58eb1cb2c8d0b26038fc909ef21f830555c7d9440247645081b859403ebe4628",
+      "size_bytes": 2707,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/c02_acceptance.feature",
+      "sha256": "7073fda1e66dfd651e0002f678dcf7d6c503cbc73162a7a6f3cd8a1ed04330b0",
+      "size_bytes": 3091,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/c03_acceptance.feature",
+      "sha256": "aa1282c9ad1a59696373be272d24f29478accf06f469589bb0b322dcbae5520b",
+      "size_bytes": 3546,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/c04_acceptance.feature",
+      "sha256": "2f244220330bb22d2d47302f1726b658bba951db455dae297d04cee525d2cf10",
+      "size_bytes": 2110,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/c05_acceptance.feature",
+      "sha256": "046d3098c4b361ea9a0d6b55b3f0017412c9c8c0eb2bada53b1330efdf4d9dce",
+      "size_bytes": 858,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/c06_acceptance.feature",
+      "sha256": "09cda393f71fa51f97665769d2e063ca5385d892ab4e9234ebca925b9847d3d2",
+      "size_bytes": 2874,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/e01_acceptance.feature",
+      "sha256": "ea87d251546f4000c74137e0accccba6875dccc98432d09fe653ee71f859732e",
+      "size_bytes": 4626,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/f01_acceptance.feature",
+      "sha256": "bf6432d7b8ef4e27a4a22f4df920e82db1b4645c2edf78c5a8072051527a7f58",
+      "size_bytes": 2568,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/g01_acceptance.feature",
+      "sha256": "1880f7c06c7cab28b302abf23b03f08b40f6cd594307c5da22a2a08d6bb75a47",
+      "size_bytes": 4315,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/o01_acceptance.feature",
+      "sha256": "17344782d56ef82cd78c3e010d571bde6215faf51228dba6b6fb69b5ba853729",
+      "size_bytes": 2158,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/p01_acceptance.feature",
+      "sha256": "4fa697a886eaa392bc5312f672f66bdb29ce7ac6a63d9dc20e417c856d5cc980",
+      "size_bytes": 941,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/r01_acceptance.feature",
+      "sha256": "4d773ec329e7a7d09de36fb8e5806e85081d14939156a624977d138ef5fc92f1",
+      "size_bytes": 5149,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/qa/features/x01_acceptance.feature",
+      "sha256": "2790669b217ac4ac359c9dba0063aaa893511935dc93971cfefbcab9d4eff0a3",
+      "size_bytes": 5838,
+      "document_class": "QA acceptance feature specification",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md"
+      ]
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-00-architecture-and-tenant-foundation.md",
+      "sha256": "25bb53a4f26ec0b5f47dd5fcb473a2b71f810ffa5aacd53176eb47513ce3ae8c",
+      "size_bytes": 6476,
+      "document_class": "Implementation work package",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-01-person-membership-and-legal-form-identity.md",
+      "sha256": "8adb727e508135194b5415298b039b0b2a4c1de6fdfcff5af1dfb2931af099b9",
+      "size_bytes": 13673,
+      "document_class": "Implementation work package",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-02-sites-land-authority-and-project-geography.md",
+      "sha256": "36357709090a769ec2b4dd57e468c1326a9cb8efe2607605a25daacbcbcac9b2",
+      "size_bytes": 9453,
+      "document_class": "Implementation work package",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-03-assignment-contribution-scope-and-activity-attribution.md",
+      "sha256": "22cf0345443184752fd13e934709cca15fe515ae24dd46d6d5acf146d2b16c15",
+      "size_bytes": 6345,
+      "document_class": "Implementation work package",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-04-evidence-and-assurance.md",
+      "sha256": "3e7c85265d0a2214b330de30bfeb6e0d3e2ad61d5402a56b0dd2115b68a528a9",
+      "size_bytes": 7128,
+      "document_class": "Implementation work package",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-05-governance-and-server-side-audio.md",
+      "sha256": "adf9908c70dd0d3b7f52211c9f43cbf8c21be02f70c96316a3524f28345cefc7",
+      "size_bytes": 9517,
+      "document_class": "Implementation work package",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-06-operations-finance-and-commercial-workflows.md",
+      "sha256": "e80734c25946d39c21a6fba54f392e18b2d9ccda0539b45e62c7156e7b02104d",
+      "size_bytes": 13236,
+      "document_class": "Implementation work package",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-07-controlled-exchange-and-institutional-provider-workflows.md",
+      "sha256": "3255ac00846840e098936aa3fd29db4540ac58bd73d721c60b635a0444c53fb8",
+      "size_bytes": 11321,
+      "document_class": "Implementation work package",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-08-cross-cutting-hardening-and-nfr-acceptance.md",
+      "sha256": "3aa0749ae4c1ef122d48af3e578174b3ca177ed5aa5d6d94a680c4feeadbc9b9",
+      "size_bytes": 12358,
+      "document_class": "Implementation work package",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": [
+        "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+        "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+        "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv"
+      ]
+    },
+    {
+      "path": "V2.0_RECONCILIATION_AND_VALIDATION_NOTES.md",
+      "sha256": "aae233b8246945b0279bf97951bde98d002c5aaffa293f6eece16a2cee7f305c",
+      "size_bytes": 11273,
+      "document_class": "Core specification / traceability baseline",
+      "version": "2.0",
+      "status": "DRAFT_PENDING_REVIEW",
+      "source_dependencies": []
+    }
+  ],
+  "approved_pack_sha256": null,
+  "approved_pack_sha256_status": "DEFERRED_UNTIL_FORMAL_APPROVAL_AND_FREEZE",
+  "working_hash_policy": "Per-file SHA-256 values are revision-integrity fingerprints only. They are refreshed as documents change and do not identify a stable approved pack."
+}

@@ -1,0 +1,66 @@
+# WP-V5-00 — Architecture and tenant foundation
+
+**Document ID:** SYMPHONY-WP-V5-00-001  
+**Version:** 2.0 DRAFT  
+**Date:** 13 December 2026  
+**Status:** Controlled downstream draft; owner, architecture, legal/policy and QA approvals remain outstanding.  
+**Authority:** BRD v2.0 → PRS v2.0 → SDD v2.0.  
+**Source repository:** `Prototype.zip` supplied in this conversation; archive SHA-256 recorded in the implementation baseline.
+
+## 1. Control
+
+- **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
+- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Serial order:** 1 of 9
+- **Primary QA cards:** A01
+- **Dependencies:** None
+- **Primary ownership:** This WP is the single primary owner of the requirement IDs listed below. Supporting WPs do not share ownership.
+
+## 2. Scope
+
+Domain boundaries, tenant invariants, command/event contracts, schema conventions, audit and trace gate.
+
+## 3. Primary requirement coverage
+
+`DOM-001`, `DOM-002`, `DOM-003`, `DOM-004`, `DOM-005`, `DOM-006`, `DOM-007`, `DOM-008`, `DOM-009`, `DOM-010`
+
+## 4. Acceptance coverage
+
+`AT-004`, `AT-010`, `AT-006`, `AT-007`, `AT-001`, `AT-008`, `AT-062`, `AT-066`, `AT-022`, `AT-030`, `AT-059`
+
+## 5. Design contracts and implementation constraints
+
+| PRS ID | SDD design location | Owning component | Persistence | Commands/events | API contract | Acceptance |
+| --- | --- | --- | --- | --- | --- | --- |
+| DOM-001 | §4.2–4.7; §7; §9 | Domain invariants | Relevant tenant-local aggregates, bridge tables, ledger and policy constraints | Commands/events of the owning domain; invariant enforced at transaction boundary | Owning domain APIs; no independent endpoint where invariant-only | AT-004, AT-010 |
+| DOM-002 | §4.2–4.7; §7; §9 | Domain invariants | Relevant tenant-local aggregates, bridge tables, ledger and policy constraints | Commands/events of the owning domain; invariant enforced at transaction boundary | Owning domain APIs; no independent endpoint where invariant-only | AT-006 |
+| DOM-003 | §4.2–4.7; §7; §9 | Domain invariants | Relevant tenant-local aggregates, bridge tables, ledger and policy constraints | Commands/events of the owning domain; invariant enforced at transaction boundary | Owning domain APIs; no independent endpoint where invariant-only | AT-007 |
+| DOM-004 | §4.2–4.7; §7; §9 | Domain invariants | Relevant tenant-local aggregates, bridge tables, ledger and policy constraints | Commands/events of the owning domain; invariant enforced at transaction boundary | Owning domain APIs; no independent endpoint where invariant-only | AT-007 |
+| DOM-005 | §4.2–4.7; §7; §9 | Domain invariants | Relevant tenant-local aggregates, bridge tables, ledger and policy constraints | Commands/events of the owning domain; invariant enforced at transaction boundary | Owning domain APIs; no independent endpoint where invariant-only | AT-001 |
+| DOM-006 | §4.2–4.7; §7; §9 | Domain invariants | Relevant tenant-local aggregates, bridge tables, ledger and policy constraints | Commands/events of the owning domain; invariant enforced at transaction boundary | Owning domain APIs; no independent endpoint where invariant-only | AT-008, AT-062 |
+| DOM-007 | §4.2–4.7; §7; §9 | Domain invariants | Relevant tenant-local aggregates, bridge tables, ledger and policy constraints | Commands/events of the owning domain; invariant enforced at transaction boundary | Owning domain APIs; no independent endpoint where invariant-only | AT-066 |
+| DOM-008 | §4.2–4.7; §7; §9 | Domain invariants | Relevant tenant-local aggregates, bridge tables, ledger and policy constraints | Commands/events of the owning domain; invariant enforced at transaction boundary | Owning domain APIs; no independent endpoint where invariant-only | AT-010 |
+| DOM-009 | §4.2–4.7; §7; §9 | Domain invariants | Relevant tenant-local aggregates, bridge tables, ledger and policy constraints | Commands/events of the owning domain; invariant enforced at transaction boundary | Owning domain APIs; no independent endpoint where invariant-only | AT-022 |
+| DOM-010 | §4.2; §4.6; §7.4; §9.1; §6.2; §11.1 | Land eligibility invariant | `projects.owner_profile_id`; `project_sites.site_use_role`; `project_site_areas.area_use_role`; `land_threshold_policies`; `land_eligibility_assessments`; `land_eligibility_assessment_components`; `land_use_authorities` | `LandEligibility.Assess`; `Project.Activate` / `LandEligibilityAssessed`; `ProjectActivated` | `/land-eligibility/assessments/*`; `/projects/{id}/activate` | AT-006; AT-030; AT-059 |
+## 6. Entry criteria
+
+- All predecessor WPs have accepted exit evidence.
+- v2.0 core documents and this WP are approved for implementation; no conflicting core revision exists.
+- Synthetic fixtures, test environment and migration sequence are versioned.
+- Relevant PB/DEP gates are classified; live-only blockers do not prevent permitted synthetic development.
+
+## 7. Exit criteria
+
+- Every primary requirement has implemented domain/API/persistence behaviour and a passing acceptance scenario.
+- Tenant, authority, idempotency, history and negative-path invariants are demonstrated at the relevant boundaries.
+- Migrations replay cleanly from a clean database and preserve Phase 1 foundations.
+- No scenario is skipped or mocked in a way that invalidates its acceptance claim.
+- Evidence bundle is complete and independently reviewable.
+
+## 8. Required evidence
+
+Commit/build ID; migration IDs and replay result; API/database/browser integration tests; all listed AT/NAT results; negative tenant/security tests; environment/configuration; fixture version; exact commands; logs/reports; reviewer; accepted exceptions; traceability update.
+
+## 9. Stop conditions
+
+Stop if a requirement has no testable contract, if a cross-tenant source-data path appears, if authority is inferred from a role label, if append-only history is rewritten, if an unapproved numeric threshold is enforced, or if a live external dependency is represented as approved without evidence.

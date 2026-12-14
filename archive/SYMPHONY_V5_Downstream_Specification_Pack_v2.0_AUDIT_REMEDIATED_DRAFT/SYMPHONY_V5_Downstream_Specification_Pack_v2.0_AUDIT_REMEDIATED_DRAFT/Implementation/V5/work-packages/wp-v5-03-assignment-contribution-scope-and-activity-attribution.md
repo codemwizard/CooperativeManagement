@@ -1,0 +1,72 @@
+# WP-V5-03 — Assignment, contribution scope and activity attribution
+
+**Document ID:** SYMPHONY-WP-V5-03-001  
+**Version:** 2.0 DRAFT  
+**Date:** 14 December 2026  
+**Status:** Controlled downstream draft; owner, architecture, legal/policy and QA approvals remain outstanding.  
+**Authority:** BRD v2.0 → PRS v2.0 → SDD v2.0.  
+**Source repository:** `Prototype.zip` supplied in this conversation; archive SHA-256 recorded in the implementation baseline.
+
+## 1. Control
+
+- **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
+- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Serial order:** 4 of 9
+- **Primary QA cards:** C03; C06
+- **Dependencies:** WP-V5-01; WP-V5-02
+- **Primary ownership:** This WP is the single primary owner of the requirement IDs listed below. Supporting WPs do not share ownership.
+
+## 2. Scope
+
+Project assignments, versioned scopes, activity locations/participants, member contributions and shared allocations.
+
+## 3. Primary requirement coverage
+
+`FR-ACT-001`, `FR-ACT-002`, `FR-ACT-003`, `FR-SCP-001`, `FR-SCP-002`, `FR-SCP-003`, `FR-SCP-004`, `FR-SCP-005`
+
+## 4. Acceptance coverage
+
+`AT-004`, `AT-009`, `AT-032`, `AT-008`, `AT-012`, `AT-010`, `AT-033`, `AT-026`, `AT-057`, `AT-034`, `AT-035`
+
+## 5. Design contracts and implementation constraints
+
+| PRS ID | SDD design location | Owning component | Persistence | Commands/events | API contract | Acceptance |
+| --- | --- | --- | --- | --- | --- | --- |
+| FR-ACT-001 | §4.2–4.3; §4.8; §6.2–6.3; §7.2; §9.1–9.2; §11.1 | Activity & Attribution module | `activities`; `activity_locations`; `activity_participants`; `member_contributions`; `shared_allocations`; `shared_allocation_lines` | `Activity.Record`; `ActivityLocation.Link`; `ActivityParticipant.Link`; `SharedAllocation.Create` / corresponding events | `/activities/*`; `/shared-allocations/*` | AT-004, AT-009, AT-032 |
+| FR-ACT-002 | §4.2–4.3; §4.8; §6.2–6.3; §7.2; §9.1–9.2; §11.1 | Activity & Attribution module | `activities`; `activity_locations`; `activity_participants`; `member_contributions`; `shared_allocations`; `shared_allocation_lines` | `Activity.Record`; `ActivityLocation.Link`; `ActivityParticipant.Link`; `SharedAllocation.Create` / corresponding events | `/activities/*`; `/shared-allocations/*` | AT-008, AT-009, AT-012, AT-032 |
+| FR-ACT-003 | §4.2–4.3; §4.8; §6.2–6.3; §7.2; §9.1–9.2; §11.1 | Activity & Attribution module | `activities`; `activity_locations`; `activity_participants`; `member_contributions`; `shared_allocations`; `shared_allocation_lines` | `Activity.Record`; `ActivityLocation.Link`; `ActivityParticipant.Link`; `SharedAllocation.Create` / corresponding events | `/activities/*`; `/shared-allocations/*` | AT-009, AT-010, AT-032, AT-033 |
+| FR-SCP-001 | §4.3; §4.8; §6.2–6.3; §8.2; §12; §11.1 | Participation & Scope module | `project_assignments`; `contribution_scope_versions` | `ProjectAssignment.Create`; `ContributionScope.Activate`; `ContributionScope.Revoke` / corresponding events | `/projects/{id}/assignments/*`; `/contribution-scopes/*` | AT-026, AT-057 |
+| FR-SCP-002 | §4.3; §4.8; §6.2–6.3; §8.2; §12; §11.1 | Participation & Scope module | `project_assignments`; `contribution_scope_versions` | `ProjectAssignment.Create`; `ContributionScope.Activate`; `ContributionScope.Revoke` / corresponding events | `/projects/{id}/assignments/*`; `/contribution-scopes/*` | AT-026, AT-034 |
+| FR-SCP-003 | §4.3; §4.8; §6.2–6.3; §8.2; §12; §11.1 | Participation & Scope module | `project_assignments`; `contribution_scope_versions` | `ProjectAssignment.Create`; `ContributionScope.Activate`; `ContributionScope.Revoke` / corresponding events | `/projects/{id}/assignments/*`; `/contribution-scopes/*` | AT-026 |
+| FR-SCP-004 | §4.3; §4.8; §6.2–6.3; §8.2; §12; §11.1 | Participation & Scope module | `project_assignments`; `contribution_scope_versions` | `ProjectAssignment.Create`; `ContributionScope.Activate`; `ContributionScope.Revoke` / corresponding events | `/projects/{id}/assignments/*`; `/contribution-scopes/*` | AT-035 |
+| FR-SCP-005 | §4.3; §4.8; §6.2–6.3; §8.2; §12; §11.1 | Participation & Scope module | `project_assignments`; `contribution_scope_versions` | `ProjectAssignment.Create`; `ContributionScope.Activate`; `ContributionScope.Revoke` / corresponding events | `/projects/{id}/assignments/*`; `/contribution-scopes/*` | AT-026, AT-034 |
+## 6. Entry criteria
+
+- All predecessor WPs have accepted exit evidence.
+- v2.0 core documents and this WP are approved for implementation; no conflicting core revision exists.
+- Synthetic fixtures, test environment and migration sequence are versioned.
+- Relevant PB/DEP gates are classified; live-only blockers do not prevent permitted synthetic development.
+
+## 7. Exit criteria
+
+- Every primary requirement has implemented domain/API/persistence behaviour and a passing acceptance scenario.
+- Tenant, authority, idempotency, history and negative-path invariants are demonstrated at the relevant boundaries.
+- Migrations replay cleanly from a clean database and preserve Phase 1 foundations.
+- No scenario is skipped or mocked in a way that invalidates its acceptance claim.
+- Evidence bundle is complete and independently reviewable.
+
+## 8. Required evidence
+
+Commit/build ID; migration IDs and replay result; API/database/browser integration tests; all listed AT/NAT results; negative tenant/security tests; environment/configuration; fixture version; exact commands; logs/reports; reviewer; accepted exceptions; traceability update.
+
+## 9. Stop conditions
+
+Stop if a requirement has no testable contract, if a cross-tenant source-data path appears, if authority is inferred from a role label, if append-only history is rewritten, if an unapproved numeric threshold is enforced, or if a live external dependency is represented as approved without evidence.
+
+
+## Provenance
+
+**Source baseline:** Symphony V5 v2.0 draft BRD, PRS, corrected SDD, synchronized master traceability matrix and reconciliation notes.  
+**Generated/revised:** 14 December 2026.  
+**Status:** DRAFT_PENDING_REVIEW.  
+**Generation/review:** Generated or revised from the supplied v2.0 baseline; static review only unless an executed check is explicitly recorded. No formal owner approval is implied.

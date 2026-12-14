@@ -1,0 +1,2 @@
+# Final Revision and Change Summary — v1.4 DRAFT
+v1.4 retains v1.3 core document content while appending normative owner clarifications. Adds five separate controlled design specifications and lineage/completeness/consistency/traceability/outstanding issue reports. Implementation V5 documentation receives the shared architecture overlay. No claims are made that copied matrices are fully reconciled, that code implements these decisions, or that standards certification exists. Status: draft for review, with validation gaps transparently recorded.
