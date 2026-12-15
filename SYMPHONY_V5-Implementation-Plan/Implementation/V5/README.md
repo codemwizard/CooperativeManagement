@@ -20,6 +20,10 @@ This directory is the implementation handoff derived from BRD/PRS/SDD v2.0. It i
 5. Use the matching QA feature(s) and traceability matrix.
 6. Record evidence before marking exit criteria accepted.
 
+## 2.1 Execution governance
+
+Follow the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) for test-first implementation, phase-aware gate selection, candidate-bound evidence and independent review. Its adoption and owner-controlled evidence decisions remain pending; this link does not imply approval.
+
 ## 3. Execution rules
 
 - One primary WP owns each requirement; dependencies do not create duplicate ownership.

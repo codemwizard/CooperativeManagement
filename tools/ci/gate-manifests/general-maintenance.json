@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "gate_id": "general-maintenance",
+  "owner": "CI maintainer",
+  "approving_authority": "Product Owner or delegated process-governance owner",
+  "scope": "General maintenance not explicitly assigned to a product phase/WP",
+  "commands": [
+    { "command": "npm run build", "purpose": "Application typecheck and production build", "scope": "general-maintenance", "expected_result": "exit 0", "environment_loading": "none", "timeout_seconds": 1800, "raw_evidence": "artifacts/v5/general-build.raw.log", "structured_evidence": "artifacts/v5/general-build.json", "retention_class": "candidate" },
+    { "command": "npm run test:unit", "purpose": "Shared domain behavior regression", "scope": "general-maintenance", "expected_result": "exit 0", "environment_loading": "none", "timeout_seconds": 1800, "raw_evidence": "artifacts/v5/general-unit.raw.log", "structured_evidence": "artifacts/v5/general-unit.json", "retention_class": "candidate" },
+    { "command": "npm run verify:arch", "purpose": "Dependency and architecture boundaries", "scope": "general-maintenance", "expected_result": "exit 0", "environment_loading": "none", "timeout_seconds": 900, "raw_evidence": "artifacts/v5/general-architecture.raw.log", "structured_evidence": "artifacts/v5/general-architecture.json", "retention_class": "candidate" }
+  ]
+}

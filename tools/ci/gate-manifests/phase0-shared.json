@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "gate_id": "phase0-shared",
+  "owner": "CI maintainer",
+  "approving_authority": "Product Owner or delegated process-governance owner",
+  "scope": "Shared Phase 0 foundation regression",
+  "commands": [
+    { "command": "npm run verify:phase0", "purpose": "Phase 0 shared foundation and behavior regression", "scope": "shared", "expected_result": "exit 0", "environment_loading": "package command loads .env.local then .env where required", "timeout_seconds": 3600, "raw_evidence": "artifacts/v5/phase0-shared.raw.log", "structured_evidence": "artifacts/v5/phase0-shared.json", "retention_class": "candidate" }
+  ]
+}

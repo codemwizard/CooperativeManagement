@@ -23,6 +23,8 @@
 
 ## 2. Gate discipline
 
+Apply the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) to every gate, evidence set and independent review. The plan remains draft until adopted by the authorized owner.
+
 A WP may start only when all predecessor exit evidence is accepted and the controlled baseline is unchanged. Work packages are serial; no parallel WP implementation is authorised. Legal, provider or commercial blockers gate only affected live activation; they do not block synthetic/configurable development.
 
 ## 3. Required phase evidence

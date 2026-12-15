@@ -9,6 +9,8 @@
 
 ## 1. Control
 
+Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
+
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
 - **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
 - **Serial order:** 7 of 9

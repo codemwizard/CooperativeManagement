@@ -9,6 +9,8 @@
 
 ## 1. Control
 
+Use the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) for implementation, gate, evidence and independent-review controls; confirm owner adoption before treating it as mandatory.
+
 - WP ID / title:
 - Specification baseline: BRD/PRS/SDD v2.0
 - Status: NOT_STARTED / IN_PROGRESS / BLOCKED / ACCEPTED

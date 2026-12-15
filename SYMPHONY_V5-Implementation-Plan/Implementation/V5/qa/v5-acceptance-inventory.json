@@ -1,0 +1,2351 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "status": "PLANNING_ONLY_NOT_EXECUTABLE",
+  "source_baseline": "PRS v2.0 revised draft and master traceability matrix v2.0 revised draft",
+  "feature_glob": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/**/*.feature",
+  "scenarios": [
+    {
+      "scenario_id": "AT-001",
+      "title": "AT-001 — Cooperative member enrolment",
+      "primary_requirement_id": "FR-ID-001",
+      "covered_requirement_ids": [
+        "FR-ID-001",
+        "FR-ID-004",
+        "DOM-005"
+      ],
+      "owning_qa_card": "B01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-001",
+        "FR-ID-001",
+        "FR-ID-004",
+        "DOM-005"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-002",
+      "title": "AT-002 — Informal farmer/member onboarding",
+      "primary_requirement_id": "FR-ID-005",
+      "covered_requirement_ids": [
+        "FR-ID-005",
+        "FR-ONB-001",
+        "FR-ONB-006"
+      ],
+      "owning_qa_card": "B01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-002",
+        "FR-ID-005",
+        "FR-ONB-001",
+        "FR-ONB-006"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-003",
+      "title": "AT-003 — Registered business-name/sole-proprietor profile",
+      "primary_requirement_id": "FR-ID-009",
+      "covered_requirement_ids": [
+        "FR-ID-009",
+        "FR-ID-010",
+        "FR-ONB-001",
+        "FR-ONB-002"
+      ],
+      "owning_qa_card": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-003",
+        "FR-ID-009",
+        "FR-ID-010",
+        "FR-ONB-001",
+        "FR-ONB-002"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-004",
+      "title": "AT-004 — Project context required",
+      "primary_requirement_id": "DOM-001",
+      "covered_requirement_ids": [
+        "DOM-001",
+        "FR-PRJ-006",
+        "FR-ACT-001"
+      ],
+      "owning_qa_card": "C06",
+      "work_package": "WP-V5-00",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-004",
+        "DOM-001",
+        "FR-PRJ-006",
+        "FR-ACT-001"
+      ],
+      "runner_profile": "v5-wp-00",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-005",
+      "title": "AT-005 — Cooperative project ownership and assignment",
+      "primary_requirement_id": "FR-ID-014",
+      "covered_requirement_ids": [
+        "FR-ID-014",
+        "FR-ID-015",
+        "FR-ID-016",
+        "SEC-ACC-002",
+        "FR-PRJ-009",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-005",
+        "FR-ID-014",
+        "FR-ID-015",
+        "FR-ID-016",
+        "SEC-ACC-002",
+        "FR-PRJ-009",
+        "FR-PRJ-010"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-006",
+      "title": "AT-006 — One project across multiple non-contiguous member-farm activity hubs",
+      "primary_requirement_id": "FR-PRJ-003",
+      "covered_requirement_ids": [
+        "FR-PRJ-003",
+        "FR-PRJ-004",
+        "FR-GEO-001",
+        "DOM-002",
+        "DOM-010"
+      ],
+      "owning_qa_card": "C02",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-006",
+        "FR-PRJ-003",
+        "FR-PRJ-004",
+        "FR-GEO-001",
+        "DOM-002",
+        "DOM-010"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-007",
+      "title": "AT-007 — One site used by multiple projects",
+      "primary_requirement_id": "FR-PRJ-004",
+      "covered_requirement_ids": [
+        "FR-PRJ-004",
+        "FR-GEO-001",
+        "DOM-003",
+        "DOM-004"
+      ],
+      "owning_qa_card": "C02",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-007",
+        "FR-PRJ-004",
+        "FR-GEO-001",
+        "DOM-003",
+        "DOM-004"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-008",
+      "title": "AT-008 — Member participation in multiple projects",
+      "primary_requirement_id": "FR-ID-014",
+      "covered_requirement_ids": [
+        "FR-ID-014",
+        "FR-ID-016",
+        "FR-ACT-002",
+        "DOM-006",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-008",
+        "FR-ID-014",
+        "FR-ID-016",
+        "FR-ACT-002",
+        "DOM-006",
+        "FR-PRJ-010"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-009",
+      "title": "AT-009 — Activity across multiple locations and members",
+      "primary_requirement_id": "FR-ACT-001",
+      "covered_requirement_ids": [
+        "FR-ACT-001",
+        "FR-ACT-002",
+        "FR-ACT-003",
+        "FR-OPS-007"
+      ],
+      "owning_qa_card": "C06",
+      "work_package": "WP-V5-03",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-009",
+        "FR-ACT-001",
+        "FR-ACT-002",
+        "FR-ACT-003",
+        "FR-OPS-007"
+      ],
+      "runner_profile": "v5-wp-03",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-010",
+      "title": "AT-010 — Shared activity allocation across projects",
+      "primary_requirement_id": "FR-PRJ-006",
+      "covered_requirement_ids": [
+        "FR-PRJ-006",
+        "FR-PRJ-007",
+        "FR-ACT-003",
+        "DOM-001",
+        "DOM-008"
+      ],
+      "owning_qa_card": "C06",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-010",
+        "FR-PRJ-006",
+        "FR-PRJ-007",
+        "FR-ACT-003",
+        "DOM-001",
+        "DOM-008"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-011",
+      "title": "AT-011 — Land-use authority and overlap review",
+      "primary_requirement_id": "FR-GEO-002",
+      "covered_requirement_ids": [
+        "FR-GEO-002",
+        "FR-GEO-003"
+      ],
+      "owning_qa_card": "C01",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-011",
+        "FR-GEO-002",
+        "FR-GEO-003"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-012",
+      "title": "AT-012 — Activity location must be within project geography",
+      "primary_requirement_id": "FR-ACT-002",
+      "covered_requirement_ids": [
+        "FR-ACT-002",
+        "FR-GEO-001",
+        "FR-OPS-007"
+      ],
+      "owning_qa_card": "C06",
+      "work_package": "WP-V5-03",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-012",
+        "FR-ACT-002",
+        "FR-GEO-001",
+        "FR-OPS-007"
+      ],
+      "runner_profile": "v5-wp-03",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-013",
+      "title": "AT-013 — Separate projects and funding arrangements",
+      "primary_requirement_id": "FR-PRJ-005",
+      "covered_requirement_ids": [
+        "FR-PRJ-005",
+        "FR-FIN-003",
+        "FR-EXT-007"
+      ],
+      "owning_qa_card": "F01",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-013",
+        "FR-PRJ-005",
+        "FR-FIN-003",
+        "FR-EXT-007"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-014",
+      "title": "AT-014 — Member self-attestation",
+      "primary_requirement_id": "FR-ID-006",
+      "covered_requirement_ids": [
+        "FR-ID-006",
+        "FR-ID-012",
+        "FR-EVD-001",
+        "FR-EVD-002"
+      ],
+      "owning_qa_card": "B03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-014",
+        "FR-ID-006",
+        "FR-ID-012",
+        "FR-EVD-001",
+        "FR-EVD-002"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-015",
+      "title": "AT-015 — Cooperative field-office internal verification",
+      "primary_requirement_id": "FR-ID-013",
+      "covered_requirement_ids": [
+        "FR-ID-013",
+        "FR-EVD-006"
+      ],
+      "owning_qa_card": "B03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-015",
+        "FR-ID-013",
+        "FR-EVD-006"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-016",
+      "title": "AT-016 — Independent external verification",
+      "primary_requirement_id": "FR-EVD-006",
+      "covered_requirement_ids": [
+        "FR-EVD-006",
+        "FR-EVD-005"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-016",
+        "FR-EVD-006",
+        "FR-EVD-005"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-017",
+      "title": "AT-017 — Evidence provenance and derivation",
+      "primary_requirement_id": "FR-EVD-001",
+      "covered_requirement_ids": [
+        "FR-EVD-001",
+        "FR-EVD-002",
+        "FR-EVD-003"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-017",
+        "FR-EVD-001",
+        "FR-EVD-002",
+        "FR-EVD-003"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-018",
+      "title": "AT-018 — Evidence correction and dispute",
+      "primary_requirement_id": "FR-EVD-003",
+      "covered_requirement_ids": [
+        "FR-EVD-003",
+        "FR-EVD-007"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-018",
+        "FR-EVD-003",
+        "FR-EVD-007"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-019",
+      "title": "AT-019 — PII and evidence access control",
+      "primary_requirement_id": "SEC-ACC-001",
+      "covered_requirement_ids": [
+        "SEC-ACC-001",
+        "SEC-ACC-005",
+        "NFR-PRV-001"
+      ],
+      "owning_qa_card": "C04",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c04_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-019",
+        "SEC-ACC-001",
+        "SEC-ACC-005",
+        "NFR-PRV-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-020",
+      "title": "AT-020 — Evidence export and integrity",
+      "primary_requirement_id": "FR-EVD-008",
+      "covered_requirement_ids": [
+        "FR-EVD-008",
+        "FR-EXT-005",
+        "NFR-PORT-001"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-020",
+        "FR-EVD-008",
+        "FR-EXT-005",
+        "NFR-PORT-001"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-021",
+      "title": "AT-021 — Independent legal-form onboarding",
+      "primary_requirement_id": "FR-ID-009",
+      "covered_requirement_ids": [
+        "FR-ID-009",
+        "FR-ID-011",
+        "FR-ONB-001",
+        "FR-ONB-003"
+      ],
+      "owning_qa_card": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-021",
+        "FR-ID-009",
+        "FR-ID-011",
+        "FR-ONB-001",
+        "FR-ONB-003"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-022",
+      "title": "AT-022 — Explicit guarantee instrument",
+      "primary_requirement_id": "FR-EXT-010",
+      "covered_requirement_ids": [
+        "FR-EXT-010",
+        "DOM-009"
+      ],
+      "owning_qa_card": "F01",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-022",
+        "FR-EXT-010",
+        "DOM-009"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-023",
+      "title": "AT-023 — Member profile claim lifecycle",
+      "primary_requirement_id": "FR-ID-006",
+      "covered_requirement_ids": [
+        "FR-ID-006",
+        "FR-ID-012",
+        "FR-ID-013"
+      ],
+      "owning_qa_card": "B03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-023",
+        "FR-ID-006",
+        "FR-ID-012",
+        "FR-ID-013"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-024",
+      "title": "AT-024 — Verifier authority and scope",
+      "primary_requirement_id": "FR-EVD-006",
+      "covered_requirement_ids": [
+        "FR-EVD-006",
+        "SEC-ACC-008"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-024",
+        "FR-EVD-006",
+        "SEC-ACC-008"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-025",
+      "title": "AT-025 — Cooperative project assignment and member workspace",
+      "primary_requirement_id": "FR-ID-014",
+      "covered_requirement_ids": [
+        "FR-ID-014",
+        "FR-ID-015",
+        "FR-ID-016",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-025",
+        "FR-ID-014",
+        "FR-ID-015",
+        "FR-ID-016",
+        "FR-PRJ-010"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-026",
+      "title": "AT-026 — Versioned contribution scope enforcement",
+      "primary_requirement_id": "FR-SCP-001",
+      "covered_requirement_ids": [
+        "FR-SCP-001",
+        "FR-SCP-002",
+        "FR-SCP-003",
+        "FR-SCP-005",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C03",
+      "work_package": "WP-V5-03",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-026",
+        "FR-SCP-001",
+        "FR-SCP-002",
+        "FR-SCP-003",
+        "FR-SCP-005",
+        "FR-PRJ-010"
+      ],
+      "runner_profile": "v5-wp-03",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-027",
+      "title": "AT-027 — Independent self-enrolment without project",
+      "primary_requirement_id": "FR-ID-011",
+      "covered_requirement_ids": [
+        "FR-ID-011",
+        "FR-ID-017"
+      ],
+      "owning_qa_card": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-027",
+        "FR-ID-011",
+        "FR-ID-017"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-028",
+      "title": "AT-028 — Non-member project affiliation and projection",
+      "primary_requirement_id": "FR-ID-019",
+      "covered_requirement_ids": [
+        "FR-ID-019",
+        "FR-PRJ-011",
+        "FR-XCH-001",
+        "SEC-ACC-003",
+        "FR-PRJ-009"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-028",
+        "FR-ID-019",
+        "FR-PRJ-011",
+        "FR-XCH-001",
+        "SEC-ACC-003",
+        "FR-PRJ-009"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-029",
+      "title": "AT-029 — Independent enterprise owner control",
+      "primary_requirement_id": "FR-ID-018",
+      "covered_requirement_ids": [
+        "FR-ID-018",
+        "SEC-ACC-001",
+        "SEC-ACC-008",
+        "FR-PRJ-009"
+      ],
+      "owning_qa_card": "C04",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c04_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-029",
+        "FR-ID-018",
+        "SEC-ACC-001",
+        "SEC-ACC-008",
+        "FR-PRJ-009"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-030",
+      "title": "AT-030 — Multi-site project activation",
+      "primary_requirement_id": "FR-PRJ-003",
+      "covered_requirement_ids": [
+        "FR-PRJ-003",
+        "FR-PRJ-004",
+        "FR-GEO-001",
+        "FR-GEO-002",
+        "DOM-010"
+      ],
+      "owning_qa_card": "C02",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-030",
+        "FR-PRJ-003",
+        "FR-PRJ-004",
+        "FR-GEO-001",
+        "FR-GEO-002",
+        "DOM-010"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-031",
+      "title": "AT-031 — Spatial overlap is a review condition, not an automatic rejection",
+      "primary_requirement_id": "FR-GEO-002",
+      "covered_requirement_ids": [
+        "FR-GEO-002",
+        "FR-GEO-003"
+      ],
+      "owning_qa_card": "C05",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c05_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-031",
+        "FR-GEO-002",
+        "FR-GEO-003"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-032",
+      "title": "AT-032 — Activity allocated across several sites and members",
+      "primary_requirement_id": "FR-ACT-001",
+      "covered_requirement_ids": [
+        "FR-ACT-001",
+        "FR-ACT-002",
+        "FR-ACT-003"
+      ],
+      "owning_qa_card": "C06",
+      "work_package": "WP-V5-03",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-032",
+        "FR-ACT-001",
+        "FR-ACT-002",
+        "FR-ACT-003"
+      ],
+      "runner_profile": "v5-wp-03",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-033",
+      "title": "AT-033 — Member contributions and shared costs reconcile",
+      "primary_requirement_id": "FR-ACT-003",
+      "covered_requirement_ids": [
+        "FR-ACT-003",
+        "FR-PRJ-007",
+        "FR-FIN-003"
+      ],
+      "owning_qa_card": "C06",
+      "work_package": "WP-V5-03",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-033",
+        "FR-ACT-003",
+        "FR-PRJ-007",
+        "FR-FIN-003"
+      ],
+      "runner_profile": "v5-wp-03",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-034",
+      "title": "AT-034 — Contribution scope versioning",
+      "primary_requirement_id": "FR-SCP-002",
+      "covered_requirement_ids": [
+        "FR-SCP-002",
+        "FR-SCP-005",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C03",
+      "work_package": "WP-V5-03",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-034",
+        "FR-SCP-002",
+        "FR-SCP-005",
+        "FR-PRJ-010"
+      ],
+      "runner_profile": "v5-wp-03",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-035",
+      "title": "AT-035 — Revoked assignment and offline commands",
+      "primary_requirement_id": "FR-SCP-004",
+      "covered_requirement_ids": [
+        "FR-SCP-004",
+        "NFR-OFF-001",
+        "NFR-OFF-002",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C03",
+      "work_package": "WP-V5-03",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-035",
+        "FR-SCP-004",
+        "NFR-OFF-001",
+        "NFR-OFF-002",
+        "FR-PRJ-010"
+      ],
+      "runner_profile": "v5-wp-03",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-036",
+      "title": "AT-036 — Derived evidence traces to source and actors",
+      "primary_requirement_id": "FR-EVD-002",
+      "covered_requirement_ids": [
+        "FR-EVD-002",
+        "FR-EVD-003"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-036",
+        "FR-EVD-002",
+        "FR-EVD-003"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-037",
+      "title": "AT-037 — Tampering is detected and custody remains append-only",
+      "primary_requirement_id": "FR-EVD-003",
+      "covered_requirement_ids": [
+        "FR-EVD-003",
+        "FR-EVD-004"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-037",
+        "FR-EVD-003",
+        "FR-EVD-004"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-038",
+      "title": "AT-038 — Attestation requires signer authority",
+      "primary_requirement_id": "FR-EVD-005",
+      "covered_requirement_ids": [
+        "FR-EVD-005",
+        "FR-GOV-002"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-038",
+        "FR-EVD-005",
+        "FR-GOV-002"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-039",
+      "title": "AT-039 — Retention, legal hold and disposition",
+      "primary_requirement_id": "FR-EVD-007",
+      "covered_requirement_ids": [
+        "FR-EVD-007",
+        "SEC-ACC-007"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-039",
+        "FR-EVD-007",
+        "SEC-ACC-007"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-040",
+      "title": "AT-040 — Evidence export supports independent checking",
+      "primary_requirement_id": "FR-EVD-008",
+      "covered_requirement_ids": [
+        "FR-EVD-008",
+        "FR-EXT-005"
+      ],
+      "owning_qa_card": "E01",
+      "work_package": "WP-V5-04",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-040",
+        "FR-EVD-008",
+        "FR-EXT-005"
+      ],
+      "runner_profile": "v5-wp-04",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-041",
+      "title": "AT-041 — Cross-tenant reads, references, jobs and caches are denied",
+      "primary_requirement_id": "FR-TEN-001",
+      "covered_requirement_ids": [
+        "FR-TEN-001",
+        "SEC-ACC-001",
+        "SEC-ACC-003",
+        "SEC-ACC-008"
+      ],
+      "owning_qa_card": "C04",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c04_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-041",
+        "FR-TEN-001",
+        "SEC-ACC-001",
+        "SEC-ACC-003",
+        "SEC-ACC-008"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-042",
+      "title": "AT-042 — Authorised snapshot package is recipient-owned",
+      "primary_requirement_id": "FR-XCH-001",
+      "covered_requirement_ids": [
+        "FR-XCH-001",
+        "FR-XCH-002"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-042",
+        "FR-XCH-001",
+        "FR-XCH-002"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-043",
+      "title": "AT-043 — Package tampering and revocation are enforced",
+      "primary_requirement_id": "FR-XCH-003",
+      "covered_requirement_ids": [
+        "FR-XCH-003",
+        "FR-XCH-004"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-043",
+        "FR-XCH-003",
+        "FR-XCH-004"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-044",
+      "title": "AT-044 — Beneficial ownership information is restricted",
+      "primary_requirement_id": "FR-GVC-001",
+      "covered_requirement_ids": [
+        "FR-GVC-001",
+        "FR-ONB-003",
+        "SEC-ACC-005"
+      ],
+      "owning_qa_card": "B02",
+      "work_package": "WP-V5-05",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-044",
+        "FR-GVC-001",
+        "FR-ONB-003",
+        "SEC-ACC-005"
+      ],
+      "runner_profile": "v5-wp-05",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-045",
+      "title": "AT-045 — Signing mandate and delegation limits",
+      "primary_requirement_id": "FR-GVC-002",
+      "covered_requirement_ids": [
+        "FR-GVC-002",
+        "FR-GVC-003"
+      ],
+      "owning_qa_card": "G01",
+      "work_package": "WP-V5-05",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-045",
+        "FR-GVC-002",
+        "FR-GVC-003"
+      ],
+      "runner_profile": "v5-wp-05",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-046",
+      "title": "AT-046 — Company and cooperative authority remain separate",
+      "primary_requirement_id": "FR-GVC-003",
+      "covered_requirement_ids": [
+        "FR-GVC-003",
+        "FR-GOV-001",
+        "SEC-ACC-008"
+      ],
+      "owning_qa_card": "G01",
+      "work_package": "WP-V5-05",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-046",
+        "FR-GVC-003",
+        "FR-GOV-001",
+        "SEC-ACC-008"
+      ],
+      "runner_profile": "v5-wp-05",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-047",
+      "title": "AT-047 — Bank-account mismatch and consent gate",
+      "primary_requirement_id": "FR-ONB-004",
+      "covered_requirement_ids": [
+        "FR-ONB-004",
+        "FR-ONB-005",
+        "FR-CMP-002"
+      ],
+      "owning_qa_card": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-047",
+        "FR-ONB-004",
+        "FR-ONB-005",
+        "FR-CMP-002"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-048",
+      "title": "AT-048 — Compliance catalogue preserves source and applicability",
+      "primary_requirement_id": "FR-CMP-001",
+      "covered_requirement_ids": [
+        "FR-CMP-001",
+        "FR-CMP-002",
+        "FR-CMP-003",
+        "FR-CMP-004",
+        "FR-CMP-005",
+        "FR-CMP-006",
+        "FR-CMP-007"
+      ],
+      "owning_qa_card": "P01",
+      "work_package": "WP-V5-06",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/p01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-048",
+        "FR-CMP-001",
+        "FR-CMP-002",
+        "FR-CMP-003",
+        "FR-CMP-004",
+        "FR-CMP-005",
+        "FR-CMP-006",
+        "FR-CMP-007"
+      ],
+      "runner_profile": "v5-wp-06",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-049",
+      "title": "AT-049 — Legal-form governance profiles remain distinct",
+      "primary_requirement_id": "FR-ID-008",
+      "covered_requirement_ids": [
+        "FR-ID-008",
+        "FR-GOV-001",
+        "FR-GVC-003"
+      ],
+      "owning_qa_card": "G01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-049",
+        "FR-ID-008",
+        "FR-GOV-001",
+        "FR-GVC-003"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-050",
+      "title": "AT-050 — Owner role delegation and revocation",
+      "primary_requirement_id": "FR-ID-007",
+      "covered_requirement_ids": [
+        "FR-ID-007",
+        "FR-GVC-002"
+      ],
+      "owning_qa_card": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-050",
+        "FR-ID-007",
+        "FR-GVC-002"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-051",
+      "title": "AT-051 — Purchase order, goods receipt and supplier invoice are distinct",
+      "primary_requirement_id": "FR-OPS-001",
+      "covered_requirement_ids": [
+        "FR-OPS-001",
+        "FR-OPS-002"
+      ],
+      "owning_qa_card": "O01",
+      "work_package": "WP-V5-06",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/o01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-051",
+        "FR-OPS-001",
+        "FR-OPS-002"
+      ],
+      "runner_profile": "v5-wp-06",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-052",
+      "title": "AT-052 — Asset ownership, custody and commissioning",
+      "primary_requirement_id": "FR-OPS-005",
+      "covered_requirement_ids": [
+        "FR-OPS-005",
+        "FR-OPS-006"
+      ],
+      "owning_qa_card": "O01",
+      "work_package": "WP-V5-06",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/o01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-052",
+        "FR-OPS-005",
+        "FR-OPS-006"
+      ],
+      "runner_profile": "v5-wp-06",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-053",
+      "title": "AT-053 — Cashbook reconciliation and corrections",
+      "primary_requirement_id": "FR-FIN-001",
+      "covered_requirement_ids": [
+        "FR-FIN-001",
+        "FR-FIN-003"
+      ],
+      "owning_qa_card": "F01",
+      "work_package": "WP-V5-06",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-053",
+        "FR-FIN-001",
+        "FR-FIN-003"
+      ],
+      "runner_profile": "v5-wp-06",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-054",
+      "title": "AT-054 — TA output review and attribution",
+      "primary_requirement_id": "FR-TA-003",
+      "covered_requirement_ids": [
+        "FR-TA-003",
+        "FR-TA-005"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-054",
+        "FR-TA-003",
+        "FR-TA-005"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-055",
+      "title": "AT-055 — Cross-cooperative indicator aggregation uses imported copies",
+      "primary_requirement_id": "FR-XCH-001",
+      "covered_requirement_ids": [
+        "FR-XCH-001",
+        "FR-XCH-002",
+        "FR-EXT-008"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-055",
+        "FR-XCH-001",
+        "FR-XCH-002",
+        "FR-EXT-008"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-056",
+      "title": "AT-056 — Person identity and legal entity identity are distinct",
+      "primary_requirement_id": "FR-ID-001",
+      "covered_requirement_ids": [
+        "FR-ID-001",
+        "FR-ID-002",
+        "FR-ID-010",
+        "FR-GVC-001"
+      ],
+      "owning_qa_card": "B01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-056",
+        "FR-ID-001",
+        "FR-ID-002",
+        "FR-ID-010",
+        "FR-GVC-001"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-057",
+      "title": "AT-057 — Member operating profile is not a registered sole proprietor",
+      "primary_requirement_id": "FR-ID-004",
+      "covered_requirement_ids": [
+        "FR-ID-004",
+        "FR-ID-005",
+        "FR-SCP-001"
+      ],
+      "owning_qa_card": "B01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-057",
+        "FR-ID-004",
+        "FR-ID-005",
+        "FR-SCP-001"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-058",
+      "title": "AT-058 — Other legal organisation uses its competent registrar evidence",
+      "primary_requirement_id": "FR-ID-009",
+      "covered_requirement_ids": [
+        "FR-ID-009",
+        "FR-ID-011",
+        "FR-ONB-002",
+        "FR-GVC-001"
+      ],
+      "owning_qa_card": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-058",
+        "FR-ID-009",
+        "FR-ID-011",
+        "FR-ONB-002",
+        "FR-GVC-001"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-059",
+      "title": "AT-059 — Project-creator contiguous 5-hectare eligibility",
+      "primary_requirement_id": "FR-PRJ-003",
+      "covered_requirement_ids": [
+        "FR-PRJ-003",
+        "FR-PRJ-004",
+        "FR-GEO-002",
+        "DOM-010"
+      ],
+      "owning_qa_card": "C01",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-059",
+        "FR-PRJ-003",
+        "FR-PRJ-004",
+        "FR-GEO-002",
+        "DOM-010"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-060",
+      "title": "AT-060 — Same physical land is represented separately across tenants",
+      "primary_requirement_id": "FR-TEN-001",
+      "covered_requirement_ids": [
+        "FR-TEN-001",
+        "FR-GEO-001",
+        "FR-GEO-002"
+      ],
+      "owning_qa_card": "C04",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c04_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-060",
+        "FR-TEN-001",
+        "FR-GEO-001",
+        "FR-GEO-002"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-061",
+      "title": "AT-061 — Same site supports distinct projects and funding",
+      "primary_requirement_id": "FR-PRJ-004",
+      "covered_requirement_ids": [
+        "FR-PRJ-004",
+        "FR-PRJ-005",
+        "FR-PRJ-007"
+      ],
+      "owning_qa_card": "C02",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-061",
+        "FR-PRJ-004",
+        "FR-PRJ-005",
+        "FR-PRJ-007"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-062",
+      "title": "AT-062 — Member-owned project inside cooperative tenant is observable but not cooperative-owned",
+      "primary_requirement_id": "FR-ID-018",
+      "covered_requirement_ids": [
+        "FR-ID-018",
+        "FR-ID-019",
+        "DOM-006",
+        "SEC-ACC-002"
+      ],
+      "owning_qa_card": "C03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-062",
+        "FR-ID-018",
+        "FR-ID-019",
+        "DOM-006",
+        "SEC-ACC-002"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-063",
+      "title": "AT-063 — Live source-generated projection for external institution",
+      "primary_requirement_id": "FR-PRJ-011",
+      "covered_requirement_ids": [
+        "FR-PRJ-011",
+        "FR-TEN-001",
+        "FR-XCH-001"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-063",
+        "FR-PRJ-011",
+        "FR-TEN-001",
+        "FR-XCH-001"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-064",
+      "title": "AT-064 — Projection minimisation, lineage and audit",
+      "primary_requirement_id": "FR-XCH-001",
+      "covered_requirement_ids": [
+        "FR-XCH-001",
+        "FR-EVD-002",
+        "FR-TEN-001",
+        "SEC-ACC-003",
+        "SEC-ACC-005"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-064",
+        "FR-XCH-001",
+        "FR-EVD-002",
+        "FR-TEN-001",
+        "SEC-ACC-003",
+        "SEC-ACC-005"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-065",
+      "title": "AT-065 — Projection revocation and recipient-copy non-recall",
+      "primary_requirement_id": "FR-XCH-004",
+      "covered_requirement_ids": [
+        "FR-XCH-004",
+        "FR-EXT-005"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-065",
+        "FR-XCH-004",
+        "FR-EXT-005"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-066",
+      "title": "AT-066 — Provider remediation return workflow",
+      "primary_requirement_id": "FR-PRJ-012",
+      "covered_requirement_ids": [
+        "FR-PRJ-012",
+        "FR-TA-001",
+        "FR-TA-002",
+        "FR-TA-003",
+        "FR-TA-004",
+        "SEC-ACC-004",
+        "DOM-007"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-066",
+        "FR-PRJ-012",
+        "FR-TA-001",
+        "FR-TA-002",
+        "FR-TA-003",
+        "FR-TA-004",
+        "SEC-ACC-004",
+        "DOM-007"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-067",
+      "title": "AT-067 — Audio capture offline and processing server-side",
+      "primary_requirement_id": "FR-GOV-003",
+      "covered_requirement_ids": [
+        "FR-GOV-003",
+        "FR-GOV-004",
+        "NFR-I18N-001"
+      ],
+      "owning_qa_card": "G01",
+      "work_package": "WP-V5-05",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-067",
+        "FR-GOV-003",
+        "FR-GOV-004",
+        "NFR-I18N-001"
+      ],
+      "runner_profile": "v5-wp-05",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-068",
+      "title": "AT-068 — Original audio, translation and human approval chain",
+      "primary_requirement_id": "FR-GOV-005",
+      "covered_requirement_ids": [
+        "FR-GOV-005",
+        "FR-GOV-006",
+        "FR-GOV-007",
+        "FR-GOV-008",
+        "FR-GOV-010"
+      ],
+      "owning_qa_card": "G01",
+      "work_package": "WP-V5-05",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-068",
+        "FR-GOV-005",
+        "FR-GOV-006",
+        "FR-GOV-007",
+        "FR-GOV-008",
+        "FR-GOV-010"
+      ],
+      "runner_profile": "v5-wp-05",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-069",
+      "title": "AT-069 — Company governance uses company-specific authority",
+      "primary_requirement_id": "FR-GVC-001",
+      "covered_requirement_ids": [
+        "FR-GVC-001",
+        "FR-GVC-002",
+        "FR-GVC-003",
+        "FR-GOV-001"
+      ],
+      "owning_qa_card": "G01",
+      "work_package": "WP-V5-05",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-069",
+        "FR-GVC-001",
+        "FR-GVC-002",
+        "FR-GVC-003",
+        "FR-GOV-001"
+      ],
+      "runner_profile": "v5-wp-05",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-070",
+      "title": "AT-070 — Requirement-to-test-to-work-package traceability is complete",
+      "primary_requirement_id": "NFR-MAINT-001",
+      "covered_requirement_ids": [
+        "NFR-MAINT-001"
+      ],
+      "owning_qa_card": "A01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/a01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-070",
+        "NFR-MAINT-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-071",
+      "title": "AT-071 — Repository implementation status is not inferred from specification presence",
+      "primary_requirement_id": "NFR-MAINT-001",
+      "covered_requirement_ids": [
+        "NFR-MAINT-001",
+        "NFR-AUD-001"
+      ],
+      "owning_qa_card": "A01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/a01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-071",
+        "NFR-MAINT-001",
+        "NFR-AUD-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-072",
+      "title": "AT-072 — Buyer order, delivery, acceptance and settlement",
+      "primary_requirement_id": "FR-EXT-001",
+      "covered_requirement_ids": [
+        "FR-EXT-001",
+        "FR-EXT-002",
+        "FR-FIN-002"
+      ],
+      "owning_qa_card": "F01",
+      "work_package": "WP-V5-06",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-072",
+        "FR-EXT-001",
+        "FR-EXT-002",
+        "FR-FIN-002"
+      ],
+      "runner_profile": "v5-wp-06",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-073",
+      "title": "AT-073 — Supplier assessment and equipment lifecycle",
+      "primary_requirement_id": "FR-EXT-003",
+      "covered_requirement_ids": [
+        "FR-EXT-003",
+        "FR-EXT-004",
+        "FR-OPS-006"
+      ],
+      "owning_qa_card": "O01",
+      "work_package": "WP-V5-06",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/o01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-073",
+        "FR-EXT-003",
+        "FR-EXT-004",
+        "FR-OPS-006"
+      ],
+      "runner_profile": "v5-wp-06",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-074",
+      "title": "AT-074 — Lender evidence dossier and decision independence",
+      "primary_requirement_id": "FR-EXT-006",
+      "covered_requirement_ids": [
+        "FR-EXT-006",
+        "FR-FIN-008",
+        "FR-FIN-009"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-074",
+        "FR-EXT-006",
+        "FR-FIN-008",
+        "FR-FIN-009"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-075",
+      "title": "AT-075 — Institutional affiliation does not grant access",
+      "primary_requirement_id": "FR-EXT-009",
+      "covered_requirement_ids": [
+        "FR-EXT-009",
+        "FR-TA-001",
+        "FR-TA-002",
+        "SEC-ACC-004"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-07",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-075",
+        "FR-EXT-009",
+        "FR-TA-001",
+        "FR-TA-002",
+        "SEC-ACC-004"
+      ],
+      "runner_profile": "v5-wp-07",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-076",
+      "title": "AT-076 — Business plan versioning and sensitivity analysis",
+      "primary_requirement_id": "FR-FIN-004",
+      "covered_requirement_ids": [
+        "FR-FIN-004",
+        "FR-FIN-005",
+        "FR-FIN-006",
+        "FR-FIN-007"
+      ],
+      "owning_qa_card": "F01",
+      "work_package": "WP-V5-06",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-076",
+        "FR-FIN-004",
+        "FR-FIN-005",
+        "FR-FIN-006",
+        "FR-FIN-007"
+      ],
+      "runner_profile": "v5-wp-06",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-077",
+      "title": "AT-077 — Inventory, issue, harvest and lot genealogy",
+      "primary_requirement_id": "FR-OPS-003",
+      "covered_requirement_ids": [
+        "FR-OPS-003",
+        "FR-OPS-004",
+        "FR-OPS-008",
+        "FR-OPS-009"
+      ],
+      "owning_qa_card": "O01",
+      "work_package": "WP-V5-06",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/o01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-077",
+        "FR-OPS-003",
+        "FR-OPS-004",
+        "FR-OPS-008",
+        "FR-OPS-009"
+      ],
+      "runner_profile": "v5-wp-06",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-078",
+      "title": "AT-078 — Site and activity-area enrolment with land authority",
+      "primary_requirement_id": "FR-PRJ-001",
+      "covered_requirement_ids": [
+        "FR-PRJ-001",
+        "FR-PRJ-002",
+        "FR-GEO-002"
+      ],
+      "owning_qa_card": "C01",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-078",
+        "FR-PRJ-001",
+        "FR-PRJ-002",
+        "FR-GEO-002"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-079",
+      "title": "AT-079 — Project lifecycle and project-specific access policy",
+      "primary_requirement_id": "FR-PRJ-008",
+      "covered_requirement_ids": [
+        "FR-PRJ-008",
+        "FR-PRJ-009",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C02",
+      "work_package": "WP-V5-02",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-079",
+        "FR-PRJ-008",
+        "FR-PRJ-009",
+        "FR-PRJ-010"
+      ],
+      "runner_profile": "v5-wp-02",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-080",
+      "title": "AT-080 — Approved governance decision activates versioned policy",
+      "primary_requirement_id": "FR-GOV-009",
+      "covered_requirement_ids": [
+        "FR-GOV-009"
+      ],
+      "owning_qa_card": "G01",
+      "work_package": "WP-V5-05",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-080",
+        "FR-GOV-009"
+      ],
+      "runner_profile": "v5-wp-05",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-081",
+      "title": "AT-081 — Cooperative organisation onboarding and authority",
+      "primary_requirement_id": "FR-ID-003",
+      "covered_requirement_ids": [
+        "FR-ID-003"
+      ],
+      "owning_qa_card": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-081",
+        "FR-ID-003"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-082",
+      "title": "AT-082 — Data-subject access, correction, consent and retention request",
+      "primary_requirement_id": "SEC-ACC-007",
+      "covered_requirement_ids": [
+        "SEC-ACC-007",
+        "NFR-PRV-001",
+        "FR-EVD-007"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-082",
+        "SEC-ACC-007",
+        "NFR-PRV-001",
+        "FR-EVD-007"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-083",
+      "title": "AT-083 — Access, disclosure and privileged-action audit completeness",
+      "primary_requirement_id": "SEC-ACC-006",
+      "covered_requirement_ids": [
+        "SEC-ACC-006",
+        "NFR-AUD-001",
+        "NFR-OBS-001"
+      ],
+      "owning_qa_card": "A01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/a01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "AT-083",
+        "SEC-ACC-006",
+        "NFR-AUD-001",
+        "NFR-OBS-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-001",
+      "title": "NAT-001 — NFR-SEC-001",
+      "primary_requirement_id": "NFR-SEC-001",
+      "covered_requirement_ids": [
+        "NFR-SEC-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-001",
+        "NFR-SEC-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-002",
+      "title": "NAT-002 — NFR-SEC-002",
+      "primary_requirement_id": "NFR-SEC-002",
+      "covered_requirement_ids": [
+        "NFR-SEC-002"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-002",
+        "NFR-SEC-002"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-003",
+      "title": "NAT-003 — NFR-PRV-001",
+      "primary_requirement_id": "NFR-PRV-001",
+      "covered_requirement_ids": [
+        "NFR-PRV-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-003",
+        "NFR-PRV-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-004",
+      "title": "NAT-004 — NFR-AUD-001",
+      "primary_requirement_id": "NFR-AUD-001",
+      "covered_requirement_ids": [
+        "NFR-AUD-001"
+      ],
+      "owning_qa_card": "A01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/a01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-004",
+        "NFR-AUD-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-005",
+      "title": "NAT-005 — NFR-OFF-001",
+      "primary_requirement_id": "NFR-OFF-001",
+      "covered_requirement_ids": [
+        "NFR-OFF-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-005",
+        "NFR-OFF-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-006",
+      "title": "NAT-006 — NFR-OFF-002",
+      "primary_requirement_id": "NFR-OFF-002",
+      "covered_requirement_ids": [
+        "NFR-OFF-002"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-006",
+        "NFR-OFF-002"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-007",
+      "title": "NAT-007 — NFR-REL-001",
+      "primary_requirement_id": "NFR-REL-001",
+      "covered_requirement_ids": [
+        "NFR-REL-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-007",
+        "NFR-REL-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-008",
+      "title": "NAT-008 — NFR-AV-001",
+      "primary_requirement_id": "NFR-AV-001",
+      "covered_requirement_ids": [
+        "NFR-AV-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-008",
+        "NFR-AV-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-009",
+      "title": "NAT-009 — NFR-PERF-001",
+      "primary_requirement_id": "NFR-PERF-001",
+      "covered_requirement_ids": [
+        "NFR-PERF-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-009",
+        "NFR-PERF-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-010",
+      "title": "NAT-010 — NFR-REC-001",
+      "primary_requirement_id": "NFR-REC-001",
+      "covered_requirement_ids": [
+        "NFR-REC-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-010",
+        "NFR-REC-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-011",
+      "title": "NAT-011 — NFR-SCALE-001",
+      "primary_requirement_id": "NFR-SCALE-001",
+      "covered_requirement_ids": [
+        "NFR-SCALE-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-011",
+        "NFR-SCALE-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-012",
+      "title": "NAT-012 — NFR-UX-001",
+      "primary_requirement_id": "NFR-UX-001",
+      "covered_requirement_ids": [
+        "NFR-UX-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-012",
+        "NFR-UX-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-013",
+      "title": "NAT-013 — NFR-I18N-001",
+      "primary_requirement_id": "NFR-I18N-001",
+      "covered_requirement_ids": [
+        "NFR-I18N-001"
+      ],
+      "owning_qa_card": "G01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-013",
+        "NFR-I18N-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-014",
+      "title": "NAT-014 — NFR-OBS-001",
+      "primary_requirement_id": "NFR-OBS-001",
+      "covered_requirement_ids": [
+        "NFR-OBS-001"
+      ],
+      "owning_qa_card": "R01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/r01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-014",
+        "NFR-OBS-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-015",
+      "title": "NAT-015 — NFR-PORT-001",
+      "primary_requirement_id": "NFR-PORT-001",
+      "covered_requirement_ids": [
+        "NFR-PORT-001"
+      ],
+      "owning_qa_card": "X01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-015",
+        "NFR-PORT-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "NAT-016",
+      "title": "NAT-016 — NFR-MAINT-001",
+      "primary_requirement_id": "NFR-MAINT-001",
+      "covered_requirement_ids": [
+        "NFR-MAINT-001"
+      ],
+      "owning_qa_card": "A01",
+      "work_package": "WP-V5-08",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/a01_acceptance.feature"
+      ],
+      "step_definition_paths": [],
+      "tags": [
+        "NAT-016",
+        "NFR-MAINT-001"
+      ],
+      "runner_profile": "v5-wp-08",
+      "implementation_state": "NOT_IMPLEMENTED"
+    }
+  ]
+}

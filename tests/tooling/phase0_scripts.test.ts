@@ -110,6 +110,7 @@ describe('Phase 0 script contracts', () => {
       'artifacts/wp6.1-routes.raw.log',
       'artifacts/bdd-wp1.5.raw.log',
       'artifacts/role-finalizer.raw.log',
+      'artifacts/phase2-process.raw.log',
       'artifacts/verify-all.raw.log',
     ]);
   });
@@ -134,7 +135,7 @@ describe('Phase 0 script contracts', () => {
     expect(workflow).toContain('test "$(command -v npm)" = "$NPM_BIN"');
     expect(workflow).not.toMatch(/npm\s+install\s+--global\s+npm@/i);
     expect(workflow).toContain('bash tools/prepare_ci_npm.sh');
-    expect([...workflow.matchAll(/run: bash tools\/prepare_ci_npm\.sh/g)]).toHaveLength(5);
+    expect([...workflow.matchAll(/run: bash tools\/prepare_ci_npm\.sh/g)]).toHaveLength(9);
     expect(workflow).toContain('tools/prepare_ci_npm.sh');
     expect(workflow).toContain('artifacts/phase0-gate.raw.log');
     expect(workflow).toContain('artifacts/role-bootstrap.raw.log');

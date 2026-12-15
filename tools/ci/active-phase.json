@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "active_project_phase": 2,
+  "post_merge_gate": "phase2-post-merge",
+  "release_scope": "V5 Phase 2",
+  "required_shared_regression": true,
+  "approval_reference": "PENDING_OWNER_APPROVAL",
+  "effective_from": "PENDING_OWNER_APPROVAL",
+  "gate_manifest": "gate-manifests/phase2-post-merge.json"
+}
