@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "owner": "Product Owner or delegated process-governance owner",
+  "approval_reference": "PENDING_OWNER_APPROVAL",
+  "routes": [
+    {
+      "id": "phase1",
+      "pattern": "^(?:feature|codex)/phase1-[a-z0-9]+(?:-[a-z0-9]+)*$|^phase1/[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "project_phase": 1,
+      "phase_gate": "phase1-closure",
+      "shared_regression": true,
+      "closure_verifiers": true
+    },
+    {
+      "id": "phase2-v5-product-wp",
+      "pattern": "^(?:feature|codex)/phase2/wp-v5-(?<wp>0[0-8])-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "project_phase": 2,
+      "phase_gate_template": "v5-wp-{wp}",
+      "wp_prefix": "WP-V5-",
+      "shared_regression": true,
+      "closure_verifiers": false
+    },
+    {
+      "id": "phase2-process",
+      "pattern": "^(?:feature|codex)/phase2/process-[a-z0-9]+(?:-[a-z0-9]+)*$|^phase2/process/[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "project_phase": 2,
+      "phase_gate": "phase2-process",
+      "shared_regression": true,
+      "closure_verifiers": false
+    },
+    {
+      "id": "future-phase-product-wp",
+      "pattern": "^(?:feature|codex)/phase(?<phase>[3-9]|[1-9][0-9]+)/wp-(?<wp>0[1-9]|[1-9][0-9])-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "phase_gate_template": "phase-{phase}-wp-{wp}",
+      "wp_prefix": "WP-",
+      "shared_regression": true,
+      "closure_verifiers": false
+    },
+    {
+      "id": "future-phase-process",
+      "pattern": "^(?:feature|codex)/phase(?<phase>[3-9]|[1-9][0-9]+)/process-[a-z0-9]+(?:-[a-z0-9]+)*$|^phase(?<phase2>[3-9]|[1-9][0-9]+)/process/[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "phase_gate_template": "phase-{phase}-process",
+      "shared_regression": true,
+      "closure_verifiers": false
+    },
+    {
+      "id": "unscoped-development",
+      "pattern": "^(?:feature|codex)/(?!phase\\d*(?:[-/]|$))(?!.*(?:^|/)phase\\d*(?:[-/]|$))(?!.*(?:^|/)wp(?:-v5)?-?\\d)(?!.*phase\\d)[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*$",
+      "project_phase": null,
+      "phase_gate": "general-maintenance",
+      "shared_regression": true,
+      "closure_verifiers": false
+    }
+  ],
+  "protected_refs": ["main", "master"],
+  "negative_cases": [
+    "missing phase/WP/process selection",
+    "multiple product WP tokens",
+    "mixed process and product WP tokens",
+    "malformed or unsupported phase/WP token",
+    "phase markers that are only substrings",
+    "phase10 must not match phase1",
+    "PR labels, workflow inputs, changed paths, base branch and commit message are not selectors"
+  ]
+}

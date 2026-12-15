@@ -44,7 +44,7 @@ describe('Phase 0 script contracts', () => {
       ['db:start', 'docker compose up --wait db -d'],
       ['db:stop', 'docker compose stop db'],
       ['db:migrate', 'packages/db/src/migrate.ts'],
-      ['db:migrate:test', 'packages/db/src/migrate.ts'],
+      ['db:migrate:test', 'tools/run_test_database_migrations.mjs'],
       ['test:unit', 'vitest run --reporter=verbose'],
       ['test:bdd:phase0', 'cucumber-js --config cucumber.cjs'],
       ['verify:trace', 'tools/verify-trace.ts'],
@@ -55,6 +55,10 @@ describe('Phase 0 script contracts', () => {
       expect(scripts[name], `${name} must be defined`).toContain(target);
       if (target.endsWith('.ts')) expect(existsSync(path.join(root, target))).toBe(true);
     }
+    const testMigrationRunner = readFileSync(path.join(root, 'tools/run_test_database_migrations.mjs'), 'utf8');
+    expect(testMigrationRunner).toContain('packages/db/src/migrate.ts');
+    expect(testMigrationRunner).toContain('MIGRATION_TEST_DATABASE_URL');
+    expect(testMigrationRunner).toContain("databaseName.endsWith('_test')");
     expect(scripts['test:db:migrations']).toContain('tools/run_migration_test_gate.mjs');
     expect(scripts['test:db:migrations']).toContain('--env-file-if-exists=.env.local');
     expect(scripts['test:db:isolated']).toContain('tools/run_migration_test_gate.mjs --full-db');
@@ -110,6 +114,7 @@ describe('Phase 0 script contracts', () => {
       'artifacts/wp6.1-routes.raw.log',
       'artifacts/bdd-wp1.5.raw.log',
       'artifacts/role-finalizer.raw.log',
+      'artifacts/phase2-process.raw.log',
       'artifacts/verify-all.raw.log',
     ]);
   });
@@ -134,7 +139,7 @@ describe('Phase 0 script contracts', () => {
     expect(workflow).toContain('test "$(command -v npm)" = "$NPM_BIN"');
     expect(workflow).not.toMatch(/npm\s+install\s+--global\s+npm@/i);
     expect(workflow).toContain('bash tools/prepare_ci_npm.sh');
-    expect([...workflow.matchAll(/run: bash tools\/prepare_ci_npm\.sh/g)]).toHaveLength(5);
+    expect([...workflow.matchAll(/run: bash tools\/prepare_ci_npm\.sh/g)]).toHaveLength(9);
     expect(workflow).toContain('tools/prepare_ci_npm.sh');
     expect(workflow).toContain('artifacts/phase0-gate.raw.log');
     expect(workflow).toContain('artifacts/role-bootstrap.raw.log');

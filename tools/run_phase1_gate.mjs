@@ -14,7 +14,7 @@ export const PHASE1_GATE_COMMANDS = [
   'test:wp5.5', 'verify:trace', 'test:a11y', 'test:login:api', 'verify:legacy-floor', 'test:e2e',
 ];
 
-async function withLocalTestMigrationMembership(baseEnv, fn) {
+export async function withLocalTestMigrationMembership(baseEnv, fn, { Pool = pg.Pool } = {}) {
   const adminRaw = baseEnv.PHASE1_TEST_ADMIN_DATABASE_URL;
   const migrationRaw = baseEnv.MIGRATION_TEST_DATABASE_URL;
   if (!adminRaw || !migrationRaw) return fn();
@@ -30,7 +30,7 @@ async function withLocalTestMigrationMembership(baseEnv, fn) {
   }
   const role = decodeURIComponent(migrationId.username);
   assert.match(role, /^[A-Za-z_][A-Za-z0-9_$]*$/, 'Migration role must be a simple SQL identifier.');
-  const admin = new pg.Pool({ connectionString: adminRaw, connectionTimeoutMillis: 3000 });
+  const admin = new Pool({ connectionString: adminRaw, connectionTimeoutMillis: 3000 });
   let added = false;
   try {
     const { rows: adminRows } = await admin.query('SELECT rolsuper FROM pg_roles WHERE rolname = current_user');
@@ -43,13 +43,33 @@ async function withLocalTestMigrationMembership(baseEnv, fn) {
       await admin.query(`GRANT symphony_outbox_writer TO "${role}"`);
       added = true;
     }
-    return await fn();
   } finally {
-    if (added) {
-      await admin.query(`REVOKE symphony_outbox_writer FROM "${role}"`);
-    }
     await admin.end();
   }
+
+  let result;
+  let gateError;
+  try {
+    result = await fn();
+  } catch (error) {
+    gateError = error;
+  }
+
+  let revokeError;
+  if (added) {
+    const cleanup = new Pool({ connectionString: adminRaw, connectionTimeoutMillis: 3000 });
+    try {
+      await cleanup.query(`REVOKE symphony_outbox_writer FROM "${role}"`);
+    } catch (error) {
+      revokeError = error;
+    } finally {
+      await cleanup.end();
+    }
+  }
+  if (gateError && revokeError) throw new AggregateError([gateError, revokeError], 'Gate failed and temporary migration membership cleanup also failed.');
+  if (revokeError) throw revokeError;
+  if (gateError) throw gateError;
+  return result;
 }
 
 export async function withLocalPhase1GateEnvironment(fn, baseEnv = process.env) {

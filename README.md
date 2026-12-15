@@ -1,5 +1,5 @@
-> **V4 Development in progress (4 November 2026)**
-> A database-backed V4 workspace is being built alongside the legacy prototype. See `Implementation-Plan-V4/` for the specification and `Implementation-Plan-V4/implementation/` for the phase plans. The legacy prototype below remains operational and governs the demo.
+> **V5 Implementation in progress (14 December 2026)**
+> Phase 2 implementation is now **V5**, building on the Phase 1 foundation. **AI Agents:** read `SYMPHONY_V5-Implementation-Plan/` for all V5 requirements and implementation instructions—start with `SYMPHONY_V5-Implementation-Plan/00_OWNER_IMPLEMENTATION_AUTHORISATION_AND_GATE_OVERRIDE.md` (which unconditionally authorises Phase 2 development and defers formal sign-off, SHA-256 freeze, legal/policy, and quantitative NFR gates to QA/UAT), then follow `SYMPHONY_V5-Implementation-Plan/08_SPECIFICATION_README_v2.0_DRAFT.md` and `SYMPHONY_V5-Implementation-Plan/Implementation/V5/README.md` (`IMPLEMENTATION_SEQUENCE.md`, `TARGET_SOURCE_TREE.md`, and `work-packages/wp-v5-00` through `wp-v5-08`). `Implementation-Plan-V4/` is superseded by `SYMPHONY_V5-Implementation-Plan/`. The legacy prototype documentation below remains for historical reference.
 
 # Symphony Interactive Prototype
 

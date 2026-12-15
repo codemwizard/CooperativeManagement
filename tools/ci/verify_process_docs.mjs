@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const plan = readFileSync('SYMPHONY_V5-Implementation-Plan/Implementation/V5/PROCESS_AND_CI_REMEDIATION_PLAN.md', 'utf8');
+const governance = readFileSync('SYMPHONY_V5-Implementation-Plan/Implementation/PHASE_AND_WP_GOVERNANCE_AND_EXECUTION_MODEL.md', 'utf8');
+const status = readFileSync('SYMPHONY_V5-Implementation-Plan/Implementation/V5/PROCESS_AND_CI_IMPLEMENTATION_STATUS.md', 'utf8');
+for (const id of ['EN-CI-00', 'EN-CI-01', 'EN-CI-02', 'EN-CI-03', 'EN-CI-04', 'EN-CI-05A', 'EN-CI-05B', 'EN-CI-06', 'EN-CI-07']) {
+  assert.ok(plan.includes(id), `Process plan is missing ${id}.`);
+}
+assert.match(plan, /tools\/ci\/phase-routing-manifest\.json/);
+assert.match(plan, /tools\/ci\/active-phase\.json/);
+for (const manifest of ['general-maintenance.json', 'phase0-shared.json', 'phase1-regression.json', 'phase1-closure.json', 'phase2-process.json', 'phase2-post-merge.json']) {
+  assert.ok(plan.includes(manifest), `Process plan is missing implementation reference ${manifest}.`);
+}
+const regression = JSON.parse(readFileSync('tools/ci/gate-manifests/phase1-regression.json', 'utf8'));
+const regressionCommands = regression.commands.map((entry) => entry.command);
+assert.ok(regressionCommands.indexOf('npm run test:db:migrations') < regressionCommands.indexOf('npm run db:migrate:test'));
+assert.ok(regressionCommands.indexOf('npm run db:migrate:test') < regressionCommands.indexOf('npm run test:db --workspace @symphony/db'));
+assert.match(plan, /2 MiB aggregate limit per WP evidence directory/);
+assert.match(plan, /512 KiB maximum/);
+assert.match(governance, /Phase 2/i, 'Governance model must define the project phase boundary.');
+assert.match(status, /No hosted CI/);
+assert.match(status, /EN-CI-05B/);
+assert.match(status, /99 planned scenarios/);
+assert.match(status, /NOT_IMPLEMENTED|planning scenarios/i);
+assert.match(plan, /v5-acceptance-inventory.json/);
+assert.match(plan, /v5-bdd-runner.mjs/);
+assert.match(plan, /v5-evidence-policy.mjs/);
+const v5Root = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5';
+for (const file of [
+  `${v5Root}/README.md`, `${v5Root}/IMPLEMENTATION_SEQUENCE.md`, `${v5Root}/WORK_PACKAGE_TEMPLATE.md`,
+  ...Array.from({ length: 9 }, (_, index) => `${v5Root}/work-packages/${[
+    'wp-v5-00-architecture-and-tenant-foundation.md',
+    'wp-v5-01-person-membership-and-legal-form-identity.md',
+    'wp-v5-02-sites-land-authority-and-project-geography.md',
+    'wp-v5-03-assignment-contribution-scope-and-activity-attribution.md',
+    'wp-v5-04-evidence-and-assurance.md',
+    'wp-v5-05-governance-and-server-side-audio.md',
+    'wp-v5-06-operations-finance-and-commercial-workflows.md',
+    'wp-v5-07-controlled-exchange-and-institutional-provider-workflows.md',
+    'wp-v5-08-cross-cutting-hardening-and-nfr-acceptance.md',
+  ][index]}`),
+]) {
+  assert.match(readFileSync(file, 'utf8'), /PROCESS_AND_CI_REMEDIATION_PLAN\.md/, `Missing process-governance link: ${file}`);
+}
+console.log('PASS process plan, governance model and implemented manifest paths are cross-referenced.');

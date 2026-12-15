@@ -1,8 +1,8 @@
-name: Symphony Phase 0 Gate
+name: Symphony Phase-Aware CI
 
 on:
   push:
-    branches: [main, master, 'phase/*', 'codex/**']
+    branches: [main, master, 'phase/**', 'phase*/**', 'feature/**', 'codex/**']
   pull_request:
     branches: [main, master]
 
@@ -11,6 +11,33 @@ defaults:
     shell: bash
 
 jobs:
+  phase-routing:
+    name: Resolve source branch and phase gate
+    runs-on: ubuntu-latest
+    outputs:
+      route: ${{ steps.classify.outputs.route }}
+      phase_gate: ${{ steps.classify.outputs.phase_gate }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.7.0'
+      - name: Prepare the pinned npm CLI in the runner temp directory
+        run: bash tools/prepare_ci_npm.sh
+      - name: Verify installed Node and npm
+        run: |
+          node --version
+          test "$(command -v npm)" = "$NPM_BIN"
+          npm --version
+      - name: Classify the source branch from event context
+        id: classify
+        env:
+          ROUTE_EVENT_NAME: ${{ github.event_name }}
+          ROUTE_HEAD_REF: ${{ github.head_ref }}
+          ROUTE_REF_NAME: ${{ github.ref_name }}
+          ROUTE_BASE_REF: ${{ github.base_ref }}
+        run: node tools/ci/classify_phase_route.mjs
+
   phase0-gate:
     name: Reproducible Phase 0 foundation
     runs-on: ubuntu-latest
@@ -100,6 +127,8 @@ jobs:
 
   phase1-integrated:
     name: Integrated Phase 1 gate and evidence
+    needs: phase-routing
+    if: needs.phase-routing.outputs.phase_gate == 'phase1-closure'
     runs-on: ubuntu-latest
     env:
       DATA_MODE: test
@@ -318,6 +347,189 @@ jobs:
             artifacts/wp6.1/*
           if-no-files-found: warn
           retention-days: 90
+
+  phase2-process:
+    name: Phase 2 process gate (no product WP acceptance)
+    needs: phase-routing
+    if: needs.phase-routing.outputs.phase_gate == 'phase2-process'
+    runs-on: ubuntu-latest
+    env:
+      DATA_MODE: test
+      NODE_ENV: test
+      SYNTHETIC_ONLY: 'true'
+      USE_CONFIGURED_TEST_OPENBAO: '1'
+      PHASE1_TEST_ADMIN_DATABASE_URL: postgresql://symphony:symphony_dev@localhost:5433/symphony_test
+      MIGRATION_TEST_DATABASE_URL: postgresql://symphony_migrator:migrator_dev@localhost:5433/symphony_test
+      OPENBAO_ADDR: http://127.0.0.1:8200
+      OPENBAO_TOKEN: phase1-ci-openbao-token
+      OPENBAO_TRANSIT_ENCRYPTION_KEY: phase1-identifiers-encryption
+      OPENBAO_TRANSIT_HMAC_KEY: phase1-identifiers-hmac
+      OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION: '1'
+      OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.7.0'
+          cache: npm
+      - name: Prepare the pinned npm CLI in the runner temp directory
+        run: bash tools/prepare_ci_npm.sh
+      - name: Verify installed Node and npm
+        run: |
+          node --version
+          test "$(command -v npm)" = "$NPM_BIN"
+          npm --version
+      - run: npm ci
+      - name: Prepare process evidence directory
+        run: mkdir -p artifacts/v5
+      - name: Start isolated database and OpenBao services for regression
+        run: |
+          npm run db:test:start
+          docker run --detach --rm --name phase2-process-openbao -p 8200:8200 \
+            -e BAO_DEV_ROOT_TOKEN_ID="$OPENBAO_TOKEN" \
+            -e BAO_DEV_LISTEN_ADDRESS=0.0.0.0:8200 ghcr.io/openbao/openbao:2.7.3
+          for attempt in {1..60}; do
+            if pg_isready -h localhost -p 5433 -U symphony -d symphony_test >/dev/null \
+              && curl --silent --fail "$OPENBAO_ADDR/v1/sys/health" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --show-error -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"transit"}' "$OPENBAO_ADDR/v1/sys/mounts/transit" >/dev/null
+          curl --fail --silent --show-error -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"aes256-gcm96"}' "$OPENBAO_ADDR/v1/transit/keys/$OPENBAO_TRANSIT_ENCRYPTION_KEY" >/dev/null
+          curl --fail --silent --show-error -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"hmac","key_size":32}' "$OPENBAO_ADDR/v1/transit/keys/$OPENBAO_TRANSIT_HMAC_KEY" >/dev/null
+      - name: Provision isolated test database roles
+        id: process-bootstrap
+        run: node tools/bootstrap_wp1_5_database.mjs
+      - name: Install Chromium for shared browser regression
+        run: npx playwright install --with-deps chromium
+      - name: Run Phase 2 process contracts and shared regressions
+        id: phase2-process-gate
+        run: npm run verify:phase2:process 2>&1 | tee artifacts/phase2-process.raw.log
+      - name: Revoke temporary migration membership and verify test roles
+        if: always() && steps.process-bootstrap.outcome == 'success'
+        run: node tools/finalize_wp1_5_database.mjs
+      - name: Retain Phase 2 process gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-process-${{ github.sha }}
+          path: |
+            artifacts/v5/phase2-process*.*
+            artifacts/v5/phase1*.*
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Stop isolated database service
+        if: always()
+        run: |
+          docker stop phase2-process-openbao >/dev/null 2>&1 || true
+          npm run db:test:stop
+
+  phase1-regression:
+    name: Phase 1 behavior regression without historical closure
+    needs: phase-routing
+    if: needs.phase-routing.outputs.phase_gate != 'phase1-closure' && needs.phase-routing.outputs.phase_gate != 'phase2-process' && needs.phase-routing.outputs.phase_gate != 'general-maintenance' && needs.phase-routing.outputs.phase_gate != 'phase2-post-merge'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18.0-alpine
+        env:
+          POSTGRES_DB: symphony_test
+          POSTGRES_USER: symphony
+          POSTGRES_PASSWORD: symphony_dev
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5433:5432
+      openbao:
+        image: ghcr.io/openbao/openbao:2.7.3
+        env:
+          BAO_DEV_ROOT_TOKEN_ID: phase1-ci-openbao-token
+          BAO_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
+        ports:
+          - 8200:8200
+    env:
+      DATA_MODE: test
+      NODE_ENV: test
+      SYNTHETIC_ONLY: 'true'
+      USE_CONFIGURED_TEST_OPENBAO: '1'
+      PHASE1_TEST_ADMIN_DATABASE_URL: postgresql://symphony:symphony_dev@localhost:5433/symphony_test
+      OPENBAO_ADDR: http://127.0.0.1:8200
+      OPENBAO_TOKEN: phase1-ci-openbao-token
+      OPENBAO_TRANSIT_ENCRYPTION_KEY: phase1-identifiers-encryption
+      OPENBAO_TRANSIT_HMAC_KEY: phase1-identifiers-hmac
+      OPENBAO_TRANSIT_HMAC_ACTIVE_VERSION: '1'
+      OPENBAO_TRANSIT_HMAC_SUPPORTED_VERSIONS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.7.0'
+          cache: npm
+      - name: Prepare the pinned npm CLI in the runner temp directory
+        run: bash tools/prepare_ci_npm.sh
+      - name: Verify installed Node and npm
+        run: |
+          node --version
+          test "$(command -v npm)" = "$NPM_BIN"
+          npm --version
+      - run: npm ci
+      - name: Initialize OpenBao Transit test keys
+        run: |
+          for attempt in {1..60}; do
+            if curl --silent --fail "$OPENBAO_ADDR/v1/sys/health" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --show-error -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"transit"}' "$OPENBAO_ADDR/v1/sys/mounts/transit" >/dev/null
+          curl --fail --silent --show-error -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"aes256-gcm96"}' "$OPENBAO_ADDR/v1/transit/keys/$OPENBAO_TRANSIT_ENCRYPTION_KEY" >/dev/null
+          curl --fail --silent --show-error -H "X-Vault-Token: $OPENBAO_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"type":"hmac","key_size":32}' "$OPENBAO_ADDR/v1/transit/keys/$OPENBAO_TRANSIT_HMAC_KEY" >/dev/null
+      - name: Provision test roles and install browser
+        run: |
+          node tools/bootstrap_wp1_5_database.mjs
+          npx playwright install --with-deps chromium
+      - name: Run the Phase 1 behavior-only regression manifest
+        run: npm run verify:phase1:regression
+      - name: Revoke temporary migration membership and verify test roles
+        if: always()
+        run: node tools/finalize_wp1_5_database.mjs
+      - name: Retain Phase 1 regression command evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-regression-${{ github.sha }}
+          path: artifacts/v5/phase1*.*
+          if-no-files-found: warn
+          retention-days: 90
+
+  selected-phase-gate:
+    name: Execute selected phase/WP gate manifest
+    needs: phase-routing
+    if: needs.phase-routing.outputs.phase_gate != 'phase1-closure' && needs.phase-routing.outputs.phase_gate != 'phase2-process'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.7.0'
+      - name: Prepare the pinned npm CLI in the runner temp directory
+        run: bash tools/prepare_ci_npm.sh
+      - name: Verify installed Node and npm
+        run: |
+          node --version
+          test "$(command -v npm)" = "$NPM_BIN"
+          npm --version
+      - run: npm ci
+      - name: Execute only the classifier-selected gate
+        env:
+          PHASE_GATE: ${{ needs.phase-routing.outputs.phase_gate }}
+        run: npm run verify:selected-phase-gate -- "$PHASE_GATE"
 
   legacy-e2e:
     name: Existing full legacy E2E suite

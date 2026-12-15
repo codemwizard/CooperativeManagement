@@ -9,6 +9,11 @@ test-results/
 playwright-report/
 /artifacts/
 
+# V5 local raw evidence is never accepted in place of hosted durable evidence.
+/evidence/v5/**/raw/
+/evidence/v5/**/*.raw.log
+/evidence/v5/**/*.zip
+
 # Environment files
 .env
 .env.*

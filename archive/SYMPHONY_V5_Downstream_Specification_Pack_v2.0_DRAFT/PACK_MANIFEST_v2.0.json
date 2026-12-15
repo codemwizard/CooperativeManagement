@@ -1,0 +1,294 @@
+{
+  "pack": "SYMPHONY_V5_Downstream_Specification_Pack_v2.0_DRAFT",
+  "version": "2.0",
+  "status": "DRAFT_PENDING_REVIEW",
+  "source_archive_sha256": "ad7935dd05d059a3f14deeeb4f6349611cfc59488b1080a9bed93ae255614d50",
+  "manifest_entries": 57,
+  "files": [
+    {
+      "path": "00_RECONCILIATION_AND_CHANGE_LOG_v2.0_DRAFT.md",
+      "bytes": 5508,
+      "sha256": "b244a52a2aca533e3893b8c402f480a0559e072b9fade292561e012c4d8881d7"
+    },
+    {
+      "path": "01_SYMPHONY_BRD_v2.0_REVISED_DRAFT.md",
+      "bytes": 93438,
+      "sha256": "a217cea357ec820fe02d046e40b676f5a5ac3bda9daaf44997586d34945cb82e"
+    },
+    {
+      "path": "02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+      "bytes": 171092,
+      "sha256": "0218b4ca6332bb7bb6c5e45cbe21a2b80d235c700ac9f34f5979035cdb2dadaa"
+    },
+    {
+      "path": "03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+      "bytes": 167487,
+      "sha256": "84b6b3b3b6d6cbebe521ce40b55ae5af2280ddc433a51f1d3e94b8fb9cd5454a"
+    },
+    {
+      "path": "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+      "bytes": 173918,
+      "sha256": "59323d2b91dd312e8a520ca1ea8ca16979d93f3890d146d7a02513f5b40e3564"
+    },
+    {
+      "path": "04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.md",
+      "bytes": 5107,
+      "sha256": "a5d91c20efe4bf2c208fd5d95c8daab0222b4157b815a47074bc9eb7c922b24e"
+    },
+    {
+      "path": "05_CONSOLIDATED_DECISION_REGISTER_v2.0_DRAFT.md",
+      "bytes": 18203,
+      "sha256": "6c8514470dbbef100de364a2d1b2bc6503d30f12146c2040f9078d2105d57f73"
+    },
+    {
+      "path": "06_NFR_ACCEPTANCE_SCHEDULE_v2.0_DRAFT.csv",
+      "bytes": 8128,
+      "sha256": "c306c93e5f3af3128a74dd5ebe7f75bc4b3cf8d3d09e9411fc94b324213e476c"
+    },
+    {
+      "path": "06_NFR_ACCEPTANCE_SCHEDULE_v2.0_DRAFT.md",
+      "bytes": 5768,
+      "sha256": "4d7a5d26f76ae07036f5ceae480858b39d41b73052d8768adc7017c679bc7ac4"
+    },
+    {
+      "path": "07_V5_WORK_PACKAGE_AND_ACCEPTANCE_COVERAGE_PLAN_v2.0_DRAFT.md",
+      "bytes": 8607,
+      "sha256": "ee54db79680a7a021753fc201a1d09327a8306c89c21c9712726fbb366422958"
+    },
+    {
+      "path": "08_SPECIFICATION_README_v2.0_DRAFT.md",
+      "bytes": 2693,
+      "sha256": "99dd9ae8af8ffd1de984f7407abb613647f9f04599b7d6509acf62e6c3ddd240"
+    },
+    {
+      "path": "09_SOURCE_AND_VERSION_LINEAGE_REGISTER_v2.0_DRAFT.md",
+      "bytes": 2412,
+      "sha256": "1d93f9d120fe6a186d92b340f32da2643cb2676ea0ac2ead1c7d41708b4eddc8"
+    },
+    {
+      "path": "10_EVIDENCE_GOVERNANCE_AND_ASSURANCE_ARCHITECTURE_v2.0_DRAFT.md",
+      "bytes": 6345,
+      "sha256": "50846e91b262b6ce634bacaf53e8f707b63fd22e4b8545136f93a8bb722ac721"
+    },
+    {
+      "path": "11_MULTI_SITE_PROJECT_AND_ACTIVITY_ARCHITECTURE_v2.0_DRAFT.md",
+      "bytes": 8437,
+      "sha256": "fe7c8e66b9edb3eaa6457ec4d01340850a6f780f429bc146b81d62ed9298e300"
+    },
+    {
+      "path": "12_MEMBER_CONTRIBUTION_SCOPE_AND_ASSIGNMENT_SPECIFICATION_v2.0_DRAFT.md",
+      "bytes": 4278,
+      "sha256": "0caa588e33eab6c42f50ed8d528ba078aabe8e16c0d6b45edd8ba35424332d85"
+    },
+    {
+      "path": "13_TENANT_ISOLATION_AND_CONTROLLED_INFORMATION_EXCHANGE_v2.0_DRAFT.md",
+      "bytes": 8721,
+      "sha256": "3fe14101fefe71c5c4e8d2545a9e2d97f93125b1a19a098edd2fbfed5baa34b6"
+    },
+    {
+      "path": "14_LEGAL_FORM_GOVERNANCE_AND_AUTHORITY_SPECIFICATION_v2.0_DRAFT.md",
+      "bytes": 4053,
+      "sha256": "cb6e7ade2d1be48a61202ff35dc1a4ff250459de604b9e16dd1da4dbb45e0ae9"
+    },
+    {
+      "path": "15_DOCUMENT_COMPLETENESS_AND_RETENTION_REPORT_v2.0_DRAFT.md",
+      "bytes": 2760,
+      "sha256": "24fa77b5d971fc662632de82ec285b3776c8b9f3f22012f9a280727fb26c5c8a"
+    },
+    {
+      "path": "16_CROSS_DOCUMENT_CONSISTENCY_REPORT_v2.0_DRAFT.md",
+      "bytes": 5688,
+      "sha256": "33db372f95d46f7f1ba16a66f51c37e4cb9bce053d5a85dfdd886da3e9d8a10a"
+    },
+    {
+      "path": "17_TRACEABILITY_VALIDATION_REPORT_v2.0_DRAFT.md",
+      "bytes": 2441,
+      "sha256": "da0a04820bf79a0c30a3838ce02e107b11a4dbc444938d595fca2cf40102817d"
+    },
+    {
+      "path": "18_ARCHITECTURE_DECISIONS_AND_OUTSTANDING_ISSUES_v2.0_DRAFT.md",
+      "bytes": 14095,
+      "sha256": "ac56c88077d18822f0f4a1117f846b5e2a8771fb16a4c5f01db1ae4605b5db11"
+    },
+    {
+      "path": "19_FINAL_REVISION_AND_CHANGE_SUMMARY_v2.0_DRAFT.md",
+      "bytes": 2088,
+      "sha256": "a701dde9863354f4b657565241996dd6ed97aa1671aed4752d182f139251b4f5"
+    },
+    {
+      "path": "GENERATION_VALIDATION_RESULTS_v2.0.md",
+      "bytes": 1562,
+      "sha256": "d8fde9da1eaabe1e053b24d8b30dec6028c1fecff5f972f408c24cb24dd20674"
+    },
+    {
+      "path": "Implementation/V5/APPLY_NOTES.md",
+      "bytes": 1967,
+      "sha256": "42716eeb8435bd8599b6e728fb1da6fcea74ecaf7018164fb747f54cf9c8a986"
+    },
+    {
+      "path": "Implementation/V5/IMPLEMENTATION_SEQUENCE.md",
+      "bytes": 2620,
+      "sha256": "18e618a6b0d82ea2e70c4ed454018661a5959b6fdf974890c75bf35565eeef2c"
+    },
+    {
+      "path": "Implementation/V5/README.md",
+      "bytes": 1645,
+      "sha256": "4a02f50c82d5ec0693fee897990d0b84f0795b980abd44549cc5dc42ce79b4b9"
+    },
+    {
+      "path": "Implementation/V5/REPOSITORY_BASELINE.md",
+      "bytes": 3510,
+      "sha256": "9d43a9741772d4730507256dde6d55f14dc761e6385cc2a86b9e609a9cb5e7ff"
+    },
+    {
+      "path": "Implementation/V5/TARGET_SOURCE_TREE.md",
+      "bytes": 2817,
+      "sha256": "500f9c2398cb355567c8ee3b7a986f121a71ee546596a48fa72b8d47df427bd2"
+    },
+    {
+      "path": "Implementation/V5/TRACEABILITY_MATRIX.md",
+      "bytes": 4949,
+      "sha256": "f2b6066d22304ff4a63fbf48d47d87787f4771dc05fc622516b68484d3438e54"
+    },
+    {
+      "path": "Implementation/V5/WORK_PACKAGE_TEMPLATE.md",
+      "bytes": 1276,
+      "sha256": "63bf90f16209d8171a24e867f92e18202de20b8146af75edaa24890becf09ebf"
+    },
+    {
+      "path": "Implementation/V5/qa/features/a01_acceptance.feature",
+      "bytes": 2468,
+      "sha256": "b31dcac27aab8d6e5f805566dc075c7f99665302c9641f9a8cbefa4367f494cb"
+    },
+    {
+      "path": "Implementation/V5/qa/features/b01_acceptance.feature",
+      "bytes": 2215,
+      "sha256": "b503d2ca9257a6c93feb31b95de430a60262138f8b1314ac6ac342ee63852785"
+    },
+    {
+      "path": "Implementation/V5/qa/features/b02_acceptance.feature",
+      "bytes": 3558,
+      "sha256": "dac53e548f9e04b7740fd6d8712cbab8da3d22d537347e5d718e42ce52281194"
+    },
+    {
+      "path": "Implementation/V5/qa/features/b03_acceptance.feature",
+      "bytes": 1442,
+      "sha256": "91a3e59a44e41847b6c7bbca81cd448ac2c9638e3a49fa107fe7853b8b74fd72"
+    },
+    {
+      "path": "Implementation/V5/qa/features/c01_acceptance.feature",
+      "bytes": 2522,
+      "sha256": "ae51f8aef96c9f61643dd1acc4a2de3a2d29b92eaea8abb9c25edea68f267dc1"
+    },
+    {
+      "path": "Implementation/V5/qa/features/c02_acceptance.feature",
+      "bytes": 2906,
+      "sha256": "c46b48cf8c605e1a9ccdaa61270b2300a3450744c0403cbcbe782e1494f33a9f"
+    },
+    {
+      "path": "Implementation/V5/qa/features/c03_acceptance.feature",
+      "bytes": 3361,
+      "sha256": "5b7423b04b238ef42576d2055eff367bf0dd72e140ca55f82f820009adaa86be"
+    },
+    {
+      "path": "Implementation/V5/qa/features/c04_acceptance.feature",
+      "bytes": 1925,
+      "sha256": "1076e2e485ccc846bed1d7c852b19fc0d8f1ea9046e9bd9b96fbdf599b80cd9f"
+    },
+    {
+      "path": "Implementation/V5/qa/features/c05_acceptance.feature",
+      "bytes": 673,
+      "sha256": "e55df0d0a032f86064cab6d7ba6ea8eaf3fb459a7bcd67c231f5ec758e578a63"
+    },
+    {
+      "path": "Implementation/V5/qa/features/c06_acceptance.feature",
+      "bytes": 2689,
+      "sha256": "8c190e918ea74b26979e005a94d6b7d0a9034de9738d990882b2fc9ba5c4a8cf"
+    },
+    {
+      "path": "Implementation/V5/qa/features/e01_acceptance.feature",
+      "bytes": 4151,
+      "sha256": "aed50ae177cf55dee09bcb9c6b411a1a371a6f6d15c9aa1e6a3323db6868e990"
+    },
+    {
+      "path": "Implementation/V5/qa/features/f01_acceptance.feature",
+      "bytes": 2383,
+      "sha256": "fc6477b1fc920f017b130646b6f8845469778d7a61d96f36412c0879461541aa"
+    },
+    {
+      "path": "Implementation/V5/qa/features/g01_acceptance.feature",
+      "bytes": 3869,
+      "sha256": "42d82190dbd4266d376bb7653955c45a9b0ce17c7a36f0837e28589e8e1cf7a9"
+    },
+    {
+      "path": "Implementation/V5/qa/features/o01_acceptance.feature",
+      "bytes": 1973,
+      "sha256": "58207d72395958b13eb93c040e609a7017a9e3b113d3e6668eb5b17cf8581c07"
+    },
+    {
+      "path": "Implementation/V5/qa/features/p01_acceptance.feature",
+      "bytes": 756,
+      "sha256": "3634dea44f243f13e0998c42c11b6535d4026e6fce360029dfb8076412211191"
+    },
+    {
+      "path": "Implementation/V5/qa/features/r01_acceptance.feature",
+      "bytes": 4964,
+      "sha256": "98ac63cff11053aeab408d1e8d8034b34c746096f1c7111676a1b2c1ca185b06"
+    },
+    {
+      "path": "Implementation/V5/qa/features/x01_acceptance.feature",
+      "bytes": 5653,
+      "sha256": "edb4dc627f8ba906edfc8219e050f0c7b1892a596ce04dedabdd25e1a4d3bfbc"
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-00-architecture-and-tenant-foundation.md",
+      "bytes": 6061,
+      "sha256": "3230cc7ee2bd01b13c6a7eddcf3129897decfb3d58b278ad705e64f291786773"
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-01-person-membership-and-legal-form-identity.md",
+      "bytes": 12502,
+      "sha256": "d4397bb667e7bbcc3a862bdf588ce14b10f2d2fb1479973d76e1033e5fa7a7c8"
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-02-sites-land-authority-and-project-geography.md",
+      "bytes": 9038,
+      "sha256": "92df154b194feba9a51409a3869069bbe1b6859f8e52f4730e88b6491482b795"
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-03-assignment-contribution-scope-and-activity-attribution.md",
+      "bytes": 5930,
+      "sha256": "d2b366a5a1d9dffeb826a536c3f5f555bf9100b97cd71276c023710dcdcb99c5"
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-04-evidence-and-assurance.md",
+      "bytes": 7017,
+      "sha256": "08523846cf5f0bb34412bbb30e648a3cf6b84c2998b00297ae8a3258effb6da1"
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-05-governance-and-server-side-audio.md",
+      "bytes": 8042,
+      "sha256": "61c1e130b865ac4cfb6b0f828dac1fe25b01e0d2f6424ca94bc421e0ad2b9eda"
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-06-operations-finance-and-commercial-workflows.md",
+      "bytes": 12801,
+      "sha256": "f2ef7f7f78bad232a74c9864caae3d5b1a5972eab8df095e7eb0a7a6ff1744fe"
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-07-controlled-exchange-and-institutional-provider-workflows.md",
+      "bytes": 10515,
+      "sha256": "83964e03e85b2816f93fd6d78558a5afbce1a5a43372051288e59171891f63fa"
+    },
+    {
+      "path": "Implementation/V5/work-packages/wp-v5-08-cross-cutting-hardening-and-nfr-acceptance.md",
+      "bytes": 11943,
+      "sha256": "077df7704b48bec916a53e183b1f2bf081a7033985ee8022f4ecd796ff34770e"
+    },
+    {
+      "path": "V2.0_RECONCILIATION_AND_VALIDATION_NOTES.md",
+      "bytes": 7842,
+      "sha256": "ff62ef06339d601edef27c8c878a5c37063f1669c268816dc8e0d844ebe7d756"
+    }
+  ]
+}

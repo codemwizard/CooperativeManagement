@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { buildV5AcceptanceInventory } from './v5-acceptance-inventory.mjs';
+import { buildV5CucumberArgs } from './v5-bdd-runner.mjs';
+
+const require = createRequire(import.meta.url);
+const config = require('../../cucumber.v5.cjs').default;
+const inventory = buildV5AcceptanceInventory();
+assert.deepEqual(config.paths, [inventory.feature_glob], 'V5 Cucumber must use only its V5 feature glob.');
+assert.ok(!config.paths.some((featurePath) => featurePath.startsWith('features/')), 'V5 Cucumber cannot include Phase 1 features.');
+assert.ok(config.requireModule.includes('tsx'), 'V5 Cucumber must load TypeScript step definitions.');
+const selection = buildV5CucumberArgs(inventory, 'WP-V5-00', 'artifacts/v5/wp-v5-00/cucumber-report.json');
+const wp00ScenarioIds = inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-00').map((scenario) => scenario.scenario_id);
+assert.ok(wp00ScenarioIds.length > 0, 'WP-V5-00 must have at least one inventory scenario.');
+for (const scenarioId of wp00ScenarioIds) assert.ok(selection.tag_expression.includes(`@${scenarioId}`), `${scenarioId} must be selectable by the WP-V5-00 runner.`);
+assert.ok(!selection.tag_expression.includes('@AT-001'), 'A WP runner must exclude scenarios owned by another WP.');
+assert.ok(selection.args.includes('cucumber.v5.cjs'), 'Runner must point at V5-specific configuration.');
+const source = readFileSync('tools/ci/v5-bdd-runner.mjs', 'utf8');
+assert.match(source, /cucumber-report\.json|reportPath/, 'Runner must preserve a structured report path.');
+console.log('PASS V5 Cucumber configuration, WP tag selection and report wiring; planning scenarios remain non-executable.');

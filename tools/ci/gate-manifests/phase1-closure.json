@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "gate_id": "phase1-closure",
+  "owner": "CI maintainer",
+  "approving_authority": "Product Owner or delegated process-governance owner",
+  "scope": "Phase 1 exact-candidate closure and behavior regression",
+  "commands": [
+    { "command": "npm run verify:phase1", "purpose": "Full Phase 1 closure candidate gate", "scope": "phase1-closure", "expected_result": "exit 0", "environment_loading": ".env.local then .env", "timeout_seconds": 14400, "raw_evidence": "artifacts/v5/phase1-closure.raw.log", "structured_evidence": "artifacts/v5/phase1-closure.json", "retention_class": "candidate" }
+  ]
+}

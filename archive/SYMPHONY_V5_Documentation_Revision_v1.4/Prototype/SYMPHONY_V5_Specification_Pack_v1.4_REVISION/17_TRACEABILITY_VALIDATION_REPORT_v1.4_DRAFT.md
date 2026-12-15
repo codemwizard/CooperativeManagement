@@ -1,0 +1,2 @@
+# Traceability Validation Report — v1.4 DRAFT
+Traceability CSV/MD and NFR CSV/MD were retained as starting artifacts from v1.3, with filenames updated. Automated referential/coverage validation was not run against the semantic changes. Accordingly coverage is UNVERIFIED, not passed. Acceptance test design must add cases for geography cardinalities, authority conflicts, scope revocation/offline sync, evidence custody/integrity, tenant-crossing denial and company/cooperative authority separation.

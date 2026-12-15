@@ -1,0 +1,43 @@
+# Implementation/V5 — Work Package Template
+
+**Document ID:** SYMPHONY-V5-WP-TEMPLATE-001  
+**Version:** 2.0 DRAFT  
+**Date:** 13 December 2026  
+**Status:** Controlled downstream draft; owner, architecture, legal/policy and QA approvals remain outstanding.  
+**Authority:** BRD v2.0 → PRS v2.0 → SDD v2.0.  
+**Source repository:** `Prototype.zip` supplied in this conversation; archive SHA-256 recorded in the implementation baseline.
+
+## 1. Control
+
+- WP ID / title:
+- Specification baseline: BRD/PRS/SDD v2.0
+- Status: NOT_STARTED / IN_PROGRESS / BLOCKED / ACCEPTED
+- Primary requirement owner:
+- Primary QA cards:
+- Dependencies and accepted exit evidence:
+
+## 2. Scope and non-goals
+
+## 3. Requirement coverage
+
+List exact PRS IDs; no broad family without enumerating the IDs.
+
+## 4. SDD design contracts
+
+Persistence, commands/events, routes, state transitions, authorization and invariants.
+
+## 5. Acceptance scenarios
+
+List exact AT/NAT IDs, fixture contracts, preconditions, positive and negative outcomes.
+
+## 6. Entry criteria
+
+## 7. Exit criteria
+
+## 8. Required evidence
+
+Commit/build, migration replay, exact test commands, test results, environment, fixtures, logs, reviewer and limitations.
+
+## 9. Stop conditions and unresolved gates
+
+## 10. Change log

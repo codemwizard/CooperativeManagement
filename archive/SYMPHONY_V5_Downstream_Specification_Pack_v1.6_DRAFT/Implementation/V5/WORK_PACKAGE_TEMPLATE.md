@@ -1,0 +1,24 @@
+# Work Package Template
+
+- Work package ID / title:
+- Specification baseline: BRD/PRS/SDD v1.6
+- Status: NOT_STARTED / IMPLEMENTED_UNVERIFIED / TESTED / ACCEPTED / LIVE_ENABLED
+- Single owner:
+- Entry dependencies and accepted exit evidence:
+- In-scope BR/FR/DOM/SEC/NFR IDs:
+- Out-of-scope items:
+- Domain contracts and invariants:
+- API/command/event contracts:
+- Persistence/migration scope:
+- Authorization/tenant/privacy controls:
+- UI/workspace scope:
+- QA card(s):
+- AT/NAT IDs and feature files:
+- Required negative tests:
+- Synthetic fixtures:
+- External/legal/configurable dependencies:
+- Implementation sequence and stop/go criteria:
+- Evidence package (commit/build, environment, migration run, test run, logs, reports, reviewer):
+- Exit criteria:
+- Open defects / accepted exceptions:
+- Acceptance authority and date:
