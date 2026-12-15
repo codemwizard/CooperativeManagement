@@ -12,6 +12,10 @@ assert.match(plan, /tools\/ci\/active-phase\.json/);
 for (const manifest of ['general-maintenance.json', 'phase0-shared.json', 'phase1-regression.json', 'phase1-closure.json', 'phase2-process.json', 'phase2-post-merge.json']) {
   assert.ok(plan.includes(manifest), `Process plan is missing implementation reference ${manifest}.`);
 }
+const regression = JSON.parse(readFileSync('tools/ci/gate-manifests/phase1-regression.json', 'utf8'));
+const regressionCommands = regression.commands.map((entry) => entry.command);
+assert.ok(regressionCommands.indexOf('npm run test:db:migrations') < regressionCommands.indexOf('npm run db:migrate:test'));
+assert.ok(regressionCommands.indexOf('npm run db:migrate:test') < regressionCommands.indexOf('npm run test:db --workspace @symphony/db'));
 assert.match(plan, /2 MiB aggregate limit per WP evidence directory/);
 assert.match(plan, /512 KiB maximum/);
 assert.match(governance, /Phase 2/i, 'Governance model must define the project phase boundary.');

@@ -41,6 +41,9 @@ export function validateGateManifests(root = process.cwd()) {
   const regressionCommands = gates['phase1-regression'].commands.map((item) => item.command).join('\n');
   assert.doesNotMatch(regressionCommands, /verify:phase1(?:\s|$)/, 'Later-phase regression cannot invoke Phase 1 closure.');
   assert.doesNotMatch(regressionCommands, CLOSURE_ONLY, 'Later-phase regression cannot invoke a historical exact-candidate verifier.');
+  const regressionOrder = gates['phase1-regression'].commands.map((item) => item.command);
+  assert.ok(regressionOrder.indexOf('npm run test:db:migrations') < regressionOrder.indexOf('npm run db:migrate:test'), 'Migration behavior tests must precede installation of the isolated regression schema.');
+  assert.ok(regressionOrder.indexOf('npm run db:migrate:test') < regressionOrder.indexOf('npm run test:db --workspace @symphony/db'), 'The isolated regression schema must be migrated before PostgreSQL integration tests.');
   assert.ok(gates['phase1-closure'].commands.some((item) => item.command === 'npm run verify:phase1'), 'Phase 1 closure must include its exact candidate gate.');
   const processCommands = gates['phase2-process'].commands.map((item) => item.command);
   assert.deepEqual(processCommands, [

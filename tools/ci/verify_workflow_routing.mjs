@@ -12,6 +12,8 @@ assert.match(workflow, /ROUTE_HEAD_REF:\s*\$\{\{\s*github\.head_ref\s*\}\}/, 'PR
 assert.match(workflow, /ROUTE_REF_NAME:\s*\$\{\{\s*github\.ref_name\s*\}\}/, 'Push routing must receive github.ref_name.');
 assert.match(workflow, /phase1-integrated:[\s\S]*?needs:\s*phase-routing[\s\S]*?if:\s*needs\.phase-routing\.outputs\.phase_gate\s*==\s*'phase1-closure'/, 'Phase 1 closure must be conditional on the classifier.');
 assert.match(workflow, /phase2-process:[\s\S]*?needs:\s*phase-routing[\s\S]*?if:\s*needs\.phase-routing\.outputs\.phase_gate\s*==\s*'phase2-process'/, 'Phase 2 process work must have its own conditional gate.');
+assert.match(workflow, /phase2-process:[\s\S]*?artifacts\/v5\/phase2-process\*\.\*[\s\S]*?artifacts\/v5\/phase1\*\.\*/, 'Phase 2 process artifacts must retain both gate and nested Phase 1 regression evidence.');
+assert.match(workflow, /phase1-regression:[\s\S]*?name: phase1-regression-\$\{\{ github\.sha \}\}[\s\S]*?artifacts\/v5\/phase1\*\.\*/, 'Routed Phase 1 regression must retain per-command evidence on success or failure.');
 assert.match(workflow, /selected-phase-gate:[\s\S]*?verify:selected-phase-gate/, 'Other selected phase gates must execute only their own manifests.');
 assert.match(workflow, /phase0-gate:/, 'Shared Phase 0 regression must remain available.');
 assert.match(workflow, /legacy-e2e:/, 'Legacy full regression must remain available.');

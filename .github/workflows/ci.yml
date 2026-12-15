@@ -415,7 +415,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: phase2-process-${{ github.sha }}
-          path: artifacts/v5/phase2-process*.*
+          path: |
+            artifacts/v5/phase2-process*.*
+            artifacts/v5/phase1*.*
           if-no-files-found: warn
           retention-days: 90
       - name: Stop isolated database service
@@ -497,6 +499,14 @@ jobs:
       - name: Revoke temporary migration membership and verify test roles
         if: always()
         run: node tools/finalize_wp1_5_database.mjs
+      - name: Retain Phase 1 regression command evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-regression-${{ github.sha }}
+          path: artifacts/v5/phase1*.*
+          if-no-files-found: warn
+          retention-days: 90
 
   selected-phase-gate:
     name: Execute selected phase/WP gate manifest

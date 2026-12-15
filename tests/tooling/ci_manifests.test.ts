@@ -29,6 +29,24 @@ describe('CI gate manifest contracts', () => {
     expect(gates['phase1-closure'].commands.some((entry) => entry.command === 'npm run verify:phase1')).toBe(true);
   });
 
+  it('migrates the isolated PostgreSQL service before restricted-role DB integration tests', () => {
+    const commands = validateGateManifests(root)['phase1-regression'].commands.map((entry) => entry.command);
+    const gate = validateGateManifests(root)['phase1-regression'];
+    const migrationCommand = gate.commands.find((entry) => entry.command === 'npm run db:migrate:test');
+    const migrate = commands.indexOf('npm run db:migrate:test');
+    const integration = commands.indexOf('npm run test:db --workspace @symphony/db');
+    expect(migrate).toBeGreaterThanOrEqual(0);
+    expect(migrate).toBeLessThan(integration);
+    expect(commands.slice(0, migrate)).toContain('npm run test:db:migrations');
+    expect(migrationCommand?.environment_loading).toContain('MIGRATION_TEST_DATABASE_URL');
+  });
+
+  it('retains per-command PostgreSQL regression evidence from both phase-routed jobs', () => {
+    const workflow = readFileSync(path.join(root, '.github/workflows/ci.yml'), 'utf8');
+    expect(workflow).toMatch(/phase2-process:[\s\S]*?artifacts\/v5\/phase1\*\.\*/);
+    expect(workflow).toMatch(/phase1-regression:[\s\S]*?artifacts\/v5\/phase1\*\.\*/);
+  });
+
   it('runs commands in manifest order and propagates the first non-zero result', async () => {
     const manifest = {
       schema_version: 1, version: 'test', gate_id: 'test-gate', owner: 'test', approving_authority: 'test', scope: 'test',
