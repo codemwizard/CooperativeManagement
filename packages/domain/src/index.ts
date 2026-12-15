@@ -10,6 +10,7 @@ export * from './kernel/command-result.js';
 export * from './kernel/ports.js';
 export * from './kernel/command-bus.js';
 export * from './kernel/command-digest.js';
+export * from './tenant/tenant-context.js';
 export * from './privacy/identifier-blind-index.js';
 export { OpenBaoIdentifierKeyProvider } from './privacy/openbao-identifier-key-provider.js';
 export type { OpenBaoIdentifierKeyProviderOptions } from './privacy/openbao-identifier-key-provider.js';

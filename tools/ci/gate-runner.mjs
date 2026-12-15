@@ -49,7 +49,7 @@ export function validateGateManifests(root = process.cwd()) {
   assert.deepEqual(processCommands, [
     'npm run verify:phase0', 'npm run verify:phase1:regression', 'npm run test:phase-routing',
     'npm run verify:ci-manifests', 'npm run verify:workflow-routing', 'npm run verify:process-docs',
-    'npm run verify:v5:inventory', 'npm run verify:v5:evidence', 'npm run verify:v5:runner-wiring',
+    'npm run verify:v5:inventory', 'npm run verify:v5:evidence', 'npm run verify:v5:runner-wiring', 'npm run verify:v5:decisions',
   ], 'Phase 2 process gate order must match its approved sequence.');
   const active = readJson(path.join(root, 'tools/ci/active-phase.json'));
   assert.equal(active.schema_version, 1, 'Active-phase schema_version must be 1.');

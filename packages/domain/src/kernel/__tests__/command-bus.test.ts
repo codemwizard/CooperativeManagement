@@ -328,6 +328,120 @@ describe('CommandBus', () => {
     expect(repository.outbox).toHaveLength(0);
   });
 
+  it('operationalCommandWithoutProjectOrSharedAllocation_rejectsBeforeHandlerOrWrites', async () => {
+    const envelope: CommandEnvelope<{ newValue: string; projectId: null; sharedAllocationRootId: null }> = {
+      commandId: '00000000-0000-0000-0000-000000000091',
+      tenantId,
+      actorUserId,
+      occurredAt: clock.nowIso(),
+      recordedAt: clock.nowIso(),
+      deviceId: 'dev-operational-context',
+      expectedVersion: 0,
+      correlationId: 'corr-operational-context',
+      type: 'SetValue',
+      schemaVersion: 1,
+      payload: { newValue: 'must-not-persist', projectId: null, sharedAllocationRootId: null },
+    };
+    let handlerCalled = false;
+
+    const result = await bus.dispatchOperational(envelope, async (env) => {
+      handlerCalled = true;
+      return {
+        newState: { id: aggregateId, tenantId, version: 1, value: env.payload.newValue },
+        events: [],
+        data: { success: true },
+      };
+    }, { trustedPrincipal: { actorUserId, tenantId } });
+
+    expect(result).toEqual({
+      ok: false,
+      code: 'DOMAIN_VIOLATION',
+      validationCode: 'OPERATIONAL_CONTEXT_REQUIRED',
+      detail: 'Operational commands require a project or shared-allocation context',
+    });
+    expect(handlerCalled).toBe(false);
+    expect(repository.store.size).toBe(0);
+    expect(repository.events).toHaveLength(0);
+    expect(repository.outbox).toHaveLength(0);
+    expect(receiptStore.receipts.size).toBe(0);
+  });
+
+  it.each([
+    ['aggregate', otherTenantId, tenantId],
+    ['event', tenantId, otherTenantId],
+  ])('transitionWith%sOutsideTrustedTenant_rejectsBeforePersistence', async (_kind, aggregateTenantId, eventTenantId) => {
+    const envelope: CommandEnvelope<{ newValue: string }> = {
+      commandId: _kind === 'aggregate' ? '00000000-0000-0000-0000-000000000087' : '00000000-0000-0000-0000-000000000086',
+      tenantId,
+      actorUserId,
+      occurredAt: clock.nowIso(),
+      recordedAt: clock.nowIso(),
+      deviceId: 'dev-tenant-boundary',
+      expectedVersion: 0,
+      correlationId: `corr-tenant-boundary-${_kind}`,
+      type: 'SetValue',
+      schemaVersion: 1,
+      payload: { newValue: 'must-not-persist' },
+    };
+    let persistenceCallbackCalled = false;
+
+    const result = await bus.dispatch(envelope, async (env) => ({
+      newState: { id: aggregateId, tenantId: aggregateTenantId, version: 1, value: env.payload.newValue },
+      events: [{
+        id: '00000000-0000-0000-0000-000000000085',
+        tenantId: eventTenantId,
+        aggregateId,
+        aggregateType: 'TestAggregate',
+        eventType: 'ValueChanged',
+        payload: { value: env.payload.newValue },
+        occurredAt: env.occurredAt,
+        recordedAt: env.recordedAt,
+        sequence: 1,
+      }],
+      beforePersistence: () => { persistenceCallbackCalled = true; },
+      data: { success: true },
+    }), { trustedPrincipal: { actorUserId, tenantId } });
+
+    expect(result).toEqual({
+      ok: false,
+      code: 'DOMAIN_VIOLATION',
+      validationCode: 'TENANT_OWNERSHIP_MISMATCH',
+      detail: 'Command transition must remain within the trusted tenant',
+    });
+    expect(persistenceCallbackCalled).toBe(false);
+    expect(repository.store.size).toBe(0);
+    expect(repository.events).toHaveLength(0);
+    expect(repository.outbox).toHaveLength(0);
+    expect(receiptStore.receipts.size).toBe(0);
+  });
+
+  it.each([
+    ['project', { projectId: 'project-1', sharedAllocationRootId: null }],
+    ['shared allocation', { projectId: null, sharedAllocationRootId: 'allocation-root-1' }],
+  ])('operationalCommandWith%sContext_continuesToHandler', async (_contextKind, context) => {
+    const envelope: CommandEnvelope<{ newValue: string; projectId: string | null; sharedAllocationRootId: string | null }> = {
+      commandId: _contextKind === 'project' ? '00000000-0000-0000-0000-000000000089' : '00000000-0000-0000-0000-000000000088',
+      tenantId,
+      actorUserId,
+      occurredAt: clock.nowIso(),
+      recordedAt: clock.nowIso(),
+      deviceId: 'dev-operational-context',
+      expectedVersion: 0,
+      correlationId: 'corr-operational-context-valid',
+      type: 'SetValue',
+      schemaVersion: 1,
+      payload: { newValue: 'context-present', ...context },
+    };
+    const result = await bus.dispatchOperational(envelope, async (env) => ({
+      newState: { id: aggregateId, tenantId, version: 1, value: env.payload.newValue },
+      events: [],
+      data: { success: true },
+    }), { trustedPrincipal: { actorUserId, tenantId } });
+
+    expect(result.ok).toBe(true);
+    expect(repository.store.get(aggregateId)?.value).toBe('context-present');
+  });
+
   it('concurrentCommands_onlyOneWins', async () => {
     repository.store.set(aggregateId, {
       id: aggregateId,

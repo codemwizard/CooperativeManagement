@@ -19,14 +19,18 @@ assert.ok(regressionCommands.indexOf('npm run db:migrate:test') < regressionComm
 assert.match(plan, /2 MiB aggregate limit per WP evidence directory/);
 assert.match(plan, /512 KiB maximum/);
 assert.match(governance, /Phase 2/i, 'Governance model must define the project phase boundary.');
-assert.match(status, /No hosted CI/);
+assert.match(status, /hosted runs[\s\S]*?does not establish `V5-WP-START` readiness/i);
 assert.match(status, /EN-CI-05B/);
-assert.match(status, /99 planned scenarios/);
-assert.match(status, /NOT_IMPLEMENTED|planning scenarios/i);
+assert.match(status, /planning-only|NOT_IMPLEMENTED|no executable steps/i);
 assert.match(plan, /v5-acceptance-inventory.json/);
 assert.match(plan, /v5-bdd-runner.mjs/);
 assert.match(plan, /v5-evidence-policy.mjs/);
+assert.match(plan, /DEFERRED_DECISION_AND_APPROVAL_TRACKER\.yaml/);
+assert.match(plan, /decision-tracker-history\.jsonl/);
+assert.match(plan, /v5-wp-00\.json/);
+assert.ok(readFileSync('SYMPHONY_V5-Implementation-Plan/Implementation/V5/DEFERRED_DECISION_AND_APPROVAL_TRACKER.yaml', 'utf8').includes('source_register_sha256'));
 const v5Root = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5';
+assert.ok(readFileSync('tools/ci/gate-manifests/v5-wp-00.json', 'utf8').includes('AT-004'));
 for (const file of [
   `${v5Root}/README.md`, `${v5Root}/IMPLEMENTATION_SEQUENCE.md`, `${v5Root}/WORK_PACKAGE_TEMPLATE.md`,
   ...Array.from({ length: 9 }, (_, index) => `${v5Root}/work-packages/${[

@@ -5,16 +5,19 @@ import { fileURLToPath } from 'node:url';
 import { buildV5AcceptanceInventory, validateV5AcceptanceInventory } from '../../tools/ci/v5-acceptance-inventory.mjs';
 import { validateV5EvidenceEntries } from '../../tools/ci/v5-evidence-policy.mjs';
 import { buildV5CucumberArgs, checkV5WorkPackageReadiness, validateV5CucumberReport } from '../../tools/ci/v5-bdd-runner.mjs';
+import { assessV5WpStartReadiness, validateV5WpStartManifest } from '../../tools/ci/v5-wp-start-gate.mjs';
+import { extractCanonicalDecisionEntries, validateDecisionHistory, validateDecisionTracker } from '../../tools/ci/v5-decision-tracker.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 describe('V5 process acceptance inventory', () => {
-  it('accounts for every planning scenario without claiming implementation or execution', () => {
+  it('accounts for every scenario while exposing only explicitly mapped executable steps', () => {
     const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
     const validated = validateV5AcceptanceInventory(inventory, root);
     expect(validated.scenario_count).toBeGreaterThan(90);
     expect(validated.scenario_count).toBe(inventory.scenarios.length);
-    expect(inventory.scenarios.every((scenario: { implementation_state: string; result?: unknown }) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.result === undefined)).toBe(true);
+    expect(inventory.scenarios.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-004']);
+    expect(inventory.scenarios.every((scenario: { result?: unknown }) => scenario.result === undefined)).toBe(true);
     expect(inventory.scenarios.find((scenario: { scenario_id: string }) => scenario.scenario_id === 'AT-019')?.work_package).toBe('WP-V5-08');
   });
 
@@ -70,11 +73,11 @@ describe('V5 process acceptance inventory', () => {
     const selection = buildV5CucumberArgs(inventory, 'WP-V5-00', 'artifacts/v5/wp-v5-00/cucumber-report.json');
     expect(selection.tag_expression).toContain('@AT-004');
     expect(selection.tag_expression).not.toContain('@AT-001');
-    expect(selection.step_definition_paths).toEqual([]);
+    expect(selection.step_definition_paths).toEqual(['SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-00-operational-context.steps.ts']);
     expect(selection.args).toContain('--config');
     expect(selection.args).toContain('cucumber.v5.cjs');
     expect(selection.args.join(' ')).not.toContain('features/**/*.feature');
-    expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-00').ready).toBe(false);
+    expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-00').ready).toBe(true);
   });
 
   it('accepts only a complete Cucumber JSON report where every selected scenario passed', () => {
@@ -88,5 +91,53 @@ describe('V5 process acceptance inventory', () => {
     const failed = structuredClone(report);
     failed[0].elements[0].steps[0].result.status = 'failed';
     expect(() => validateV5CucumberReport(failed, selected)).toThrow(/failed|not passed|did not pass/i);
+  });
+
+  it('reconciles WP-V5-00 scenario ownership separately from its primary QA card and fails closed', () => {
+    const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
+    const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-00.json'), 'utf8'));
+    expect(manifest.primary_qa_card).toBe('A01');
+    expect(manifest.scenario_contracts[0].owning_qa_card).toBe('C06');
+    expect(validateV5WpStartManifest(manifest, { root, inventory }).selected.map((item: { scenario_id: string }) => item.scenario_id)).toEqual(['AT-004']);
+    const readiness = assessV5WpStartReadiness(manifest, { root, inventory });
+    expect(readiness.blockers.join('\n')).not.toMatch(/AT-004 has no executable step definitions/);
+    expect(readiness.blockers.join('\n')).not.toMatch(/expected-red runner is not configured/);
+  });
+
+  it('rejects a WP start manifest that reassigns scenario ownership or omits selected scenarios', () => {
+    const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
+    const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-00.json'), 'utf8'));
+    const reassigned = structuredClone(manifest);
+    reassigned.scenario_contracts[0].owning_qa_card = 'A01';
+    expect(() => validateV5WpStartManifest(reassigned, { root, inventory })).toThrow(/QA owner disagrees/);
+    const omitted = structuredClone(manifest);
+    omitted.scenario_contracts = [];
+    expect(() => validateV5WpStartManifest(omitted, { root, inventory })).toThrow(/scenario IDs must exactly match/);
+    const misownedSupport = structuredClone(manifest);
+    misownedSupport.supporting_scenarios[0].work_package = 'WP-V5-00';
+    expect(() => validateV5WpStartManifest(misownedSupport, { root, inventory })).toThrow(/supporting WP disagrees/);
+  });
+
+  it('rejects edits and reordering in the canonical decision history chain', () => {
+    const trackerRoot = path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5');
+    const events = readFileSync(path.join(trackerRoot, 'decision-tracker-history.jsonl'), 'utf8').trim().split(/\r?\n/).map((line) => JSON.parse(line));
+    expect(events).toHaveLength(55);
+    expect(validateDecisionHistory(events).event_count).toBe(55);
+    expect(validateDecisionTracker({ root }).decision_count).toBe(55);
+    const edited = structuredClone(events);
+    edited[0].payload.current_status = 'APPROVED';
+    expect(() => validateDecisionHistory(edited)).toThrow(/payload does not match|hash does not verify/i);
+    const reordered = structuredClone(events);
+    [reordered[0], reordered[1]] = [reordered[1], reordered[0]];
+    expect(() => validateDecisionHistory(reordered)).toThrow(/sequence must be contiguous|chain is broken/i);
+  });
+
+  it('imports decision disposition from each exact canonical register row', () => {
+    const register = readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/05_CONSOLIDATED_DECISION_REGISTER_v2.0_DRAFT.md'), 'utf8');
+    const entries = extractCanonicalDecisionEntries(register);
+    expect(entries).toHaveLength(55);
+    expect(entries.find((item: { source_id: string }) => item.source_id === 'PB-01')?.source_line).toMatch(/^\| PB-01 \|/);
+    expect(entries.find((item: { source_id: string }) => item.source_id === 'PB-02')?.source_line).toContain('PB-02 — CLOSED');
+    expect(entries.find((item: { source_id: string }) => item.source_id === 'ADR-V5-001')?.source_line).toMatch(/^\| ADR-V5-001 \|/);
   });
 });

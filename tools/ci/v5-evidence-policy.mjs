@@ -27,7 +27,7 @@ export function validateV5EvidenceEntries(entries, limits = V5_EVIDENCE_LIMITS) 
     catch { throw new Error(`${relativePath} contains binary or invalid UTF-8 evidence.`); }
     assert.ok(!text.includes('\0'), `${relativePath} contains binary data.`);
     assert.doesNotMatch(text, /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/i, `${relativePath} contains a private key.`);
-    assert.doesNotMatch(text, /(?:OPENBAO_TOKEN|(?:DATABASE|MIGRATION|PHASE1_TEST_ADMIN)_DATABASE_URL|(?:API|ACCESS|REFRESH)_TOKEN|CLIENT_SECRET)\s*["']?\s*[:=]\s*["']?(?!\[REDACTED\]|<redacted>)[^\s,"']+/i, `${relativePath} appears to contain a credential or secret.`);
+    assert.doesNotMatch(text, /(?:OPENBAO_TOKEN|(?:DATABASE|MIGRATION|PHASE1_TEST_ADMIN)_DATABASE_URL|(?:API|ACCESS|REFRESH)_TOKEN|CLIENT_SECRET|(?:AWS|V5_EVIDENCE_S3)_(?:ACCESS_KEY_ID|SECRET_ACCESS_KEY))\s*["']?\s*[:=]\s*["']?(?!\[REDACTED\]|<redacted>)[^\s,"']+/i, `${relativePath} appears to contain a credential or secret.`);
     assert.doesNotMatch(text, /postgres(?:ql)?:\/\/[^\s/@:]+:[^\s/@]+@/i, `${relativePath} contains credentials in a database URL.`);
     const wp = relativePath.split('/')[2];
     const nextTotal = (totals.get(wp) ?? 0) + bytes.length;

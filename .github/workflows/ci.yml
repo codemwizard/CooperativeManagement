@@ -426,6 +426,56 @@ jobs:
           docker stop phase2-process-openbao >/dev/null 2>&1 || true
           npm run db:test:stop
 
+  v5-wp-start:
+    name: V5 WP start gate (test-only candidate)
+    needs: phase-routing
+    if: startsWith(needs.phase-routing.outputs.phase_gate, 'v5-wp-')
+    runs-on: ubuntu-latest
+    env:
+      V5_PHASE_GATE: ${{ needs.phase-routing.outputs.phase_gate }}
+      V5_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      V5_TEST_ONLY_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.7.0'
+          cache: npm
+      - name: Prepare the pinned npm CLI in the runner temp directory
+        run: bash tools/prepare_ci_npm.sh
+      - name: Verify installed Node and npm
+        run: |
+          node --version
+          test "$(command -v npm)" = "$NPM_BIN"
+          npm --version
+      - run: npm ci
+      - name: Select the classifier-routed work package
+        run: |
+          wp_suffix="${V5_PHASE_GATE##*-}"
+          test "$V5_PHASE_GATE" = "v5-wp-$wp_suffix"
+          echo "V5_WP_ID=WP-V5-$wp_suffix" >> "$GITHUB_ENV"
+          mkdir -p artifacts/v5
+      - name: Validate WP scope and start-gate readiness
+        id: v5-wp-start
+        run: npm run verify:v5:wp-start -- "$V5_WP_ID" 2>&1 | tee artifacts/v5/wp-start.raw.log
+      - name: Run test-only expected-red candidate and finalize development evidence
+        if: steps.v5-wp-start.outcome == 'success' && steps.v5-wp-start.outputs.mode == 'expected-red'
+        run: npm run run:v5:expected-red -- "$V5_WP_ID"
+      - name: Run selected V5 acceptance against the implementation candidate
+        if: steps.v5-wp-start.outcome == 'success' && steps.v5-wp-start.outputs.mode == 'implementation'
+        run: node tools/ci/v5-bdd-runner.mjs "$V5_WP_ID"
+      - name: Retain start-gate preflight output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5-wp-start-preflight-${{ github.sha }}
+          path: |
+            artifacts/v5/wp-start.raw.log
+            artifacts/v5/bdd/**
+            artifacts/v5/wp-v5-*/expected-red/**
+          if-no-files-found: warn
+          retention-days: 90
+
   phase1-regression:
     name: Phase 1 behavior regression without historical closure
     needs: phase-routing
@@ -511,7 +561,7 @@ jobs:
   selected-phase-gate:
     name: Execute selected phase/WP gate manifest
     needs: phase-routing
-    if: needs.phase-routing.outputs.phase_gate != 'phase1-closure' && needs.phase-routing.outputs.phase_gate != 'phase2-process'
+    if: needs.phase-routing.outputs.phase_gate != 'phase1-closure' && needs.phase-routing.outputs.phase_gate != 'phase2-process' && !startsWith(needs.phase-routing.outputs.phase_gate, 'v5-wp-')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

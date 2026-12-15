@@ -17,6 +17,8 @@ export type CommandErrorCode =
   | 'NOT_FOUND'
   | 'COMMAND_TEMPORARILY_UNAVAILABLE';
 
+export type CommandValidationCode = 'OPERATIONAL_CONTEXT_REQUIRED' | 'TENANT_OWNERSHIP_MISMATCH';
+
 export type CommandResult<T> =
   | {
       readonly ok: true;
@@ -32,6 +34,8 @@ export type CommandResult<T> =
       readonly replayed?: true;
       readonly code: CommandErrorCode;
       readonly detail: string;
+      /** Stable machine-readable validation reason for deterministic domain rejections. */
+      readonly validationCode?: CommandValidationCode;
       /** Opaque reference returned for a persisted terminal VERSION_CONFLICT only. */
       readonly reconciliationId?: string;
     };

@@ -5,16 +5,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateV5AcceptanceInventory } from './v5-acceptance-inventory.mjs';
 
-export function checkV5WorkPackageReadiness(inventory, wpId) {
+export function checkV5WorkPackageReadiness(inventory, wpId, { expectedRed = false } = {}) {
   const selected = inventory.scenarios.filter((scenario) => scenario.work_package === wpId);
   if (!/^WP-V5-0[0-8]$/.test(wpId) || selected.length === 0) return { ready: false, scenario_ids: [], blockers: ['work package has no inventory scenarios'] };
   const blockers = selected.filter((scenario) => scenario.implementation_state !== 'IMPLEMENTED' || scenario.step_definition_paths.length === 0)
     .map((scenario) => scenario.scenario_id);
-  return { ready: blockers.length === 0 && inventory.status === 'EXECUTION_ENABLED', scenario_ids: selected.map((scenario) => scenario.scenario_id), blockers };
+  const inventoryEnabled = inventory.status === 'EXECUTION_ENABLED' || (expectedRed && inventory.status === 'PLANNING_ONLY');
+  return { ready: blockers.length === 0 && inventoryEnabled, scenario_ids: selected.map((scenario) => scenario.scenario_id), blockers };
 }
 
-export function buildV5CucumberArgs(inventory, wpId, reportPath) {
-  const readiness = checkV5WorkPackageReadiness(inventory, wpId);
+export function buildV5CucumberArgs(inventory, wpId, reportPath, { expectedRed = false } = {}) {
+  const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed });
   assert.ok(readiness.scenario_ids.length > 0, `No acceptance scenarios are mapped to ${wpId}.`);
   const selected = inventory.scenarios.filter((scenario) => scenario.work_package === wpId);
   const tagExpression = `(${readiness.scenario_ids.map((scenarioId) => `@${scenarioId}`).join(' or ')}) and not @wip`;
@@ -50,16 +51,16 @@ export function validateV5CucumberReport(report, expectedScenarios) {
 function sanitizeOutput(value, env) {
   let output = String(value ?? '');
   for (const [key, secret] of Object.entries(env)) {
-    if (!/(?:SECRET|TOKEN|PASSWORD|CREDENTIAL|DATABASE_URL|API_KEY)/i.test(key) || typeof secret !== 'string' || secret.length < 4) continue;
+    if (!/(?:SECRET|TOKEN|PASSWORD|CREDENTIAL|DATABASE_URL|ACCESS_KEY|API_KEY)/i.test(key) || typeof secret !== 'string' || secret.length < 4) continue;
     output = output.split(secret).join('[REDACTED]');
   }
   return output.replace(/(postgres(?:ql)?:\/\/)[^\s/@:]+:[^\s/@]+@/gi, '$1[REDACTED]@');
 }
 
-export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPath = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json', reportPath } = {}) {
+export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPath = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json', reportPath, expectedRed = false } = {}) {
   const inventory = JSON.parse(readFileSync(path.join(root, inventoryPath), 'utf8'));
   validateV5AcceptanceInventory(inventory, root);
-  const readiness = checkV5WorkPackageReadiness(inventory, wpId);
+  const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed });
   assert.ok(readiness.scenario_ids.length > 0, `No V5 scenarios selected for ${wpId}.`);
   const destination = reportPath ?? `artifacts/v5/bdd/${wpId}/cucumber-report.json`;
   const absoluteReportPath = path.join(root, destination);
@@ -70,7 +71,7 @@ export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPa
     console.error(`${wpId} is not executable; ${readiness.blockers.length} scenario(s) remain NOT_IMPLEMENTED.`);
     return { exit_code: 1, report_path: destination, status: record.status };
   }
-  const selection = buildV5CucumberArgs(inventory, wpId, destination);
+  const selection = buildV5CucumberArgs(inventory, wpId, destination, { expectedRed });
   const cucumberCli = fileURLToPath(new URL('../../node_modules/@cucumber/cucumber/bin/cucumber.js', import.meta.url));
   const child = spawnSync(process.execPath, ['--import=tsx', cucumberCli, ...selection.args], { cwd: root, env: process.env, encoding: 'utf8', timeout: 60 * 60 * 1000 });
   const raw = sanitizeOutput(`${child.stdout ?? ''}${child.stderr ? `${child.stdout ? '\n' : ''}${child.stderr}` : child.error ? `\n${child.error.message}` : ''}`, process.env);

@@ -3,26 +3,31 @@
 **Document ID:** SYMPHONY-V5-IMPL-README-001  
 **Version:** 2.0 DRAFT  
 **Date:** 14 December 2026  
-**Status:** Controlled downstream draft; owner, architecture, legal/policy and QA approvals remain outstanding.  
+**Status:** Controlled downstream implementation handoff. Phase 2 development is authorized by the effective owner decision in `../00_OWNER_IMPLEMENTATION_AUTHORISATION_AND_GATE_OVERRIDE.md`; draft specification labels and deferred legal/policy/NFR approvals do not stop development.
 **Authority:** BRD v2.0 → PRS v2.0 → SDD v2.0.  
 **Source repository:** `Prototype.zip` supplied in this conversation; archive SHA-256 recorded in the implementation baseline.
 
 ## 1. Authority and purpose
 
-This directory is the implementation handoff derived from BRD/PRS/SDD v2.0. It is a target work plan, not an implementation authorisation or proof of code completion. The SDD's serial sequence and exit gates control.
+This directory is the implementation handoff derived from BRD/PRS/SDD v2.0. The effective owner authorization permits implementation against this baseline. This handoff is not proof of code completion. The SDD's serial sequence and exit gates control.
 
 ## 2. Start here
 
 1. Read pack README and core BRD/PRS/SDD.
 2. Read `REPOSITORY_BASELINE.md` and `TARGET_SOURCE_TREE.md`.
 3. Read `IMPLEMENTATION_SEQUENCE.md`.
-4. Take only the next eligible WP card in sequence.
-5. Use the matching QA feature(s) and traceability matrix.
-6. Record evidence before marking exit criteria accepted.
+4. Read [Phase 2 AI Agent Execution Guide](PHASE2_AI_AGENT_EXECUTION_GUIDE.md) and the [owner implementation authorization](../../00_OWNER_IMPLEMENTATION_AUTHORISATION_AND_GATE_OVERRIDE.md). The guide distinguishes decisions that require technical resolution from policy/legal/configuration values that can proceed with synthetic or replaceable treatments.
+5. Take the next WP in serial order. Complete the process/test support and pass `V5-WP-START` before that WP's first product behavior change; do not leave required process or product implementation for future development.
+6. Use the matching QA features and traceability matrix.
+7. Record candidate-bound evidence before marking exit criteria accepted.
 
 ## 2.1 Execution governance
 
-Follow the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) for test-first implementation, phase-aware gate selection, candidate-bound evidence and independent review. Its adoption and owner-controlled evidence decisions remain pending; this link does not imply approval.
+Follow the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) for test-first implementation, phase-aware gate selection, candidate-bound evidence and independent review. The owner authorization to proceed is effective. Operational/configuration decisions delegated to the agent must be documented and surfaced for confirmation during implementation, not treated as a reason to stop authorized work.
+
+For the development-period SeaweedFS setup, see [Development Evidence Store Setup](DURABLE_EVIDENCE_STORE_SETUP.md). This local store is temporary development infrastructure; production/UAT storage controls are deferred and are not development blockers.
+
+WP-V5-00's implemented shared boundary and per-requirement product handoffs are recorded in [Architecture and Tenant Foundation](ARCHITECTURE_AND_TENANT_FOUNDATION.md). This foundation does not claim later WP product APIs or acceptance, and it does not itself close WP-V5-00 exit review.
 
 ## 3. Execution rules
 

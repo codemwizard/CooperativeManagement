@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-00",
+  "primary_qa_card": "A01",
+  "scenario_id": "AT-004",
+  "scenario_qa_owner": "C06",
+  "primary_requirement_id": "DOM-001",
+  "covered_requirements": ["DOM-001", "FR-PRJ-006", "FR-ACT-001"],
+  "ownership_resolution": {
+    "DOM-001_owner": "WP-V5-00",
+    "FR-ACT-001_owner": "WP-V5-03",
+    "FR-PRJ-006_owner": "WP-V5-02",
+    "scenario_work_package": "WP-V5-00",
+    "scenario_qa_owner_is_wp_primary_qa_card_conflict": false,
+    "reason": "A01 is the primary QA card for WP-V5-00; C06 owns AT-004 as a scenario. AT-004 is selected under its canonical primary requirement DOM-001. Its secondary requirements remain supporting coverage for WP-V5-02 and WP-V5-03."
+  },
+  "wp_v5_00_contract": {
+    "boundary": "packages/domain/src/kernel/command-bus.ts#CommandBus.dispatch",
+    "contract": "A V5 operational command is rejected deterministically unless its payload includes a non-empty projectId or sharedAllocationRootId. Validation occurs before business persistence, so the activity aggregate, event and ledger remain unchanged.",
+    "test_level": "domain command-bus contract using the real CommandBus with transaction-aware test repositories",
+    "test_only_activity_handler": "A minimal deterministic test handler represents Activity.Record at the command-bus boundary. It is test support, not a production Activity module, endpoint, schema or product behavior claim.",
+    "expected_result": "DOMAIN_VIOLATION with validationCode OPERATIONAL_CONTEXT_REQUIRED; no aggregate, event or ledger writes",
+    "guard_limit": "The kernel guard checks that at least one non-empty context identifier is present. The owning domain handler and tenant-scoped repository must still verify that the referenced project/allocation exists and is authorized for this tenant and actor.",
+    "production_activity_module": "WP-V5-03",
+    "production_activity_api": "/activities/*",
+    "integration_acceptance": "WP-V5-03 must exercise AT-004 through the implemented Activity command and API using real project context fixtures."
+  },
+  "shared_foundation_document": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/ARCHITECTURE_AND_TENANT_FOUNDATION.md",
+  "requirement_implementation_handoff": [
+    { "requirement_id": "DOM-001", "foundation_contract": "Operational context and trusted-tenant enforcement at command dispatch", "product_work_packages": ["WP-V5-02", "WP-V5-03", "WP-V5-06"] },
+    { "requirement_id": "DOM-002", "foundation_contract": "Tenant-scoped relationship and repository conventions", "product_work_packages": ["WP-V5-02"] },
+    { "requirement_id": "DOM-003", "foundation_contract": "Tenant-scoped relationship and repository conventions", "product_work_packages": ["WP-V5-02"] },
+    { "requirement_id": "DOM-004", "foundation_contract": "Separate tenant identity from project/resource ownership", "product_work_packages": ["WP-V5-02", "WP-V5-06"] },
+    { "requirement_id": "DOM-005", "foundation_contract": "Enrolment boundary cannot create project/site/assignment state", "product_work_packages": ["WP-V5-01"] },
+    { "requirement_id": "DOM-006", "foundation_contract": "Tenant identity and resource owner remain distinct", "product_work_packages": ["WP-V5-01", "WP-V5-02", "WP-V5-03"] },
+    { "requirement_id": "DOM-007", "foundation_contract": "Provider/source access is explicit and tenant-scoped", "product_work_packages": ["WP-V5-07"] },
+    { "requirement_id": "DOM-008", "foundation_contract": "Operational records/events retain tenant and command context", "product_work_packages": ["WP-V5-03", "WP-V5-06"] },
+    { "requirement_id": "DOM-009", "foundation_contract": "Separate tenant, organization, actor, and delegated authority", "product_work_packages": ["WP-V5-07"] },
+    { "requirement_id": "DOM-010", "foundation_contract": "Do not hardcode an unapproved eligibility threshold in shared code", "product_work_packages": ["WP-V5-02"] }
+  ],
+  "shared_foundation_status": "IMPLEMENTED_LOCALLY",
+  "wp_exit_status": "OPEN_PRODUCT_ACCEPTANCE_AND_REVIEW",
+  "implementation_decision_proposal": {
+    "decision": "Make operational-context enforcement explicit dispatch metadata on the shared CommandBus.",
+    "mechanism": "V5 operational dispatches use CommandBus.dispatchOperational. After trusted-principal and policy/version checks, CommandBus validates a non-empty projectId or sharedAllocationRootId before invoking the handler.",
+    "rejection": "Return DOMAIN_VIOLATION with validationCode OPERATIONAL_CONTEXT_REQUIRED and stable detail text; do not invoke the handler or persist an aggregate, event, outbox, ledger entry or receipt.",
+    "rationale": "Enforces the invariant at the shared command transaction boundary, preserves authorization and idempotent-replay ordering, and leaves the existing Phase 1 command behavior unchanged unless a dispatch opts in.",
+    "tradeoff": "Each V5 operational command composition must use the dedicated dispatchOperational method. WP-V5-03 Activity and later operational command work packages must demonstrate that their production dispatches use it.",
+    "reversibility": "High; this adds optional dispatch metadata and a typed error detail without changing persisted schema or existing default behavior.",
+    "owner_confirmation": "Surface this technical proposal and its call-site opt-in requirement during implementation; it does not block local development."
+  },
+  "dependencies": {
+    "WP-V5-00": [],
+    "WP-V5-01": ["WP-V5-00"],
+    "WP-V5-02": ["WP-V5-00", "WP-V5-01"],
+    "WP-V5-03": ["WP-V5-01", "WP-V5-02"]
+  },
+  "evidence": {
+    "expected_red_candidate": "test-only command-bus contract candidate before WP-V5-00 guard implementation",
+    "accepted_evidence_store": "local development SeaweedFS only",
+    "production_or_uat_store_required": false
+  }
+}
