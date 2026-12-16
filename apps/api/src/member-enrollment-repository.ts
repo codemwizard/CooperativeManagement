@@ -15,6 +15,7 @@ export interface MemberEnrollmentResult {
   readonly memberProfileId: string;
   readonly memberProfile: { readonly registrationStatus: 'unregistered'; readonly legalEnterpriseId: null; readonly formalisationRequired: false };
   readonly sideEffects: { readonly projectIds: readonly string[]; readonly siteIds: readonly string[]; readonly areaIds: readonly string[]; readonly assignmentIds: readonly string[] };
+  readonly onboarding: { readonly requiredCompanyDocuments: readonly string[] };
 }
 
 export class MemberEnrollmentRepositoryError extends Error {

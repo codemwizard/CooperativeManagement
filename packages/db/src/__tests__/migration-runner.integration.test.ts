@@ -1589,5 +1589,28 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
         await appPool.end();
       }
     });
+
+    it('installs tenant-isolated append-only identity, claim, delegation and governance histories', async () => {
+      const expected = [
+        'member_operating_profiles', 'member_enrollment_receipts', 'enterprise_profiles',
+        'person_enterprise_relationships', 'member_profile_claims', 'identity_delegations',
+        'identity_onboarding_cases', 'company_governance_profiles', 'projects', 'project_assignment_versions', 'project_access_audit',
+        'bank_account_verification_assessments', 'project_observations', 'project_observation_authorizations',
+      ];
+      const result = await pool.query<{ relname: string; relrowsecurity: boolean; relforcerowsecurity: boolean }>(
+        `SELECT c.relname,c.relrowsecurity,c.relforcerowsecurity
+           FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+          WHERE n.nspname='symphony' AND c.relname=ANY($1::text[]) ORDER BY c.relname`,
+        [expected],
+      );
+      expect(result.rows.map((row) => row.relname)).toEqual([...expected].sort());
+      expect(result.rows.every((row) => row.relrowsecurity && row.relforcerowsecurity)).toBe(true);
+      const permissions = await pool.query<{ table_name: string; privilege_type: string }>(
+        `SELECT table_name,privilege_type FROM information_schema.role_table_grants
+          WHERE table_schema='symphony' AND grantee='symphony_app' AND table_name=ANY($1::text[])
+            AND privilege_type IN ('UPDATE','DELETE','TRUNCATE')`, [expected],
+      );
+      expect(permissions.rows).toEqual([]);
+    });
   },
 );
