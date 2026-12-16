@@ -17,7 +17,7 @@ This closeout records development completion only. It does not approve the draft
 
 The workspace artifact directory `CI-Results/CI-Phase2-Errors/WP-V5-01_Fail-2` retains the earlier failed CI evidence and its root cause. The remediation is included in the final candidate; the passing hosted CI result supersedes those failure artifacts. The hosted run identifier and artifact URL were not included in the supplied closeout instruction.
 
-The focused WP1.5 restricted-role PostgreSQL suite passes locally (5/5). A subsequent full local `test:db` attempt did not pass because this workstation's migration-test role could not `SET ROLE symphony_outbox_writer` during migration 0013; later migration-runner fixture errors followed that setup failure. This local role-bootstrap issue is recorded separately from the owner-reported hosted CI pass and is not represented as a successful local full-suite run.
+The full local database suite passes through the supported `npm run test:db:isolated` gate: 21 test files passed, one was skipped, with 116 tests passed and six skipped. The focused WP1.5 restricted-role PostgreSQL suite also passed all five cases. Directly invoking the package-level `test:db` script bypasses the repository's local role-bootstrap wrapper and uses the configured `MIGRATION_TEST_DATABASE_URL`; this is not the supported local gate. `test:db:isolated` uses the `.env.local` administrator URL to provision temporary migrator membership for the isolated test database, then cleans it up.
 
 ## Scope and remaining approvals
 
