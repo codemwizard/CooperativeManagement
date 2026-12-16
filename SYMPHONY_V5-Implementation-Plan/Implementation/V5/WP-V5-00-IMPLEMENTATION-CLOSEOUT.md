@@ -17,7 +17,7 @@ No approved architecture-owner or operations decision was available for the inte
 
 `tools/ci/set_v5_dev_evidence_credentials.ps1 -Role ci` loads the locally generated CI development identity into the current PowerShell process. A successful `verify:v5:wp-start` proves only that the local process can retrieve and validate the accepted expected-red pointer and evaluate start readiness. Expected-red evidence is a start-gate artifact; it is not green WP exit evidence.
 
-This local command does not execute as a repository-hosted workflow on the candidate branch, does not receive a hosted CI check identity, and does not publish a candidate-bound green exit bundle. Therefore it cannot be described as a hosted gate or a green exit. The development credentials are intentionally useful for local implementation; they do not impersonate hosted CI.
+This local command does not execute as a repository-hosted workflow on the candidate branch, does not receive a hosted CI check identity, and does not publish a candidate-bound green exit bundle. Therefore it cannot be described as a hosted gate or a green exit. The development credentials are intentionally useful for local implementation; they do not impersonate hosted CI. GitHub runners cannot reach the workstation's loopback SeaweedFS service, so the WP manifest also carries a commit-pinned snapshot of the accepted expected-red pointer and its three referenced files. Hosted CI validates every byte count and SHA-256 against the accepted manifest; local runs continue to retrieve the evidence from SeaweedFS.
 
 ## Scope and handoff
 

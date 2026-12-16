@@ -1,0 +1,94 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "symphony-v5-c06-—-activity/location/member-attribution-and-shared-allocations;at-004-—-project-context-required",
+        "keyword": "Scenario",
+        "line": 6,
+        "name": "AT-004 — Project context required",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1219500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "an operational activity request without a project context or shared-allocation root",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-00-operational-context.steps.ts:41"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9323699
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "it is submitted",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-00-operational-context.steps.ts:104"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 124200
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 9,
+            "name": "the command is rejected with a deterministic validation result",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-00-operational-context.steps.ts:132"
+            }
+          },
+          {
+            "result": {
+              "status": "failed",
+              "duration": 4853699,
+              "error_message": "AssertionError [ERR_ASSERTION]: AT-004: activity context validation assertion: missing project/allocation context must reject before business writes.\n\nfalse !== true\n\n    + expected - actual\n\n    -false\n    +true\n\n    at V5World.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-00-operational-context.steps.ts:137:10)"
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "assert no partial activity, event or ledger mutation is committed.",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-00-operational-context.steps.ts:136"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AT-004",
+            "line": 5
+          },
+          {
+            "name": "@DOM-001",
+            "line": 5
+          },
+          {
+            "name": "@FR-PRJ-006",
+            "line": 5
+          },
+          {
+            "name": "@FR-ACT-001",
+            "line": 5
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "symphony-v5-c06-—-activity/location/member-attribution-and-shared-allocations",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Symphony V5 C06 — Activity/location/member attribution and shared allocations",
+    "tags": [],
+    "uri": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\features\\c06_acceptance.feature"
+  }
+]

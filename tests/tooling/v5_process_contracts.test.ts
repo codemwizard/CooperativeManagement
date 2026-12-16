@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { buildV5AcceptanceInventory, validateV5AcceptanceInventory } from '../../tools/ci/v5-acceptance-inventory.mjs';
 import { validateV5EvidenceEntries } from '../../tools/ci/v5-evidence-policy.mjs';
 import { buildV5CucumberArgs, checkV5WorkPackageReadiness, validateV5CucumberReport } from '../../tools/ci/v5-bdd-runner.mjs';
-import { assessV5WpStartReadiness, validateV5WpStartManifest } from '../../tools/ci/v5-wp-start-gate.mjs';
+import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot } from '../../tools/ci/v5-wp-start-gate.mjs';
 import { extractCanonicalDecisionEntries, validateDecisionHistory, validateDecisionTracker } from '../../tools/ci/v5-decision-tracker.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -102,6 +102,20 @@ describe('V5 process acceptance inventory', () => {
     const readiness = assessV5WpStartReadiness(manifest, { root, inventory });
     expect(readiness.blockers.join('\n')).not.toMatch(/AT-004 has no executable step definitions/);
     expect(readiness.blockers.join('\n')).not.toMatch(/expected-red runner is not configured/);
+  });
+
+  it('verifies the hosted expected-red snapshot against the accepted pointer and report hashes', () => {
+    const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-00.json'), 'utf8'));
+    const verified = verifyV5HostedExpectedRedSnapshot(manifest, { root });
+    expect(verified).toMatchObject({
+      work_package: 'WP-V5-00',
+      pointer_sha256: manifest.expected_red.accepted_evidence.pointer_sha256,
+      report_sha256: manifest.expected_red.accepted_evidence.report_sha256,
+      verified: true,
+    });
+    const tampered = structuredClone(manifest);
+    tampered.expected_red.accepted_evidence.pointer_sha256 = '0'.repeat(64);
+    expect(() => verifyV5HostedExpectedRedSnapshot(tampered, { root })).toThrow(/pointer does not match/i);
   });
 
   it('rejects a WP start manifest that reassigns scenario ownership or omits selected scenarios', () => {

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { validateV5AcceptanceInventory } from './v5-acceptance-inventory.mjs';
@@ -20,6 +21,13 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   assert.ok(manifest.expected_red?.signature, 'V5 WP start manifest requires an expected-red signature.');
   assert.equal(manifest.durable_evidence?.required, true, 'V5 WP start manifest must require durable evidence.');
   assert.ok(manifest.durable_evidence?.provider, 'V5 WP start manifest must identify its configured durable evidence provider.');
+  if (manifest.durable_evidence?.hosted_ci_snapshot) {
+    const snapshot = manifest.durable_evidence.hosted_ci_snapshot;
+    assert.equal(snapshot, `tools/ci/fixtures/v5/${manifest.work_package.toLowerCase()}/expected-red`, 'Hosted CI evidence snapshot must use the work-package fixture path.');
+    for (const name of ['evidence-pointer.json', 'cucumber-report.json', 'expected-red-result.json', 'expected-red-summary.txt']) {
+      assert.ok(existsSync(path.join(root, snapshot, name)), `Hosted CI expected-red snapshot is missing ${name}.`);
+    }
+  }
 
   if (manifest.work_package === 'WP-V5-00') {
     assert.equal(manifest.test_boundary?.kind, 'domain_command_bus', 'WP-V5-00 must test the shared domain command-bus boundary.');
@@ -113,7 +121,8 @@ export function assessV5WpStartReadiness(manifest, { root = process.cwd(), inven
   if (manifest.durable_evidence?.provider !== 'SeaweedFS' || manifest.durable_evidence?.provider_status !== 'DEVELOPMENT_LOCAL') {
     blockers.push('development evidence store is not configured for local SeaweedFS use');
   }
-  if (!process.env.V5_EVIDENCE_S3_ACCESS_KEY_ID || !process.env.V5_EVIDENCE_S3_SECRET_ACCESS_KEY) {
+  if ((!process.env.V5_EVIDENCE_S3_ACCESS_KEY_ID || !process.env.V5_EVIDENCE_S3_SECRET_ACCESS_KEY)
+      && !(process.env.GITHUB_ACTIONS === 'true' && manifest.durable_evidence?.hosted_ci_snapshot)) {
     blockers.push('development SeaweedFS credentials are not loaded in this process');
   }
   const expectedRedRunner = manifest.expected_red?.test_only_runner;
@@ -121,4 +130,45 @@ export function assessV5WpStartReadiness(manifest, { root = process.cwd(), inven
     blockers.push('test-only expected-red runner is not configured or is missing');
   }
   return { ready: blockers.length === 0, work_package: manifest.work_package, scenario_ids: selected.map((item) => item.scenario_id), blockers };
+}
+
+export function verifyV5HostedExpectedRedSnapshot(manifest, { root = process.cwd() } = {}) {
+  const snapshot = manifest.durable_evidence?.hosted_ci_snapshot;
+  assert.ok(snapshot, `${manifest.work_package} has no hosted-CI expected-red snapshot configured.`);
+  const expected = manifest.expected_red?.accepted_evidence;
+  assert.ok(expected, 'Accepted expected-red evidence reference is missing.');
+  const read = (name) => readFileSync(path.join(root, snapshot, name));
+  const pointerBytes = read('evidence-pointer.json');
+  const reportBytes = read('cucumber-report.json');
+  const resultBytes = read('expected-red-result.json');
+  const summaryBytes = read('expected-red-summary.txt');
+  const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+  assert.equal(hash(pointerBytes), expected.pointer_sha256, 'Hosted expected-red pointer does not match the accepted manifest digest.');
+  assert.equal(hash(reportBytes), expected.report_sha256, 'Hosted expected-red Cucumber report does not match the accepted manifest digest.');
+
+  const pointer = JSON.parse(pointerBytes.toString('utf8'));
+  const result = JSON.parse(resultBytes.toString('utf8'));
+  assert.equal(pointer.status, 'EXPECTED_RED', 'Hosted expected-red pointer has the wrong status.');
+  assert.equal(pointer.work_package, manifest.work_package, 'Hosted expected-red pointer names a different work package.');
+  assert.equal(pointer.base_sha, expected.base_sha, 'Hosted expected-red pointer base SHA disagrees with the manifest.');
+  assert.equal(pointer.test_only_sha, expected.test_only_sha, 'Hosted expected-red pointer candidate SHA disagrees with the manifest.');
+  assert.equal(result.status, 'EXPECTED_RED', 'Hosted expected-red result has the wrong status.');
+  assert.equal(result.expected_signature, manifest.expected_red.signature, 'Hosted expected-red result has the wrong failure signature.');
+  assert.equal(result.report_sha256, expected.report_sha256, 'Hosted expected-red result points to a different Cucumber report.');
+
+  const snapshotFiles = new Map([
+    ['cucumber-report.json', reportBytes],
+    ['expected-red-result.json', resultBytes],
+    ['expected-red-summary.txt', summaryBytes],
+  ]);
+  assert.ok(Array.isArray(pointer.objects) && pointer.objects.length === snapshotFiles.size, 'Hosted expected-red pointer object list is incomplete.');
+  for (const object of pointer.objects) {
+    const name = path.posix.basename(object.object_key);
+    const bytes = snapshotFiles.get(name);
+    assert.ok(bytes, `Hosted expected-red pointer references an unbundled object: ${object.object_key}`);
+    assert.equal(object.bytes, bytes.length, `Hosted expected-red snapshot size mismatch: ${name}`);
+    assert.equal(object.sha256, hash(bytes), `Hosted expected-red snapshot hash mismatch: ${name}`);
+    assert.ok(object.object_key.startsWith(`evidence/v5/${manifest.work_package.toLowerCase()}/expected-red/`), `Hosted expected-red pointer escaped its work-package evidence path: ${object.object_key}`);
+  }
+  return { work_package: manifest.work_package, pointer_sha256: hash(pointerBytes), report_sha256: hash(reportBytes), verified: true };
 }

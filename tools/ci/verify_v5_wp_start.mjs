@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { assessV5WpStartReadiness, validateV5WpStartManifest } from './v5-wp-start-gate.mjs';
+import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot } from './v5-wp-start-gate.mjs';
 import { retrieveAndVerifyEvidence, verifyDevelopmentEvidenceStore } from './v5-s3-evidence-store.mjs';
 
 const root = process.cwd();
@@ -26,18 +26,26 @@ if (manifest.durable_evidence?.provider_status === 'DEVELOPMENT_LOCAL'
 let mode = 'expected-red';
 if (manifest.status === 'EXPECTED_RED_ACCEPTED' && readiness.ready) {
   try {
-    const pointerPath = `artifacts/v5/${wpId.toLowerCase()}/expected-red/evidence-pointer.remote.json`;
-    const retrieved = await retrieveAndVerifyEvidence({ objectKey: manifest.expected_red.accepted_evidence.pointer_object_key, outputPath: pointerPath, root });
-    const pointer = JSON.parse(readFileSync(path.join(root, pointerPath), 'utf8'));
-    if (retrieved.sha256 !== manifest.expected_red.accepted_evidence.pointer_sha256
-        || pointer.status !== 'EXPECTED_RED'
-        || pointer.base_sha !== manifest.expected_red.accepted_evidence.base_sha
-        || pointer.test_only_sha !== manifest.expected_red.accepted_evidence.test_only_sha
-        || !pointer.objects.some((object) => object.object_key === `evidence/v5/${wpId.toLowerCase()}/expected-red/cucumber-report.json` && object.sha256 === manifest.expected_red.accepted_evidence.report_sha256)) {
-      throw new Error('retrieved pointer does not match the manifest expected-red evidence reference');
+    if (process.env.GITHUB_ACTIONS === 'true'
+        && (!process.env.V5_EVIDENCE_S3_ACCESS_KEY_ID || !process.env.V5_EVIDENCE_S3_SECRET_ACCESS_KEY)
+        && manifest.durable_evidence?.hosted_ci_snapshot) {
+      const snapshot = verifyV5HostedExpectedRedSnapshot(manifest, { root });
+      mode = 'implementation';
+      console.log(`Verified commit-pinned hosted expected-red snapshot: ${manifest.durable_evidence.hosted_ci_snapshot} (${snapshot.pointer_sha256}).`);
+    } else {
+      const pointerPath = `artifacts/v5/${wpId.toLowerCase()}/expected-red/evidence-pointer.remote.json`;
+      const retrieved = await retrieveAndVerifyEvidence({ objectKey: manifest.expected_red.accepted_evidence.pointer_object_key, outputPath: pointerPath, root });
+      const pointer = JSON.parse(readFileSync(path.join(root, pointerPath), 'utf8'));
+      if (retrieved.sha256 !== manifest.expected_red.accepted_evidence.pointer_sha256
+          || pointer.status !== 'EXPECTED_RED'
+          || pointer.base_sha !== manifest.expected_red.accepted_evidence.base_sha
+          || pointer.test_only_sha !== manifest.expected_red.accepted_evidence.test_only_sha
+          || !pointer.objects.some((object) => object.object_key === `evidence/v5/${wpId.toLowerCase()}/expected-red/cucumber-report.json` && object.sha256 === manifest.expected_red.accepted_evidence.report_sha256)) {
+        throw new Error('retrieved pointer does not match the manifest expected-red evidence reference');
+      }
+      mode = 'implementation';
+      console.log(`Verified accepted test-only evidence pointer: ${retrieved.object_key} (${retrieved.sha256}).`);
     }
-    mode = 'implementation';
-    console.log(`Verified accepted test-only evidence pointer: ${retrieved.object_key} (${retrieved.sha256}).`);
   } catch (error) {
     readiness.blockers.push(`accepted test-only evidence could not be retrieved and verified: ${error.message}`);
     readiness.ready = false;
