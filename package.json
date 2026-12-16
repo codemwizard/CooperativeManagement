@@ -101,7 +101,7 @@
     "test:db:migrations": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/run_migration_test_gate.mjs",
     "test:db:isolated": "node --env-file-if-exists=.env.local tools/run_migration_test_gate.mjs --full-db",
     "test:bdd": "cross-env NODE_OPTIONS=--import=tsx npx cucumber-js --config cucumber.cjs --profile phase1",
-    "test:a11y": "node tools/run_e2e.mjs tests/workspace/a11y.spec.ts",
+    "test:a11y": "node tools/run_e2e.mjs --workspace-only tests/workspace/a11y.spec.ts",
     "db:start": "docker compose up --wait db -d",
     "db:stop": "docker compose stop db",
     "db:test:start": "docker compose up --wait db-test -d",

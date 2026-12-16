@@ -9,9 +9,10 @@ const legacyPort = 5173;
 const workspacePort = 5174;
 const workspaceOnly = process.argv.includes('--workspace-only');
 const playwrightArgs = process.argv.slice(2).filter((argument) => argument !== '--workspace-only');
+const ignoredEvidenceStore = '**/.local-evidence-store/**';
 
 const legacyServer = workspaceOnly ? undefined : await createServer({
-  server: { host, port: legacyPort, strictPort: true },
+  server: { host, port: legacyPort, strictPort: true, watch: { ignored: [ignoredEvidenceStore] } },
 });
 const workspaceServer = await createServer({
   configFile: path.join(repoRoot, 'apps/workspace/vite.config.ts'),
@@ -20,6 +21,7 @@ const workspaceServer = await createServer({
     host,
     port: workspacePort,
     strictPort: true,
+    watch: { ignored: [ignoredEvidenceStore] },
   },
 });
 
