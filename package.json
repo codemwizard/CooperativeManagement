@@ -40,6 +40,8 @@
     "verify:process-docs": "node tools/ci/verify_process_docs.mjs",
     "verify:selected-phase-gate": "node tools/ci/run_selected_gate.mjs",
     "verify:v5:inventory": "node tools/ci/verify_v5_inventory.mjs",
+    "verify:v5:wp01-scope": "node tools/ci/verify_v5_wp01_scope.mjs",
+    "verify:v5:wp-step-definitions": "node tools/ci/verify_v5_step_definitions.mjs",
     "verify:v5:wp00-scope": "node tools/ci/verify_v5_wp00_scope.mjs",
     "verify:v5:evidence": "node tools/ci/verify_v5_evidence.mjs",
     "verify:v5:runner-wiring": "node tools/ci/verify_v5_runner_wiring.mjs",

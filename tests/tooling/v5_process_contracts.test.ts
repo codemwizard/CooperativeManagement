@@ -17,6 +17,8 @@ describe('V5 process acceptance inventory', () => {
     expect(validated.scenario_count).toBeGreaterThan(90);
     expect(validated.scenario_count).toBe(inventory.scenarios.length);
     expect(inventory.scenarios.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-004']);
+    const wp01 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-01');
+    expect(wp01.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')).toBe(true);
     expect(inventory.scenarios.every((scenario: { result?: unknown }) => scenario.result === undefined)).toBe(true);
     expect(inventory.scenarios.find((scenario: { scenario_id: string }) => scenario.scenario_id === 'AT-019')?.work_package).toBe('WP-V5-08');
   });
@@ -44,7 +46,7 @@ describe('V5 process acceptance inventory', () => {
     expect(() => validateV5AcceptanceInventory(invalidPath, root)).toThrow(/V5 feature path/i);
     const unimplemented = structuredClone(inventory);
     unimplemented.scenarios[0].implementation_state = 'IMPLEMENTED';
-    expect(() => validateV5AcceptanceInventory(unimplemented, root)).toThrow(/cannot be executable|step definition/i);
+    expect(() => validateV5AcceptanceInventory(unimplemented, root)).toThrow(/implementation.state|step definition/i);
     const wip = structuredClone(inventory);
     wip.scenarios[0].tags.push('wip');
     expect(() => validateV5AcceptanceInventory(wip, root)).toThrow(/stale|@wip/i);
@@ -116,6 +118,23 @@ describe('V5 process acceptance inventory', () => {
     const tampered = structuredClone(manifest);
     tampered.expected_red.accepted_evidence.pointer_sha256 = '0'.repeat(64);
     expect(() => verifyV5HostedExpectedRedSnapshot(tampered, { root })).toThrow(/pointer does not match/i);
+  });
+
+  it('keeps WP-V5-01 full scope while selecting only AT-001 for the pre-change red candidate', () => {
+    const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
+    const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-01.json'), 'utf8'));
+    const allWpScenarios = inventory.scenarios.filter((item: { work_package: string }) => item.work_package === 'WP-V5-01');
+    const selection = buildV5CucumberArgs(inventory, 'WP-V5-01', 'artifacts/v5/wp-v5-01/cucumber-report.json', {
+      expectedRed: true,
+      scenarioIds: manifest.expected_red.scenario_ids,
+    });
+    expect(allWpScenarios).toHaveLength(21);
+    expect(manifest.scenario_contracts.map((item: { scenario_id: string }) => item.scenario_id).sort())
+      .toEqual(allWpScenarios.map((item: { scenario_id: string }) => item.scenario_id).sort());
+    expect(selection.tag_expression).toContain('@AT-001');
+    expect(selection.tag_expression).not.toContain('@AT-002');
+    expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-01', { expectedRed: true, scenarioIds: ['AT-001'] }))
+      .toMatchObject({ ready: true, scenario_ids: ['AT-001'], blockers: [] });
   });
 
   it('rejects a WP start manifest that reassigns scenario ownership or omits selected scenarios', () => {

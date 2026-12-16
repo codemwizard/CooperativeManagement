@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot } from './v5-wp-start-gate.mjs';
@@ -12,6 +13,28 @@ if (!existsSync(manifestPath)) throw new Error(`No V5 start-gate manifest exists
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 validateV5WpStartManifest(manifest, { root });
 const readiness = assessV5WpStartReadiness(manifest, { root });
+const sourceBranch = process.env.GITHUB_HEAD_REF || process.env.GITHUB_REF_NAME
+  || spawnSync('git', ['branch', '--show-current'], { cwd: root, encoding: 'utf8' }).stdout.trim();
+if (!new RegExp(manifest.branch_pattern).test(sourceBranch)) {
+  readiness.blockers.push(`source branch ${sourceBranch || '(unknown)'} does not select ${wpId} under the manifest branch pattern`);
+  readiness.ready = false;
+}
+for (const command of manifest.non_bdd_checks) {
+  const match = /^npm run ([a-zA-Z0-9:_-]+)$/.exec(command);
+  if (!match) {
+    readiness.blockers.push(`unsupported required non-BDD check command: ${command}`);
+    readiness.ready = false;
+    continue;
+  }
+  const npmCli = process.env.npm_execpath;
+  const result = npmCli
+    ? spawnSync(process.execPath, [npmCli, 'run', match[1]], { cwd: root, env: { ...process.env, V5_WP_ID: wpId }, stdio: 'inherit' })
+    : spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', match[1]], { cwd: root, env: { ...process.env, V5_WP_ID: wpId }, stdio: 'inherit', shell: process.platform === 'win32' });
+  if (result.status !== 0) {
+    readiness.blockers.push(`required non-BDD check failed: ${command} (exit ${result.status ?? result.error?.message ?? 'unknown'})`);
+    readiness.ready = false;
+  }
+}
 if (manifest.durable_evidence?.provider_status === 'DEVELOPMENT_LOCAL'
     && process.env.V5_EVIDENCE_S3_ACCESS_KEY_ID
     && process.env.V5_EVIDENCE_S3_SECRET_ACCESS_KEY) {

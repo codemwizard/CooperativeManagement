@@ -10,6 +10,7 @@ export type V5Scenario = {
   tags: string[];
   runner_profile: string;
   implementation_state: 'NOT_IMPLEMENTED' | 'IMPLEMENTED';
+  test_readiness: 'NOT_EXECUTABLE' | 'EXECUTABLE';
 };
 
 export type V5AcceptanceInventory = {

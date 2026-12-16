@@ -24,5 +24,15 @@ validateV5WpStartManifest(wp00Manifest, { root: process.cwd(), inventory });
 const wp00Readiness = assessV5WpStartReadiness(wp00Manifest, { root: process.cwd(), inventory });
 assert.ok(['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(wp00Manifest.status), 'WP-V5-00 must record either its pending expected-red gate or retained expected-red acceptance.');
 assert.equal(wp00Readiness.blockers.some((blocker) => /executable step definitions/.test(blocker)), false, 'WP-V5-00 mandatory scenario step definitions must exist.');
+const wp01Manifest = JSON.parse(readFileSync('tools/ci/gate-manifests/v5-wp-01.json', 'utf8'));
+validateV5WpStartManifest(wp01Manifest, { root: process.cwd(), inventory });
+const wp01RedSelection = buildV5CucumberArgs(inventory, 'WP-V5-01', 'artifacts/v5/wp-v5-01/cucumber-report.json', {
+  expectedRed: true,
+  scenarioIds: wp01Manifest.expected_red.scenario_ids,
+});
+assert.ok(wp01RedSelection.tag_expression.includes('@AT-001'), 'WP-V5-01 AT-001 must be selectable for the focused test-only red run.');
+assert.ok(!wp01RedSelection.tag_expression.includes('@AT-002'), 'WP-V5-01 test-only red run must not execute unrelated acceptance scenarios.');
+assert.ok(wp01RedSelection.step_definition_paths.includes('SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts'), 'WP-V5-01 must load its executable API contract steps.');
+assert.equal(inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-01').length, 21, 'WP-V5-01 green acceptance must retain its complete 21-scenario inventory.');
 assert.ok(inventory.scenarios.filter((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED').length > 90, 'Future V5 scenarios must remain individually non-executable.');
-console.log('PASS V5 Cucumber configuration, per-WP tag/step selection, scope reconciliation and partial inventory readiness.');
+console.log('PASS V5 Cucumber configuration, WP-V5-00 and WP-V5-01 tag/step selection, full WP-V5-01 green scope, and partial future-WP readiness.');

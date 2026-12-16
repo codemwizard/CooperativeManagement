@@ -5,19 +5,24 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateV5AcceptanceInventory } from './v5-acceptance-inventory.mjs';
 
-export function checkV5WorkPackageReadiness(inventory, wpId, { expectedRed = false } = {}) {
+export function checkV5WorkPackageReadiness(inventory, wpId, { expectedRed = false, scenarioIds } = {}) {
   const selected = inventory.scenarios.filter((scenario) => scenario.work_package === wpId);
   if (!/^WP-V5-0[0-8]$/.test(wpId) || selected.length === 0) return { ready: false, scenario_ids: [], blockers: ['work package has no inventory scenarios'] };
-  const blockers = selected.filter((scenario) => scenario.implementation_state !== 'IMPLEMENTED' || scenario.step_definition_paths.length === 0)
+  const executionScope = scenarioIds ? selected.filter((scenario) => scenarioIds.includes(scenario.scenario_id)) : selected;
+  if (scenarioIds) {
+    assert.equal(new Set(scenarioIds).size, scenarioIds.length, 'V5 scenario selection cannot contain duplicates.');
+    assert.equal(executionScope.length, scenarioIds.length, 'V5 scenario selection must stay inside the selected work package.');
+  }
+  const blockers = executionScope.filter((scenario) => scenario.test_readiness !== 'EXECUTABLE' || scenario.step_definition_paths.length === 0)
     .map((scenario) => scenario.scenario_id);
   const inventoryEnabled = inventory.status === 'EXECUTION_ENABLED' || (expectedRed && inventory.status === 'PLANNING_ONLY');
-  return { ready: blockers.length === 0 && inventoryEnabled, scenario_ids: selected.map((scenario) => scenario.scenario_id), blockers };
+  return { ready: blockers.length === 0 && inventoryEnabled, scenario_ids: executionScope.map((scenario) => scenario.scenario_id), blockers };
 }
 
-export function buildV5CucumberArgs(inventory, wpId, reportPath, { expectedRed = false } = {}) {
-  const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed });
+export function buildV5CucumberArgs(inventory, wpId, reportPath, { expectedRed = false, scenarioIds } = {}) {
+  const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed, scenarioIds });
   assert.ok(readiness.scenario_ids.length > 0, `No acceptance scenarios are mapped to ${wpId}.`);
-  const selected = inventory.scenarios.filter((scenario) => scenario.work_package === wpId);
+  const selected = inventory.scenarios.filter((scenario) => scenario.work_package === wpId && readiness.scenario_ids.includes(scenario.scenario_id));
   const tagExpression = `(${readiness.scenario_ids.map((scenarioId) => `@${scenarioId}`).join(' or ')}) and not @wip`;
   const stepDefinitionPaths = [...new Set(selected.flatMap((scenario) => scenario.step_definition_paths))].sort();
   const args = [
@@ -57,10 +62,10 @@ function sanitizeOutput(value, env) {
   return output.replace(/(postgres(?:ql)?:\/\/)[^\s/@:]+:[^\s/@]+@/gi, '$1[REDACTED]@');
 }
 
-export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPath = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json', reportPath, expectedRed = false } = {}) {
+export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPath = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json', reportPath, expectedRed = false, scenarioIds } = {}) {
   const inventory = JSON.parse(readFileSync(path.join(root, inventoryPath), 'utf8'));
   validateV5AcceptanceInventory(inventory, root);
-  const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed });
+  const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed, scenarioIds });
   assert.ok(readiness.scenario_ids.length > 0, `No V5 scenarios selected for ${wpId}.`);
   const destination = reportPath ?? `artifacts/v5/bdd/${wpId}/cucumber-report.json`;
   const absoluteReportPath = path.join(root, destination);
@@ -71,7 +76,7 @@ export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPa
     console.error(`${wpId} is not executable; ${readiness.blockers.length} scenario(s) remain NOT_IMPLEMENTED.`);
     return { exit_code: 1, report_path: destination, status: record.status };
   }
-  const selection = buildV5CucumberArgs(inventory, wpId, destination, { expectedRed });
+  const selection = buildV5CucumberArgs(inventory, wpId, destination, { expectedRed, scenarioIds });
   const cucumberCli = fileURLToPath(new URL('../../node_modules/@cucumber/cucumber/bin/cucumber.js', import.meta.url));
   const child = spawnSync(process.execPath, ['--import=tsx', cucumberCli, ...selection.args], { cwd: root, env: process.env, encoding: 'utf8', timeout: 60 * 60 * 1000 });
   const raw = sanitizeOutput(`${child.stdout ?? ''}${child.stderr ? `${child.stdout ? '\n' : ''}${child.stderr}` : child.error ? `\n${child.error.message}` : ''}`, process.env);
@@ -80,7 +85,7 @@ export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPa
   writeFileSync(path.join(root, rawPath), raw, 'utf8');
   if (child.status !== 0) return { exit_code: child.status ?? 1, report_path: destination, raw_log: rawPath, status: 'FAILED' };
   const report = JSON.parse(readFileSync(absoluteReportPath, 'utf8'));
-  const summary = validateV5CucumberReport(report, inventory.scenarios.filter((scenario) => scenario.work_package === wpId));
+  const summary = validateV5CucumberReport(report, inventory.scenarios.filter((scenario) => scenario.work_package === wpId && readiness.scenario_ids.includes(scenario.scenario_id)));
   return { exit_code: 0, report_path: destination, raw_log: rawPath, status: 'PASSED', summary };
 }
 

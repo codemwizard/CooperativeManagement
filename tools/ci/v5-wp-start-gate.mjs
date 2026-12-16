@@ -14,7 +14,13 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   assert.equal(manifest.phase, 2, 'V5 WP start manifest must target Phase 2.');
   assert.ok(manifest.branch_pattern, 'V5 WP start manifest requires a source-branch pattern.');
   assert.doesNotThrow(() => new RegExp(manifest.branch_pattern), 'V5 WP start branch pattern is invalid.');
-  assert.equal(manifest.primary_qa_card, 'A01', 'WP-V5-00 primary QA card must match its WP card.');
+  assert.match(manifest.primary_qa_card ?? '', /^[A-Z]\d{2}$/, 'V5 WP start manifest must identify a primary QA card.');
+  if (manifest.work_package === 'WP-V5-00') assert.equal(manifest.primary_qa_card, 'A01', 'WP-V5-00 primary QA card must match its WP card.');
+  if (manifest.primary_qa_cards !== undefined) {
+    assert.ok(Array.isArray(manifest.primary_qa_cards) && manifest.primary_qa_cards.length > 0, 'V5 primary_qa_cards must be a non-empty array when supplied.');
+    assert.ok(manifest.primary_qa_cards.every((card) => /^[A-Z]\d{2}$/.test(card)), 'V5 primary_qa_cards contains an invalid card ID.');
+    assert.equal(new Set(manifest.primary_qa_cards).size, manifest.primary_qa_cards.length, 'V5 primary_qa_cards cannot contain duplicates.');
+  }
   assert.ok(Array.isArray(manifest.scenario_contracts), 'V5 WP start manifest requires scenario contracts.');
   assert.ok(Array.isArray(manifest.non_bdd_checks) && manifest.non_bdd_checks.length > 0, 'V5 WP start manifest requires non-BDD checks.');
   assert.equal(manifest.expected_red?.mode, 'assertion_failure', 'V5 WP start manifest must require an expected behavior assertion failure.');
@@ -70,6 +76,10 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   assert.equal(manifest.expected_scenarios, selected.length, 'V5 WP start manifest expected scenario count disagrees with its primary inventory scope.');
   const contractedIds = manifest.scenario_contracts.map((item) => item.scenario_id).sort();
   assert.deepEqual(contractedIds, selectedIds, 'WP start manifest scenario IDs must exactly match the inventory selection.');
+  const expectedRedIds = manifest.expected_red?.scenario_ids ?? contractedIds;
+  assert.ok(Array.isArray(expectedRedIds) && expectedRedIds.length === 1, 'V5 expected-red must select exactly one primary behavior scenario.');
+  assert.equal(new Set(expectedRedIds).size, expectedRedIds.length, 'V5 expected-red scenario selection cannot contain duplicates.');
+  for (const id of expectedRedIds) assert.ok(contractedIds.includes(id), `Expected-red scenario ${id} is outside the selected WP contract.`);
   for (const contract of manifest.scenario_contracts) {
     const scenario = selected.find((item) => item.scenario_id === contract.scenario_id);
     assert.ok(scenario, `Scenario ${contract.scenario_id} is missing from the selected WP inventory.`);
@@ -111,8 +121,11 @@ export function assessV5WpStartReadiness(manifest, { root = process.cwd(), inven
       blockers.push('accepted expected-red evidence reference is missing or malformed');
     }
   }
-  for (const scenario of selected) {
-    if (scenario.implementation_state !== 'IMPLEMENTED') blockers.push(`${scenario.scenario_id} has no executable step definitions`);
+  const readinessScope = manifest.status === 'READY_FOR_EXPECTED_RED'
+    ? selected.filter((scenario) => (manifest.expected_red?.scenario_ids ?? manifest.scenario_contracts.map((item) => item.scenario_id)).includes(scenario.scenario_id))
+    : selected;
+  for (const scenario of readinessScope) {
+    if (scenario.test_readiness !== 'EXECUTABLE') blockers.push(`${scenario.scenario_id} has no executable test steps`);
     if (scenario.step_definition_paths.length === 0) continue;
     for (const stepPath of scenario.step_definition_paths) {
       if (!existsSync(path.join(root, stepPath))) blockers.push(`${scenario.scenario_id} step definition is missing: ${stepPath}`);

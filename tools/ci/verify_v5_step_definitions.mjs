@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildV5AcceptanceInventory, validateV5AcceptanceInventory } from './v5-acceptance-inventory.mjs';
+import { buildV5CucumberArgs } from './v5-bdd-runner.mjs';
+
+const root = process.cwd();
+const wpId = process.argv[2] ?? process.env.V5_WP_ID;
+assert.match(wpId ?? '', /^WP-V5-0[0-8]$/, 'A single V5 work package is required for step-definition readiness.');
+const manifestPath = path.join(root, 'tools/ci/gate-manifests', `${wpId.toLowerCase().replace('wp-v5-', 'v5-wp-')}.json`);
+const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+const inventory = buildV5AcceptanceInventory(root);
+validateV5AcceptanceInventory(inventory, root);
+const scenarios = inventory.scenarios.filter((item) => item.work_package === wpId);
+assert.equal(scenarios.length, manifest.expected_scenarios, `${wpId} step readiness must include its complete inventory scope.`);
+assert.ok(scenarios.every((item) => item.test_readiness === 'EXECUTABLE'), `${wpId} has scenarios without executable Cucumber steps.`);
+const selection = buildV5CucumberArgs(inventory, wpId, 'artifacts/v5/step-readiness/unused.json');
+const args = [];
+for (let index = 0; index < selection.args.length; index += 1) {
+  if (selection.args[index] === '--format') { index += 1; continue; }
+  args.push(selection.args[index]);
+}
+args.push('--dry-run');
+const cliPath = fileURLToPath(new URL('../../node_modules/@cucumber/cucumber/bin/cucumber.js', import.meta.url));
+const result = spawnSync(process.execPath, ['--import=tsx', cliPath, ...args], { cwd: root, env: process.env, encoding: 'utf8' });
+const output = `${result.stdout ?? ''}${result.stderr ? `${result.stdout ? '\n' : ''}${result.stderr}` : ''}`;
+if (output) process.stdout.write(output);
+if (result.status !== 0 || /Ambiguous scenarios:|Multiple matching step definitions found:|Undefined steps?:/i.test(output)) {
+  console.error(`${wpId} has undefined, ambiguous, or invalid step definitions.`);
+  process.exitCode = result.status ?? 1;
+} else {
+  console.log(`PASS ${wpId}: all ${scenarios.length} primary acceptance scenarios have executable Cucumber step definitions.`);
+}

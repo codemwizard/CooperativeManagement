@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "gate_id": "v5-wp-01",
+  "phase": 2,
+  "work_package": "WP-V5-01",
+  "status": "EXPECTED_RED_ACCEPTED",
+  "source": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-01-person-membership-and-legal-form-identity.md",
+  "work_package_card_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-01-person-membership-and-legal-form-identity.md",
+  "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-01-[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "primary_qa_card": "B01",
+  "primary_qa_cards": [
+    "B01",
+    "B02",
+    "B03"
+  ],
+  "inventory_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
+  "scope_reconciliation_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-01-scope-reconciliation.json",
+  "test_boundary": {
+    "kind": "api_route_contract",
+    "path": "apps/api/src/server.ts",
+    "export": "buildApiServer",
+    "route": "POST /memberships",
+    "scenario_id": "AT-001",
+    "assertions": [
+      "HTTP 201 accepted enrollment",
+      "stable idempotent retry",
+      "person, membership and member operating profile identifiers present",
+      "no enterprise/project/site/area/assignment side effects"
+    ]
+  },
+  "scenario_contracts": [
+    {
+      "scenario_id": "AT-001",
+      "primary_requirement_id": "FR-ID-001",
+      "covered_requirement_ids": [
+        "FR-ID-001",
+        "FR-ID-004",
+        "DOM-005"
+      ],
+      "owning_qa_card": "B01",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-002",
+      "primary_requirement_id": "FR-ID-005",
+      "covered_requirement_ids": [
+        "FR-ID-005",
+        "FR-ONB-001",
+        "FR-ONB-006"
+      ],
+      "owning_qa_card": "B01",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-003",
+      "primary_requirement_id": "FR-ID-009",
+      "covered_requirement_ids": [
+        "FR-ID-009",
+        "FR-ID-010",
+        "FR-ONB-001",
+        "FR-ONB-002"
+      ],
+      "owning_qa_card": "B02",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-005",
+      "primary_requirement_id": "FR-ID-014",
+      "covered_requirement_ids": [
+        "FR-ID-014",
+        "FR-ID-015",
+        "FR-ID-016",
+        "SEC-ACC-002",
+        "FR-PRJ-009",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C03",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-008",
+      "primary_requirement_id": "FR-ID-014",
+      "covered_requirement_ids": [
+        "FR-ID-014",
+        "FR-ID-016",
+        "FR-ACT-002",
+        "DOM-006",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C03",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-014",
+      "primary_requirement_id": "FR-ID-006",
+      "covered_requirement_ids": [
+        "FR-ID-006",
+        "FR-ID-012",
+        "FR-EVD-001",
+        "FR-EVD-002"
+      ],
+      "owning_qa_card": "B03",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-015",
+      "primary_requirement_id": "FR-ID-013",
+      "covered_requirement_ids": [
+        "FR-ID-013",
+        "FR-EVD-006"
+      ],
+      "owning_qa_card": "B03",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-021",
+      "primary_requirement_id": "FR-ID-009",
+      "covered_requirement_ids": [
+        "FR-ID-009",
+        "FR-ID-011",
+        "FR-ONB-001",
+        "FR-ONB-003"
+      ],
+      "owning_qa_card": "B02",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-023",
+      "primary_requirement_id": "FR-ID-006",
+      "covered_requirement_ids": [
+        "FR-ID-006",
+        "FR-ID-012",
+        "FR-ID-013"
+      ],
+      "owning_qa_card": "B03",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-025",
+      "primary_requirement_id": "FR-ID-014",
+      "covered_requirement_ids": [
+        "FR-ID-014",
+        "FR-ID-015",
+        "FR-ID-016",
+        "FR-PRJ-010"
+      ],
+      "owning_qa_card": "C03",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-027",
+      "primary_requirement_id": "FR-ID-011",
+      "covered_requirement_ids": [
+        "FR-ID-011",
+        "FR-ID-017"
+      ],
+      "owning_qa_card": "B02",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-028",
+      "primary_requirement_id": "FR-ID-019",
+      "covered_requirement_ids": [
+        "FR-ID-019",
+        "FR-PRJ-011",
+        "FR-XCH-001",
+        "SEC-ACC-003",
+        "FR-PRJ-009"
+      ],
+      "owning_qa_card": "X01",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-029",
+      "primary_requirement_id": "FR-ID-018",
+      "covered_requirement_ids": [
+        "FR-ID-018",
+        "SEC-ACC-001",
+        "SEC-ACC-008",
+        "FR-PRJ-009"
+      ],
+      "owning_qa_card": "C04",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-047",
+      "primary_requirement_id": "FR-ONB-004",
+      "covered_requirement_ids": [
+        "FR-ONB-004",
+        "FR-ONB-005",
+        "FR-CMP-002"
+      ],
+      "owning_qa_card": "B02",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-049",
+      "primary_requirement_id": "FR-ID-008",
+      "covered_requirement_ids": [
+        "FR-ID-008",
+        "FR-GOV-001",
+        "FR-GVC-003"
+      ],
+      "owning_qa_card": "G01",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-050",
+      "primary_requirement_id": "FR-ID-007",
+      "covered_requirement_ids": [
+        "FR-ID-007",
+        "FR-GVC-002"
+      ],
+      "owning_qa_card": "B02",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-056",
+      "primary_requirement_id": "FR-ID-001",
+      "covered_requirement_ids": [
+        "FR-ID-001",
+        "FR-ID-002",
+        "FR-ID-010",
+        "FR-GVC-001"
+      ],
+      "owning_qa_card": "B01",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-057",
+      "primary_requirement_id": "FR-ID-004",
+      "covered_requirement_ids": [
+        "FR-ID-004",
+        "FR-ID-005",
+        "FR-SCP-001"
+      ],
+      "owning_qa_card": "B01",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-058",
+      "primary_requirement_id": "FR-ID-009",
+      "covered_requirement_ids": [
+        "FR-ID-009",
+        "FR-ID-011",
+        "FR-ONB-002",
+        "FR-GVC-001"
+      ],
+      "owning_qa_card": "B02",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-062",
+      "primary_requirement_id": "FR-ID-018",
+      "covered_requirement_ids": [
+        "FR-ID-018",
+        "FR-ID-019",
+        "DOM-006",
+        "SEC-ACC-002"
+      ],
+      "owning_qa_card": "C03",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-081",
+      "primary_requirement_id": "FR-ID-003",
+      "covered_requirement_ids": [
+        "FR-ID-003"
+      ],
+      "owning_qa_card": "B02",
+      "expected_outcome": "behavior_assertion_failure"
+    }
+  ],
+  "supporting_scenarios": [
+    {
+      "scenario_id": "AT-044",
+      "work_package": "WP-V5-05",
+      "owning_qa_card": "B02",
+      "primary_requirement_id": "FR-GVC-001"
+    }
+  ],
+  "non_bdd_checks": [
+    "npm run verify:v5:wp01-scope",
+    "npm run verify:v5:wp-step-definitions",
+    "npm run verify:v5:inventory",
+    "npm run verify:ci-manifests",
+    "npm run verify:v5:runner-wiring"
+  ],
+  "expected_red": {
+    "mode": "assertion_failure",
+    "signature": "AT-001: cooperative member enrolment assertion",
+    "scenario_ids": [
+      "AT-001"
+    ],
+    "test_only_runner": "tools/ci/run_v5_expected_red.mjs",
+    "infrastructure_failure_is_red": false,
+    "unexpected_pass_is_red": false,
+    "accepted_evidence": {
+      "status": "EXPECTED_RED",
+      "base_sha": "740f2f6950610917f22bedb365936e7890d2705e",
+      "test_only_sha": "5dde094a7f300a2d4ff42b59bd12c2f4a9552837a86d7ace2f18317c7db90aa3",
+      "test_only_sha_kind": "working_tree_sha256",
+      "report_sha256": "d52a58c6f5053f6405b1da32dece991f3b5a61606f6122653846983a221ec794",
+      "pointer_object_key": "evidence/v5/wp-v5-01/expected-red/evidence-pointer.json",
+      "pointer_sha256": "233b1e1444a395e30e820412670cf92ce621f6c8e3e6fd49d6028f5dbb7b3ce2"
+    }
+  },
+  "durable_evidence": {
+    "required": true,
+    "provider": "SeaweedFS",
+    "provider_status": "DEVELOPMENT_LOCAL",
+    "upload": true,
+    "read_after_write_verification": true,
+    "reviewer_retrieval": false,
+    "sha256_verification": true,
+    "retention_class": "development",
+    "hosted_ci_snapshot": "tools/ci/fixtures/v5/wp-v5-01/expected-red"
+  },
+  "evidence_paths": {
+    "raw": "artifacts/v5/wp-v5-01/expected-red.raw.log",
+    "structured": "artifacts/v5/wp-v5-01/expected-red.json",
+    "manifest": "artifacts/v5/wp-v5-01/evidence-manifest.json"
+  },
+  "environment": "Local development runner; SeaweedFS development service; synthetic identity and registrar fixtures; no external provider calls",
+  "timeout_seconds": 1800,
+  "expected_scenarios": 21
+}
