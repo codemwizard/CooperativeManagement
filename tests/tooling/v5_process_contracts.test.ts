@@ -140,7 +140,8 @@ describe('V5 process acceptance inventory', () => {
   it('keeps the WP-V5-01 start gate on preflight until implementation starts', () => {
     const wp01 = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-01.json'), 'utf8'));
     const wp00 = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-00.json'), 'utf8'));
-    expect(v5WpPostGateMode(wp01)).toBe('preflight');
+    expect(v5WpPostGateMode({ ...wp01, implementation_status: 'NOT_STARTED' })).toBe('preflight');
+    expect(v5WpPostGateMode(wp01)).toBe('implementation');
     expect(v5WpPostGateMode({ ...wp01, implementation_status: 'IN_PROGRESS' })).toBe('implementation');
     expect(v5WpPostGateMode({ ...wp01, implementation_status: 'IMPLEMENTED' })).toBe('implementation');
     expect(v5WpPostGateMode(wp00)).toBe('implementation');

@@ -891,7 +891,7 @@ describe('REM-WP0.5 purge allowlist and preservation matrix', () => {
     expect(matrix.target.marker_installed).toBe(false);
     expect(matrix.purge_role_contract.status).toContain('not provisioned');
     expect(matrix.delete_tables.length + matrix.preserve_tables.length + matrix.planned_preserve_tables.length).toBe(
-      inventory.tables.length + inventory.planned_phase1_tables.length,
+      inventory.tables.length + inventory.planned_phase1_tables.length + (inventory.post_phase1_tables?.length ?? 0),
     );
   });
 });

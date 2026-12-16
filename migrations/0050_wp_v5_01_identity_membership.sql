@@ -235,6 +235,25 @@ CREATE INDEX member_profile_claim_history_idx
 CREATE INDEX identity_delegation_scope_idx
   ON symphony.identity_delegations (tenant_id, delegatee_person_id, effective_from, effective_until);
 
+ALTER TABLE symphony.member_operating_profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE symphony.member_operating_profiles FORCE ROW LEVEL SECURITY;
+ALTER TABLE symphony.enterprise_profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE symphony.enterprise_profiles FORCE ROW LEVEL SECURITY;
+ALTER TABLE symphony.person_enterprise_relationships ENABLE ROW LEVEL SECURITY;
+ALTER TABLE symphony.person_enterprise_relationships FORCE ROW LEVEL SECURITY;
+ALTER TABLE symphony.member_profile_claims ENABLE ROW LEVEL SECURITY;
+ALTER TABLE symphony.member_profile_claims FORCE ROW LEVEL SECURITY;
+ALTER TABLE symphony.identity_delegations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE symphony.identity_delegations FORCE ROW LEVEL SECURITY;
+ALTER TABLE symphony.identity_onboarding_cases ENABLE ROW LEVEL SECURITY;
+ALTER TABLE symphony.identity_onboarding_cases FORCE ROW LEVEL SECURITY;
+ALTER TABLE symphony.company_governance_profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE symphony.company_governance_profiles FORCE ROW LEVEL SECURITY;
+ALTER TABLE symphony.projects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE symphony.projects FORCE ROW LEVEL SECURITY;
+ALTER TABLE symphony.project_assignment_versions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE symphony.project_assignment_versions FORCE ROW LEVEL SECURITY;
+
 DO $wp501_rls$
 DECLARE table_name TEXT;
 BEGIN
@@ -243,8 +262,6 @@ BEGIN
     'member_profile_claims', 'identity_delegations', 'identity_onboarding_cases',
     'company_governance_profiles', 'projects', 'project_assignment_versions'
   ] LOOP
-    EXECUTE format('ALTER TABLE symphony.%I ENABLE ROW LEVEL SECURITY', table_name);
-    EXECUTE format('ALTER TABLE symphony.%I FORCE ROW LEVEL SECURITY', table_name);
     EXECUTE format('CREATE POLICY %I_tenant_admission ON symphony.%I FOR ALL TO symphony_app, %I USING (true) WITH CHECK (true)', table_name, table_name, current_user);
     EXECUTE format('CREATE POLICY %I_tenant_scope ON symphony.%I AS RESTRICTIVE FOR ALL TO PUBLIC USING (tenant_id::text = NULLIF(current_setting(''app.tenant_id'', true), '''')) WITH CHECK (tenant_id::text = NULLIF(current_setting(''app.tenant_id'', true), ''''))', table_name, table_name);
     EXECUTE format('GRANT SELECT, INSERT ON symphony.%I TO symphony_app', table_name);

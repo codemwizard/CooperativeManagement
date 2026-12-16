@@ -474,5 +474,105 @@
     }
   ],
   "known_gap": "REM-WP2.6 migrations 0019-0020 add D-16 authority scope serialization, frozen-scope row locking and runtime source grants; verify in WP2.6 evidence.",
-  "status": "WP1.5 original 55-table scope passed on candidate d7fbf5851b11b07b65bde36f062db7b21f487947; D-23 adds two RLS-protected tenant tables requiring new exact-candidate effective-policy and grant evidence."
+  "status": "WP1.5 original 55-table scope passed on candidate d7fbf5851b11b07b65bde36f062db7b21f487947; D-23 adds two RLS-protected tenant tables requiring new exact-candidate effective-policy and grant evidence.",
+  "post_phase1_tables": [
+    {
+      "table": "bank_account_verification_assessments",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; assessment evidence and consent scope are owned by the tenant that submitted the verification request.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "company_governance_profiles",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id and composite enterprise/tenant reference; versioned governance evidence belongs to one legal enterprise tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "enterprise_profiles",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; enterprise identity and workspace pointer are scoped to the registering tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "identity_delegations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id and composite person/supersession references; authority grants and revocations are tenant-local.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "identity_onboarding_cases",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; representative evidence and onboarding decisions are owned by the initiating tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "member_enrollment_receipts",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; idempotency receipts are scoped to the tenant that submitted the enrollment command.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "member_operating_profiles",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id and composite person/organization references; profile belongs to one cooperative tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "member_profile_claims",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id and composite member-profile/supersession references; claims and assurance history are tenant-local.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "person_enterprise_relationships",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id and composite person/enterprise/profile references; authority relationships are tenant-local.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "project_access_audit",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; project access decisions and denial history belong to the requesting tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "project_assignment_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id and composite project/person/supersession references; assignment history is tenant-local.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "project_observation_authorizations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct source tenant_id; source-side authorization evidence is isolated from recipient projection data.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "project_observations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct recipient tenant_id; each allow-listed projection is stored as recipient-owned data.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "projects",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id and composite ownership references; project workspace records are scoped to one tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-01 migrations 0050-0061"
+    }
+  ]
 }
