@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot } from './v5-wp-start-gate.mjs';
+import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot, v5WpPostGateMode } from './v5-wp-start-gate.mjs';
 import { retrieveAndVerifyEvidence, verifyDevelopmentEvidenceStore } from './v5-s3-evidence-store.mjs';
 
 const root = process.cwd();
@@ -12,6 +13,28 @@ if (!existsSync(manifestPath)) throw new Error(`No V5 start-gate manifest exists
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 validateV5WpStartManifest(manifest, { root });
 const readiness = assessV5WpStartReadiness(manifest, { root });
+const sourceBranch = process.env.GITHUB_HEAD_REF || process.env.GITHUB_REF_NAME
+  || spawnSync('git', ['branch', '--show-current'], { cwd: root, encoding: 'utf8' }).stdout.trim();
+if (!new RegExp(manifest.branch_pattern).test(sourceBranch)) {
+  readiness.blockers.push(`source branch ${sourceBranch || '(unknown)'} does not select ${wpId} under the manifest branch pattern`);
+  readiness.ready = false;
+}
+for (const command of manifest.non_bdd_checks) {
+  const match = /^npm run ([a-zA-Z0-9:_-]+)$/.exec(command);
+  if (!match) {
+    readiness.blockers.push(`unsupported required non-BDD check command: ${command}`);
+    readiness.ready = false;
+    continue;
+  }
+  const npmCli = process.env.npm_execpath;
+  const result = npmCli
+    ? spawnSync(process.execPath, [npmCli, 'run', match[1]], { cwd: root, env: { ...process.env, V5_WP_ID: wpId }, stdio: 'inherit' })
+    : spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', match[1]], { cwd: root, env: { ...process.env, V5_WP_ID: wpId }, stdio: 'inherit', shell: process.platform === 'win32' });
+  if (result.status !== 0) {
+    readiness.blockers.push(`required non-BDD check failed: ${command} (exit ${result.status ?? result.error?.message ?? 'unknown'})`);
+    readiness.ready = false;
+  }
+}
 if (manifest.durable_evidence?.provider_status === 'DEVELOPMENT_LOCAL'
     && process.env.V5_EVIDENCE_S3_ACCESS_KEY_ID
     && process.env.V5_EVIDENCE_S3_SECRET_ACCESS_KEY) {
@@ -30,7 +53,7 @@ if (manifest.status === 'EXPECTED_RED_ACCEPTED' && readiness.ready) {
         && (!process.env.V5_EVIDENCE_S3_ACCESS_KEY_ID || !process.env.V5_EVIDENCE_S3_SECRET_ACCESS_KEY)
         && manifest.durable_evidence?.hosted_ci_snapshot) {
       const snapshot = verifyV5HostedExpectedRedSnapshot(manifest, { root });
-      mode = 'implementation';
+      mode = v5WpPostGateMode(manifest);
       console.log(`Verified commit-pinned hosted expected-red snapshot: ${manifest.durable_evidence.hosted_ci_snapshot} (${snapshot.pointer_sha256}).`);
     } else {
       const pointerPath = `artifacts/v5/${wpId.toLowerCase()}/expected-red/evidence-pointer.remote.json`;
@@ -43,7 +66,7 @@ if (manifest.status === 'EXPECTED_RED_ACCEPTED' && readiness.ready) {
           || !pointer.objects.some((object) => object.object_key === `evidence/v5/${wpId.toLowerCase()}/expected-red/cucumber-report.json` && object.sha256 === manifest.expected_red.accepted_evidence.report_sha256)) {
         throw new Error('retrieved pointer does not match the manifest expected-red evidence reference');
       }
-      mode = 'implementation';
+      mode = v5WpPostGateMode(manifest);
       console.log(`Verified accepted test-only evidence pointer: ${retrieved.object_key} (${retrieved.sha256}).`);
     }
   } catch (error) {
@@ -57,5 +80,7 @@ if (!readiness.ready) {
   process.exitCode = 1;
 } else {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\n`);
-  console.log(`${wpId} preflight is ready for the ${mode} path.`);
+  console.log(mode === 'preflight'
+    ? `${wpId} start gate passed; implementation is not started, so only the verified preflight path runs.`
+    : `${wpId} preflight is ready for the implementation path.`);
 }

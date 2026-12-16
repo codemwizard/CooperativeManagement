@@ -105,7 +105,7 @@ export function buildV5AcceptanceInventory(root = process.cwd()) {
   const inventory = {
     schema_version: 1,
     version: '1.0.0',
-    status: scenarios.some((scenario) => scenario.implementation_state === 'IMPLEMENTED') ? 'EXECUTION_ENABLED' : 'PLANNING_ONLY_NOT_EXECUTABLE',
+    status: scenarios.some((scenario) => scenario.test_readiness === 'EXECUTABLE') ? 'EXECUTION_ENABLED' : 'PLANNING_ONLY_NOT_EXECUTABLE',
     source_baseline: 'PRS v2.0 revised draft and master traceability matrix v2.0 revised draft',
     feature_glob: V5_FEATURE_GLOB,
     step_definition_map_path: V5_STEP_MAP_PATH,
@@ -131,7 +131,7 @@ export function validateV5AcceptanceInventory(inventory, root = process.cwd()) {
   const expectedIds = expectedScenarios.map((scenario) => scenario.scenario_id).sort();
   const inventoryIds = inventory.scenarios.map((scenario) => scenario.scenario_id).sort();
   assert.deepEqual(inventoryIds, expectedIds, 'Inventory must account for every scenario in the isolated V5 feature files exactly once.');
-  const anyExecutable = expectedScenarios.some((scenario) => scenario.implementation_state === 'IMPLEMENTED');
+  const anyExecutable = expectedScenarios.some((scenario) => scenario.test_readiness === 'EXECUTABLE');
   assert.equal(inventory.status, anyExecutable ? 'EXECUTION_ENABLED' : 'PLANNING_ONLY_NOT_EXECUTABLE', 'Inventory execution status must reflect whether any scenario has mapped executable steps.');
   const expectedById = new Map(expectedScenarios.map((scenario) => [scenario.scenario_id, scenario]));
   const ids = new Set();
@@ -146,10 +146,11 @@ export function validateV5AcceptanceInventory(inventory, root = process.cwd()) {
     assert.match(item.work_package ?? '', /^WP-V5-\d{2}$/, `${item.scenario_id} must map to exactly one WP.`);
     assert.equal(item.runner_profile, `v5-wp-${item.work_package.slice(-2)}`, `${item.scenario_id} runner profile does not match its WP.`);
     assert.ok(['NOT_IMPLEMENTED', 'IMPLEMENTED'].includes(item.implementation_state), `${item.scenario_id} implementation state is invalid.`);
+    assert.ok(['NOT_EXECUTABLE', 'EXECUTABLE'].includes(item.test_readiness), `${item.scenario_id} test readiness is invalid.`);
     assert.equal(item.result, undefined, `${item.scenario_id} cannot have an execution result in the planning inventory.`);
     assert.ok(Array.isArray(item.step_definition_paths), `${item.scenario_id} step_definition_paths must be an array.`);
-    if (item.implementation_state === 'NOT_IMPLEMENTED') {
-      assert.deepEqual(item.step_definition_paths, [], `${item.scenario_id} cannot claim executable steps before implementation.`);
+    if (item.test_readiness === 'NOT_EXECUTABLE') {
+      assert.deepEqual(item.step_definition_paths, [], `${item.scenario_id} cannot claim executable tests without mapped step definitions.`);
     } else {
       assert.ok(item.step_definition_paths.length > 0, `${item.scenario_id} implementation needs step definition paths.`);
       for (const stepPath of item.step_definition_paths) {
@@ -166,13 +167,14 @@ export function validateV5AcceptanceInventory(inventory, root = process.cwd()) {
     assert.ok(Array.isArray(item.tags) && item.tags.includes(item.scenario_id), `${item.scenario_id} must retain its canonical Gherkin tag.`);
     assert.ok(!item.tags.includes('wip'), `${item.scenario_id} cannot be @wip while included in the mandatory V5 inventory.`);
     const source = expectedById.get(item.scenario_id);
-    for (const field of ['title', 'primary_requirement_id', 'owning_qa_card', 'work_package', 'runner_profile']) {
+    for (const field of ['title', 'primary_requirement_id', 'owning_qa_card', 'work_package', 'runner_profile', 'implementation_state', 'test_readiness']) {
       assert.equal(item[field], source[field], `${item.scenario_id} ${field} is stale or disagrees with source traceability.`);
     }
     assert.deepEqual(item.covered_requirement_ids, source.covered_requirement_ids, `${item.scenario_id} covered requirements are stale.`);
     assert.deepEqual(item.feature_paths, source.feature_paths, `${item.scenario_id} feature paths are stale.`);
     assert.deepEqual(item.tags, source.tags, `${item.scenario_id} feature tags are stale.`);
-    assert.equal(item.implementation_state, source.implementation_state, `${item.scenario_id} implementation state disagrees with the step-definition map.`);
+    assert.equal(item.implementation_state, source.implementation_state, `${item.scenario_id} implementation state disagrees with the implementation-status map.`);
+    assert.equal(item.test_readiness, source.test_readiness, `${item.scenario_id} test readiness disagrees with the step-definition map.`);
     assert.deepEqual(item.step_definition_paths, source.step_definition_paths, `${item.scenario_id} step-definition paths disagree with the step-definition map.`);
   }
   return { scenario_count: inventory.scenarios.length, scenario_ids: [...ids].sort() };
@@ -184,13 +186,22 @@ function applyStepDefinitionMap(scenarios, root) {
   assert.ok(map.scenarios && typeof map.scenarios === 'object' && !Array.isArray(map.scenarios), 'V5 step-definition map must contain a scenarios object.');
   const scenarioIds = new Set(scenarios.map((scenario) => scenario.scenario_id));
   for (const scenarioId of Object.keys(map.scenarios)) assert.ok(scenarioIds.has(scenarioId), `Step-definition map references unknown scenario ${scenarioId}.`);
+  const implementationStates = map.implementation_states ?? {};
+  assert.ok(implementationStates && typeof implementationStates === 'object' && !Array.isArray(implementationStates), 'V5 implementation_states must be an object when supplied.');
+  for (const scenarioId of Object.keys(implementationStates)) {
+    assert.ok(scenarioIds.has(scenarioId), `Implementation-status map references unknown scenario ${scenarioId}.`);
+    assert.ok(['NOT_IMPLEMENTED', 'IMPLEMENTED'].includes(implementationStates[scenarioId]), `${scenarioId} implementation state is invalid.`);
+  }
   return scenarios.map((scenario) => {
     const stepPaths = map.scenarios[scenario.scenario_id] ?? [];
     assert.ok(Array.isArray(stepPaths), `${scenario.scenario_id} step-definition map entry must be an array.`);
+    const implementationState = implementationStates[scenario.scenario_id]
+      ?? (stepPaths.length > 0 ? 'IMPLEMENTED' : 'NOT_IMPLEMENTED');
     return {
       ...scenario,
       step_definition_paths: [...stepPaths],
-      implementation_state: stepPaths.length > 0 ? 'IMPLEMENTED' : 'NOT_IMPLEMENTED',
+      implementation_state: implementationState,
+      test_readiness: stepPaths.length > 0 ? 'EXECUTABLE' : 'NOT_EXECUTABLE',
     };
   });
 }

@@ -46,7 +46,7 @@ const reportPath = `artifacts/v5/bdd/${wpId}/cucumber-report.json`;
 let run;
 let runnerError;
 try {
-  run = await runV5WorkPackage({ root, wpId, reportPath, expectedRed: true });
+  run = await runV5WorkPackage({ root, wpId, reportPath, expectedRed: true, scenarioIds: manifest.expected_red.scenario_ids ?? manifest.scenario_contracts.map((item) => item.scenario_id) });
 } catch (error) {
   runnerError = error?.message ?? String(error);
   const reportAbs = path.join(root, reportPath);

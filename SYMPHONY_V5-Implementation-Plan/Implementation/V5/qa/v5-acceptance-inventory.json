@@ -20,7 +20,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-001",
         "FR-ID-001",
@@ -28,7 +30,8 @@
         "DOM-005"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-002",
@@ -44,7 +47,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-002",
         "FR-ID-005",
@@ -52,7 +57,8 @@
         "FR-ONB-006"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-003",
@@ -69,7 +75,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-003",
         "FR-ID-009",
@@ -78,7 +86,8 @@
         "FR-ONB-002"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-004",
@@ -104,7 +113,8 @@
         "FR-ACT-001"
       ],
       "runner_profile": "v5-wp-00",
-      "implementation_state": "IMPLEMENTED"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-005",
@@ -123,7 +133,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-005",
         "FR-ID-014",
@@ -134,7 +146,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-006",
@@ -162,7 +175,8 @@
         "DOM-010"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-007",
@@ -188,7 +202,8 @@
         "DOM-004"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-008",
@@ -206,7 +221,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-008",
         "FR-ID-014",
@@ -216,7 +233,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-009",
@@ -242,7 +260,8 @@
         "FR-OPS-007"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-010",
@@ -270,7 +289,8 @@
         "DOM-008"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-011",
@@ -292,7 +312,8 @@
         "FR-GEO-003"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-012",
@@ -316,7 +337,8 @@
         "FR-OPS-007"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-013",
@@ -340,7 +362,8 @@
         "FR-EXT-007"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-014",
@@ -357,7 +380,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-014",
         "FR-ID-006",
@@ -366,7 +391,8 @@
         "FR-EVD-002"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-015",
@@ -381,14 +407,17 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-015",
         "FR-ID-013",
         "FR-EVD-006"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-016",
@@ -410,7 +439,8 @@
         "FR-EVD-005"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-017",
@@ -434,7 +464,8 @@
         "FR-EVD-003"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-018",
@@ -456,7 +487,8 @@
         "FR-EVD-007"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-019",
@@ -480,7 +512,8 @@
         "NFR-PRV-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-020",
@@ -504,7 +537,8 @@
         "NFR-PORT-001"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-021",
@@ -521,7 +555,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-021",
         "FR-ID-009",
@@ -530,7 +566,8 @@
         "FR-ONB-003"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-022",
@@ -552,7 +589,8 @@
         "DOM-009"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-023",
@@ -568,7 +606,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-023",
         "FR-ID-006",
@@ -576,7 +616,8 @@
         "FR-ID-013"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-024",
@@ -598,7 +639,8 @@
         "SEC-ACC-008"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-025",
@@ -615,7 +657,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-025",
         "FR-ID-014",
@@ -624,7 +668,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-026",
@@ -652,7 +697,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-027",
@@ -667,14 +713,17 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-027",
         "FR-ID-011",
         "FR-ID-017"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-028",
@@ -692,7 +741,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-028",
         "FR-ID-019",
@@ -702,7 +753,8 @@
         "FR-PRJ-009"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-029",
@@ -719,7 +771,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c04_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-029",
         "FR-ID-018",
@@ -728,7 +782,8 @@
         "FR-PRJ-009"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-030",
@@ -756,7 +811,8 @@
         "DOM-010"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-031",
@@ -778,7 +834,8 @@
         "FR-GEO-003"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-032",
@@ -802,7 +859,8 @@
         "FR-ACT-003"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-033",
@@ -826,7 +884,8 @@
         "FR-FIN-003"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-034",
@@ -850,7 +909,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-035",
@@ -876,7 +936,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-036",
@@ -898,7 +959,8 @@
         "FR-EVD-003"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-037",
@@ -920,7 +982,8 @@
         "FR-EVD-004"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-038",
@@ -942,7 +1005,8 @@
         "FR-GOV-002"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-039",
@@ -964,7 +1028,8 @@
         "SEC-ACC-007"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-040",
@@ -986,7 +1051,8 @@
         "FR-EXT-005"
       ],
       "runner_profile": "v5-wp-04",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-041",
@@ -1012,7 +1078,8 @@
         "SEC-ACC-008"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-042",
@@ -1034,7 +1101,8 @@
         "FR-XCH-002"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-043",
@@ -1056,7 +1124,8 @@
         "FR-XCH-004"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-044",
@@ -1080,7 +1149,8 @@
         "SEC-ACC-005"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-045",
@@ -1102,7 +1172,8 @@
         "FR-GVC-003"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-046",
@@ -1126,7 +1197,8 @@
         "SEC-ACC-008"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-047",
@@ -1142,7 +1214,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-047",
         "FR-ONB-004",
@@ -1150,7 +1224,8 @@
         "FR-CMP-002"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-048",
@@ -1182,7 +1257,8 @@
         "FR-CMP-007"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-049",
@@ -1198,7 +1274,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-049",
         "FR-ID-008",
@@ -1206,7 +1284,8 @@
         "FR-GVC-003"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-050",
@@ -1221,14 +1300,17 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-050",
         "FR-ID-007",
         "FR-GVC-002"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-051",
@@ -1250,7 +1332,8 @@
         "FR-OPS-002"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-052",
@@ -1272,7 +1355,8 @@
         "FR-OPS-006"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-053",
@@ -1294,7 +1378,8 @@
         "FR-FIN-003"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-054",
@@ -1316,7 +1401,8 @@
         "FR-TA-005"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-055",
@@ -1340,7 +1426,8 @@
         "FR-EXT-008"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-056",
@@ -1357,7 +1444,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-056",
         "FR-ID-001",
@@ -1366,7 +1455,8 @@
         "FR-GVC-001"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-057",
@@ -1382,7 +1472,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-057",
         "FR-ID-004",
@@ -1390,7 +1482,8 @@
         "FR-SCP-001"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-058",
@@ -1407,7 +1500,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-058",
         "FR-ID-009",
@@ -1416,7 +1511,8 @@
         "FR-GVC-001"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-059",
@@ -1442,7 +1538,8 @@
         "DOM-010"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-060",
@@ -1466,7 +1563,8 @@
         "FR-GEO-002"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-061",
@@ -1490,7 +1588,8 @@
         "FR-PRJ-007"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-062",
@@ -1507,7 +1606,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-062",
         "FR-ID-018",
@@ -1516,7 +1617,8 @@
         "SEC-ACC-002"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-063",
@@ -1540,7 +1642,8 @@
         "FR-XCH-001"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-064",
@@ -1568,7 +1671,8 @@
         "SEC-ACC-005"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-065",
@@ -1590,7 +1694,8 @@
         "FR-EXT-005"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-066",
@@ -1622,7 +1727,8 @@
         "DOM-007"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-067",
@@ -1646,7 +1752,8 @@
         "NFR-I18N-001"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-068",
@@ -1674,7 +1781,8 @@
         "FR-GOV-010"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-069",
@@ -1700,7 +1808,8 @@
         "FR-GOV-001"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-070",
@@ -1720,7 +1829,8 @@
         "NFR-MAINT-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-071",
@@ -1742,7 +1852,8 @@
         "NFR-AUD-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-072",
@@ -1766,7 +1877,8 @@
         "FR-FIN-002"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-073",
@@ -1790,7 +1902,8 @@
         "FR-OPS-006"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-074",
@@ -1814,7 +1927,8 @@
         "FR-FIN-009"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-075",
@@ -1840,7 +1954,8 @@
         "SEC-ACC-004"
       ],
       "runner_profile": "v5-wp-07",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-076",
@@ -1866,7 +1981,8 @@
         "FR-FIN-007"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-077",
@@ -1892,7 +2008,8 @@
         "FR-OPS-009"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-078",
@@ -1916,7 +2033,8 @@
         "FR-GEO-002"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-079",
@@ -1940,7 +2058,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-02",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-080",
@@ -1960,7 +2079,8 @@
         "FR-GOV-009"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-081",
@@ -1974,13 +2094,16 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
       "tags": [
         "AT-081",
         "FR-ID-003"
       ],
       "runner_profile": "v5-wp-01",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-082",
@@ -2004,7 +2127,8 @@
         "FR-EVD-007"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "AT-083",
@@ -2028,7 +2152,8 @@
         "NFR-OBS-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-001",
@@ -2048,7 +2173,8 @@
         "NFR-SEC-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-002",
@@ -2068,7 +2194,8 @@
         "NFR-SEC-002"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-003",
@@ -2088,7 +2215,8 @@
         "NFR-PRV-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-004",
@@ -2108,7 +2236,8 @@
         "NFR-AUD-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-005",
@@ -2128,7 +2257,8 @@
         "NFR-OFF-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-006",
@@ -2148,7 +2278,8 @@
         "NFR-OFF-002"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-007",
@@ -2168,7 +2299,8 @@
         "NFR-REL-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-008",
@@ -2188,7 +2320,8 @@
         "NFR-AV-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-009",
@@ -2208,7 +2341,8 @@
         "NFR-PERF-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-010",
@@ -2228,7 +2362,8 @@
         "NFR-REC-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-011",
@@ -2248,7 +2383,8 @@
         "NFR-SCALE-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-012",
@@ -2268,7 +2404,8 @@
         "NFR-UX-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-013",
@@ -2288,7 +2425,8 @@
         "NFR-I18N-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-014",
@@ -2308,7 +2446,8 @@
         "NFR-OBS-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-015",
@@ -2328,7 +2467,8 @@
         "NFR-PORT-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     },
     {
       "scenario_id": "NAT-016",
@@ -2348,7 +2488,8 @@
         "NFR-MAINT-001"
       ],
       "runner_profile": "v5-wp-08",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_readiness": "NOT_EXECUTABLE"
     }
   ]
 }

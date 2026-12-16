@@ -1,0 +1,110 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "symphony-v5-b01-—-person-identity,-cooperative-membership-and-member-operating-profile;at-001-—-cooperative-member-enrolment",
+        "keyword": "Scenario",
+        "line": 6,
+        "name": "AT-001 — Cooperative member enrolment",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1245967499
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1495600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "a cooperative tenant and a new person with valid identity evidence",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-01-identity.steps.ts:93"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 492906099
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "an authorised enrolment actor approves membership",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-01-identity.steps.ts:93"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 153600
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 9,
+            "name": "one tenant-local person record, one membership and one member operating profile exist; no legal enterprise, project, site, area or assignment exists",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-01-identity.steps.ts:93"
+            }
+          },
+          {
+            "result": {
+              "status": "failed",
+              "duration": 3475800,
+              "error_message": "AssertionError [ERR_ASSERTION]: AT-001: cooperative member enrolment assertion: expected HTTP 201, received 404.\n\n404 !== 201\n\n    + expected - actual\n\n    -404\n    +201\n\n    at V5IdentityWorld.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-01-identity.steps.ts:111:10)"
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "retry the same command with the same idempotency key and assert no duplicate records.",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-01-identity.steps.ts:93"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 918100
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AT-001",
+            "line": 5
+          },
+          {
+            "name": "@FR-ID-001",
+            "line": 5
+          },
+          {
+            "name": "@FR-ID-004",
+            "line": 5
+          },
+          {
+            "name": "@DOM-005",
+            "line": 5
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "symphony-v5-b01-—-person-identity,-cooperative-membership-and-member-operating-profile",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Symphony V5 B01 — Person identity, cooperative membership and member operating profile",
+    "tags": [],
+    "uri": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\features\\b01_acceptance.feature"
+  }
+]

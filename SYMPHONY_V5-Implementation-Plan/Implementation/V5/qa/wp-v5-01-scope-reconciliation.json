@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "work_package": "WP-V5-01",
+  "status": "RECONCILED_FOR_TEST_FIRST_START",
+  "serial_order": 2,
+  "primary_qa_cards": [
+    "B01",
+    "B02",
+    "B03"
+  ],
+  "source_card": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-01-person-membership-and-legal-form-identity.md",
+  "source_acceptance_table": "SYMPHONY_V5-Implementation-Plan/02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md §14.3",
+  "traceability_source": "SYMPHONY_V5-Implementation-Plan/04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+  "dependency": {
+    "work_package": "WP-V5-00",
+    "status": "ACCEPTED_FOR_DEVELOPMENT",
+    "evidence": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-00-scope-reconciliation.json and hosted pass evidence",
+    "base_commit": "740f2f6950610917f22bedb365936e7890d2705e"
+  },
+  "primary_requirement_ids": [
+    "FR-ID-001",
+    "FR-ID-002",
+    "FR-ID-003",
+    "FR-ID-004",
+    "FR-ID-005",
+    "FR-ID-006",
+    "FR-ID-007",
+    "FR-ID-008",
+    "FR-ID-009",
+    "FR-ID-010",
+    "FR-ID-011",
+    "FR-ID-012",
+    "FR-ID-013",
+    "FR-ID-014",
+    "FR-ID-015",
+    "FR-ID-016",
+    "FR-ID-017",
+    "FR-ID-018",
+    "FR-ID-019",
+    "FR-ONB-001",
+    "FR-ONB-002",
+    "FR-ONB-003",
+    "FR-ONB-004",
+    "FR-ONB-005",
+    "FR-ONB-006"
+  ],
+  "scenario_count": 21,
+  "scenario_ids": [
+    "AT-001",
+    "AT-002",
+    "AT-003",
+    "AT-005",
+    "AT-008",
+    "AT-014",
+    "AT-015",
+    "AT-021",
+    "AT-023",
+    "AT-025",
+    "AT-027",
+    "AT-028",
+    "AT-029",
+    "AT-047",
+    "AT-049",
+    "AT-050",
+    "AT-056",
+    "AT-057",
+    "AT-058",
+    "AT-062",
+    "AT-081"
+  ],
+  "supporting_scenarios": [
+    {
+      "scenario_id": "AT-044",
+      "work_package": "WP-V5-05",
+      "owning_qa_card": "B02",
+      "primary_requirement_id": "FR-GVC-001"
+    }
+  ],
+  "scenario_reconciliation": [
+    {
+      "scenario_id": "AT-001",
+      "title": "AT-001 — Cooperative member enrolment",
+      "primary_requirement_id": "FR-ID-001",
+      "covered_requirement_ids": [
+        "FR-ID-001",
+        "FR-ID-004",
+        "DOM-005"
+      ],
+      "qa_owner": "B01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": true
+    },
+    {
+      "scenario_id": "AT-002",
+      "title": "AT-002 — Informal farmer/member onboarding",
+      "primary_requirement_id": "FR-ID-005",
+      "covered_requirement_ids": [
+        "FR-ID-005",
+        "FR-ONB-001",
+        "FR-ONB-006"
+      ],
+      "qa_owner": "B01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-003",
+      "title": "AT-003 — Registered business-name/sole-proprietor profile",
+      "primary_requirement_id": "FR-ID-009",
+      "covered_requirement_ids": [
+        "FR-ID-009",
+        "FR-ID-010",
+        "FR-ONB-001",
+        "FR-ONB-002"
+      ],
+      "qa_owner": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-005",
+      "title": "AT-005 — Cooperative project ownership and assignment",
+      "primary_requirement_id": "FR-ID-014",
+      "covered_requirement_ids": [
+        "FR-ID-014",
+        "FR-ID-015",
+        "FR-ID-016",
+        "SEC-ACC-002",
+        "FR-PRJ-009",
+        "FR-PRJ-010"
+      ],
+      "qa_owner": "C03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-008",
+      "title": "AT-008 — Member participation in multiple projects",
+      "primary_requirement_id": "FR-ID-014",
+      "covered_requirement_ids": [
+        "FR-ID-014",
+        "FR-ID-016",
+        "FR-ACT-002",
+        "DOM-006",
+        "FR-PRJ-010"
+      ],
+      "qa_owner": "C03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-014",
+      "title": "AT-014 — Member self-attestation",
+      "primary_requirement_id": "FR-ID-006",
+      "covered_requirement_ids": [
+        "FR-ID-006",
+        "FR-ID-012",
+        "FR-EVD-001",
+        "FR-EVD-002"
+      ],
+      "qa_owner": "B03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-015",
+      "title": "AT-015 — Cooperative field-office internal verification",
+      "primary_requirement_id": "FR-ID-013",
+      "covered_requirement_ids": [
+        "FR-ID-013",
+        "FR-EVD-006"
+      ],
+      "qa_owner": "B03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-021",
+      "title": "AT-021 — Independent legal-form onboarding",
+      "primary_requirement_id": "FR-ID-009",
+      "covered_requirement_ids": [
+        "FR-ID-009",
+        "FR-ID-011",
+        "FR-ONB-001",
+        "FR-ONB-003"
+      ],
+      "qa_owner": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-023",
+      "title": "AT-023 — Member profile claim lifecycle",
+      "primary_requirement_id": "FR-ID-006",
+      "covered_requirement_ids": [
+        "FR-ID-006",
+        "FR-ID-012",
+        "FR-ID-013"
+      ],
+      "qa_owner": "B03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-025",
+      "title": "AT-025 — Cooperative project assignment and member workspace",
+      "primary_requirement_id": "FR-ID-014",
+      "covered_requirement_ids": [
+        "FR-ID-014",
+        "FR-ID-015",
+        "FR-ID-016",
+        "FR-PRJ-010"
+      ],
+      "qa_owner": "C03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-027",
+      "title": "AT-027 — Independent self-enrolment without project",
+      "primary_requirement_id": "FR-ID-011",
+      "covered_requirement_ids": [
+        "FR-ID-011",
+        "FR-ID-017"
+      ],
+      "qa_owner": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-028",
+      "title": "AT-028 — Non-member project affiliation and projection",
+      "primary_requirement_id": "FR-ID-019",
+      "covered_requirement_ids": [
+        "FR-ID-019",
+        "FR-PRJ-011",
+        "FR-XCH-001",
+        "SEC-ACC-003",
+        "FR-PRJ-009"
+      ],
+      "qa_owner": "X01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-029",
+      "title": "AT-029 — Independent enterprise owner control",
+      "primary_requirement_id": "FR-ID-018",
+      "covered_requirement_ids": [
+        "FR-ID-018",
+        "SEC-ACC-001",
+        "SEC-ACC-008",
+        "FR-PRJ-009"
+      ],
+      "qa_owner": "C04",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c04_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-047",
+      "title": "AT-047 — Bank-account mismatch and consent gate",
+      "primary_requirement_id": "FR-ONB-004",
+      "covered_requirement_ids": [
+        "FR-ONB-004",
+        "FR-ONB-005",
+        "FR-CMP-002"
+      ],
+      "qa_owner": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-049",
+      "title": "AT-049 — Legal-form governance profiles remain distinct",
+      "primary_requirement_id": "FR-ID-008",
+      "covered_requirement_ids": [
+        "FR-ID-008",
+        "FR-GOV-001",
+        "FR-GVC-003"
+      ],
+      "qa_owner": "G01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-050",
+      "title": "AT-050 — Owner role delegation and revocation",
+      "primary_requirement_id": "FR-ID-007",
+      "covered_requirement_ids": [
+        "FR-ID-007",
+        "FR-GVC-002"
+      ],
+      "qa_owner": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-056",
+      "title": "AT-056 — Person identity and legal entity identity are distinct",
+      "primary_requirement_id": "FR-ID-001",
+      "covered_requirement_ids": [
+        "FR-ID-001",
+        "FR-ID-002",
+        "FR-ID-010",
+        "FR-GVC-001"
+      ],
+      "qa_owner": "B01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-057",
+      "title": "AT-057 — Member operating profile is not a registered sole proprietor",
+      "primary_requirement_id": "FR-ID-004",
+      "covered_requirement_ids": [
+        "FR-ID-004",
+        "FR-ID-005",
+        "FR-SCP-001"
+      ],
+      "qa_owner": "B01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-058",
+      "title": "AT-058 — Other legal organisation uses its competent registrar evidence",
+      "primary_requirement_id": "FR-ID-009",
+      "covered_requirement_ids": [
+        "FR-ID-009",
+        "FR-ID-011",
+        "FR-ONB-002",
+        "FR-GVC-001"
+      ],
+      "qa_owner": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-062",
+      "title": "AT-062 — Member-owned project inside cooperative tenant is observable but not cooperative-owned",
+      "primary_requirement_id": "FR-ID-018",
+      "covered_requirement_ids": [
+        "FR-ID-018",
+        "FR-ID-019",
+        "DOM-006",
+        "SEC-ACC-002"
+      ],
+      "qa_owner": "C03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    },
+    {
+      "scenario_id": "AT-081",
+      "title": "AT-081 — Cooperative organisation onboarding and authority",
+      "primary_requirement_id": "FR-ID-003",
+      "covered_requirement_ids": [
+        "FR-ID-003"
+      ],
+      "qa_owner": "B02",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "runner_profile": "v5-wp-01",
+      "start_gate_test": "executable synthetic API contract against buildApiServer",
+      "expected_red_scenario": false
+    }
+  ],
+  "boundary": {
+    "target": "Tenant-local identity, membership and onboarding HTTP boundary",
+    "observed_boundary": "apps/api/src/server.ts#buildApiServer",
+    "route_family": "SDD §11.1: /identity/*, /memberships/*, /enterprise-profiles/*, /onboarding/cases/*",
+    "test_only_route": "POST /memberships",
+    "current_product_state": "NOT_IMPLEMENTED",
+    "test_only_state": "EXECUTABLE",
+    "synthetic_only": true,
+    "external_services_called": false,
+    "product_behavior_changed": false
+  },
+  "proposed_contract": {
+    "member_enrollment_route": "POST /memberships",
+    "idempotency": "Idempotency-Key header scoped to tenant and command",
+    "response_fields": [
+      "personId",
+      "membershipId",
+      "memberProfileId"
+    ],
+    "separation_invariants": [
+      "person identity is tenant-local",
+      "member profile is not a legal enterprise",
+      "membership does not create project/site/area/assignment"
+    ],
+    "disposition": "reversible test contract derived from SDD API families and PRS AT-001; verify against the implementation during WP-V5-01"
+  },
+  "interim_treatments": [
+    "Synthetic identity evidence only; no real NRC/passport, TPIN, registrar or bank identifiers.",
+    "Registrar, identity verification, bank and credit-bureau adapters remain provider-neutral and are not called.",
+    "Unregistered/provisional farmer operating profiles are supported without asserting legal-entity registration or forcing formalisation.",
+    "No real bureau check, financial decision, legal determination, or external disclosure is made."
+  ],
+  "test_layers": [
+    "Cucumber scenarios selected by WP inventory and owning QA card.",
+    "Real Fastify server composition via buildApiServer with synthetic authorization and CSRF; no fake product route or repository.",
+    "Expected-red target AT-001 asserts the missing POST /memberships behavior; one assertion failure is required, while every Given/When/Then/And step executes.",
+    "WP start manifest retains all 21 primary scenarios and AT-044 as explicitly supporting; green acceptance runs the full owned inventory after implementation."
+  ],
+  "known_baseline_gaps": [
+    "No V5 identity, enterprise-profile, onboarding-case or membership-enrollment route is composed in the current API server.",
+    "The existing /privacy/members route is a limited member add/edit interface for pre-existing person records and is not the AT-001 enrollment contract.",
+    "No V5 person-enterprise relationship or member operating-profile aggregate is implemented in the current domain model."
+  ],
+  "exit_constraints": [
+    "Do not change product behavior before this expected-red record is accepted.",
+    "All provisional test contract decisions are documented for review and remain limited to development.",
+    "The full WP green acceptance suite must pass before WP-V5-01 exit; this focused start gate is not WP exit evidence."
+  ]
+}

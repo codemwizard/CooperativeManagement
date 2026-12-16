@@ -85,7 +85,7 @@ export async function finalizeV5ExpectedRed({ wpId, reportPath, baseSha, testOnl
     sanitizedReportBytes = Buffer.from(`${JSON.stringify(sanitizedReport, null, 2)}\n`);
     reportDigest = digest(sanitizedReportBytes);
     evaluated = evaluateExpectedRed(sanitizedReport, {
-      scenarioIds: manifest.scenario_contracts.map((item) => item.scenario_id),
+      scenarioIds: manifest.expected_red.scenario_ids ?? manifest.scenario_contracts.map((item) => item.scenario_id),
       expectedSignature: manifest.expected_red.signature,
     });
   } catch (error) {
@@ -104,7 +104,7 @@ export async function finalizeV5ExpectedRed({ wpId, reportPath, baseSha, testOnl
     command,
     environment: sanitizedEnvironment(env),
     expected_signature: manifest.expected_red.signature,
-    scenario_ids: manifest.scenario_contracts.map((item) => item.scenario_id),
+    scenario_ids: manifest.expected_red.scenario_ids ?? manifest.scenario_contracts.map((item) => item.scenario_id),
     report_path: reportPath,
     report_sha256: reportDigest,
     scenarios: sanitizeReportFields(evaluated.scenarios, env),
