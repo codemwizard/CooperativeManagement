@@ -18,7 +18,11 @@ type TablePolicy = {
   operation_specific_capabilities?: { name: string; grantee: string }[];
 };
 type Matrix = { tables: TablePolicy[]; planned_phase1_tables: TablePolicy[] };
-type Inventory = { tables: { table: string }[]; planned_phase1_tables: { table: string }[] };
+type Inventory = {
+  tables: { table: string }[];
+  planned_phase1_tables: { table: string }[];
+  post_phase1_tables?: { table: string }[];
+};
 type TenantPolicyEntry = {
   table: string;
   parent_tables: string[];
@@ -157,7 +161,11 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
   }, 30_000);
 
   it('matches all migrated tables, all manifested PostgreSQL tenant policy expressions, the frozen manifest, and effective grants', async () => {
-    const expectedTables = [...inventory.tables, ...inventory.planned_phase1_tables].map((row) => row.table).sort();
+    const expectedTables = [
+      ...inventory.tables,
+      ...inventory.planned_phase1_tables,
+      ...(inventory.post_phase1_tables ?? []),
+    ].map((row) => row.table).sort();
     const actual = await admin.query<{ table_name: string; table_owner: string; relrowsecurity: boolean; relforcerowsecurity: boolean }>(
       `SELECT c.relname AS table_name, pg_get_userbyid(c.relowner) AS table_owner,
               c.relrowsecurity, c.relforcerowsecurity
@@ -432,14 +440,13 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
     }
     const functions = await admin.query<{
       signature: string; is_enqueue: boolean; is_auth_lookup: boolean; is_member_create: boolean; is_scope_validator: boolean; app_execute: boolean; public_execute: boolean;
-      owner: string; oid: string; security_definer: boolean; function_settings: string[] | null;
+      owner: string; security_definer: boolean; function_settings: string[] | null;
     }>(
       `SELECT format('%I.%I(%s)', n.nspname, p.proname, pg_catalog.oidvectortypes(p.proargtypes)) AS signature,
               p.oid = 'symphony.enqueue_command_outbox_message(uuid, uuid)'::regprocedure AS is_enqueue,
               p.oid IN ('symphony.lookup_auth_subject(uuid)'::regprocedure, 'symphony.lookup_auth_session(bytea)'::regprocedure) AS is_auth_lookup,
               p.oid = 'symphony.create_pending_member_membership(uuid, uuid, uuid, uuid, uuid)'::regprocedure AS is_member_create,
               p.oid = 'symphony.validate_institutional_cooperative_read_scope()'::regprocedure AS is_scope_validator,
-              p.oid::text AS oid,
               has_function_privilege('symphony_app', p.oid, 'EXECUTE') AS app_execute,
               COALESCE((SELECT bool_or(a.grantee=0 AND a.privilege_type='EXECUTE') FROM aclexplode(COALESCE(p.proacl, acldefault('f',p.proowner))) a), false) AS public_execute,
               pg_get_userbyid(p.proowner) AS owner,
@@ -479,9 +486,16 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       public_execute: false,
       security_definer: false,
     });
-    expect(functions.rows.filter((row) => row.app_execute).map((row) => row.oid).sort()).toEqual(
-      [enqueue?.oid, memberCreate?.oid, ...authLookups.map((row) => row.oid)].sort(),
-    );
+    expect(functions.rows.filter((row) => row.app_execute).map((row) => row.signature).sort()).toEqual([
+      'symphony.create_pending_member_membership(uuid, uuid, uuid, uuid, uuid)',
+      'symphony.enqueue_command_outbox_message(uuid, uuid)',
+      'symphony.enroll_cooperative_member(uuid, uuid, uuid, uuid, uuid, uuid, text, bytea, text)',
+      'symphony.lookup_auth_session(bytea)',
+      'symphony.lookup_auth_subject(uuid)',
+      'symphony.provision_business_name_workspace(uuid, uuid)',
+      'symphony.provision_cooperative_onboarding_tenant(uuid, uuid, uuid)',
+      'symphony.record_project_observation(uuid, uuid, uuid, text, uuid, uuid, jsonb, jsonb)',
+    ].sort());
     expect(functions.rows.some((row) => row.public_execute)).toBe(false);
     const defaultPrivileges = await admin.query("SELECT 1 FROM pg_default_acl d JOIN pg_roles r ON r.oid=d.defaclrole WHERE r.rolname IN ('symphony_app','symphony_outbox_writer') LIMIT 1");
     expect(defaultPrivileges.rowCount).toBe(0);
