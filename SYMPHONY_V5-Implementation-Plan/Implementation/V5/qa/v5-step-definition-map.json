@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "scenarios": {
+    "AT-004": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-00-operational-context.steps.ts"
+    ]
+  }
+}

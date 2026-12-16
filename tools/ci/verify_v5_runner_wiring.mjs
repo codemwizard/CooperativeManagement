@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { buildV5AcceptanceInventory } from './v5-acceptance-inventory.mjs';
 import { buildV5CucumberArgs } from './v5-bdd-runner.mjs';
+import { assessV5WpStartReadiness, validateV5WpStartManifest } from './v5-wp-start-gate.mjs';
 
 const require = createRequire(import.meta.url);
 const config = require('../../cucumber.v5.cjs').default;
@@ -18,4 +19,10 @@ assert.ok(!selection.tag_expression.includes('@AT-001'), 'A WP runner must exclu
 assert.ok(selection.args.includes('cucumber.v5.cjs'), 'Runner must point at V5-specific configuration.');
 const source = readFileSync('tools/ci/v5-bdd-runner.mjs', 'utf8');
 assert.match(source, /cucumber-report\.json|reportPath/, 'Runner must preserve a structured report path.');
-console.log('PASS V5 Cucumber configuration, WP tag selection and report wiring; planning scenarios remain non-executable.');
+const wp00Manifest = JSON.parse(readFileSync('tools/ci/gate-manifests/v5-wp-00.json', 'utf8'));
+validateV5WpStartManifest(wp00Manifest, { root: process.cwd(), inventory });
+const wp00Readiness = assessV5WpStartReadiness(wp00Manifest, { root: process.cwd(), inventory });
+assert.ok(['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(wp00Manifest.status), 'WP-V5-00 must record either its pending expected-red gate or retained expected-red acceptance.');
+assert.equal(wp00Readiness.blockers.some((blocker) => /executable step definitions/.test(blocker)), false, 'WP-V5-00 mandatory scenario step definitions must exist.');
+assert.ok(inventory.scenarios.filter((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED').length > 90, 'Future V5 scenarios must remain individually non-executable.');
+console.log('PASS V5 Cucumber configuration, per-WP tag/step selection, scope reconciliation and partial inventory readiness.');

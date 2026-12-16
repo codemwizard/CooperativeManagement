@@ -46,7 +46,9 @@ describe('phase routing contract', () => {
 
   it('uses active-phase selection for protected pushes and refuses missing or inconsistent active manifests', () => {
     const active = JSON.parse(readFileSync(path.join(root, 'tools/ci/active-phase.json'), 'utf8'));
-    expect(() => classifyPhaseRoute({ eventName: 'push', refName: 'main' }, manifest, active)).toThrow(/active.phase/i);
+    expect(active.approval_reference).toContain('SYMPHONY-AUTH-OVERRIDE-001');
+    expect(active.effective_from).toBe('2026-12-14');
+    expect(classifyPhaseRoute({ eventName: 'push', refName: 'main' }, manifest, active).phase_gate).toBe('phase2-post-merge');
     expect(() => classifyPhaseRoute({ eventName: 'push', refName: 'main' }, manifest)).toThrow(/active.phase/i);
     const approved = { ...active, approval_reference: 'TEST-APPROVAL', effective_from: '2026-12-15' };
     expect(classifyPhaseRoute({ eventName: 'push', refName: 'main' }, manifest, approved).phase_gate).toBe(approved.post_merge_gate);

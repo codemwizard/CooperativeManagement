@@ -1,7 +1,7 @@
 # WP-V5-00 — Architecture and tenant foundation
 
 **Document ID:** SYMPHONY-WP-V5-00-001  
-**Version:** 2.0 DRAFT  
+**Version:** 2.1 IMPLEMENTATION CANDIDATE
 **Date:** 14 December 2026  
 **Status:** Controlled downstream draft; owner, architecture, legal/policy and QA approvals remain outstanding.  
 **Authority:** BRD v2.0 → PRS v2.0 → SDD v2.0.  
@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Implementation status:** DEVELOPMENT EXIT ACCEPTED; READY TO PUSH (hosted start check runs on push)
 - **Serial order:** 1 of 9
 - **Primary QA cards:** A01
 - **Dependencies:** None
@@ -53,11 +53,16 @@ Domain boundaries, tenant invariants, command/event contracts, schema convention
 
 ## 7. Exit criteria
 
-- Every primary requirement has implemented domain/API/persistence behaviour and a passing acceptance scenario.
-- Tenant, authority, idempotency, history and negative-path invariants are demonstrated at the relevant boundaries.
-- Migrations replay cleanly from a clean database and preserve Phase 1 foundations.
-- No scenario is skipped or mocked in a way that invalidates its acceptance claim.
-- Evidence bundle is complete and independently reviewable.
+- The WP-owned shared contracts for DOM-001 through DOM-010 are implemented and covered by executable invariant tests; the requirement-to-product handoffs in the scope reconciliation are explicit.
+- AT-004 exercises the real shared command boundary and proves missing operational context is rejected before business writes. Its production Activity command/API acceptance remains owned by WP-V5-03.
+- Tenant ownership, trusted principal, idempotency, transaction atomicity, append-only event behavior, and negative tenant-isolation paths are exercised at the shared boundaries.
+- Additive schema conventions and Phase 1 compatibility are preserved; migration replay and the Phase 0/Phase 1 regression gates pass on the candidate commit.
+- Required WP-V5-00 evidence is complete, bound to the candidate commit, and retrievable from the local development evidence store.
+- The independent follow-up review passed for local foundation closeout, and the owner directed acceptance of the development exit. Formal specification approvals, QA/UAT policy decisions, hosted start verification, and downstream product acceptance remain separate.
+
+The full set of acceptance scenarios listed in Section 4 covers product outcomes owned by later WPs. Those scenarios remain in the canonical inventory and are not claimed as completed by WP-V5-00. The exact boundary and ownership mapping is recorded in `qa/wp-v5-00-scope-reconciliation.json`.
+
+See the [implementation closeout](../WP-V5-00-IMPLEMENTATION-CLOSEOUT.md) for provisional development defaults, the local-versus-hosted evidence distinction, and the independent-review checklist.
 
 ## 8. Required evidence
 
@@ -72,5 +77,5 @@ Stop if a requirement has no testable contract, if a cross-tenant source-data pa
 
 **Source baseline:** Symphony V5 v2.0 draft BRD, PRS, corrected SDD, synchronized master traceability matrix and reconciliation notes.  
 **Generated/revised:** 14 December 2026.  
-**Status:** DRAFT_PENDING_REVIEW.  
-**Generation/review:** Generated or revised from the supplied v2.0 baseline; static review only unless an executed check is explicitly recorded. No formal owner approval is implied.
+**Status:** DEVELOPMENT_EXIT_ACCEPTED; hosted start check, formal specification approvals, and QA/UAT/release decisions remain separate.
+**Generation/review:** Revised for development closeout after the independent follow-up review and owner direction. No formal BRD/PRS/SDD approval or release authorization is implied.

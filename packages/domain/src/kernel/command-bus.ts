@@ -15,6 +15,7 @@
 import { CommandEnvelope } from './command-envelope.js';
 import { CommandResult } from './command-result.js';
 import { computeCommandDigest, verifyCommandDigest } from './command-digest.js';
+import { transitionBelongsToTenant, type TrustedTenantPrincipal } from '../tenant/tenant-context.js';
 import {
   createCommandReceiptSchema,
   type CommandReconciliationDataSchemas,
@@ -77,9 +78,13 @@ export type DomainCommandHandler<
 
 export interface CommandDispatchOptions {
   /** Supplied by authenticated server composition, never copied from request input. */
-  readonly trustedPrincipal: { readonly actorUserId: string; readonly tenantId: string };
+  readonly trustedPrincipal: TrustedTenantPrincipal;
   readonly aggregateId?: string;
+  /** Require a project or explicit shared-allocation context before an operational handler can run. */
+  readonly operationalContextRequired?: boolean;
 }
+
+export type OperationalCommandDispatchOptions = Omit<CommandDispatchOptions, 'operationalContextRequired'>;
 
 export interface CommandBusDependencies<TAggregate extends AggregateRoot> {
   readonly repository: Repository<TAggregate>;
@@ -99,6 +104,15 @@ export interface CommandBusDependencies<TAggregate extends AggregateRoot> {
 
 export class CommandBus<TAggregate extends AggregateRoot> {
   constructor(private readonly deps: CommandBusDependencies<TAggregate>) {}
+
+  /** Dispatches a V5 operational command with the project/allocation invariant enabled by construction. */
+  async dispatchOperational<TPayload, TData>(
+    envelope: CommandEnvelope<TPayload>,
+    handler: DomainCommandHandler<TAggregate, TPayload, TData>,
+    options: OperationalCommandDispatchOptions,
+  ): Promise<CommandResult<TData>> {
+    return this.dispatch(envelope, handler, { ...options, operationalContextRequired: true });
+  }
 
   async dispatch<TPayload, TData>(
     envelope: CommandEnvelope<TPayload>,
@@ -208,6 +222,15 @@ export class CommandBus<TAggregate extends AggregateRoot> {
       return { ok: false, code: 'NOT_FOUND', detail: 'Command target is unavailable' };
     }
 
+    if (options.operationalContextRequired && !hasOperationalContext(envelope.payload)) {
+      return {
+        ok: false,
+        code: 'DOMAIN_VIOLATION',
+        validationCode: 'OPERATIONAL_CONTEXT_REQUIRED',
+        detail: 'Operational commands require a project or shared-allocation context',
+      };
+    }
+
     // 5. Execute domain transition handler
     const context: CommandHandlerContext<TAggregate> = {
       aggregate: existingAggregate,
@@ -217,6 +240,14 @@ export class CommandBus<TAggregate extends AggregateRoot> {
     };
 
     const transition = await handler(envelope, context);
+    if (!transitionBelongsToTenant(envelope.tenantId, transition.newState, transition.events)) {
+      return {
+        ok: false,
+        code: 'DOMAIN_VIOLATION',
+        validationCode: 'TENANT_OWNERSHIP_MISMATCH',
+        detail: 'Command transition must remain within the trusted tenant',
+      };
+    }
     const result: CommandResult<TData> = transition.terminalRejection
       ? { ok: false, code: 'DOMAIN_VIOLATION', detail: 'The requested authority conflicts with an active grant' }
       : {
@@ -445,6 +476,13 @@ export class CommandBus<TAggregate extends AggregateRoot> {
       data: validated.safe_result.data as TData,
     };
   }
+}
+
+function hasOperationalContext(payload: unknown): boolean {
+  if (typeof payload !== 'object' || payload === null || Array.isArray(payload)) return false;
+  const record = payload as Readonly<Record<string, unknown>>;
+  return (typeof record.projectId === 'string' && record.projectId.trim().length > 0)
+    || (typeof record.sharedAllocationRootId === 'string' && record.sharedAllocationRootId.trim().length > 0);
 }
 
 class AuthorizationDenied extends Error {

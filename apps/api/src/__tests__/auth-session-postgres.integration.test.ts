@@ -223,16 +223,28 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
   },60_000);
 
   afterAll(async()=>{
+    let cleanupError:string|undefined;
     await appA?.close().catch(()=>undefined);await appB?.close().catch(()=>undefined);
     await commandComposition?.close().catch(()=>undefined);
     await appPoolA?.end().catch(()=>undefined);await appPoolB?.end().catch(()=>undefined);
-    await isolatedAdmin?.end().catch(()=>undefined);
     if(admin&&isolatedDatabase){
       if(adminSecurityAttemptPolicyInstalled)await isolatedAdmin?.query('DROP POLICY IF EXISTS wp16_test_admin_security_attempt_inspection ON symphony.security_attempts').catch(()=>undefined);
       if(adminActorScopePolicyInstalled)await isolatedAdmin?.query('DROP POLICY IF EXISTS wp16_test_admin_actor_scope_bootstrap ON symphony.authority_scope_versions').catch(()=>undefined);
       if(adminOutboxPolicyInstalled)await isolatedAdmin?.query('DROP POLICY IF EXISTS wp16_test_admin_outbox_inspection ON symphony.event_outbox').catch(()=>undefined);
-      await admin.query('SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=$1 AND pid<>pg_backend_pid()',[isolatedDatabase]).catch(()=>undefined);
-      await admin.query(`DROP DATABASE IF EXISTS "${isolatedDatabase.replaceAll('"','""')}"`).catch(()=>undefined);
+      await isolatedAdmin?.end().catch(()=>undefined);
+      const activeConnections=await admin.query<{count:number}>(
+        'SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname=$1 AND pid<>pg_backend_pid()',
+        [isolatedDatabase],
+      );
+      if(activeConnections.rows[0]?.count!==0){
+        cleanupError=`WP5.3 integration cleanup found ${activeConnections.rows[0]?.count ?? 'unknown'} open database connection(s); refusing to terminate clients during test teardown.`;
+      } else {
+        await admin.query(`DROP DATABASE IF EXISTS "${isolatedDatabase.replaceAll('"','""')}"`).catch(()=>{
+          cleanupError='WP5.3 integration cleanup could not drop its isolated test database.';
+        });
+      }
+    } else {
+      await isolatedAdmin?.end().catch(()=>undefined);
     }
     if(admin&&purgeRoleProvisionedForTest)await admin.query('DROP ROLE IF EXISTS symphony_phase1_purger').catch(()=>undefined);
     if(admin&&migrationWriterMembershipAdded){
@@ -240,6 +252,7 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
       await admin.query(`REVOKE symphony_outbox_writer FROM "${migrationRole.replaceAll('"','""')}"`).catch(()=>undefined);
     }
     await admin?.end().catch(()=>undefined);
+    if(cleanupError)throw new Error(cleanupError);
   },30_000);
 
   it('runs temp login, forced-change denial, all-session revocation and fresh login through the actual app-role database path',async()=>{

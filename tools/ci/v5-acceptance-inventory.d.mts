@@ -9,7 +9,7 @@ export type V5Scenario = {
   step_definition_paths: string[];
   tags: string[];
   runner_profile: string;
-  implementation_state: 'NOT_IMPLEMENTED';
+  implementation_state: 'NOT_IMPLEMENTED' | 'IMPLEMENTED';
 };
 
 export type V5AcceptanceInventory = {
@@ -18,6 +18,7 @@ export type V5AcceptanceInventory = {
   status: string;
   source_baseline: string;
   feature_glob: string;
+  step_definition_map_path: string;
   scenarios: V5Scenario[];
 };
 

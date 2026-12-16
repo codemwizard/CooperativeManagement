@@ -641,6 +641,7 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
 
   const workspaceApiScripts = readJson('apps/api/package.json').scripts ?? {};
   const workspaceScripts = readJson('apps/workspace/package.json').scripts ?? {};
+  const domainScripts = readJson('packages/domain/package.json').scripts ?? {};
   const operationChecks = [
     [scripts['verify:phase0'], 'test:phase0-contract'],
     [scripts['verify:phase0'], 'verify:archive-hygiene'],
@@ -648,7 +649,8 @@ export function validatePhase1Gate(packageJson, repoRoot = ROOT) {
     [scripts['typecheck:v4'], 'tsc --build --force'],
     [scripts['build:workspace'], 'vite build'],
     [scripts['verify:arch'], 'depcruise'],
-    [scripts['test:unit'], 'vitest run'],
+    [scripts['test:unit'], '@symphony/domain'],
+    [domainScripts['test:unit'], 'tools/run_domain_unit_tests.mjs'],
     [scripts['test:db:migrations'], 'tools/run_migration_test_gate.mjs'],
     [scripts['verify:wp1.7'], 'tools/run_wp1_7_candidate_verifier.mjs'],
     [scripts['test:db'], '@symphony/db'],

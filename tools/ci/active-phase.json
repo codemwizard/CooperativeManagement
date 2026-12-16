@@ -5,7 +5,7 @@
   "post_merge_gate": "phase2-post-merge",
   "release_scope": "V5 Phase 2",
   "required_shared_regression": true,
-  "approval_reference": "PENDING_OWNER_APPROVAL",
-  "effective_from": "PENDING_OWNER_APPROVAL",
+  "approval_reference": "SYMPHONY-AUTH-OVERRIDE-001: SYMPHONY_V5-Implementation-Plan/00_OWNER_IMPLEMENTATION_AUTHORISATION_AND_GATE_OVERRIDE.md",
+  "effective_from": "2026-12-14",
   "gate_manifest": "gate-manifests/phase2-post-merge.json"
 }

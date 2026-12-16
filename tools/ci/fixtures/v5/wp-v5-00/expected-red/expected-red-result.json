@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-00",
+  "status": "EXPECTED_RED",
+  "reason": "the selected behavior assertion failed with the declared signature",
+  "base_sha": "c1bfb4035bd846c08255925a9807ac0e4e9532b4",
+  "test_only_sha": "f8bb0543bb7c06a0acdd2469d20823d2252b9c7f05eb7ff0ba5fa6d8f8c5bc38",
+  "test_only_sha_kind": "working_tree_sha256",
+  "command": "node tools/ci/run_v5_expected_red.mjs WP-V5-00",
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "win32",
+    "arch": "x64",
+    "endpoint": "http://127.0.0.1:8333",
+    "evidence_bucket": "symphony-v5-candidate-evidence"
+  },
+  "expected_signature": "AT-004: activity context validation assertion",
+  "scenario_ids": [
+    "AT-004"
+  ],
+  "report_path": "artifacts/v5/bdd/WP-V5-00/cucumber-report.json",
+  "report_sha256": "225fcde274172c0d0102c0a564ea76dcfe750982b5d0935d0d3465a0d4eb0cb7",
+  "scenarios": [
+    {
+      "scenario_id": "AT-004",
+      "steps": [
+        {
+          "keyword": "Given ",
+          "name": "an operational activity request without a project context or shared-allocation root",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "When ",
+          "name": "it is submitted",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "Then ",
+          "name": "the command is rejected with a deterministic validation result",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "And ",
+          "name": "assert no partial activity, event or ledger mutation is committed.",
+          "status": "failed",
+          "error_message": "AssertionError [ERR_ASSERTION]: AT-004: activity context validation assertion: missing project/allocation context must reject before business writes.\n\nfalse !== true\n\n    + expected - actual\n\n    -false\n    +true\n\n    at V5World.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-00-operational-context.steps.ts:137:10)"
+        }
+      ]
+    }
+  ]
+}

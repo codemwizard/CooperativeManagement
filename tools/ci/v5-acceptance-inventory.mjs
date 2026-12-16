@@ -4,6 +4,7 @@ import path from 'node:path';
 
 export const V5_FEATURE_GLOB = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/**/*.feature';
 const V5_ROOT = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/';
+const V5_STEP_MAP_PATH = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-step-definition-map.json';
 const REQUIREMENT_TAG = /^(?:FR|NFR|DOM|SEC)-[A-Z0-9]+(?:-[A-Z0-9]+)*$/;
 const ACCEPTANCE_TAG = /^(?:AT|NAT)-\d{3}$/;
 
@@ -99,14 +100,15 @@ function parseFeatureScenarios(content, relativePath, sources) {
 export function buildV5AcceptanceInventory(root = process.cwd()) {
   const featureDirectory = path.join(root, V5_ROOT);
   const sources = readSourceRequirements(root);
-  const scenarios = readFeatureScenarios(root, featureDirectory, sources);
+  const scenarios = applyStepDefinitionMap(readFeatureScenarios(root, featureDirectory, sources), root);
   scenarios.sort((left, right) => left.scenario_id.localeCompare(right.scenario_id));
   const inventory = {
     schema_version: 1,
     version: '1.0.0',
-    status: 'PLANNING_ONLY_NOT_EXECUTABLE',
+    status: scenarios.some((scenario) => scenario.implementation_state === 'IMPLEMENTED') ? 'EXECUTION_ENABLED' : 'PLANNING_ONLY_NOT_EXECUTABLE',
     source_baseline: 'PRS v2.0 revised draft and master traceability matrix v2.0 revised draft',
     feature_glob: V5_FEATURE_GLOB,
+    step_definition_map_path: V5_STEP_MAP_PATH,
     scenarios,
   };
   validateV5AcceptanceInventory(inventory, root);
@@ -124,10 +126,13 @@ export function validateV5AcceptanceInventory(inventory, root = process.cwd()) {
     assert.ok(!seenScenarioIds.has(item.scenario_id), `Duplicate V5 scenario ID: ${item.scenario_id}`);
     seenScenarioIds.add(item.scenario_id);
   }
-  const expectedScenarios = readFeatureScenarios(root, path.join(root, V5_ROOT), readSourceRequirements(root));
+  assert.equal(inventory.step_definition_map_path, V5_STEP_MAP_PATH, 'V5 inventory must name the versioned step-definition map.');
+  const expectedScenarios = applyStepDefinitionMap(readFeatureScenarios(root, path.join(root, V5_ROOT), readSourceRequirements(root)), root);
   const expectedIds = expectedScenarios.map((scenario) => scenario.scenario_id).sort();
   const inventoryIds = inventory.scenarios.map((scenario) => scenario.scenario_id).sort();
   assert.deepEqual(inventoryIds, expectedIds, 'Inventory must account for every scenario in the isolated V5 feature files exactly once.');
+  const anyExecutable = expectedScenarios.some((scenario) => scenario.implementation_state === 'IMPLEMENTED');
+  assert.equal(inventory.status, anyExecutable ? 'EXECUTION_ENABLED' : 'PLANNING_ONLY_NOT_EXECUTABLE', 'Inventory execution status must reflect whether any scenario has mapped executable steps.');
   const expectedById = new Map(expectedScenarios.map((scenario) => [scenario.scenario_id, scenario]));
   const ids = new Set();
   for (const item of inventory.scenarios) {
@@ -145,12 +150,11 @@ export function validateV5AcceptanceInventory(inventory, root = process.cwd()) {
     assert.ok(Array.isArray(item.step_definition_paths), `${item.scenario_id} step_definition_paths must be an array.`);
     if (item.implementation_state === 'NOT_IMPLEMENTED') {
       assert.deepEqual(item.step_definition_paths, [], `${item.scenario_id} cannot claim executable steps before implementation.`);
-      assert.equal(inventory.status, 'PLANNING_ONLY_NOT_EXECUTABLE', `${item.scenario_id} remains unimplemented but inventory execution is enabled.`);
     } else {
-      assert.equal(inventory.status, 'EXECUTION_ENABLED', `${item.scenario_id} cannot be executable while inventory is planning-only.`);
       assert.ok(item.step_definition_paths.length > 0, `${item.scenario_id} implementation needs step definition paths.`);
       for (const stepPath of item.step_definition_paths) {
         assert.ok(stepPath.startsWith('SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/'), `${item.scenario_id} has a non-V5 step definition path.`);
+        assert.ok(!stepPath.split(/[\\/]/).includes('..'), `${item.scenario_id} step definition path cannot traverse directories.`);
         assert.ok(existsSync(path.join(root, stepPath)), `${item.scenario_id} step definition is missing: ${stepPath}`);
       }
     }
@@ -168,8 +172,27 @@ export function validateV5AcceptanceInventory(inventory, root = process.cwd()) {
     assert.deepEqual(item.covered_requirement_ids, source.covered_requirement_ids, `${item.scenario_id} covered requirements are stale.`);
     assert.deepEqual(item.feature_paths, source.feature_paths, `${item.scenario_id} feature paths are stale.`);
     assert.deepEqual(item.tags, source.tags, `${item.scenario_id} feature tags are stale.`);
+    assert.equal(item.implementation_state, source.implementation_state, `${item.scenario_id} implementation state disagrees with the step-definition map.`);
+    assert.deepEqual(item.step_definition_paths, source.step_definition_paths, `${item.scenario_id} step-definition paths disagree with the step-definition map.`);
   }
   return { scenario_count: inventory.scenarios.length, scenario_ids: [...ids].sort() };
+}
+
+function applyStepDefinitionMap(scenarios, root) {
+  const map = JSON.parse(readFileSync(path.join(root, V5_STEP_MAP_PATH), 'utf8'));
+  assert.equal(map.schema_version, 1, 'V5 step-definition map schema_version must be 1.');
+  assert.ok(map.scenarios && typeof map.scenarios === 'object' && !Array.isArray(map.scenarios), 'V5 step-definition map must contain a scenarios object.');
+  const scenarioIds = new Set(scenarios.map((scenario) => scenario.scenario_id));
+  for (const scenarioId of Object.keys(map.scenarios)) assert.ok(scenarioIds.has(scenarioId), `Step-definition map references unknown scenario ${scenarioId}.`);
+  return scenarios.map((scenario) => {
+    const stepPaths = map.scenarios[scenario.scenario_id] ?? [];
+    assert.ok(Array.isArray(stepPaths), `${scenario.scenario_id} step-definition map entry must be an array.`);
+    return {
+      ...scenario,
+      step_definition_paths: [...stepPaths],
+      implementation_state: stepPaths.length > 0 ? 'IMPLEMENTED' : 'NOT_IMPLEMENTED',
+    };
+  });
 }
 
 function readFeatureScenarios(root, featureDirectory, sources) {

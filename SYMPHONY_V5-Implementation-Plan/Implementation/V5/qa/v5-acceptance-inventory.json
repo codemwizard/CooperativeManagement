@@ -1,9 +1,10 @@
 {
   "schema_version": 1,
   "version": "1.0.0",
-  "status": "PLANNING_ONLY_NOT_EXECUTABLE",
+  "status": "EXECUTION_ENABLED",
   "source_baseline": "PRS v2.0 revised draft and master traceability matrix v2.0 revised draft",
   "feature_glob": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/**/*.feature",
+  "step_definition_map_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-step-definition-map.json",
   "scenarios": [
     {
       "scenario_id": "AT-001",
@@ -93,7 +94,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-00-operational-context.steps.ts"
+      ],
       "tags": [
         "AT-004",
         "DOM-001",
@@ -101,7 +104,7 @@
         "FR-ACT-001"
       ],
       "runner_profile": "v5-wp-00",
-      "implementation_state": "NOT_IMPLEMENTED"
+      "implementation_state": "IMPLEMENTED"
     },
     {
       "scenario_id": "AT-005",

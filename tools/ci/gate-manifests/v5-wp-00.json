@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "gate_id": "v5-wp-00",
+  "phase": 2,
+  "work_package": "WP-V5-00",
+  "status": "EXPECTED_RED_ACCEPTED",
+  "source": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-00-architecture-and-tenant-foundation.md",
+  "work_package_card_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-00-architecture-and-tenant-foundation.md",
+  "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-00-[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "primary_qa_card": "A01",
+  "inventory_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
+  "scope_reconciliation_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-00-scope-reconciliation.json",
+  "test_boundary": {
+    "kind": "domain_command_bus",
+    "path": "packages/domain/src/kernel/command-bus.ts",
+    "export": "CommandBus.dispatchOperational",
+    "assertions": ["deterministic_validation_rejection", "no_aggregate_write", "no_event_write", "no_ledger_write"],
+    "activity_api_implementation_work_package": "WP-V5-03"
+  },
+  "scenario_contracts": [
+    {
+      "scenario_id": "AT-004",
+      "primary_requirement_id": "DOM-001",
+      "covered_requirement_ids": ["DOM-001", "FR-PRJ-006", "FR-ACT-001"],
+      "owning_qa_card": "C06",
+      "expected_outcome": "behavior_assertion_failure"
+    }
+  ],
+  "supporting_scenarios": [
+    { "scenario_id": "AT-010", "work_package": "WP-V5-02", "owning_qa_card": "C06" },
+    { "scenario_id": "AT-006", "work_package": "WP-V5-02", "owning_qa_card": "C02" },
+    { "scenario_id": "AT-007", "work_package": "WP-V5-02", "owning_qa_card": "C02" },
+    { "scenario_id": "AT-001", "work_package": "WP-V5-01", "owning_qa_card": "B01" },
+    { "scenario_id": "AT-008", "work_package": "WP-V5-01", "owning_qa_card": "C03" },
+    { "scenario_id": "AT-062", "work_package": "WP-V5-01", "owning_qa_card": "C03" },
+    { "scenario_id": "AT-066", "work_package": "WP-V5-02", "owning_qa_card": "X01" },
+    { "scenario_id": "AT-022", "work_package": "WP-V5-07", "owning_qa_card": "F01" },
+    { "scenario_id": "AT-030", "work_package": "WP-V5-02", "owning_qa_card": "C02" },
+    { "scenario_id": "AT-059", "work_package": "WP-V5-02", "owning_qa_card": "C01" }
+  ],
+  "non_bdd_checks": [
+    "npm run verify:v5:wp00-scope",
+    "npm run verify:v5:inventory",
+    "npm run verify:ci-manifests"
+  ],
+  "expected_red": {
+    "mode": "assertion_failure",
+    "signature": "AT-004: activity context validation assertion",
+    "test_only_runner": "tools/ci/run_v5_expected_red.mjs",
+    "accepted_evidence": {
+      "status": "EXPECTED_RED",
+      "base_sha": "c1bfb4035bd846c08255925a9807ac0e4e9532b4",
+      "test_only_sha": "f8bb0543bb7c06a0acdd2469d20823d2252b9c7f05eb7ff0ba5fa6d8f8c5bc38",
+      "test_only_sha_kind": "working_tree_sha256",
+      "report_sha256": "225fcde274172c0d0102c0a564ea76dcfe750982b5d0935d0d3465a0d4eb0cb7",
+      "pointer_object_key": "evidence/v5/wp-v5-00/expected-red/evidence-pointer.json",
+      "pointer_sha256": "1ccd0a0f627fdcbcabe840ccc300ecb7a72f982a4dcfc19a686d9f28ba9e5bd0"
+    },
+    "infrastructure_failure_is_red": false,
+    "unexpected_pass_is_red": false
+  },
+  "durable_evidence": {
+    "required": true,
+    "provider": "SeaweedFS",
+    "provider_status": "DEVELOPMENT_LOCAL",
+    "upload": true,
+    "read_after_write_verification": true,
+    "reviewer_retrieval": false,
+    "sha256_verification": true,
+    "retention_class": "development",
+    "hosted_ci_snapshot": "tools/ci/fixtures/v5/wp-v5-00/expected-red"
+  },
+  "evidence_paths": {
+    "raw": "artifacts/v5/wp-v5-00/expected-red.raw.log",
+    "structured": "artifacts/v5/wp-v5-00/expected-red.json",
+    "manifest": "artifacts/v5/wp-v5-00/evidence-manifest.json"
+  },
+  "environment": "Local development runner; SeaweedFS development service; synthetic fixtures; production/UAT behavior unchanged",
+  "timeout_seconds": 1800,
+  "expected_scenarios": 1
+}
