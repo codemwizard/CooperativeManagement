@@ -43,7 +43,7 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
     assert.deepEqual(handoffs?.map((item) => item.requirement_id).sort(), expectedRequirements.sort(), 'WP-V5-00 must reconcile every primary DOM requirement to its shared contract and product implementation packages.');
     assert.ok(handoffs.every((item) => item.foundation_contract && item.product_work_packages.length > 0), 'Each WP-V5-00 DOM handoff requires a foundation contract and product implementation package.');
     assert.equal(reconciliation.shared_foundation_status, 'IMPLEMENTED_LOCALLY', 'WP-V5-00 shared foundation implementation status is not recorded.');
-    assert.equal(reconciliation.wp_exit_status, 'OPEN_PRODUCT_ACCEPTANCE_AND_REVIEW', 'WP-V5-00 product acceptance and review must remain explicit until completed.');
+    assert.equal(reconciliation.wp_exit_status, 'READY_FOR_INDEPENDENT_REVIEW', 'WP-V5-00 must be prepared for independent review before closeout.');
     const architecturePath = reconciliation.shared_foundation_document;
     assert.ok(typeof architecturePath === 'string' && architecturePath.startsWith('SYMPHONY_V5-Implementation-Plan/Implementation/V5/'), 'WP-V5-00 architecture handoff document must remain in the V5 implementation tree.');
     assert.ok(!architecturePath.split(/[\\/]/).includes('..') && existsSync(path.join(root, architecturePath)), 'WP-V5-00 architecture handoff document is missing or unsafe.');

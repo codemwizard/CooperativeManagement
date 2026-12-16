@@ -39,15 +39,23 @@
     { "requirement_id": "DOM-010", "foundation_contract": "Do not hardcode an unapproved eligibility threshold in shared code", "product_work_packages": ["WP-V5-02"] }
   ],
   "shared_foundation_status": "IMPLEMENTED_LOCALLY",
-  "wp_exit_status": "OPEN_PRODUCT_ACCEPTANCE_AND_REVIEW",
-  "implementation_decision_proposal": {
-    "decision": "Make operational-context enforcement explicit dispatch metadata on the shared CommandBus.",
+  "wp_exit_status": "READY_FOR_INDEPENDENT_REVIEW",
+  "implementation_decision": {
+    "decision": "All V5 operational commands use CommandBus.dispatchOperational. Existing dispatch remains available for non-operational commands and Phase 1 compatibility.",
     "mechanism": "V5 operational dispatches use CommandBus.dispatchOperational. After trusted-principal and policy/version checks, CommandBus validates a non-empty projectId or sharedAllocationRootId before invoking the handler.",
     "rejection": "Return DOMAIN_VIOLATION with validationCode OPERATIONAL_CONTEXT_REQUIRED and stable detail text; do not invoke the handler or persist an aggregate, event, outbox, ledger entry or receipt.",
-    "rationale": "Enforces the invariant at the shared command transaction boundary, preserves authorization and idempotent-replay ordering, and leaves the existing Phase 1 command behavior unchanged unless a dispatch opts in.",
-    "tradeoff": "Each V5 operational command composition must use the dedicated dispatchOperational method. WP-V5-03 Activity and later operational command work packages must demonstrate that their production dispatches use it.",
-    "reversibility": "High; this adds optional dispatch metadata and a typed error detail without changing persisted schema or existing default behavior.",
-    "owner_confirmation": "Surface this technical proposal and its call-site opt-in requirement during implementation; it does not block local development."
+    "rationale": "An operational write without project or explicit shared-allocation context cannot be safely attributed. The invariant therefore fails closed before business persistence. Keeping dispatch for non-operational and legacy commands avoids assigning false operational context to setup, authorization or administrative activity.",
+    "tradeoff": "Every V5 operational composition must call dispatchOperational; the owning WP tests its production handler and API. This is a shared technical default for development pending formal architecture-owner ratification.",
+    "reversibility": "High; changing the dispatch boundary later is localized and does not require a data migration.",
+    "owner_confirmation": "No interactive owner prompt blocks implementation. Record this default for independent review and ratification; downstream WPs must follow it unless an approved decision changes it."
+  },
+  "development_defaults": {
+    "decision_status": "PROVISIONAL_COMMON_DEFAULTS_PENDING_FORMAL_OWNER_APPROVAL",
+    "operational_dispatch": "dispatchOperational for every V5 operational write; normal dispatch for non-operational and legacy commands",
+    "openbao_transit": "Disposable local OpenBao dev server; Transit mount; AES-256-GCM96 encryption key and HMAC-SHA256 key; supported key version 1; random per-run dev token; loopback HTTP only",
+    "evidence_store": "SeaweedFS S3-compatible local development service; separate owner and CI development credentials; WP evidence objects remain development data",
+    "land_eligibility": "Use the approved PRS 5-hectare contiguous core-site rule when implementing WP-V5-02; keep policy configurable and do not make the shared kernel own it",
+    "environment_boundary": "These defaults prove implementation wiring in development. QA/UAT must replace them with approved service endpoints, identity policies, key rotation and evidence-retention configuration."
   },
   "dependencies": {
     "WP-V5-00": [],

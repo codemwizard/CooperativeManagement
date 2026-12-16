@@ -19,7 +19,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test:unit": "vitest run --reporter=verbose"
+    "test:unit": "node ../../tools/run_domain_unit_tests.mjs"
   },
   "devDependencies": {
     "@symphony/testkit": "*",

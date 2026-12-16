@@ -31,7 +31,7 @@ export function configuredTestOpenBao(environment = process.env) {
   return {
     address: environment.OPENBAO_ADDR,
     token: environment.OPENBAO_TOKEN,
-    environment: { ...configured, IDENTIFIER_KEY_PROVIDER_CLASS: 'test-development' },
+    environment: { ...configured, IDENTIFIER_KEY_PROVIDER_CLASS: 'test-development', USE_CONFIGURED_TEST_OPENBAO: '1' },
     async stop() {},
   };
 }
@@ -84,6 +84,7 @@ export async function startTestOpenBao() {
     environment: {
       OPENBAO_ADDR: address,
       IDENTIFIER_KEY_PROVIDER_CLASS: 'test-development',
+      USE_CONFIGURED_TEST_OPENBAO: '1',
       OPENBAO_TOKEN: token,
       OPENBAO_TRANSIT_ENCRYPTION_KEY: keyNames.encryption,
       OPENBAO_TRANSIT_HMAC_KEY: keyNames.hmac,

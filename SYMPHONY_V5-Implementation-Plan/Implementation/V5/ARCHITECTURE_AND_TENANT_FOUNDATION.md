@@ -7,6 +7,7 @@
 - Authenticated server composition supplies `TrustedTenantPrincipal`. The command envelope is checked against that trusted actor and tenant before transaction work begins.
 - `CommandBus` runs receipt lookup, policy evaluation, tenant-scoped aggregate load, handler execution, and persistence under one tenant transaction. Repository ports require a tenant for aggregate reads; event and aggregate contracts carry `tenantId`.
 - Operational writes use `CommandBus.dispatchOperational`. It requires a non-empty `projectId` or `sharedAllocationRootId` before the handler is called. This is a presence invariant; the owning domain must still resolve the referenced project/allocation and prove the actor can use it.
+- This is the selected WP-V5-00 development default for every V5 operational write. `dispatch` remains for non-operational and Phase 1 compatibility commands. The default is provisional pending formal architecture-owner ratification; it is recorded for independent review and does not pause implementation.
 - Before persistence callbacks or receipt/state/event/outbox writes, the bus verifies that returned aggregate state and every returned event remain in the trusted tenant. Mismatch returns `DOMAIN_VIOLATION` / `TENANT_OWNERSHIP_MISMATCH` and writes nothing.
 - Handlers return transitions; command-path database writes belong to the bus transaction. The repository and PostgreSQL row-level security remain independent tenant-isolation controls.
 
@@ -16,6 +17,8 @@
 - Tenant-owned rows include an explicit tenant key or resolve tenant ownership through a constrained parent relation. Reads pass a trusted tenant parameter; writes must preserve the command tenant. PostgreSQL transactions set local `app.tenant_id` and actor context; RLS fails closed when context is absent.
 - Commands use strict, versioned payload schemas and the shared command envelope. Results use registered schemas. Events carry tenant, aggregate, event type, sequence, occurred time, and recorded time. Command receipts, security attempts, and append-only events retain the audit/replay evidence required by the kernel.
 - No V5 domain threshold, authority, or cross-tenant access is inferred from a role label or hardcoded in the shared kernel.
+- Development integration tests start a disposable loopback OpenBao service when a specifically provisioned test instance is not requested. They mount Transit and create AES-256-GCM96 and HMAC keys at version 1. This exercises the real HTTP Transit integration while keeping test secrets ephemeral. QA/UAT will replace endpoint, authentication, key rotation and policy values with approved environment configuration.
+- The development evidence adapter targets the local SeaweedFS S3-compatible service and separates owner and CI development credentials. A locally loaded CI development identity only demonstrates the adapter and start-gate preflight; hosted green exit evidence requires the repository-hosted workflow to execute on the candidate branch and publish its candidate-bound green bundle. A successful local expected-red retrieval is start evidence, not WP exit evidence.
 
 ## Requirement ownership and serial handoff
 

@@ -45,7 +45,7 @@ describe('Phase 0 script contracts', () => {
       ['db:stop', 'docker compose stop db'],
       ['db:migrate', 'packages/db/src/migrate.ts'],
       ['db:migrate:test', 'tools/run_test_database_migrations.mjs'],
-      ['test:unit', 'vitest run --reporter=verbose'],
+      ['test:unit', 'npm run test:unit --workspace @symphony/domain'],
       ['test:bdd:phase0', 'cucumber-js --config cucumber.cjs'],
       ['verify:trace', 'tools/verify-trace.ts'],
       ['verify:arch', '--config .dependency-cruiser.cjs'],
@@ -57,6 +57,9 @@ describe('Phase 0 script contracts', () => {
     }
     const testMigrationRunner = readFileSync(path.join(root, 'tools/run_test_database_migrations.mjs'), 'utf8');
     expect(testMigrationRunner).toContain('packages/db/src/migrate.ts');
+    const domainPackage = JSON.parse(readFileSync(path.join(root, 'packages/domain/package.json'), 'utf8'));
+    expect(domainPackage.scripts['test:unit']).toContain('tools/run_domain_unit_tests.mjs');
+    expect(existsSync(path.join(root, 'tools/run_domain_unit_tests.mjs'))).toBe(true);
     expect(testMigrationRunner).toContain('MIGRATION_TEST_DATABASE_URL');
     expect(testMigrationRunner).toContain("databaseName.endsWith('_test')");
     expect(scripts['test:db:migrations']).toContain('tools/run_migration_test_gate.mjs');
