@@ -23,6 +23,9 @@ describe('V5 process acceptance inventory', () => {
     ]);
     const wp01 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-01');
     expect(wp01.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')).toBe(true);
+    const futureWps = inventory.scenarios.filter((scenario: { work_package: string }) => !['WP-V5-00', 'WP-V5-01'].includes(scenario.work_package));
+    expect(futureWps).toHaveLength(77);
+    expect(futureWps.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE')).toBe(true);
     expect(inventory.scenarios.every((scenario: { result?: unknown }) => scenario.result === undefined)).toBe(true);
     expect(inventory.scenarios.find((scenario: { scenario_id: string }) => scenario.scenario_id === 'AT-019')?.work_package).toBe('WP-V5-08');
   });
