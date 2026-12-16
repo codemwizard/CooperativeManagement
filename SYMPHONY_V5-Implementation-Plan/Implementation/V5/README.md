@@ -27,7 +27,7 @@ Follow the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.
 
 For the development-period SeaweedFS setup, see [Development Evidence Store Setup](DURABLE_EVIDENCE_STORE_SETUP.md). This local store is temporary development infrastructure; production/UAT storage controls are deferred and are not development blockers.
 
-WP-V5-00's shared boundary, per-requirement handoffs, and development exit disposition are recorded in [Architecture and Tenant Foundation](ARCHITECTURE_AND_TENANT_FOUNDATION.md), the [implementation closeout](WP-V5-00-IMPLEMENTATION-CLOSEOUT.md), and the [process implementation status](PROCESS_AND_CI_IMPLEMENTATION_STATUS.md). WP-V5-00's development exit is accepted locally and its branch is ready to push; hosted WP-start verification runs on push. WP-V5-01 is next in serial order and must pass its own start gate before product changes.
+WP-V5-00's shared boundary, per-requirement handoffs, and development exit disposition are recorded in [Architecture and Tenant Foundation](ARCHITECTURE_AND_TENANT_FOUNDATION.md), the [implementation closeout](WP-V5-00-IMPLEMENTATION-CLOSEOUT.md), and the [process implementation status](PROCESS_AND_CI_IMPLEMENTATION_STATUS.md). WP-V5-01's development exit is accepted and hosted CI passed for candidate `46376ef23cc9488a4656550e06284d56cfa1dbaa`; see the [WP-V5-01 implementation closeout](WP-V5-01-IMPLEMENTATION-CLOSEOUT.md). WP-V5-02 is next in serial order. Its own start-gate and expected-red evidence must pass before its first product behavior change.
 
 ## 3. Execution rules
 
