@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Implementation status:** DEVELOPMENT EXIT ACCEPTED for candidate `2829dd6644b4caeb13f690723a1c537f0646a24a`; independent review passed. This records implementation disposition only; formal specification and release/live-provider approvals remain separate.
 - **Serial order:** 2 of 9
 - **Primary QA cards:** B01; B02; B03
 - **Dependencies:** WP-V5-00
