@@ -15,7 +15,7 @@
     "reason": "A01 is the primary QA card for WP-V5-00; C06 owns AT-004 as a scenario. AT-004 is selected under its canonical primary requirement DOM-001. Its secondary requirements remain supporting coverage for WP-V5-02 and WP-V5-03."
   },
   "wp_v5_00_contract": {
-    "boundary": "packages/domain/src/kernel/command-bus.ts#CommandBus.dispatch",
+    "boundary": "packages/domain/src/kernel/command-bus.ts#CommandBus.dispatchOperational",
     "contract": "A V5 operational command is rejected deterministically unless its payload includes a non-empty projectId or sharedAllocationRootId. Validation occurs before business persistence, so the activity aggregate, event and ledger remain unchanged.",
     "test_level": "domain command-bus contract using the real CommandBus with transaction-aware test repositories",
     "test_only_activity_handler": "A minimal deterministic test handler represents Activity.Record at the command-bus boundary. It is test support, not a production Activity module, endpoint, schema or product behavior claim.",
@@ -39,7 +39,9 @@
     { "requirement_id": "DOM-010", "foundation_contract": "Do not hardcode an unapproved eligibility threshold in shared code", "product_work_packages": ["WP-V5-02"] }
   ],
   "shared_foundation_status": "IMPLEMENTED_LOCALLY",
-  "wp_exit_status": "READY_FOR_INDEPENDENT_REVIEW",
+  "wp_exit_status": "ACCEPTED_FOR_DEVELOPMENT",
+  "independent_review_status": "PASS_FOR_LOCAL_FOUNDATION_CLOSEOUT",
+  "hosted_start_check_status": "RUN_ON_PUSH",
   "implementation_decision": {
     "decision": "All V5 operational commands use CommandBus.dispatchOperational. Existing dispatch remains available for non-operational commands and Phase 1 compatibility.",
     "mechanism": "V5 operational dispatches use CommandBus.dispatchOperational. After trusted-principal and policy/version checks, CommandBus validates a non-empty projectId or sharedAllocationRootId before invoking the handler.",

@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** IMPLEMENTED LOCALLY; READY FOR INDEPENDENT REVIEW (not owner-approved or accepted)
+- **Implementation status:** DEVELOPMENT EXIT ACCEPTED; READY TO PUSH (hosted start check runs on push)
 - **Serial order:** 1 of 9
 - **Primary QA cards:** A01
 - **Dependencies:** None
@@ -58,7 +58,7 @@ Domain boundaries, tenant invariants, command/event contracts, schema convention
 - Tenant ownership, trusted principal, idempotency, transaction atomicity, append-only event behavior, and negative tenant-isolation paths are exercised at the shared boundaries.
 - Additive schema conventions and Phase 1 compatibility are preserved; migration replay and the Phase 0/Phase 1 regression gates pass on the candidate commit.
 - Required WP-V5-00 evidence is complete, bound to the candidate commit, and retrievable from the local development evidence store.
-- Independent review and formal owner/policy approval are recorded separately; this candidate status does not imply either approval or downstream product acceptance.
+- The independent follow-up review passed for local foundation closeout, and the owner directed acceptance of the development exit. Formal specification approvals, QA/UAT policy decisions, hosted start verification, and downstream product acceptance remain separate.
 
 The full set of acceptance scenarios listed in Section 4 covers product outcomes owned by later WPs. Those scenarios remain in the canonical inventory and are not claimed as completed by WP-V5-00. The exact boundary and ownership mapping is recorded in `qa/wp-v5-00-scope-reconciliation.json`.
 
@@ -77,5 +77,5 @@ Stop if a requirement has no testable contract, if a cross-tenant source-data pa
 
 **Source baseline:** Symphony V5 v2.0 draft BRD, PRS, corrected SDD, synchronized master traceability matrix and reconciliation notes.  
 **Generated/revised:** 14 December 2026.  
-**Status:** IMPLEMENTATION_CANDIDATE_READY_FOR_INDEPENDENT_REVIEW; formal specification and owner approval outstanding.
-**Generation/review:** Generated or revised from the supplied v2.0 baseline; static review only unless an executed check is explicitly recorded. No formal owner approval is implied.
+**Status:** DEVELOPMENT_EXIT_ACCEPTED; hosted start check, formal specification approvals, and QA/UAT/release decisions remain separate.
+**Generation/review:** Revised for development closeout after the independent follow-up review and owner direction. No formal BRD/PRS/SDD approval or release authorization is implied.

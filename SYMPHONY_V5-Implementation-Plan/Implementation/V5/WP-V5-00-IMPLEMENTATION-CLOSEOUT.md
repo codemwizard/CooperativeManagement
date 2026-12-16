@@ -1,6 +1,6 @@
 # WP-V5-00 implementation closeout
 
-**Candidate status:** Ready for independent review. This is an implementation status, not formal owner approval or final acceptance of downstream product behavior.
+**Candidate status:** Development exit accepted by owner direction after an independent follow-up review passed for local foundation closeout. The branch is ready to push; the hosted start check runs on push. This does not approve downstream product behavior or authorize QA/UAT/release.
 
 ## Decisions used to keep development moving
 
@@ -21,8 +21,8 @@ This local command does not execute as a repository-hosted workflow on the candi
 
 ## Scope and handoff
 
-WP-V5-00 implements reusable tenant and command boundary contracts. AT-004 currently exercises the real shared CommandBus and proves the no-context rejection. The production Activity domain/API and its successful project-context behavior belong to WP-V5-03. Project/site/area and configurable land eligibility behavior belong to WP-V5-02. Other DOM product behaviors remain assigned by `qa/wp-v5-00-scope-reconciliation.json`. This is why the candidate is ready for independent review while product acceptance across the V5 sequence remains downstream.
+WP-V5-00 implements reusable tenant and command boundary contracts. AT-004 exercises the real shared `CommandBus.dispatchOperational` boundary and proves the no-context rejection. The production Activity domain/API and its successful project-context behavior belong to WP-V5-03. Project/site/area and configurable land eligibility behavior belong to WP-V5-02. Other DOM product behaviors remain assigned by `qa/wp-v5-00-scope-reconciliation.json`. The local foundation exit is accepted for development; downstream product acceptance remains with its owning WPs.
 
 ## Independent review disposition
 
-Reviewers should inspect this document, the scope reconciliation, the architecture/tenant foundation, the WP card, the candidate commit, and the local development evidence objects. The reviewer should specifically ratify or replace the provisional defaults above and confirm that the shared contract/product handoff is correct. Do not record the WP as formally accepted until that review and required owner approvals are complete.
+The independent follow-up assessment passed for local foundation closeout. The owner directed WP-V5-00 development closeout after that assessment. The hosted WP-start check remains to run when the branch is pushed. Provisional defaults remain limited to development; QA/UAT policy and release decisions remain outstanding.

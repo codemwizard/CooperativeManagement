@@ -24,7 +24,7 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   if (manifest.work_package === 'WP-V5-00') {
     assert.equal(manifest.test_boundary?.kind, 'domain_command_bus', 'WP-V5-00 must test the shared domain command-bus boundary.');
     assert.equal(manifest.test_boundary?.path, 'packages/domain/src/kernel/command-bus.ts', 'WP-V5-00 test boundary must use the real CommandBus implementation.');
-    assert.equal(manifest.test_boundary?.export, 'CommandBus.dispatch', 'WP-V5-00 test boundary must dispatch through CommandBus.');
+    assert.equal(manifest.test_boundary?.export, 'CommandBus.dispatchOperational', 'WP-V5-00 test boundary must enforce operational context through CommandBus.dispatchOperational.');
     assert.deepEqual([...manifest.test_boundary.assertions].sort(), ['deterministic_validation_rejection', 'no_aggregate_write', 'no_event_write', 'no_ledger_write'].sort(), 'WP-V5-00 must verify rejection and all no-partial-write assertions.');
     assert.equal(manifest.test_boundary?.activity_api_implementation_work_package, 'WP-V5-03', 'The production Activity API belongs to WP-V5-03.');
     const reconciliationPath = manifest.scope_reconciliation_path;
@@ -43,7 +43,8 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
     assert.deepEqual(handoffs?.map((item) => item.requirement_id).sort(), expectedRequirements.sort(), 'WP-V5-00 must reconcile every primary DOM requirement to its shared contract and product implementation packages.');
     assert.ok(handoffs.every((item) => item.foundation_contract && item.product_work_packages.length > 0), 'Each WP-V5-00 DOM handoff requires a foundation contract and product implementation package.');
     assert.equal(reconciliation.shared_foundation_status, 'IMPLEMENTED_LOCALLY', 'WP-V5-00 shared foundation implementation status is not recorded.');
-    assert.equal(reconciliation.wp_exit_status, 'READY_FOR_INDEPENDENT_REVIEW', 'WP-V5-00 must be prepared for independent review before closeout.');
+    assert.equal(reconciliation.wp_exit_status, 'ACCEPTED_FOR_DEVELOPMENT', 'WP-V5-00 development exit must be accepted before starting dependent WPs.');
+    assert.equal(reconciliation.independent_review_status, 'PASS_FOR_LOCAL_FOUNDATION_CLOSEOUT', 'WP-V5-00 independent foundation review disposition must be recorded.');
     const architecturePath = reconciliation.shared_foundation_document;
     assert.ok(typeof architecturePath === 'string' && architecturePath.startsWith('SYMPHONY_V5-Implementation-Plan/Implementation/V5/'), 'WP-V5-00 architecture handoff document must remain in the V5 implementation tree.');
     assert.ok(!architecturePath.split(/[\\/]/).includes('..') && existsSync(path.join(root, architecturePath)), 'WP-V5-00 architecture handoff document is missing or unsafe.');

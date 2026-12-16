@@ -14,7 +14,7 @@
   "test_boundary": {
     "kind": "domain_command_bus",
     "path": "packages/domain/src/kernel/command-bus.ts",
-    "export": "CommandBus.dispatch",
+    "export": "CommandBus.dispatchOperational",
     "assertions": ["deterministic_validation_rejection", "no_aggregate_write", "no_event_write", "no_ledger_write"],
     "activity_api_implementation_work_package": "WP-V5-03"
   },

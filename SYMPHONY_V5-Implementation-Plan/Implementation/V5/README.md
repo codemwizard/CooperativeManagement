@@ -23,11 +23,11 @@ This directory is the implementation handoff derived from BRD/PRS/SDD v2.0. The 
 
 ## 2.1 Execution governance
 
-Follow the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) for test-first implementation, phase-aware gate selection, candidate-bound evidence and independent review. The owner authorization to proceed is effective. Operational/configuration decisions delegated to the agent must be documented and surfaced for confirmation during implementation, not treated as a reason to stop authorized work.
+Follow the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) for test-first implementation, phase-aware gate selection, candidate-bound evidence and independent review. The owner authorization to proceed is effective. Operational/configuration defaults delegated to the agent must be documented for review; they do not require an interactive pause during implementation.
 
 For the development-period SeaweedFS setup, see [Development Evidence Store Setup](DURABLE_EVIDENCE_STORE_SETUP.md). This local store is temporary development infrastructure; production/UAT storage controls are deferred and are not development blockers.
 
-WP-V5-00's implemented shared boundary and per-requirement product handoffs are recorded in [Architecture and Tenant Foundation](ARCHITECTURE_AND_TENANT_FOUNDATION.md). This foundation does not claim later WP product APIs or acceptance, and it does not itself close WP-V5-00 exit review.
+WP-V5-00's shared boundary, per-requirement handoffs, and development exit disposition are recorded in [Architecture and Tenant Foundation](ARCHITECTURE_AND_TENANT_FOUNDATION.md), the [implementation closeout](WP-V5-00-IMPLEMENTATION-CLOSEOUT.md), and the [process implementation status](PROCESS_AND_CI_IMPLEMENTATION_STATUS.md). WP-V5-00's development exit is accepted locally and its branch is ready to push; hosted WP-start verification runs on push. WP-V5-01 is next in serial order and must pass its own start gate before product changes.
 
 ## 3. Execution rules
 
