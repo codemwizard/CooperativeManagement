@@ -1517,5 +1517,77 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
         client.release();
       }
     });
+
+    it('enrolls one cooperative member atomically, idempotently, and without project side effects', async () => {
+      if (!appTestDatabaseUrl) throw new Error('The isolated app-role database URL was not initialized.');
+      const tenantId = randomUUID();
+      const organizationId = randomUUID();
+      const actorId = randomUUID();
+      const personId = randomUUID();
+      const membershipId = randomUUID();
+      const profileId = randomUUID();
+      const key = `wp-v5-01-${randomUUID()}`;
+      const digest = createHash('sha256').update('synthetic member enrollment').digest();
+      const seed = await pool.connect();
+      try {
+        await seed.query('BEGIN');
+        await seed.query('INSERT INTO symphony.tenants (id,name) VALUES ($1,$2)', [tenantId, `wp-v5-01-${tenantId}`]);
+        await seed.query("SELECT set_config('app.tenant_id',$1,true)", [tenantId]);
+        await seed.query('INSERT INTO symphony.organizations (id,tenant_id,name) VALUES ($1,$2,$3)', [organizationId, tenantId, `wp-v5-01-coop-${organizationId}`]);
+        await seed.query(
+          'INSERT INTO symphony.users (id,tenant_id,email,email_normalized,status) VALUES ($1,$2,$3,$3,\'active\')',
+          [actorId, tenantId, `wp-v5-01-${actorId}@example.invalid`],
+        );
+        await seed.query('INSERT INTO symphony.enrolment_sessions (tenant_id,enroller_user_id,organization_id) VALUES ($1,$2,$3)', [tenantId, actorId, organizationId]);
+        await seed.query('COMMIT');
+      } catch (error) {
+        await seed.query('ROLLBACK').catch(() => undefined);
+        throw error;
+      } finally {
+        seed.release();
+      }
+
+      const appPool = new pg.Pool({ connectionString: appTestDatabaseUrl, max: 1 });
+      const client = await appPool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query("SELECT set_config('app.tenant_id',$1,true)", [tenantId]);
+        const first = await client.query<{ result: Record<string, unknown> }>(
+          `SELECT symphony.enroll_cooperative_member(
+             $1,$2,$3,$4,$5,$6,$7,$8::bytea,$9
+           ) AS result`,
+          [tenantId, organizationId, actorId, personId, membershipId, profileId, key, digest, 'synthetic-identity-proof-001'],
+        );
+        const retry = await client.query<{ result: Record<string, unknown> }>(
+          `SELECT symphony.enroll_cooperative_member(
+             $1,$2,$3,$4,$5,$6,$7,$8::bytea,$9
+           ) AS result`,
+          [tenantId, organizationId, actorId, randomUUID(), randomUUID(), randomUUID(), key, digest, 'synthetic-identity-proof-001'],
+        );
+        expect(retry.rows[0]?.result).toEqual(first.rows[0]?.result);
+        expect(first.rows[0]?.result).toMatchObject({
+          personId, membershipId, memberProfileId: profileId,
+          memberProfile: { registrationStatus: 'unregistered', legalEnterpriseId: null, formalisationRequired: false },
+          sideEffects: { projectIds: [], siteIds: [], areaIds: [], assignmentIds: [] },
+        });
+        const persisted = await client.query<{ people: string; memberships: string; profiles: string; events: string; receipts: string }>(
+          `SELECT
+             (SELECT count(*)::text FROM symphony.persons WHERE tenant_id=$1) AS people,
+             (SELECT count(*)::text FROM symphony.organization_memberships WHERE tenant_id=$1) AS memberships,
+             (SELECT count(*)::text FROM symphony.member_operating_profiles WHERE tenant_id=$1) AS profiles,
+             (SELECT count(*)::text FROM symphony.domain_events WHERE tenant_id=$1) AS events,
+             (SELECT count(*)::text FROM symphony.member_enrollment_receipts WHERE tenant_id=$1) AS receipts`,
+          [tenantId],
+        );
+        expect(persisted.rows[0]).toEqual({ people: '1', memberships: '1', profiles: '1', events: '3', receipts: '1' });
+        await client.query('COMMIT');
+      } catch (error) {
+        await client.query('ROLLBACK').catch(() => undefined);
+        throw error;
+      } finally {
+        client.release();
+        await appPool.end();
+      }
+    });
   },
 );

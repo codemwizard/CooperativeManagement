@@ -9,6 +9,7 @@ export interface ApiRouteComposition {
   readonly commandsEnabled?: boolean;
   readonly workspace?: FastifyPluginAsync;
   readonly privacy?: FastifyPluginAsync;
+  readonly identity?: FastifyPluginAsync;
   /** Server guarded synthetic demo fixture reset; UI build flags never authorize this route. */
   readonly demo?: FastifyPluginAsync;
   /** Session/pre-auth-token validation is supplied by the authentication composition. */
@@ -146,6 +147,7 @@ export function buildApiServer(options: ApiServerOptions): FastifyInstance {
   if (options.routes?.commands) app.register(options.routes.commands);
   if (options.routes?.workspace) app.register(options.routes.workspace);
   if (options.routes?.privacy) app.register(options.routes.privacy);
+  if (options.routes?.identity) app.register(options.routes.identity);
   if (options.routes?.demo) app.register(options.routes.demo);
   return app;
 }

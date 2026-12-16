@@ -17,6 +17,8 @@ import { checkOpenBaoIdentifierKeys, createIdentifierRepositoryFromEnvironment }
 import { PostgresMemberMutationRepository } from './member-mutation-repository.js';
 import { createMemberRoutes } from './routes/members.js';
 import { createDemoResetRoutes, createPostgresDemoResetTargetInspector, readDemoResetScope, resetPostgresDemoControlFixture } from './routes/demo-reset.js';
+import { createMemberEnrollmentRoutes } from './routes/member-enrollment.js';
+import { PostgresMemberEnrollmentRepository } from './member-enrollment-repository.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -63,6 +65,7 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       authentication: auth.authentication, verifyCsrf: auth.verifyCsrf,
       authorize: auth.authorize, rotateSession: auth.rotateSession,
       ...(commands ? { commands: createCommandRoutes(commands) } : {}),
+      identity: createMemberEnrollmentRoutes(new PostgresMemberEnrollmentRepository(pool)),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,

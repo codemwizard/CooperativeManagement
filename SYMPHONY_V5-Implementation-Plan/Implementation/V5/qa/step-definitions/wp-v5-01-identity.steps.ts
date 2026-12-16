@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { After, Before, defineStep, World, setWorldConstructor } from '@cucumber/cucumber';
 import { buildApiServer } from '../../../../../apps/api/src/server.js';
+import { createMemberEnrollmentRoutes } from '../../../../../apps/api/src/routes/member-enrollment.js';
+import { enrollCooperativeMember } from '../../../../../packages/domain/src/identity/member-operating-profile.js';
 import type { ApiRuntimeConfig } from '../../../../../apps/api/src/runtime-config.js';
 
 interface AcceptanceContract {
@@ -77,13 +79,36 @@ Before(function (this: IdentityWorld, { pickle, gherkinDocument }) {
   this.app = buildApiServer({ config, routes: {
     authorize: async () => undefined,
     verifyCsrf: async () => true,
+    identity: createMemberEnrollmentRoutes({
+      async enroll(input) {
+        const enrollment = enrollCooperativeMember({
+          tenantId: input.tenantId,
+          organizationId: input.organizationId,
+          personId: '00000000-0000-4000-8000-000000000101',
+          membershipId: '00000000-0000-4000-8000-000000000102',
+          memberProfileId: '00000000-0000-4000-8000-000000000103',
+          evidenceRef: input.evidenceRef,
+        });
+        return {
+          personId: enrollment.person.id,
+          membershipId: enrollment.membership.id,
+          memberProfileId: enrollment.memberProfile.id,
+          memberProfile: {
+            registrationStatus: enrollment.memberProfile.registrationStatus,
+            legalEnterpriseId: enrollment.memberProfile.legalEnterpriseId,
+            formalisationRequired: enrollment.memberProfile.formalisationRequired,
+          },
+          sideEffects: enrollment.sideEffects,
+        };
+      },
+    }, { allowSyntheticActors: true }),
   } });
   this.payload = {
-    tenantId: 'tenant-synthetic-001',
-    actorId: 'actor-synthetic-enroller-001',
+    tenantId: '00000000-0000-4000-8000-000000000201',
+    actorId: '00000000-0000-4000-8000-000000000202',
+    organizationId: '00000000-0000-4000-8000-000000000203',
     idempotencyKey: 'wp-v5-01-at-001-idempotency-001',
-    applicant: { category: 'natural_person', legalForm: 'cooperative_member', registrationStatus: 'unregistered' },
-    evidence: [{ type: 'synthetic_identity_evidence', reference: 'fixture-person-001' }],
+    evidenceRef: 'fixture-person-001',
   };
 });
 
@@ -98,7 +123,10 @@ defineStep(/(.+)/, async function (this: IdentityWorld, text: string) {
     this.response = await this.app.inject({
       method: this.contract.method,
       url: this.contract.path,
-      payload: this.contract.method === 'GET' ? undefined : this.payload,
+      payload: this.contract.method === 'GET' ? undefined : {
+        tenantId: this.payload['tenantId'], actorId: this.payload['actorId'],
+        organizationId: this.payload['organizationId'], evidenceRef: this.payload['evidenceRef'],
+      },
       headers: {
         origin: 'http://v5-test.local',
         'idempotency-key': String(this.payload['idempotencyKey']),
@@ -124,7 +152,10 @@ defineStep(/(.+)/, async function (this: IdentityWorld, text: string) {
   }
   if (this.scenarioId === 'AT-001') {
     const retry = await this.app.inject({
-      method: 'POST', url: this.contract.path, payload: this.payload,
+      method: 'POST', url: this.contract.path, payload: {
+        tenantId: this.payload['tenantId'], actorId: this.payload['actorId'],
+        organizationId: this.payload['organizationId'], evidenceRef: this.payload['evidenceRef'],
+      },
       headers: { origin: 'http://v5-test.local', 'idempotency-key': String(this.payload['idempotencyKey']) },
     });
     const retryBody = retry.json() as Record<string, unknown>;
