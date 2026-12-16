@@ -10,6 +10,7 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   assert.equal(manifest?.schema_version, 1, 'V5 WP start manifest schema_version must be 1.');
   assert.match(manifest?.version ?? '', /^\d+\.\d+\.\d+$/, 'V5 WP start manifest version must be semantic.');
   assert.match(manifest?.work_package ?? '', WP_PATTERN, 'V5 WP start manifest work_package is invalid.');
+  assert.ok(['NOT_STARTED', 'IN_PROGRESS', 'IMPLEMENTED'].includes(manifest.implementation_status), 'V5 WP start manifest must declare implementation_status as NOT_STARTED, IN_PROGRESS or IMPLEMENTED.');
   assert.equal(manifest.gate_id, `v5-wp-${manifest.work_package.slice(-2)}`, 'V5 WP start manifest gate_id must match its work package.');
   assert.equal(manifest.phase, 2, 'V5 WP start manifest must target Phase 2.');
   assert.ok(manifest.branch_pattern, 'V5 WP start manifest requires a source-branch pattern.');
@@ -72,6 +73,12 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   validateV5AcceptanceInventory(acceptedInventory, root);
 
   const selected = acceptedInventory.scenarios.filter((item) => item.work_package === manifest.work_package);
+  if (manifest.implementation_status === 'NOT_STARTED') {
+    assert.ok(selected.every((item) => item.implementation_state === 'NOT_IMPLEMENTED'), 'NOT_STARTED work packages must not claim an implemented acceptance scenario.');
+  }
+  if (manifest.implementation_status === 'IMPLEMENTED') {
+    assert.ok(selected.every((item) => item.implementation_state === 'IMPLEMENTED'), 'IMPLEMENTED work packages must have every selected acceptance scenario marked implemented.');
+  }
   const selectedIds = selected.map((item) => item.scenario_id).sort();
   assert.equal(manifest.expected_scenarios, selected.length, 'V5 WP start manifest expected scenario count disagrees with its primary inventory scope.');
   const contractedIds = manifest.scenario_contracts.map((item) => item.scenario_id).sort();
@@ -143,6 +150,11 @@ export function assessV5WpStartReadiness(manifest, { root = process.cwd(), inven
     blockers.push('test-only expected-red runner is not configured or is missing');
   }
   return { ready: blockers.length === 0, work_package: manifest.work_package, scenario_ids: selected.map((item) => item.scenario_id), blockers };
+}
+
+export function v5WpPostGateMode(manifest) {
+  assert.ok(['NOT_STARTED', 'IN_PROGRESS', 'IMPLEMENTED'].includes(manifest?.implementation_status), 'V5 WP start manifest must declare implementation_status as NOT_STARTED, IN_PROGRESS or IMPLEMENTED.');
+  return manifest.implementation_status === 'NOT_STARTED' ? 'preflight' : 'implementation';
 }
 
 export function verifyV5HostedExpectedRedSnapshot(manifest, { root = process.cwd() } = {}) {

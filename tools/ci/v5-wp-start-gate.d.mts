@@ -22,6 +22,10 @@ export function assessV5WpStartReadiness(
   options?: { root?: string; inventory?: unknown },
 ): V5WpStartReadiness;
 
+export function v5WpPostGateMode(
+  manifest: unknown,
+): 'preflight' | 'implementation';
+
 export function verifyV5HostedExpectedRedSnapshot(
   manifest: unknown,
   options?: { root?: string },

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { buildV5AcceptanceInventory, validateV5AcceptanceInventory } from '../../tools/ci/v5-acceptance-inventory.mjs';
 import { validateV5EvidenceEntries } from '../../tools/ci/v5-evidence-policy.mjs';
 import { buildV5CucumberArgs, checkV5WorkPackageReadiness, validateV5CucumberReport } from '../../tools/ci/v5-bdd-runner.mjs';
-import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot } from '../../tools/ci/v5-wp-start-gate.mjs';
+import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot, v5WpPostGateMode } from '../../tools/ci/v5-wp-start-gate.mjs';
 import { extractCanonicalDecisionEntries, validateDecisionHistory, validateDecisionTracker } from '../../tools/ci/v5-decision-tracker.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -135,6 +135,18 @@ describe('V5 process acceptance inventory', () => {
     expect(selection.tag_expression).not.toContain('@AT-002');
     expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-01', { expectedRed: true, scenarioIds: ['AT-001'] }))
       .toMatchObject({ ready: true, scenario_ids: ['AT-001'], blockers: [] });
+  });
+
+  it('keeps the WP-V5-01 start gate on preflight until implementation starts', () => {
+    const wp01 = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-01.json'), 'utf8'));
+    const wp00 = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-00.json'), 'utf8'));
+    expect(v5WpPostGateMode(wp01)).toBe('preflight');
+    expect(v5WpPostGateMode({ ...wp01, implementation_status: 'IN_PROGRESS' })).toBe('implementation');
+    expect(v5WpPostGateMode({ ...wp01, implementation_status: 'IMPLEMENTED' })).toBe('implementation');
+    expect(v5WpPostGateMode(wp00)).toBe('implementation');
+    expect(() => v5WpPostGateMode({ ...wp01, implementation_status: 'UNKNOWN' })).toThrow(/implementation_status/);
+    expect(() => validateV5WpStartManifest({ ...wp01, implementation_status: 'IMPLEMENTED' }, { root }))
+      .toThrow(/every selected acceptance scenario marked implemented/);
   });
 
   it('rejects a WP start manifest that reassigns scenario ownership or omits selected scenarios', () => {
