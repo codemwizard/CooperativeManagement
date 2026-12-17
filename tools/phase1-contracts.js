@@ -293,7 +293,7 @@ export function validateRuntimeMode(matrix, config) {
 
 export function validateTenantTableInventory(inventory, migrationTexts) {
   const errors = [];
-  const entries = [...(inventory?.tables ?? []), ...(inventory?.planned_phase1_tables ?? [])];
+  const entries = [...(inventory?.tables ?? []), ...(inventory?.planned_phase1_tables ?? []), ...(inventory?.post_phase1_tables ?? [])];
   const names = entries.map((entry) => entry.table);
   if (new Set(names).size !== names.length) errors.push('tenant table inventory contains duplicate table names');
   const allowedClasses = new Set(['tenant_scoped', 'global_catalogue_read_only', 'control_plane_restricted', 'authority_scope_control_plane', 'shared_security_store']);
@@ -507,7 +507,7 @@ export function validatePurgeTablePolicyMatrix(matrix, inventory) {
   const errors = [];
   const plannedPreserveRows = matrix?.planned_preserve_tables ?? [];
   const plannedPreserve = new Set(plannedPreserveRows.map((entry) => entry.table));
-  const inventoryTables = [...(inventory?.tables ?? []), ...(inventory?.planned_phase1_tables ?? [])];
+  const inventoryTables = [...(inventory?.tables ?? []), ...(inventory?.planned_phase1_tables ?? []), ...(inventory?.post_phase1_tables ?? [])];
   const expectedDelete = new Set(inventoryTables.filter((entry) => entry.classification === 'tenant_scoped' && !plannedPreserve.has(entry.table)).map((entry) => entry.table));
   for (const name of ['event_outbox', 'enroller_assignments', 'requirement_definitions', 'enforcement_policies', 'duty_matrix_rows', 'precedence_policies', 'membership_rules', 'acceptance_policies', 'meeting_rules', 'resolution_class_rules']) expectedDelete.add(name);
   const expectedPreserve = new Set(inventoryTables.filter((entry) => entry.classification === 'global_catalogue_read_only').map((entry) => entry.table));
@@ -853,7 +853,8 @@ function main() {
   console.log(`Runtime mode contract: ${modeMatrix.profiles.length} allowed profiles; every other pair is rejected.`);
   const rlsProtected = tenantInventory.tables.filter((entry) => entry.rls_current).length;
   const plannedTenantTables = tenantInventory.planned_phase1_tables ?? [];
-  console.log(`Tenant inventory: ${tenantInventory.tables.length} baseline + ${plannedTenantTables.length} planned table(s) (${tenantInventory.tables.length + plannedTenantTables.length} migration tables); ${rlsProtected} baseline tables currently have ENABLE+FORCE RLS.`);
+  const postPhase1TenantTables = tenantInventory.post_phase1_tables ?? [];
+  console.log(`Tenant inventory: ${tenantInventory.tables.length} baseline + ${plannedTenantTables.length} planned Phase 1 + ${postPhase1TenantTables.length} post-Phase-1 table(s) (${tenantInventory.tables.length + plannedTenantTables.length + postPhase1TenantTables.length} migration tables); ${rlsProtected} baseline tables currently have ENABLE+FORCE RLS.`);
   const closureBlockers = validateDependencyGraph(graph, recordMap, 'REM-WP0.13', readiness);
   const closureApproved = readiness.project_owner_signed
     && readiness.phase0_candidate_passed

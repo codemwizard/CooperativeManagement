@@ -16,9 +16,16 @@ describe('V5 process acceptance inventory', () => {
     const validated = validateV5AcceptanceInventory(inventory, root);
     expect(validated.scenario_count).toBeGreaterThan(90);
     expect(validated.scenario_count).toBe(inventory.scenarios.length);
-    expect(inventory.scenarios.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-004']);
+    expect(inventory.scenarios.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id).sort()).toEqual([
+      'AT-001', 'AT-002', 'AT-003', 'AT-004', 'AT-005', 'AT-008', 'AT-014', 'AT-015', 'AT-021', 'AT-023',
+      'AT-025', 'AT-027', 'AT-028', 'AT-029', 'AT-047', 'AT-049', 'AT-050', 'AT-056', 'AT-057', 'AT-058',
+      'AT-062', 'AT-081',
+    ]);
     const wp01 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-01');
-    expect(wp01.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')).toBe(true);
+    expect(wp01.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')).toBe(true);
+    const futureWps = inventory.scenarios.filter((scenario: { work_package: string }) => !['WP-V5-00', 'WP-V5-01'].includes(scenario.work_package));
+    expect(futureWps).toHaveLength(77);
+    expect(futureWps.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE')).toBe(true);
     expect(inventory.scenarios.every((scenario: { result?: unknown }) => scenario.result === undefined)).toBe(true);
     expect(inventory.scenarios.find((scenario: { scenario_id: string }) => scenario.scenario_id === 'AT-019')?.work_package).toBe('WP-V5-08');
   });
@@ -45,7 +52,7 @@ describe('V5 process acceptance inventory', () => {
     invalidPath.scenarios[0].feature_paths = ['features/02_identity_privacy_and_access.feature'];
     expect(() => validateV5AcceptanceInventory(invalidPath, root)).toThrow(/V5 feature path/i);
     const unimplemented = structuredClone(inventory);
-    unimplemented.scenarios[0].implementation_state = 'IMPLEMENTED';
+    unimplemented.scenarios.find((scenario: { implementation_state: string }) => scenario.implementation_state !== 'IMPLEMENTED').implementation_state = 'IMPLEMENTED';
     expect(() => validateV5AcceptanceInventory(unimplemented, root)).toThrow(/implementation.state|step definition/i);
     const wip = structuredClone(inventory);
     wip.scenarios[0].tags.push('wip');
@@ -137,16 +144,19 @@ describe('V5 process acceptance inventory', () => {
       .toMatchObject({ ready: true, scenario_ids: ['AT-001'], blockers: [] });
   });
 
-  it('keeps the WP-V5-01 start gate on preflight until implementation starts', () => {
+  it('keeps WP-V5-01 in implementation mode after its accepted exit', () => {
     const wp01 = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-01.json'), 'utf8'));
     const wp00 = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-00.json'), 'utf8'));
-    expect(v5WpPostGateMode(wp01)).toBe('preflight');
+    expect(v5WpPostGateMode({ ...wp01, implementation_status: 'NOT_STARTED' })).toBe('preflight');
+    expect(v5WpPostGateMode(wp01)).toBe('implementation');
     expect(v5WpPostGateMode({ ...wp01, implementation_status: 'IN_PROGRESS' })).toBe('implementation');
     expect(v5WpPostGateMode({ ...wp01, implementation_status: 'IMPLEMENTED' })).toBe('implementation');
     expect(v5WpPostGateMode(wp00)).toBe('implementation');
     expect(() => v5WpPostGateMode({ ...wp01, implementation_status: 'UNKNOWN' })).toThrow(/implementation_status/);
-    expect(() => validateV5WpStartManifest({ ...wp01, implementation_status: 'IMPLEMENTED' }, { root }))
-      .toThrow(/every selected acceptance scenario marked implemented/);
+    const incompleteInventory = JSON.parse(readFileSync(path.join(root, wp01.inventory_path), 'utf8'));
+    incompleteInventory.scenarios.find((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-01').implementation_state = 'NOT_IMPLEMENTED';
+    expect(() => validateV5WpStartManifest({ ...wp01, implementation_status: 'IMPLEMENTED' }, { root, inventory: incompleteInventory }))
+      .toThrow(/implementation_state is stale/);
   });
 
   it('rejects a WP start manifest that reassigns scenario ownership or omits selected scenarios', () => {

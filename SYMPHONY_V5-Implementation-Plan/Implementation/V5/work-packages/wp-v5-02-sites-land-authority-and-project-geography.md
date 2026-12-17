@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Implementation status:** NOT_STARTED; next in serial order after accepted WP-V5-00 and WP-V5-01 development exits. Its WP-specific expected-red evidence and hosted `V5-WP-START` check remain entry prerequisites; no WP-V5-02 product behavior change is claimed.
 - **Serial order:** 3 of 9
 - **Primary QA cards:** C01; C02; C05
 - **Dependencies:** WP-V5-00; WP-V5-01

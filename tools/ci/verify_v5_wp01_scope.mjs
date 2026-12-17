@@ -21,9 +21,10 @@ assert.equal(manifest.supporting_scenarios[0].scenario_id, 'AT-044');
 assert.equal(manifest.supporting_scenarios[0].work_package, 'WP-V5-05');
 assert.equal(manifest.supporting_scenarios[0].owning_qa_card, 'B02');
 assert.equal(reconciliation.boundary.product_behavior_changed, false);
-assert.equal(reconciliation.boundary.current_product_state, 'NOT_IMPLEMENTED');
-assert.ok(selected.every((item) => item.implementation_state === 'NOT_IMPLEMENTED'), 'WP-V5-01 test readiness must not claim product behavior is implemented.');
-assert.ok(selected.every((item) => item.test_readiness === 'EXECUTABLE'), 'WP-V5-01 primary scenario tests must be executable before implementation begins.');
+assert.equal(manifest.implementation_status, 'IMPLEMENTED', 'WP-V5-01 implementation status must reflect its accepted exit.');
+assert.ok(selected.every((item) => item.implementation_state === 'IMPLEMENTED'), 'WP-V5-01 primary scenarios must reflect their accepted implementation.');
+assert.equal(reconciliation.boundary.current_product_state, 'NOT_IMPLEMENTED', 'The retained expected-red reconciliation must preserve its pre-implementation baseline.');
+assert.ok(selected.every((item) => item.test_readiness === 'EXECUTABLE'), 'WP-V5-01 primary scenario tests must remain executable after implementation.');
 assert.equal(manifest.test_boundary.route, 'POST /memberships');
 assert.ok(reconciliation.test_layers.some((item) => item.includes('AT-001')));
 

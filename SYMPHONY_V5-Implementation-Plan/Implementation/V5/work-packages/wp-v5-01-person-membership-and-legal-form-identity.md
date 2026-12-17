@@ -9,10 +9,10 @@
 
 ## 1. Control
 
-Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
+Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. WP-V5-01 development exit and hosted CI disposition are recorded in the implementation closeout; the controlled specification baseline retains its separate draft/approval status.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Implementation status:** DEVELOPMENT EXIT ACCEPTED; hosted CI passed for candidate `46376ef23cc9488a4656550e06284d56cfa1dbaa`. Independent review passed for implementation candidate `2829dd6644b4caeb13f690723a1c537f0646a24a`; subsequent commits corrected CI inventory/process contracts and the Phase 1 RLS regression inventory. See [implementation closeout](../WP-V5-01-IMPLEMENTATION-CLOSEOUT.md). Formal specification, QA/UAT and release/live-provider approvals remain separate.
 - **Serial order:** 2 of 9
 - **Primary QA cards:** B01; B02; B03
 - **Dependencies:** WP-V5-00

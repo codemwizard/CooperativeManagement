@@ -34,5 +34,7 @@ assert.ok(wp01RedSelection.tag_expression.includes('@AT-001'), 'WP-V5-01 AT-001 
 assert.ok(!wp01RedSelection.tag_expression.includes('@AT-002'), 'WP-V5-01 test-only red run must not execute unrelated acceptance scenarios.');
 assert.ok(wp01RedSelection.step_definition_paths.includes('SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts'), 'WP-V5-01 must load its executable API contract steps.');
 assert.equal(inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-01').length, 21, 'WP-V5-01 green acceptance must retain its complete 21-scenario inventory.');
-assert.ok(inventory.scenarios.filter((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED').length > 90, 'Future V5 scenarios must remain individually non-executable.');
+const futureScenarios = inventory.scenarios.filter((scenario) => !['WP-V5-00', 'WP-V5-01'].includes(scenario.work_package));
+assert.ok(futureScenarios.length > 0, 'Future V5 work packages must retain their scenario inventory.');
+assert.ok(futureScenarios.every((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE'), 'Scenarios owned by future V5 work packages must remain individually non-executable.');
 console.log('PASS V5 Cucumber configuration, WP-V5-00 and WP-V5-01 tag/step selection, full WP-V5-01 green scope, and partial future-WP readiness.');

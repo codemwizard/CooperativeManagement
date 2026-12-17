@@ -21,6 +21,10 @@
 | 8 | WP-V5-07 | X01; F01 (AT-022 support) | WP-V5-00; WP-V5-01; WP-V5-04; WP-V5-06 | Controlled exchange, recipient packages, institutional/provider workflows, affiliation and guarantee-support records. |
 | 9 | WP-V5-08 | R01 | WP-V5-00 through WP-V5-07 | Cross-cutting security/privacy, offline, reliability, availability, performance, scale, recovery, UX, observability and release gates. |
 
+## 1.1 Current execution position
+
+WP-V5-00 and WP-V5-01 development exits are accepted. WP-V5-01 passed hosted CI on candidate `46376ef23cc9488a4656550e06284d56cfa1dbaa`; see [its implementation closeout](WP-V5-01-IMPLEMENTATION-CLOSEOUT.md). WP-V5-02 is the next package in the required serial order. Its expected-red evidence and hosted `V5-WP-START` check must pass before its first product behavior change.
+
 ## 2. Gate discipline
 
 Apply the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) to every gate, evidence set and independent review. The plan remains draft until adopted by the authorized owner.

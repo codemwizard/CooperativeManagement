@@ -17,6 +17,13 @@ import { checkOpenBaoIdentifierKeys, createIdentifierRepositoryFromEnvironment }
 import { PostgresMemberMutationRepository } from './member-mutation-repository.js';
 import { createMemberRoutes } from './routes/members.js';
 import { createDemoResetRoutes, createPostgresDemoResetTargetInspector, readDemoResetScope, resetPostgresDemoControlFixture } from './routes/demo-reset.js';
+import { createMemberEnrollmentRoutes } from './routes/member-enrollment.js';
+import { PostgresMemberEnrollmentRepository } from './member-enrollment-repository.js';
+import { createIdentityWorkflowRoutes } from './routes/identity-workflows.js';
+import { createProjectAssignmentRoutes } from './routes/project-assignments.js';
+import { createProjectObservationRoutes } from './routes/project-observations.js';
+import { PostgresIdentityWorkflowRepository } from './identity-workflow-repository.js';
+import { PostgresProjectAssignmentRepository } from './project-assignment-repository.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -63,6 +70,10 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       authentication: auth.authentication, verifyCsrf: auth.verifyCsrf,
       authorize: auth.authorize, rotateSession: auth.rotateSession,
       ...(commands ? { commands: createCommandRoutes(commands) } : {}),
+      identity: createMemberEnrollmentRoutes(new PostgresMemberEnrollmentRepository(pool)),
+      identityWorkflows: createIdentityWorkflowRoutes(new PostgresIdentityWorkflowRepository(pool, identifierKeys.provider)),
+      projectAssignments: createProjectAssignmentRoutes(new PostgresProjectAssignmentRepository(pool)),
+      projectObservations: createProjectObservationRoutes(new PostgresProjectAssignmentRepository(pool)),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,
