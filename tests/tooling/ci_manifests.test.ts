@@ -47,6 +47,17 @@ describe('CI gate manifest contracts', () => {
     expect(workflow).toMatch(/phase1-regression:[\s\S]*?artifacts\/v5\/phase1\*\.\*/);
   });
 
+  it('routes protected-branch post-merge through the shared regressions with its declared CI services', () => {
+    const packageJson = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
+    const workflow = readFileSync(path.join(root, '.github/workflows/ci.yml'), 'utf8');
+    const postMerge = validateGateManifests(root)['phase2-post-merge'];
+    expect(packageJson.scripts['verify:phase2:shared']).toBe('npm run verify:phase0 && npm run verify:phase1:regression');
+    expect(postMerge.commands.map((entry) => entry.command)).toEqual(['npm run verify:phase2:shared']);
+    expect(workflow).toMatch(/phase2-process:[\s\S]*?phase2-post-merge/);
+    expect(workflow).toMatch(/PHASE_GATE:\s*\$\{\{ needs\.phase-routing\.outputs\.phase_gate \}\}/);
+    expect(workflow).toMatch(/npm run verify:selected-phase-gate -- "\$PHASE_GATE"/);
+  });
+
   it('runs commands in manifest order and propagates the first non-zero result', async () => {
     const manifest = {
       schema_version: 1, version: 'test', gate_id: 'test-gate', owner: 'test', approving_authority: 'test', scope: 'test',

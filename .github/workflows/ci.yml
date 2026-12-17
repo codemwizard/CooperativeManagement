@@ -378,11 +378,12 @@ jobs:
           retention-days: 90
 
   phase2-process:
-    name: Phase 2 process gate (no product WP acceptance)
+    name: Phase 2 process or post-merge shared gate
     needs: phase-routing
-    if: needs.phase-routing.outputs.phase_gate == 'phase2-process'
+    if: needs.phase-routing.outputs.phase_gate == 'phase2-process' || needs.phase-routing.outputs.phase_gate == 'phase2-post-merge'
     runs-on: ubuntu-latest
     env:
+      PHASE_GATE: ${{ needs.phase-routing.outputs.phase_gate }}
       DATA_MODE: test
       NODE_ENV: test
       SYNTHETIC_ONLY: 'true'
@@ -433,9 +434,17 @@ jobs:
         run: node tools/bootstrap_wp1_5_database.mjs
       - name: Install Chromium for shared browser regression
         run: npx playwright install --with-deps chromium
-      - name: Run Phase 2 process contracts and shared regressions
+      - name: Run the selected process or post-merge shared gate
         id: phase2-process-gate
-        run: npm run verify:phase2:process 2>&1 | tee artifacts/phase2-process.raw.log
+        run: |
+          if [ "$PHASE_GATE" = "phase2-process" ]; then
+            npm run verify:phase2:process 2>&1 | tee artifacts/phase2-process.raw.log
+          elif [ "$PHASE_GATE" = "phase2-post-merge" ]; then
+            npm run verify:selected-phase-gate -- "$PHASE_GATE" 2>&1 | tee artifacts/phase2-post-merge.raw.log
+          else
+            echo "Unexpected phase gate: $PHASE_GATE" >&2
+            exit 1
+          fi
       - name: Revoke temporary migration membership and verify test roles
         if: always() && steps.process-bootstrap.outcome == 'success'
         run: node tools/finalize_wp1_5_database.mjs
@@ -443,10 +452,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase2-process-${{ github.sha }}
+          name: ${{ env.PHASE_GATE }}-${{ github.sha }}
           path: |
             artifacts/v5/phase2-process*.*
+            artifacts/v5/phase2-post-merge*.*
             artifacts/v5/phase1*.*
+            artifacts/phase2-process.raw.log
+            artifacts/phase2-post-merge.raw.log
           if-no-files-found: warn
           retention-days: 90
       - name: Stop isolated database service

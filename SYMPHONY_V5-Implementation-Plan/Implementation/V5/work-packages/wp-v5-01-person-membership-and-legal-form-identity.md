@@ -9,10 +9,10 @@
 
 ## 1. Control
 
-Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. WP-V5-01 development exit and hosted CI disposition are recorded in the implementation closeout; the controlled specification baseline retains its separate draft/approval status.
+Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD and gate controls and the [WP exit evidence and closeout process](../WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md) for the candidate evidence manifest, independent review and exit decision. WP-V5-01 progress and evidence disposition are recorded in the [implementation closeout](../WP-V5-01-IMPLEMENTATION-CLOSEOUT.md); the controlled specification baseline retains its separate draft/approval status.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** DEVELOPMENT EXIT ACCEPTED; hosted CI passed for candidate `46376ef23cc9488a4656550e06284d56cfa1dbaa`. Independent review passed for implementation candidate `2829dd6644b4caeb13f690723a1c537f0646a24a`; subsequent commits corrected CI inventory/process contracts and the Phase 1 RLS regression inventory. See [implementation closeout](../WP-V5-01-IMPLEMENTATION-CLOSEOUT.md). Formal specification, QA/UAT and release/live-provider approvals remain separate.
+- **Implementation status:** Historical development exit was accepted for candidate `46376ef23cc9488a4656550e06284d56cfa1dbaa` based on owner-reported hosted CI; the recorded independent review is for `2829dd6644b4caeb13f690723a1c537f0646a24a`. Current candidate `cb8187c5fac267f69f7aa2fce35408f8ab3682dc` passes local WP acceptance checks and has a candidate-bound evidence manifest, but formal exit on that candidate is pending hosted CI, exact-candidate independent review, reviewer-accessible approved evidence retention and an owner exit record. See [implementation closeout](../WP-V5-01-IMPLEMENTATION-CLOSEOUT.md) and [exit evidence manifest](../../../../../evidence/v5/wp-v5-01/manifest/exit-evidence-manifest.json). Formal specification, QA/UAT and release/live-provider approvals remain separate.
 - **Serial order:** 2 of 9
 - **Primary QA cards:** B01; B02; B03
 - **Dependencies:** WP-V5-00

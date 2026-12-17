@@ -118,6 +118,7 @@ describe('Phase 0 script contracts', () => {
       'artifacts/bdd-wp1.5.raw.log',
       'artifacts/role-finalizer.raw.log',
       'artifacts/phase2-process.raw.log',
+      'artifacts/phase2-post-merge.raw.log',
       'artifacts/v5/wp-start.raw.log',
       'artifacts/verify-all.raw.log',
     ]);
