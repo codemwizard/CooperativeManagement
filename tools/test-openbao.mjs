@@ -36,6 +36,16 @@ export function configuredTestOpenBao(environment = process.env) {
   };
 }
 
+/**
+ * The domain unit-test suite requires OpenBao. GitHub Actions provides a
+ * disposable loopback service for it, so select that service directly in CI
+ * instead of depending on the `bao` CLI being installed on the runner.
+ */
+export function configuredDomainUnitTestOpenBao(environment = process.env) {
+  if (environment.CI !== 'true' && environment.USE_CONFIGURED_TEST_OPENBAO !== '1') return undefined;
+  return configuredTestOpenBao({ ...environment, USE_CONFIGURED_TEST_OPENBAO: '1' });
+}
+
 /** Select a platform-appropriate OpenBao executable, honoring an explicit override. */
 export function resolveTestOpenBaoBinary(environment = process.env, platform = process.platform, fileExists = existsSync) {
   if (environment.OPENBAO_BIN) return environment.OPENBAO_BIN;

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { configuredTestOpenBao, resolveTestOpenBaoBinary, startTestOpenBao } from '../../tools/test-openbao.mjs';
+import { configuredDomainUnitTestOpenBao, configuredTestOpenBao, resolveTestOpenBaoBinary, startTestOpenBao } from '../../tools/test-openbao.mjs';
 
 const ciTestEnvironment: NodeJS.ProcessEnv = {
   USE_CONFIGURED_TEST_OPENBAO: '1',
@@ -19,6 +19,18 @@ describe('WP5.4 test OpenBao selection', () => {
     expect(service?.address).toBe('http://127.0.0.1:8200');
     expect(service?.token).toBe('test-token');
     expect(service?.environment.OPENBAO_TRANSIT_HMAC_KEY).toBe('test-hmac');
+  });
+
+  it('selects the isolated loopback service for domain unit tests in CI without requiring the bao CLI toggle', () => {
+    const workflowEnvironment = { ...ciTestEnvironment };
+    delete workflowEnvironment.USE_CONFIGURED_TEST_OPENBAO;
+    const service = configuredDomainUnitTestOpenBao({ ...workflowEnvironment, CI: 'true' });
+    expect(service?.address).toBe('http://127.0.0.1:8200');
+    expect(service?.environment.USE_CONFIGURED_TEST_OPENBAO).toBe('1');
+  });
+
+  it('requires valid isolated OpenBao configuration in CI instead of falling back to the bao CLI', () => {
+    expect(() => configuredDomainUnitTestOpenBao({ CI: 'true', DATA_MODE: 'test' })).toThrow(/missing:.*OPENBAO_ADDR/i);
   });
 
   it('refuses a configured external service outside test mode or off loopback', () => {
