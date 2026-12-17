@@ -6,6 +6,7 @@ export interface TestOpenBao {
 }
 
 export function configuredTestOpenBao(environment?: NodeJS.ProcessEnv): TestOpenBao | undefined;
+export function configuredDomainUnitTestOpenBao(environment?: NodeJS.ProcessEnv): TestOpenBao | undefined;
 export function resolveTestOpenBaoBinary(
   environment?: NodeJS.ProcessEnv,
   platform?: NodeJS.Platform,
