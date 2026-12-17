@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-01",
+  "record_type": "candidate_exit_evidence_manifest",
+  "candidate": {
+    "full_sha": "cb8187c5fac267f69f7aa2fce35408f8ab3682dc",
+    "branch": "codex/phase2/wp-v5-01-person-membership-legal-form-identity",
+    "worktree_clean_at_freeze": true,
+    "frozen_before_evidence_collection": true
+  },
+  "specification_baseline": {
+    "brd": "v2.0 DRAFT",
+    "prs": "v2.0 DRAFT",
+    "sdd": "v2.0 DRAFT",
+    "process": "PROCESS_AND_CI_REMEDIATION_PLAN.md; WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md"
+  },
+  "disposition": "IMPLEMENTATION_AND_LOCAL_ACCEPTANCE_GREEN; FORMAL_EXIT_PENDING",
+  "acceptance_scope": {
+    "primary_scenarios": [
+      "AT-001",
+      "AT-002",
+      "AT-003",
+      "AT-005",
+      "AT-008",
+      "AT-014",
+      "AT-015",
+      "AT-021",
+      "AT-023",
+      "AT-025",
+      "AT-027",
+      "AT-028",
+      "AT-029",
+      "AT-047",
+      "AT-049",
+      "AT-050",
+      "AT-056",
+      "AT-057",
+      "AT-058",
+      "AT-062",
+      "AT-081"
+    ],
+    "primary_scenario_count": 21,
+    "support_at_044_remains_wp": "WP-V5-05"
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "12.2.0",
+    "platform": "Windows",
+    "postgres": "18.0",
+    "data_mode": "test",
+    "external_providers_called": false,
+    "fixture_profile": "synthetic identity and registrar; isolated local PostgreSQL"
+  },
+  "checks": [
+    {
+      "id": "bdd-primary",
+      "command": "npm run test:v5:bdd -- WP-V5-01",
+      "exit_code": 0,
+      "result": "PASS",
+      "scenarios": 21,
+      "steps": {
+        "passed": 126,
+        "failed": 0,
+        "skipped": 0,
+        "undefined": 0,
+        "pending": 0
+      },
+      "evidence": [
+        "cucumber-report.json"
+      ]
+    },
+    {
+      "id": "api-typecheck",
+      "command": "npm run typecheck --workspace @symphony/api",
+      "exit_code": 0,
+      "result": "PASS",
+      "evidence": [
+        "api-typecheck.txt"
+      ]
+    },
+    {
+      "id": "domain-unit",
+      "command": "npm run test:unit --workspace @symphony/domain",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 23,
+      "tests_passed": 265,
+      "evidence": [
+        "domain-unit.txt"
+      ]
+    },
+    {
+      "id": "migration-gate",
+      "command": "npm run test:db:migrations",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 3,
+      "tests_passed": 21,
+      "migration_range": "0050–0061",
+      "evidence": [
+        "migration-tests.txt"
+      ]
+    },
+    {
+      "id": "postgres-identity-project",
+      "command": "npm exec --workspace @symphony/api -- vitest run src/__tests__/identity-workflows.postgres.integration.test.ts src/__tests__/project-assignment.postgres.integration.test.ts",
+      "exit_code": 0,
+      "result": "PASS",
+      "suites_passed": 2,
+      "tests_passed": 2,
+      "evidence": [
+        "postgres-workflows.txt"
+      ]
+    },
+    {
+      "id": "database-isolated",
+      "command": "npm run test:db:isolated",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 21,
+      "files_skipped": 1,
+      "tests_passed": 116,
+      "tests_skipped": 6,
+      "skip_scope": "Unrelated Phase 1 database suites conditionally require their own database URLs; WP-V5-01 acceptance BDD and PostgreSQL integration had zero skips.",
+      "evidence": [
+        "database-isolated.txt"
+      ]
+    },
+    {
+      "id": "restricted-role-rls",
+      "command": "included in npm run test:db:isolated",
+      "exit_code": 0,
+      "result": "PASS",
+      "cases_passed": 5,
+      "test_file": "packages/db/src/__tests__/tenant-rls-app-role.integration.test.ts",
+      "evidence": [
+        "database-isolated.txt"
+      ]
+    },
+    {
+      "id": "wp-scope-inventory-runner",
+      "command": "npm run verify:v5:wp01-scope; npm run verify:v5:wp-step-definitions -- WP-V5-01; npm run verify:v5:inventory; npm run verify:v5:runner-wiring",
+      "exit_code": 0,
+      "result": "PASS",
+      "primary_scenarios": 21,
+      "inventory_scenarios": 99,
+      "evidence": [
+        "scope.txt",
+        "step-definitions.txt",
+        "inventory-runner.txt"
+      ]
+    },
+    {
+      "id": "wp-start-and-red-evidence-retrieval",
+      "command": "npm run verify:v5:wp-start -- WP-V5-01",
+      "exit_code": 0,
+      "result": "PASS",
+      "development_store": "SeaweedFS candidate bucket",
+      "retrieved_expected_red_pointer": true,
+      "evidence": [
+        "wp-start.txt",
+        "expected-red-evidence-pointer.json",
+        "expected-red-result.json",
+        "expected-red-summary.txt",
+        "expected-red-cucumber-report.json"
+      ]
+    },
+    {
+      "id": "phase2-post-merge-selected-gate",
+      "command": "npm run verify:selected-phase-gate -- phase2-post-merge",
+      "exit_code": 0,
+      "result": "PASS",
+      "completed_at": "2026-12-17T03:04:23.089Z",
+      "shared_regression": "Phase 0 and Phase 1",
+      "browser_end_to_end_tests_passed": 35,
+      "evidence": [
+        "phase2-post-merge.json",
+        "phase2-post-merge.txt"
+      ]
+    },
+    {
+      "id": "evidence-policy",
+      "command": "npm run verify:v5:evidence",
+      "exit_code": 0,
+      "result": "PASS",
+      "note": "At check time, no tracked evidence files yet; this manifest is added after candidate freeze."
+    },
+    {
+      "id": "decision-tracker",
+      "command": "npm run verify:v5:decisions",
+      "exit_code": 0,
+      "result": "PASS",
+      "canonical_ids": 55,
+      "history_events": 55
+    }
+  ],
+  "evidence_store": {
+    "provider": "SeaweedFS",
+    "bucket": "symphony-v5-candidate-evidence",
+    "retention_class": "development",
+    "upload_and_read_after_write_verified": true,
+    "artifact_count": 16,
+    "artifact_bytes": 393296,
+    "artifacts": [
+      {
+        "name": "api-typecheck.txt",
+        "bytes": 75,
+        "sha256": "f009ce2cf8f33ecab265ee530b9ad0d2d5691ef7fa8f811f25f21c16e8c99153",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/api-typecheck.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/api-typecheck.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "cucumber-report.json",
+        "bytes": 67941,
+        "sha256": "b2a4a87f92f74ab242e06d3af70509f34351fd835f4b5f76d73102768c89d789",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/cucumber-report.json",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/cucumber-report.json",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "database-isolated.txt",
+        "bytes": 23963,
+        "sha256": "5758c5f7b77cc67f887cc0c2ba23813dbfb7437457cbfe1f710797be645d4092",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/database-isolated.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/database-isolated.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "domain-unit.txt",
+        "bytes": 37461,
+        "sha256": "8642f834943d9ebd4a8fa1826c74da3f8af23dfa8982079050e81f4f1002ae9c",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/domain-unit.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/domain-unit.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "expected-red-cucumber-report.json",
+        "bytes": 3896,
+        "sha256": "d52a58c6f5053f6405b1da32dece991f3b5a61606f6122653846983a221ec794",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/expected-red-cucumber-report.json",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/expected-red-cucumber-report.json",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "expected-red-evidence-pointer.json",
+        "bytes": 1104,
+        "sha256": "233b1e1444a395e30e820412670cf92ce621f6c8e3e6fd49d6028f5dbb7b3ce2",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/expected-red-evidence-pointer.json",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/expected-red-evidence-pointer.json",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "expected-red-result.json",
+        "bytes": 2426,
+        "sha256": "55cc41de2b00d205b2c7ef19bfbcf28ec53e17b94bbc71a4b396d94ea4b22f34",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/expected-red-result.json",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/expected-red-result.json",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "expected-red-summary.txt",
+        "bytes": 243,
+        "sha256": "ea4c34de34ec41003e9350a103e1efa749ae6f94e4dc81d8c68caa4f97eeb4da",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/expected-red-summary.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/expected-red-summary.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "inventory-runner.txt",
+        "bytes": 502,
+        "sha256": "e0421416068c08fe5bcae9bfcdb4ed9bf8c44d17d3605420cec3381b8e895b38",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/inventory-runner.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/inventory-runner.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "migration-tests.txt",
+        "bytes": 4430,
+        "sha256": "e8c1ed4438f49a89ec76c7a8e3886f0826211457380c34054f9a08fc1d2201ff",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/migration-tests.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/migration-tests.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "phase2-post-merge.json",
+        "bytes": 354,
+        "sha256": "00dd55206dcda1a1af870736596a3eca2ef6f8beeb439c9355a7edac754390d9",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/phase2-post-merge.json",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/phase2-post-merge.json",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "phase2-post-merge.txt",
+        "bytes": 246599,
+        "sha256": "fab68585daa450e90340c2ee9467bb0bb49a6ea058a5367d84e7996d4fdcb1b0",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/phase2-post-merge.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/phase2-post-merge.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "postgres-workflows.txt",
+        "bytes": 964,
+        "sha256": "acde0f9a47fbf88f02b6ef232f5ad0b0c64495a44fafaa64582735b670d1c74d",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/postgres-workflows.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/postgres-workflows.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "scope.txt",
+        "bytes": 272,
+        "sha256": "e09c99174b7e8e0b698ac74537cf7fe5b4f77879f9d2440fa746cb95844b0ecc",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/scope.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/scope.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "step-definitions.txt",
+        "bytes": 663,
+        "sha256": "2877fced8417654750ca3f9dc9a0d464fa278b59ca49eecee21272e8c9e5ab2b",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/step-definitions.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/step-definitions.txt",
+        "read_after_write_verified": true
+      },
+      {
+        "name": "wp-start.txt",
+        "bytes": 2403,
+        "sha256": "f5163e799c9fab87b8c1d0db290e579b74b3f3fe8819c9a0a823b98461c2f3a3",
+        "local_path": "artifacts/v5/wp-v5-01/redacted/wp-start.txt",
+        "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/wp-start.txt",
+        "read_after_write_verified": true
+      }
+    ],
+    "owner_approved_accepted_retention": "NOT_RECORDED",
+    "reviewer_access_verified": false
+  },
+  "accepted_exceptions": [],
+  "deferred_activation_items": [
+    "Production bank-verification adapter remains deliberately unconfigured and fails closed.",
+    "Formal product-specification and legal/policy approvals remain outside development exit."
+  ],
+  "browser_boundary": {
+    "wp_acceptance_boundary": "domain and API workflows; no WP-V5-01-specific browser acceptance scenario is listed in the WP acceptance inventory.",
+    "shared_regression": "35 browser end-to-end tests passed in the Phase 1 regression included in the selected Phase 2 post-merge gate."
+  },
+  "hosted_ci": {
+    "current_candidate": "cb8187c5fac267f69f7aa2fce35408f8ab3682dc",
+    "status": "NOT_RUN; no push was performed",
+    "reason": "Owner instruction forbids pushing; this workflow requires a hosted run on the exact candidate.",
+    "prior_owner_reported_pass": {
+      "candidate": "46376ef23cc9488a4656550e06284d56cfa1dbaa",
+      "run_id": null,
+      "artifact_url": null,
+      "status": "OWNER_REPORTED_WITHOUT_RETRIEVABLE_RUN_REFERENCE"
+    }
+  },
+  "independent_review": {
+    "current_candidate_status": "NOT_REVIEWED",
+    "required_record": "evidence/v5/wp-v5-01/review/review-record.md",
+    "prior_review_sha": "2829dd6644b4caeb13f690723a1c537f0646a24a",
+    "exact_sha_match": false
+  },
+  "exit_decision": {
+    "current_candidate_status": "PENDING",
+    "required_record": "evidence/v5/wp-v5-01/candidate/exit-decision.md",
+    "reason": "Governance requires the accepted exact-candidate independent review and retrievable evidence before formal acceptance."
+  },
+  "open_development_exit_items": [
+    "Hosted CI result and retrievable hosted artifact pointer for this exact candidate SHA.",
+    "Owner-approved evidence retention/access arrangement for accepted WP evidence and verification of reviewer retrieval.",
+    "Independent reviewer-authored record for this exact candidate SHA.",
+    "Owner/delegated exit decision record referencing the exact candidate and review."
+  ],
+  "separate_activation_gates": [
+    "Formal BRD/PRS/SDD approval",
+    "Live bank-verification provider configuration",
+    "QA/UAT, pilot and release approvals"
+  ],
+  "artifact_index": [
+    {
+      "name": "api-typecheck.txt",
+      "bytes": 75,
+      "sha256": "f009ce2cf8f33ecab265ee530b9ad0d2d5691ef7fa8f811f25f21c16e8c99153",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/api-typecheck.txt"
+    },
+    {
+      "name": "cucumber-report.json",
+      "bytes": 67941,
+      "sha256": "b2a4a87f92f74ab242e06d3af70509f34351fd835f4b5f76d73102768c89d789",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/cucumber-report.json"
+    },
+    {
+      "name": "database-isolated.txt",
+      "bytes": 23963,
+      "sha256": "5758c5f7b77cc67f887cc0c2ba23813dbfb7437457cbfe1f710797be645d4092",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/database-isolated.txt"
+    },
+    {
+      "name": "domain-unit.txt",
+      "bytes": 37461,
+      "sha256": "8642f834943d9ebd4a8fa1826c74da3f8af23dfa8982079050e81f4f1002ae9c",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/domain-unit.txt"
+    },
+    {
+      "name": "expected-red-cucumber-report.json",
+      "bytes": 3896,
+      "sha256": "d52a58c6f5053f6405b1da32dece991f3b5a61606f6122653846983a221ec794",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/expected-red-cucumber-report.json"
+    },
+    {
+      "name": "expected-red-evidence-pointer.json",
+      "bytes": 1104,
+      "sha256": "233b1e1444a395e30e820412670cf92ce621f6c8e3e6fd49d6028f5dbb7b3ce2",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/expected-red-evidence-pointer.json"
+    },
+    {
+      "name": "expected-red-result.json",
+      "bytes": 2426,
+      "sha256": "55cc41de2b00d205b2c7ef19bfbcf28ec53e17b94bbc71a4b396d94ea4b22f34",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/expected-red-result.json"
+    },
+    {
+      "name": "expected-red-summary.txt",
+      "bytes": 243,
+      "sha256": "ea4c34de34ec41003e9350a103e1efa749ae6f94e4dc81d8c68caa4f97eeb4da",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/expected-red-summary.txt"
+    },
+    {
+      "name": "inventory-runner.txt",
+      "bytes": 502,
+      "sha256": "e0421416068c08fe5bcae9bfcdb4ed9bf8c44d17d3605420cec3381b8e895b38",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/inventory-runner.txt"
+    },
+    {
+      "name": "migration-tests.txt",
+      "bytes": 4430,
+      "sha256": "e8c1ed4438f49a89ec76c7a8e3886f0826211457380c34054f9a08fc1d2201ff",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/migration-tests.txt"
+    },
+    {
+      "name": "phase2-post-merge.json",
+      "bytes": 354,
+      "sha256": "00dd55206dcda1a1af870736596a3eca2ef6f8beeb439c9355a7edac754390d9",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/phase2-post-merge.json"
+    },
+    {
+      "name": "phase2-post-merge.txt",
+      "bytes": 246599,
+      "sha256": "fab68585daa450e90340c2ee9467bb0bb49a6ea058a5367d84e7996d4fdcb1b0",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/phase2-post-merge.txt"
+    },
+    {
+      "name": "postgres-workflows.txt",
+      "bytes": 964,
+      "sha256": "acde0f9a47fbf88f02b6ef232f5ad0b0c64495a44fafaa64582735b670d1c74d",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/postgres-workflows.txt"
+    },
+    {
+      "name": "scope.txt",
+      "bytes": 272,
+      "sha256": "e09c99174b7e8e0b698ac74537cf7fe5b4f77879f9d2440fa746cb95844b0ecc",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/scope.txt"
+    },
+    {
+      "name": "step-definitions.txt",
+      "bytes": 663,
+      "sha256": "2877fced8417654750ca3f9dc9a0d464fa278b59ca49eecee21272e8c9e5ab2b",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/step-definitions.txt"
+    },
+    {
+      "name": "wp-start.txt",
+      "bytes": 2403,
+      "sha256": "f5163e799c9fab87b8c1d0db290e579b74b3f3fe8819c9a0a823b98461c2f3a3",
+      "object_key": "evidence/v5/wp-v5-01/exit/cb8187c5fac267f69f7aa2fce35408f8ab3682dc/wp-start.txt"
+    }
+  ]
+}

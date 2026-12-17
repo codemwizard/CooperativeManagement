@@ -1,13 +1,19 @@
 # WP-V5-01 implementation closeout
 
-**Candidate:** `46376ef23cc9488a4656550e06284d56cfa1dbaa`  
-**Disposition:** Development exit accepted; hosted CI passed (owner-reported).  
+**Historical candidate:** `46376ef23cc9488a4656550e06284d56cfa1dbaa`
+**Historical disposition:** Development exit accepted; hosted CI pass was owner-reported without a run ID or artifact URL.
+**Current evidence candidate:** `cb8187c5fac267f69f7aa2fce35408f8ab3682dc`
+**Current disposition:** Local technical checks pass and evidence is assembled; formal exit remains pending exact-candidate hosted CI, independent review and owner exit record.
 **Scope:** WP-V5-01 primary acceptance scope and explicitly accepted support scenarios.  
 **Next serial work package:** WP-V5-02 — Sites, land authority and project geography.
 
 This closeout records development completion only. It does not approve the draft BRD/PRS/SDD, live provider configuration, QA/UAT, pilot or release.
 
 The required exit record sequence and evidence contents are governed by [WP Exit Evidence and Closeout Process](WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md). See the candidate-specific evidence records linked below; an owner-reported CI result without a run/artifact pointer remains provisional evidence.
+
+The candidate-bound manifest is [exit-evidence-manifest.json](../../../../../evidence/v5/wp-v5-01/manifest/exit-evidence-manifest.json) (SHA-256 `d9490262b887d06a3fe86ac312b2403ed45838ab9cd06db4dccc7f9c5b4f044a`). It indexes 16 sanitized artifacts (393,296 bytes) uploaded to the SeaweedFS development candidate bucket and individually read back with SHA-256 verification. The manifest was also uploaded and read back. The local selected `phase2-post-merge` gate passed on this candidate. This development bucket has not been recorded as the owner-approved accepted-evidence retention arrangement, and independent reviewer retrieval has not been verified.
+
+The current candidate has not been pushed, so hosted CI has not run on it. The independent review noted in the historical closeout is for `2829dd6644b4caeb13f690723a1c537f0646a24a`, not the current evidence candidate. No reviewer-authored current-candidate review or owner exit-decision record is present. The current candidate therefore does not yet satisfy the documented formal exit gate.
 
 ## Accepted implementation and evidence
 
@@ -29,4 +35,4 @@ The production bank-verification provider remains deliberately unconfigured and 
 
 ## Handoff
 
-WP-V5-01 satisfies the predecessor dependency for WP-V5-02. WP-V5-02 is next in the mandatory serial order. Before its first product behavior change, reconcile its acceptance inventory and fixtures, retain its test-only expected-red evidence, and pass its own hosted `V5-WP-START` check. No WP-V5-02 product implementation or start-gate pass is claimed by this closeout.
+WP-V5-02 remains next in the mandatory serial order, but its predecessor dependency is not formally cleared by the current evidence candidate until the current candidate's hosted CI, independent review and owner exit record are complete. Before its first product behavior change, reconcile its acceptance inventory and fixtures, retain its test-only expected-red evidence, and pass its own hosted `V5-WP-START` check. No WP-V5-02 product implementation or start-gate pass is claimed by this closeout.
