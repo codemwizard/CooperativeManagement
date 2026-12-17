@@ -9,7 +9,7 @@
 
 ## 1. Control
 
-Use the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) for implementation, gate, evidence and independent-review controls; confirm owner adoption before treating it as mandatory.
+Use the [V5 process and CI remediation plan](PROCESS_AND_CI_REMEDIATION_PLAN.md) for implementation and gate controls and the [WP exit evidence and closeout process](WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md) for the candidate evidence manifest, independent review record and exit decision.
 
 - WP ID / title:
 - Specification baseline: BRD/PRS/SDD v2.0

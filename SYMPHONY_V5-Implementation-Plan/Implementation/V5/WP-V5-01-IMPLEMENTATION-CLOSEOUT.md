@@ -7,6 +7,8 @@
 
 This closeout records development completion only. It does not approve the draft BRD/PRS/SDD, live provider configuration, QA/UAT, pilot or release.
 
+The required exit record sequence and evidence contents are governed by [WP Exit Evidence and Closeout Process](WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md). See the candidate-specific evidence records linked below; an owner-reported CI result without a run/artifact pointer remains provisional evidence.
+
 ## Accepted implementation and evidence
 
 - All 21 WP-V5-01 primary acceptance scenarios are executable and passed: 126 steps passed, with zero skipped scenarios.

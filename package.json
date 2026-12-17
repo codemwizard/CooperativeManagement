@@ -56,6 +56,7 @@
     "test:v5:bdd": "node tools/ci/v5-bdd-runner.mjs",
     "verify:phase1:regression": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/ci/run_gate_manifest.mjs phase1-regression",
     "verify:phase2:process": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/ci/run_gate_manifest.mjs phase2-process",
+    "verify:phase2:shared": "npm run verify:phase0 && npm run verify:phase1:regression",
     "verify:phase1:feature-sync": "node tools/verify_phase1_feature_sync.mjs",
     "verify:wp2.1:matrix": "node tools/verify_wp2_1_policy_matrix.mjs && node --test tools/__tests__/verify_wp2_1_policy_matrix.test.mjs",
     "verify:wp2.2": "node tools/verify_wp2_2_closure.mjs",

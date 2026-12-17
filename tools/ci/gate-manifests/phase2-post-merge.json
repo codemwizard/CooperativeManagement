@@ -4,8 +4,8 @@
   "gate_id": "phase2-post-merge",
   "owner": "CI maintainer",
   "approving_authority": "Product Owner or delegated release-governance owner",
-  "scope": "Protected-branch post-merge Phase 2 regression and release verification",
+  "scope": "Protected-branch post-merge shared regression while Phase 2 product work packages are being delivered",
   "commands": [
-    { "command": "npm run verify:phase2:shared", "purpose": "Phase 2 post-merge shared regression and active release verification", "scope": "phase2-post-merge", "expected_result": "exit 0", "environment_loading": "declared by each package command", "timeout_seconds": 14400, "raw_evidence": "artifacts/v5/phase2-post-merge.raw.log", "structured_evidence": "artifacts/v5/phase2-post-merge.json", "retention_class": "release" }
+    { "command": "npm run verify:phase2:shared", "purpose": "Run Phase 0 foundation and Phase 1 behavior regression on every protected-branch merge during Phase 2", "scope": "phase2-post-merge", "expected_result": "exit 0", "environment_loading": "workflow provisions isolated PostgreSQL, OpenBao, migration roles and Chromium; package scripts load local env files when applicable", "timeout_seconds": 14400, "raw_evidence": "artifacts/v5/phase2-post-merge.raw.log", "structured_evidence": "artifacts/v5/phase2-post-merge.json", "retention_class": "release" }
   ]
 }
