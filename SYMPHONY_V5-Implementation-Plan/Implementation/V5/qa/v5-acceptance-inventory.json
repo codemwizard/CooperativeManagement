@@ -165,7 +165,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-006",
         "FR-PRJ-003",
@@ -176,7 +178,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-007",
@@ -193,7 +195,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-007",
         "FR-PRJ-004",
@@ -203,7 +207,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-008",
@@ -279,7 +283,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-010",
         "FR-PRJ-006",
@@ -290,7 +296,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-011",
@@ -305,7 +311,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-011",
         "FR-GEO-002",
@@ -313,7 +321,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-012",
@@ -354,7 +362,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-013",
         "FR-PRJ-005",
@@ -363,7 +373,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-014",
@@ -801,7 +811,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-030",
         "FR-PRJ-003",
@@ -812,7 +824,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-031",
@@ -827,7 +839,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c05_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-031",
         "FR-GEO-002",
@@ -835,7 +849,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-032",
@@ -1529,7 +1543,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-059",
         "FR-PRJ-003",
@@ -1539,7 +1555,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-060",
@@ -1580,7 +1596,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-061",
         "FR-PRJ-004",
@@ -1589,7 +1607,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-062",
@@ -1634,7 +1652,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-063",
         "FR-PRJ-011",
@@ -1643,7 +1663,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-064",
@@ -1715,7 +1735,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-066",
         "FR-PRJ-012",
@@ -1728,7 +1750,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-067",
@@ -2025,7 +2047,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-078",
         "FR-PRJ-001",
@@ -2034,7 +2058,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-079",
@@ -2050,7 +2074,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+      ],
       "tags": [
         "AT-079",
         "FR-PRJ-008",
@@ -2059,7 +2085,7 @@
       ],
       "runner_profile": "v5-wp-02",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-080",

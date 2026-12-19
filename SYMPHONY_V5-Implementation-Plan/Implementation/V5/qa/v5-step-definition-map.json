@@ -66,6 +66,45 @@
     ],
     "AT-081": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+    ],
+    "AT-006": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-007": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-010": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-011": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-013": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-030": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-031": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-059": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-061": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-063": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-066": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-078": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
+    ],
+    "AT-079": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
     ]
   },
   "implementation_states": {
@@ -90,6 +129,19 @@
     "AT-057": "IMPLEMENTED",
     "AT-058": "IMPLEMENTED",
     "AT-062": "IMPLEMENTED",
-    "AT-081": "IMPLEMENTED"
+    "AT-081": "IMPLEMENTED",
+    "AT-006": "NOT_IMPLEMENTED",
+    "AT-007": "NOT_IMPLEMENTED",
+    "AT-010": "NOT_IMPLEMENTED",
+    "AT-011": "NOT_IMPLEMENTED",
+    "AT-013": "NOT_IMPLEMENTED",
+    "AT-030": "NOT_IMPLEMENTED",
+    "AT-031": "NOT_IMPLEMENTED",
+    "AT-059": "NOT_IMPLEMENTED",
+    "AT-061": "NOT_IMPLEMENTED",
+    "AT-063": "NOT_IMPLEMENTED",
+    "AT-066": "NOT_IMPLEMENTED",
+    "AT-078": "NOT_IMPLEMENTED",
+    "AT-079": "NOT_IMPLEMENTED"
   }
 }

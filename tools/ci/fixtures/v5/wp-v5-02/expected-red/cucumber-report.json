@@ -1,0 +1,110 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "symphony-v5-c01-—-site-registration,-land-use-authority-and-configurable-land-threshold;at-078-—-site-and-activity-area-enrolment-with-land-authority",
+        "keyword": "Scenario",
+        "line": 20,
+        "name": "AT-078 — Site and activity-area enrolment with land authority",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 4157586900
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1756500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 21,
+            "name": "an authorised tenant user enrolling a site",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-02-geography.steps.ts:136"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1362196699
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 22,
+            "name": "the site and its areas are recorded",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-02-geography.steps.ts:136"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 157700
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 23,
+            "name": "geometry/description, area, use, source, effective dates and available land-use-right evidence are captured at enrolment, with holder, grantor, coverage and validation status",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-02-geography.steps.ts:136"
+            }
+          },
+          {
+            "result": {
+              "status": "failed",
+              "duration": 2625200,
+              "error_message": "AssertionError [ERR_ASSERTION]: AT-078: site and project geography behavior assertion: expected HTTP 201, received 404.\n\n404 !== 201\n\n    + expected - actual\n\n    -404\n    +201\n\n    at V5GeographyWorld.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-02-geography.steps.ts:150:10)"
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "assert title deeds, Chief/Headman letters, leases, licences and consents are recorded as evidence types without assuming legal sufficiency; boundary changes create history and do not rewrite prior project activity locations.",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-02-geography.steps.ts:136"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 835699
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AT-078",
+            "line": 19
+          },
+          {
+            "name": "@FR-PRJ-001",
+            "line": 19
+          },
+          {
+            "name": "@FR-PRJ-002",
+            "line": 19
+          },
+          {
+            "name": "@FR-GEO-002",
+            "line": 19
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "symphony-v5-c01-—-site-registration,-land-use-authority-and-configurable-land-threshold",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Symphony V5 C01 — Site registration, land-use authority and configurable land threshold",
+    "tags": [],
+    "uri": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\features\\c01_acceptance.feature"
+  }
+]

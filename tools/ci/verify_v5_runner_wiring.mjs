@@ -34,7 +34,14 @@ assert.ok(wp01RedSelection.tag_expression.includes('@AT-001'), 'WP-V5-01 AT-001 
 assert.ok(!wp01RedSelection.tag_expression.includes('@AT-002'), 'WP-V5-01 test-only red run must not execute unrelated acceptance scenarios.');
 assert.ok(wp01RedSelection.step_definition_paths.includes('SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts'), 'WP-V5-01 must load its executable API contract steps.');
 assert.equal(inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-01').length, 21, 'WP-V5-01 green acceptance must retain its complete 21-scenario inventory.');
-const futureScenarios = inventory.scenarios.filter((scenario) => !['WP-V5-00', 'WP-V5-01'].includes(scenario.work_package));
-assert.ok(futureScenarios.length > 0, 'Future V5 work packages must retain their scenario inventory.');
-assert.ok(futureScenarios.every((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE'), 'Scenarios owned by future V5 work packages must remain individually non-executable.');
-console.log('PASS V5 Cucumber configuration, WP-V5-00 and WP-V5-01 tag/step selection, full WP-V5-01 green scope, and partial future-WP readiness.');
+const wp02Manifest = JSON.parse(readFileSync('tools/ci/gate-manifests/v5-wp-02.json', 'utf8'));
+validateV5WpStartManifest(wp02Manifest, { root: process.cwd(), inventory });
+assert.equal(wp02Manifest.implementation_status, 'NOT_STARTED', 'WP-V5-02 test readiness cannot imply product behavior implementation.');
+assert.deepEqual(wp02Manifest.expected_red.scenario_ids, ['AT-078'], 'WP-V5-02 start gate must target AT-078 for expected-red.');
+assert.ok(inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-02')
+  .every((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE'),
+'WP-V5-02 tests must be executable while product scenarios remain not implemented.');
+const futureScenarios = inventory.scenarios.filter((scenario) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02'].includes(scenario.work_package));
+assert.equal(futureScenarios.length, 64, 'Only WPs after WP-V5-02 remain future/non-executable.');
+assert.ok(futureScenarios.every((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE'), 'Scenarios owned by later WPs must remain individually non-executable.');
+console.log('PASS V5 Cucumber configuration, WP-V5-00/01 accepted wiring, WP-V5-02 test-only readiness, and later-WP non-executable state.');
