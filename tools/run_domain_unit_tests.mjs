@@ -1,15 +1,12 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { configuredTestOpenBao, startTestOpenBao } from './test-openbao.mjs';
+import { configuredDomainUnitTestOpenBao, startTestOpenBao } from './test-openbao.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const vitest = path.join(root, 'node_modules', 'vitest', 'vitest.mjs');
 const testEnvironment = { ...process.env, DATA_MODE: 'test', SYNTHETIC_ONLY: 'true' };
-const reusable = configuredTestOpenBao({
-  ...testEnvironment,
-  USE_CONFIGURED_TEST_OPENBAO: process.env.USE_CONFIGURED_TEST_OPENBAO,
-});
+const reusable = configuredDomainUnitTestOpenBao(testEnvironment);
 const openBao = reusable ?? await startTestOpenBao();
 
 try {
