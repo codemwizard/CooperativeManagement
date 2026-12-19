@@ -2,10 +2,10 @@
 
 **Historical candidate:** `46376ef23cc9488a4656550e06284d56cfa1dbaa`
 **Historical disposition:** Development exit accepted; hosted CI pass was owner-reported without a run ID or artifact URL.
-**Current evidence candidate:** `cb8187c5fac267f69f7aa2fce35408f8ab3682dc`
-**Current disposition:** Local technical checks pass and evidence is assembled; formal exit remains pending exact-candidate hosted CI, independent review and owner exit record.
+**Current evidence candidate:** `cb8187c5fac267f69f7aa2fce35408f8ab3682dc` (hosted CI verified on `7e1608c4f2f3f9bf380548087b2816fcd3cae254`; branch HEAD `c85ec99f95826a8dfdb1bb51934168eacfe71aec`)
+**Current disposition:** **DEVELOPMENT EXIT ACCEPTED** — independent review (`evidence/v5/wp-v5-01/review/review-record.md`) and owner exit decision (`evidence/v5/wp-v5-01/candidate/exit-decision.md`, signed by Mwiza) are complete.
 **Scope:** WP-V5-01 primary acceptance scope and explicitly accepted support scenarios.  
-**Next serial work package:** WP-V5-02 — Sites, land authority and project geography.
+**Next serial work package:** WP-V5-02 — Sites, land authority and project geography (predecessor dependency cleared).
 
 This closeout records development completion only. It does not approve the draft BRD/PRS/SDD, live provider configuration, QA/UAT, pilot or release.
 

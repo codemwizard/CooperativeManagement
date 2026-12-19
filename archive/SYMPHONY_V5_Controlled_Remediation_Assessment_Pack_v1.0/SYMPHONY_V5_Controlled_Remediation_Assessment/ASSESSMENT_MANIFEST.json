@@ -1,0 +1,16 @@
+{
+  "document_id": "SYM-V5-REM-001",
+  "version": "1.0",
+  "assessment_date": "2026-12-17",
+  "source_archive": "Prototype.zip",
+  "source_archive_sha256": "233eb81385f95f1f6cc75c849d07aeae49f31071ef870f9742d982298fee1330",
+  "canonical_register_sha256": "125103bdaf0d669dcd285058fe80258fe1bd363a971dfc8a8eabcae7c27da55a",
+  "prior_tracker_sha256": "eaad6694ae8f63c3ef54216b06f83b6098fa8ab0b8281f7ace92e2d883404f61",
+  "items_assessed": 55,
+  "files": [
+    "SYMPHONY_V5_CONTROLLED_DECISION_IMPLEMENTATION_REMEDIATION_ASSESSMENT_v1.0.md",
+    "SYMPHONY_V5_CONTROLLED_DECISION_IMPLEMENTATION_REMEDIATION_ASSESSMENT_v1.0.pdf",
+    "SYMPHONY_V5_CONTROLLED_DECISION_IMPLEMENTATION_REMEDIATION_ASSESSMENT_v1.0.yaml"
+  ],
+  "important": "The replacement YAML is an assessment overlay and preserves source status fields; it does not close decisions."
+}
