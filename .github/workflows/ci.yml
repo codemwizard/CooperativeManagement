@@ -602,7 +602,7 @@ jobs:
   selected-phase-gate:
     name: Execute selected phase/WP gate manifest
     needs: phase-routing
-    if: needs.phase-routing.outputs.phase_gate != 'phase1-closure' && needs.phase-routing.outputs.phase_gate != 'phase2-process' && !startsWith(needs.phase-routing.outputs.phase_gate, 'v5-wp-')
+    if: needs.phase-routing.outputs.phase_gate != 'phase1-closure' && needs.phase-routing.outputs.phase_gate != 'phase2-process' && needs.phase-routing.outputs.phase_gate != 'phase2-post-merge' && !startsWith(needs.phase-routing.outputs.phase_gate, 'v5-wp-')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
