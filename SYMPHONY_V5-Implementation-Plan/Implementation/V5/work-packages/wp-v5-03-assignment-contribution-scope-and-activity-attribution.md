@@ -36,6 +36,8 @@ Project assignments, versioned scopes, activity locations/participants, member c
 
 See the [WP-V5-03 gate-opening dry run](../qa/WP-V5-03-START-GATE-DRY-RUN.md) for the scenario matrix and the pre-product expected-red sequence.
 
+**Start gate:** `V5-WP-START` passed for candidate `8faab1087d92bed382eb0e7eb43bbc93c7bc46b9` (hosted run `50670657634`). Expected-red evidence is accepted. WP-V5-03 product implementation has not started.
+
 ## 5. Design contracts and implementation constraints
 
 | PRS ID | SDD design location | Owning component | Persistence | Commands/events | API contract | Acceptance |

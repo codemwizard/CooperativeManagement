@@ -235,10 +235,13 @@
   ],
   "composite_scenario_ids": [],
   "start_gate_resolution": {
-    "status": "EXPECTED_RED_ACCEPTED_HOSTED_CHECK_PENDING",
+    "status": "RESOLVED_FOR_RECORDED_CANDIDATE",
     "check": "V5-WP-START",
-    "candidate_sha": "",
-    "hosted_run_id": null,
-    "expected_red_status": "EXPECTED_RED_ACCEPTED"
+    "candidate_sha": "8faab1087d92bed382eb0e7eb43bbc93c7bc46b9",
+    "hosted_run_id": "50670657634",
+    "expected_red_status": "EXPECTED_RED_ACCEPTED",
+    "hosted_gate_status": "PASS",
+    "hosted_artifact": "v5-wp-start-preflight-8faab1087d92bed382eb0e7eb43bbc93c7bc46b9",
+    "hosted_artifact_access": "AVAILABLE_AUTHENTICATED_DOWNLOAD_REQUIRED"
   }
 }

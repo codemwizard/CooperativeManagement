@@ -3,7 +3,15 @@
   "version": "1.0.0",
   "work_package": "WP-V5-03",
   "status": "SCOPE_RECONCILED_GATE_CANDIDATE",
-  "start_gate_status": "LOCAL_EXPECTED_RED_ACCEPTED_HOSTED_V5_WP_START_PENDING",
+  "start_gate_status": "RESOLVED_FOR_RECORDED_CANDIDATE",
+  "start_gate_resolution": {
+    "check": "V5-WP-START",
+    "candidate_sha": "8faab1087d92bed382eb0e7eb43bbc93c7bc46b9",
+    "hosted_run_id": "50670657634",
+    "status": "PASS",
+    "hosted_artifact": "v5-wp-start-preflight-8faab1087d92bed382eb0e7eb43bbc93c7bc46b9",
+    "artifact_content_retrieval": "NOT_AVAILABLE_WITHOUT_AUTHENTICATED_GITHUB_ACCESS"
+  },
   "serial_order": 4,
   "primary_qa_cards": [
     "C03",

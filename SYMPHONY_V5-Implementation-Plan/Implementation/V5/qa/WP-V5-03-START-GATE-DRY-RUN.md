@@ -3,7 +3,7 @@
 **Date:** 20 December 2026  
 **Branch:** `codex/phase2/wp-v5-03-assignment-contribution-scope-and-activity-attribution`  
 **Base:** local `main` at `eec90a1` (WP-V5-02 implementation and accepted exit are present)  
-**Disposition:** Local `V5-WP-START` preflight passed. AT-010 produced exactly the declared single behavior assertion failure, and the report/result/summary were uploaded to SeaweedFS and read back with matching SHA-256 digests. A commit-pinned snapshot is prepared for CI. Hosted `V5-WP-START` is still pending, so the start gate is not yet resolved. No WP-V5-03 product behavior was changed.
+**Disposition:** `V5-WP-START` is resolved for candidate `8faab1087d92bed382eb0e7eb43bbc93c7bc46b9`. Hosted run `50670657634` reported the V5 WP start job successful. AT-010 produced exactly the declared single behavior assertion failure; report/result/summary were uploaded to SeaweedFS and read back with matching SHA-256 digests. No WP-V5-03 product behavior was changed.
 
 ## Dry-run findings
 
@@ -15,7 +15,7 @@
 | WP card ownership | Correction required | The old acceptance list mixed WP-V5-00/01 scenarios with WP-V5-03 scenarios. The card now identifies eight primary scenarios, predecessor support scenarios, and AT-061/AT-079 composite slices separately. |
 | Start-gate manifest | Local checks pass | `tools/ci/gate-manifests/v5-wp-03.json` declares all eight primary scenarios and selects only AT-010 for expected-red. The hosted fixture is hash pinned and local validators pass. |
 | Step-definition dry run | Pass for gate stage | AT-010 is bound to the real API server boundary in a dedicated test-only file. The other seven remain intentionally unbound and must be added before full WP acceptance. |
-| Hosted CI route | Ready for candidate | The current workflow routes this branch pattern to the V5 WP start job. Hosted acceptance still requires a commit and push after local expected-red evidence is accepted. |
+| Hosted CI route | Pass | Run `50670657634` routed candidate `8faab1087d92bed382eb0e7eb43bbc93c7bc46b9`; the V5 WP start job concluded `success`. GitHub lists retained artifact `v5-wp-start-preflight-8faab1087d92bed382eb0e7eb43bbc93c7bc46b9`. Its archive requires authenticated GitHub access, unavailable in this session, so only run/job metadata was independently read. |
 | Local test services | Pass for expected-red | SeaweedFS S3 is reachable on loopback, owner initialization verified both buckets, CI identity can access the candidate bucket, and free space was about 5.1 GB at verification. The expected-red upload/read-back succeeded. The hosted workflow provisions its own isolated PostgreSQL/PostGIS test service. |
 
 ## Scenario matrix to carry into the manifest and tests
@@ -46,7 +46,7 @@ The PRS gives the required outcome, but tests need explicit defaults for these m
 
 These are implementation defaults for synthetic development. Any decision that would claim legal authority, live agreement sufficiency, or approved commercial allocation policy remains subject to its canonical owner decision.
 
-## Completed local gate steps and hosted step remaining
+## Gate resolution
 
 1. **Complete:** reconciled eight primary scenarios/twelve requirements and supporting/composite slices in the card, scope JSON, manifest and inventory.
 2. **Complete:** bound AT-010 to a synthetic authorized request at `POST /shared-allocations`; missing route returned 404 and failed only the declared behavior assertion.
@@ -54,7 +54,7 @@ These are implementation defaults for synthetic development. Any decision that w
 4. **Complete:** manifest records `EXPECTED_RED_ACCEPTED` / `NOT_STARTED`, C03/C06 ownership, all eight contracts, synthetic-only boundary and SeaweedFS policy.
 5. **Complete locally:** WP03 scope, focused step-definition dry run, inventory, manifests, runner wiring, workflow routing and process contract checks pass.
 6. **Complete locally:** uploaded expected-red artifacts to SeaweedFS, read them back and verified hashes; snapshot is pinned for hosted verification.
-7. **Remaining:** commit and push the test-only candidate, require hosted `V5-WP-START` success on that exact SHA, and inspect its retained artifact. Product behavior remains gated on that pass.
+7. **Complete:** candidate `8faab1087d92bed382eb0e7eb43bbc93c7bc46b9` was pushed; hosted run `50670657634` passed the V5 WP start job. GitHub retained the preflight artifact listed above. Its contents could not be downloaded because artifact archives require authenticated GitHub access in this session. Product implementation remains not started and may proceed after this gate pass.
 
 ## Full WP-V5-03 implementation and exit sequence
 
