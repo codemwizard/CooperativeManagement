@@ -164,11 +164,11 @@ describe('V5 process acceptance inventory', () => {
       .toThrow(/implementation_state is stale/);
   });
 
-  it('tracks WP-V5-02 implementation separately from its accepted expected-red start evidence', () => {
+  it('tracks WP-V5-02 accepted implementation separately from its expected-red start evidence', () => {
     const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-02.json'), 'utf8'));
     const inventory = JSON.parse(readFileSync(path.join(root, manifest.inventory_path), 'utf8'));
     const selected = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-02');
-    expect(manifest.implementation_status).toBe('IN_PROGRESS');
+    expect(manifest.implementation_status).toBe('IMPLEMENTED');
     expect(manifest.expected_red.scenario_ids).toEqual(['AT-078']);
     expect(selected).toHaveLength(9);
     expect(selected.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE')).toHaveLength(7);

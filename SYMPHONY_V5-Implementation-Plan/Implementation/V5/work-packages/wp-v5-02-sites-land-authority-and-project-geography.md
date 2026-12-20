@@ -3,7 +3,7 @@
 **Document ID:** SYMPHONY-WP-V5-02-001  
 **Version:** 2.0 DRAFT  
 **Date:** 14 December 2026  
-**Status:** Controlled downstream draft; owner, architecture, legal/policy and QA approvals remain outstanding.  
+**Status:** Controlled downstream specification draft; WP-V5-02 development exit is accepted, while formal owner, architecture, legal/policy and QA specification approvals remain outstanding.
 **Authority:** BRD v2.0 → PRS v2.0 → SDD v2.0.  
 **Source repository:** `Prototype.zip` supplied in this conversation; archive SHA-256 recorded in the implementation baseline.
 
@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** DEVELOPMENT EXIT ACCEPTED (independent review `evidence/v5/wp-v5-02/review/review-record.md` and owner exit decision `evidence/v5/wp-v5-02/candidate/exit-decision.md`, signed by Mwiza, recorded against candidate `b5450b84a4b97d6f9563ff3e85105bc0bf935e35` and hosted CI `7d2cf1ea63ae0550f7d1c7c9b568c06a6f396dbe`, runs `50577572455` and `50577575502`). See [local and hosted acceptance](../qa/WP-V5-02-LOCAL-SLICE-ACCEPTANCE.md) and [exit evidence manifest](../../../../../evidence/v5/wp-v5-02/manifest/exit-evidence-manifest.json). WP-V5-03 is cleared to start in serial order. Formal BRD/PRS/SDD, PB-01 authority sufficiency, specialist decisions (`WP02-DEC-01`, `03`, `04`, `05`, `06`), and QA/UAT/release approvals remain separate.
+- **Implementation status:** DEVELOPMENT EXIT ACCEPTED / CLOSED (independent review `evidence/v5/wp-v5-02/review/review-record.md` and signed owner exit decision `evidence/v5/wp-v5-02/candidate/exit-decision.md`, recorded against candidate `b5450b84a4b97d6f9563ff3e85105bc0bf935e35` and hosted CI `7d2cf1ea63ae0550f7d1c7c9b568c06a6f396dbe`, runs `50577572455` and `50577575502`). See [local and hosted acceptance](../qa/WP-V5-02-LOCAL-SLICE-ACCEPTANCE.md) and [exit evidence manifest](../../../../evidence/v5/wp-v5-02/manifest/exit-evidence-manifest.json). WP-V5-03 is cleared to start in serial order. Formal BRD/PRS/SDD, PB-01 authority sufficiency, specialist decisions (`WP02-DEC-01`, `03`, `04`, `05`, `06`), and QA/UAT/release approvals remain separate.
 - **Serial order:** 3 of 9
 - **Primary QA cards:** C01; C02; C05
 - **Dependencies:** WP-V5-00; WP-V5-01

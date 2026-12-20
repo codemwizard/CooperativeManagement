@@ -1,5 +1,7 @@
 # WP-V5-02 Acceptance Scenario Review and Implementation Resolution
 
+**Final disposition (20 December 2026): WP-V5-02 development exit ACCEPTED / CLOSED.** The current decision is recorded in the [signed owner exit decision](../../../evidence/v5/wp-v5-02/candidate/exit-decision.md), [independent review](../../../evidence/v5/wp-v5-02/review/review-record.md) and [evidence manifest](../../../evidence/v5/wp-v5-02/manifest/exit-evidence-manifest.json). Historical assessment sections below describe the state at their recorded dates; they do not supersede the final disposition in §12.
+
 **Document ID:** SYMPHONY-WP-V5-02-AT-RES-001  
 **Version:** 1.0  
 **Date:** 19 December 2026  
@@ -536,8 +538,12 @@ This is a resolution of the scenario assessment into a delivery plan. It is not 
 
 The ownership corrections in this assessment have been applied to the master traceability matrix, V5 traceability summary, WP-V5-02/03/06/07 cards, acceptance inventory, scope reconciliation, step-definition map, start-gate manifests, and gate/runner verifiers. Seven ATs are selected as WP-V5-02 primary; AT-061 and AT-079 remain explicit, non-executable cross-WP parent scenarios; AT-010, AT-013, AT-063 and AT-066 are assigned to their recommended later WPs and remain non-executable until those WPs provide their own steps. The [carry-forward register](V5-AT-CARRY-FORWARD-REGISTER.md) routes the full behaviors and decision dependencies to future agents.
 
-The recorded hosted `V5-WP-START` passed on candidate `25aa504fd4d6353db45e0c146bd1d62cc89b17be`, run `50526759902`, after expected-red evidence acceptance. The reconciled working-tree preflight also passed locally on 20 December 2026: WP-V5-02 scope, seven-primary Cucumber step-definition dry-run, inventory, CI manifests, runner wiring, workflow routing, SeaweedFS reachability and accepted expected-red pointer retrieval/hash verification. The hosted check has not been rerun for the revised mapping. The WP-V5-02 behavior dry-run was only a mapping check (7 scenarios and 42 steps skipped); it is not behavior evidence or WP acceptance.
+The recorded hosted `V5-WP-START` passed on candidate `25aa504fd4d6353db45e0c146bd1d62cc89b17be`, run `50526759902`, after expected-red evidence acceptance. Hosted runs `50577572455` and `50577575502` passed the reconciled start gate and WP-V5-02 behavior on candidate `7d2cf1ea63ae0550f7d1c7c9b568c06a6f396dbe`. Final hosted regression acceptance also passed for Phase 0, Phase 1, restricted-role database integration and legacy E2E. The WP-V5-02 behavior dry-run mentioned above was only a mapping check; the later hosted Cucumber evidence is the behavior result.
 
-The open specification and policy matters in §8 remain open. No formal Product Owner, legal/policy, architecture or QA approval is implied by these record changes.
+The open specification and policy matters in §8 remain open for their named decisions and live activation. They do not block or reopen the accepted WP-V5-02 development exit.
+
+## 12. Final development exit disposition — 20 December 2026
+
+WP-V5-02 development exit is **ACCEPTED / CLOSED**. The independent review (`evidence/v5/wp-v5-02/review/review-record.md`) and signed owner decision (`evidence/v5/wp-v5-02/candidate/exit-decision.md`) accept candidate `b5450b84a4b97d6f9563ff3e85105bc0bf935e35`, based on the exit manifest and hosted CI runs `50577572455` and `50577575502` for implementation SHA `7d2cf1ea63ae0550f7d1c7c9b568c06a6f396dbe`. All seven primary WP-V5-02 scenarios passed (42/42 steps), along with the WP-owned PostGIS integration slices and required hosted regression gates. AT-061/AT-079 parent composites remain pending their downstream slices; PB-01 and WP02-DEC-01/03/04/05/06 remain pre-live approval matters. WP-V5-03 is the next serial work package.
 
 **Initial review method (19 December 2026):** static document and source inspection; no test suite, migration, hosted pipeline or application behaviour was executed at that time. Follow-up ownership/preflight validation is recorded in §11.

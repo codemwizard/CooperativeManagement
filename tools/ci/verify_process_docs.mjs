@@ -23,8 +23,8 @@ assert.match(plan, /512 KiB maximum/);
 assert.match(governance, /Phase 2/i, 'Governance model must define the project phase boundary.');
 assert.match(status, /hosted runs[\s\S]*?does not establish `V5-WP-START` readiness/i);
 assert.match(status, /EN-CI-05B/);
-assert.match(status, /WP-V5-02 \| \*\*(?:IN_PROGRESS|IMPLEMENTATION CHECKS PASS; DEVELOPMENT EXIT PENDING|DEVELOPMENT EXIT ACCEPTED)\*\*/,
-  'WP-V5-02 status must reflect a valid WP-V5-02 lifecycle state.');
+assert.match(status, /WP-V5-02 \| \*\*DEVELOPMENT EXIT ACCEPTED\*\*/,
+  'WP-V5-02 development exit is accepted and must not regress to a pending lifecycle state.');
 assert.ok(inventory.scenarios.some((scenario) => scenario.work_package === 'WP-V5-02' && scenario.implementation_state === 'NOT_IMPLEMENTED'), 'Status must retain planned, non-implemented successor scenarios in the machine-readable inventory.');
 assert.match(plan, /v5-acceptance-inventory.json/);
 assert.match(plan, /v5-bdd-runner.mjs/);

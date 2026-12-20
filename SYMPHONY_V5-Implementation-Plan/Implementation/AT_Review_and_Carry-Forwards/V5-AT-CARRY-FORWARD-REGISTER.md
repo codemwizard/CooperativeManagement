@@ -8,9 +8,11 @@
 
 ## WP-V5-02 start-gate disposition
 
-**Resolved for the recorded candidate** `25aa504fd4d6353db45e0c146bd1d62cc89b17be`: hosted `V5-WP-START` run `50526759902` passed after expected-red evidence was accepted. After ownership reconciliation, the current working-tree preflight passed locally on 20 December 2026, including WP scope, seven primary step-definition dry-run, inventory, CI manifests, runner wiring, workflow routing, SeaweedFS reachability and expected-red pointer retrieval/hash verification. No hosted check has run for this revised working-tree mapping. This gate decision authorizes WP-V5-02 work; it does not close product acceptance, WP exit, or the open policy/specification decisions below.
+**Start gate:** resolved. Hosted `V5-WP-START` run `50526759902` passed on test-only candidate `25aa504fd4d6353db45e0c146bd1d62cc89b17be` after expected-red evidence was accepted. The reconciled mapping also passed the hosted start gate in runs `50577572455` and `50577575502` on implementation candidate `7d2cf1ea63ae0550f7d1c7c9b568c06a6f396dbe`. **WP-V5-02 development exit: ACCEPTED / CLOSED** on review candidate `b5450b84a4b97d6f9563ff3e85105bc0bf935e35`; see [the signed exit decision](../../../evidence/v5/wp-v5-02/candidate/exit-decision.md), [independent review](../../../evidence/v5/wp-v5-02/review/review-record.md), and [evidence manifest](../../../evidence/v5/wp-v5-02/manifest/exit-evidence-manifest.json). PB-01 and specialist decisions still constrain live activation, while the carry-forward scenarios below remain assigned to WP-V5-03/06/07.
 
 ## Start here for the next implementation agent
+
+WP-V5-02 is closed for development exit. The next serial package is WP-V5-03; agents working there must preserve the ownership and composite boundaries below. Open legal/policy decisions are not WP-V5-02 implementation work and do not revoke the accepted development exit.
 
 1. Read this register and the [WP-V5-02 scenario resolution](WP-V5-02-AT-Scenario-Resolution.md).
 2. Read the [Phase and WP Governance and Execution Model](../PHASE_AND_WP_GOVERNANCE_AND_EXECUTION_MODEL.md), [Implementation Sequence](../V5/IMPLEMENTATION_SEQUENCE.md), and [WP-V5-02 card](../V5/work-packages/wp-v5-02-sites-land-authority-and-project-geography.md).
