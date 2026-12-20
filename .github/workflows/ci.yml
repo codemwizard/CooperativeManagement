@@ -613,6 +613,8 @@ jobs:
         run: |
           node tools/bootstrap_wp1_5_database.mjs
           npx playwright install --with-deps chromium
+      - name: Apply candidate migrations for Phase 1 regression
+        run: npm run db:migrate:test
       - name: Run the Phase 1 behavior-only regression manifest
         run: npm run verify:phase1:regression
       - name: Revoke temporary migration membership and verify test roles

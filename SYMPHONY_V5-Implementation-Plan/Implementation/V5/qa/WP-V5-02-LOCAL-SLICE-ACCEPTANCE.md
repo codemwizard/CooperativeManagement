@@ -2,7 +2,7 @@
 
 **Date:** 20 December 2026  
 **Environment:** Local synthetic test data; PostgreSQL 18 with PostGIS 3.7  
-**Status:** Local acceptance and preflight checks passed on 20 December 2026; not a hosted implementation check, independent review, or WP exit.
+**Status:** Local acceptance passed, and the hosted V5 implementation job passed on 20 December 2026; overall hosted CI remains failed on separate restricted-role DB and Phase 1 regression jobs. Independent review and WP exit are pending.
 
 ## WP-owned composite slices
 
@@ -25,7 +25,7 @@ node --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env ../..
 
 Result: **1 test file passed, 1 test passed**. The test uses synthetic tenants and site geometry. It does not approve the current lifecycle transition table for live use.
 
-The seven primary Cucumber scenarios are recorded in `artifacts/v5/bdd/WP-V5-02/cucumber-report.json` (7 scenarios, 42 steps passed, zero skipped). The local `V5-WP-START` preflight passed after loading the local CI development identity; SeaweedFS retrieval and accepted expected-red pointer hash verification passed. The hosted start check remains the previously recorded run `50526759902` on candidate `25aa504fd4d6353db45e0c146bd1d62cc89b17be`; no hosted implementation check was run for this working tree.
+The seven primary Cucumber scenarios are recorded in `artifacts/v5/bdd/WP-V5-02/cucumber-report.json` (7 scenarios, 42 steps passed, zero skipped). The local `V5-WP-START` preflight passed after loading the local CI development identity; SeaweedFS retrieval and accepted expected-red pointer hash verification passed. The original hosted start check passed in run `50526759902` on start-gate candidate `25aa504fd4d6353db45e0c146bd1d62cc89b17be`. The hosted V5 job then passed both start preflight and implementation behavior acceptance on exact candidate `7fa8135c40ad744a578b097885047990d95027f9` in run `50575116201`. The overall workflow run failed in separate restricted-role DB and Phase 1 behavior regression jobs; their raw logs remain unavailable to this session. No WP exit is claimed.
 
 ## Regression and verifier results
 
