@@ -36,7 +36,7 @@ assert.ok(wp01RedSelection.step_definition_paths.includes('SYMPHONY_V5-Implement
 assert.equal(inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-01').length, 21, 'WP-V5-01 green acceptance must retain its complete 21-scenario inventory.');
 const wp02Manifest = JSON.parse(readFileSync('tools/ci/gate-manifests/v5-wp-02.json', 'utf8'));
 validateV5WpStartManifest(wp02Manifest, { root: process.cwd(), inventory });
-assert.equal(wp02Manifest.implementation_status, 'IN_PROGRESS', 'WP-V5-02 must record that its implementation slice has begun.');
+assert.equal(wp02Manifest.implementation_status, 'IMPLEMENTED', 'WP-V5-02 accepted development exit must be reflected in its manifest.');
 assert.deepEqual(wp02Manifest.expected_red.scenario_ids, ['AT-078'], 'WP-V5-02 start gate must target AT-078 for expected-red.');
 const wp02Owned = inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-02');
 assert.deepEqual(wp02Owned.filter((scenario) => wp02Manifest.primary_scenario_ids.includes(scenario.scenario_id)).map((scenario) => scenario.scenario_id).sort(), wp02Manifest.primary_scenario_ids.slice().sort());

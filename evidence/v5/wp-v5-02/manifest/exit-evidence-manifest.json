@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-02",
+  "record_type": "candidate_exit_evidence_manifest",
+  "candidate": {
+    "full_sha": "b5450b84a4b97d6f9563ff3e85105bc0bf935e35",
+    "branch": "codex/phase2/wp-v5-02-sites-land-authority-geography",
+    "worktree_clean_at_freeze": true,
+    "hosted_ci_implementation_sha": "7d2cf1ea63ae0550f7d1c7c9b568c06a6f396dbe",
+    "hosted_ci_merge_sha": "4175dfc6a0f71d42f1374ab43045e03fbd460d13"
+  },
+  "specification_baseline": {
+    "brd": "v2.0 DRAFT",
+    "prs": "v2.0 DRAFT",
+    "sdd": "v2.0 DRAFT",
+    "process": "PROCESS_AND_CI_REMEDIATION_PLAN.md; WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md"
+  },
+  "disposition": "DEVELOPMENT_EXIT_ACCEPTED",
+  "acceptance_scope": {
+    "primary_requirements": [
+      "FR-GEO-001",
+      "FR-GEO-002",
+      "FR-GEO-003",
+      "FR-PRJ-001",
+      "FR-PRJ-002",
+      "FR-PRJ-003",
+      "FR-PRJ-004",
+      "FR-PRJ-008"
+    ],
+    "primary_scenarios": [
+      "AT-006",
+      "AT-007",
+      "AT-011",
+      "AT-030",
+      "AT-031",
+      "AT-059",
+      "AT-078"
+    ],
+    "primary_scenario_count": 7,
+    "composite_slices_verified": [
+      "AT-061/GEO",
+      "AT-079/LIFECYCLE"
+    ],
+    "carry_forward_parent_wps": [
+      "WP-V5-03",
+      "WP-V5-06",
+      "WP-V5-07"
+    ]
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "Windows (local) / Ubuntu (hosted CI)",
+    "postgres": "18.0",
+    "postgis": "3.7",
+    "data_mode": "test",
+    "external_providers_called": false,
+    "fixture_profile": "synthetic tenants, sites, areas, and land-use authority attestations"
+  },
+  "checks": [
+    {
+      "id": "bdd-primary",
+      "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/ci/v5-bdd-runner.mjs WP-V5-02",
+      "exit_code": 0,
+      "result": "PASS",
+      "scenarios": 7,
+      "steps": {
+        "passed": 42,
+        "failed": 0,
+        "skipped": 0,
+        "undefined": 0,
+        "pending": 0
+      }
+    },
+    {
+      "id": "postgis-integration",
+      "command": "vitest run src/__tests__/site-geography.postgres.integration.test.ts --reporter=verbose (workspace @symphony/api)",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 1,
+      "tests_passed": 1
+    },
+    {
+      "id": "api-suite",
+      "command": "npm run test:api --workspace @symphony/api (with .env.local)",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 20,
+      "files_skipped": 1,
+      "tests_passed": 78,
+      "tests_skipped": 1
+    },
+    {
+      "id": "api-typecheck",
+      "command": "npm run typecheck --workspace @symphony/api",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "domain-unit",
+      "command": "npm run test:unit --workspace @symphony/domain",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 23,
+      "tests_passed": 265
+    },
+    {
+      "id": "migration-gate",
+      "command": "npm run test:db:migrations",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 3,
+      "tests_passed": 22
+    },
+    {
+      "id": "wp-scope-inventory-runner-decisions",
+      "command": "npm run verify:v5:wp02-scope; npm run verify:v5:wp-step-definitions -- WP-V5-02; npm run verify:v5:inventory; npm run verify:v5:runner-wiring; npm run verify:v5:evidence; npm run verify:v5:decisions; npm run verify:process-docs",
+      "exit_code": 0,
+      "result": "PASS",
+      "primary_scenarios": 7,
+      "inventory_scenarios": 99,
+      "canonical_decisions": 55,
+      "history_events": 56
+    },
+    {
+      "id": "wp-start-and-red-evidence-retrieval",
+      "command": "npm run verify:v5:wp-start -- WP-V5-02",
+      "exit_code": 0,
+      "result": "PASS",
+      "development_store": "SeaweedFS candidate bucket",
+      "expected_red_pointer_sha256": "8b213c47f1b9570bfa2d29b45fb05b1cbce22e4fe2f20032fa19b80ebb9795cc"
+    }
+  ],
+  "hosted_ci": {
+    "implementation_sha": "7d2cf1ea63ae0550f7d1c7c9b568c06a6f396dbe",
+    "merge_sha": "4175dfc6a0f71d42f1374ab43045e03fbd460d13",
+    "push_run_id": "50577572455",
+    "pr_run_id": "50577575502",
+    "retained_evidence_dir": "CI-Results/CI-Phase2-Errors/WP-V5-02/WP-V5-02-CI_Pass",
+    "status": "PASS",
+    "phase1_regression_jobs_passed": 15,
+    "playwright_e2e_passed": 35
+  },
+  "open_decisions": [
+    "PB-01 (legal authority validation / sufficiency)",
+    "WP02-DEC-01",
+    "WP02-DEC-03",
+    "WP02-DEC-04",
+    "WP02-DEC-05",
+    "WP02-DEC-06"
+  ],
+  "independent_review": {
+    "status": "ACCEPTED",
+    "record": "evidence/v5/wp-v5-02/review/review-record.md"
+  },
+  "exit_decision": {
+    "status": "ACCEPTED",
+    "record": "evidence/v5/wp-v5-02/candidate/exit-decision.md",
+    "signed_by": "Mwiza"
+  }
+}

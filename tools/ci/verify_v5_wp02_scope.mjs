@@ -25,7 +25,7 @@ assert.deepEqual(reconciliation.scenario_ids.slice().sort(), selected.map((item)
 assert.equal(reconciliation.scenario_count, expectedPrimaryScenarios.length);
 assert.equal(manifest.expected_scenarios, expectedPrimaryScenarios.length);
 assert.deepEqual(selected.map((item) => item.scenario_id).sort(), expectedPrimaryScenarios.slice().sort());
-assert.equal(manifest.implementation_status, 'IN_PROGRESS');
+assert.equal(manifest.implementation_status, 'IMPLEMENTED', 'WP-V5-02 development exit is accepted; preserve the accepted expected-red record as historical start-gate evidence.');
 assert.equal(reconciliation.boundary.product_behavior_changed, false);
 assert.deepEqual(manifest.expected_red.scenario_ids, ['AT-078']);
 assert.equal(manifest.test_boundary.path, 'apps/api/src/server.ts');

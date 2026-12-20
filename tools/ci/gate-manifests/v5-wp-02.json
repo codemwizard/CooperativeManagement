@@ -5,7 +5,7 @@
   "phase": 2,
   "work_package": "WP-V5-02",
   "status": "EXPECTED_RED_ACCEPTED",
-  "implementation_status": "IN_PROGRESS",
+  "implementation_status": "IMPLEMENTED",
   "source": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-02-sites-land-authority-and-project-geography.md",
   "work_package_card_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-02-sites-land-authority-and-project-geography.md",
   "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-02-[a-z0-9]+(?:-[a-z0-9]+)*$",
