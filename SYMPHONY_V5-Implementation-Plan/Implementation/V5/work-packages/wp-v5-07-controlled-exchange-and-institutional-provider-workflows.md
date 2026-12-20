@@ -24,19 +24,23 @@ Source-side projections, snapshot packages, recipient imports, indicator aggrega
 
 ## 3. Primary requirement coverage
 
-`FR-EXT-005`, `FR-EXT-006`, `FR-EXT-007`, `FR-EXT-008`, `FR-EXT-009`, `FR-EXT-010`, `FR-TA-001`, `FR-TA-002`, `FR-TA-003`, `FR-TA-004`, `FR-TA-005`, `FR-TEN-001`, `FR-XCH-001`, `FR-XCH-002`, `FR-XCH-003`, `FR-XCH-004`
+`FR-EXT-005`, `FR-EXT-006`, `FR-EXT-007`, `FR-EXT-008`, `FR-EXT-009`, `FR-EXT-010`, `FR-TA-001`, `FR-TA-002`, `FR-TA-003`, `FR-TA-004`, `FR-TA-005`, `FR-TEN-001`, `FR-XCH-001`, `FR-XCH-002`, `FR-XCH-003`, `FR-XCH-004`, `FR-PRJ-011`, `FR-PRJ-012`
 
 ## 4. Acceptance coverage
 
-`AT-020`, `AT-040`, `AT-065`, `AT-074`, `AT-013`, `AT-055`, `AT-075`, `AT-022`, `AT-066`, `AT-054`, `AT-041`, `AT-060`, `AT-063`, `AT-064`, `AT-028`, `AT-042`, `AT-043`
+`AT-020`, `AT-040`, `AT-065`, `AT-074`, `AT-055`, `AT-075`, `AT-022`, `AT-066`, `AT-054`, `AT-041`, `AT-060`, `AT-063`, `AT-064`, `AT-028`, `AT-042`, `AT-043`
+
+`AT-013` is owned by WP-V5-06/F01. WP-V5-07 may consume its facility outputs as a downstream monitoring dependency; this card does not claim AT-013 acceptance ownership.
 
 ## 5. Design contracts and implementation constraints
 
 | PRS ID | SDD design location | Owning component | Persistence | Commands/events | API contract | Acceptance |
 | --- | --- | --- | --- | --- | --- | --- |
+| FR-PRJ-011 | §3; §4.7–4.8; §8.3; §11.2 | Source-Generated Project Projection | `disclosure_authorisations`; `projection_profiles`; `projection_runs`; `issued_packages` | `Disclosure.Authorise`; `Projection.Run`; `Package.Issue` / corresponding events | `/exchange/disclosures/*`; `/exchange/projection-profiles/*`; `/exchange/projection-runs/*`; `/exchange/packages/*` | AT-028; AT-063 |
+| FR-PRJ-012 | §3.3; §4.7–4.8; §8.5; §11.2 | TA/Remediation Project Workflow | `provider_assignments`; `provider_submissions`; `projection_runs`; `imported_packages` | `ProviderSubmission.Create`; `Submission.Review` / corresponding events | `/provider/tasks/*`; `/provider/submissions/*` | AT-066 |
 | FR-EXT-005 | §3; §4.7–4.8; §8.3–8.5; §11.2; §6.2–6.3 | Source-Generated Partner Projection/Package | `disclosure_authorisations`; `projection_profiles`; `projection_runs`; `issued_packages`; `imported_packages` | `Disclosure.Authorise`; `Projection.Run`; `Package.Issue/Import` / corresponding events | `/exchange/disclosures/*`; `/exchange/projection-profiles/*`; `/exchange/projection-runs/*`; `/exchange/packages/*` | AT-020; AT-040; AT-065 |
 | FR-EXT-006 | §4.8; §9.5.1; §11.2; §6.2–6.3 | Lender Evidence Request and Dossier | `lender_evidence_requests`; `lender_dossiers`; `lender_review_events`; `lender_questions`; `lender_responses`; `lender_decision_status_records` | `LenderEvidenceRequest.Record`; `LenderDossier.Assemble`; `LenderQuestion.Record`; `LenderResponse.Record`; `LenderDecisionStatus.Record` / corresponding events | `/lender-workflows/requests/*`; `/lender-workflows/dossiers/*`; `/lender-workflows/questions/*`; `/lender-workflows/responses/*`; `/lender-workflows/decision-status/*` | AT-074 |
-| FR-EXT-007 | §4.8; §9.5.1; §9.8; §11.1; §6.2–6.3 | Facility Monitoring Evidence | `facility_records`; `facility_monitoring_events`; `facility_covenant_observations` | `FacilityMonitoringEvent.Record` / `FacilityMonitoringEventRecorded` | `/facilities/*`; `/facility-monitoring/*` | AT-013 |
+| FR-EXT-007 | §4.8; §9.5.1; §9.8; §11.1; §6.2–6.3 | Facility Monitoring Evidence | `facility_records`; `facility_monitoring_events`; `facility_covenant_observations` | `FacilityMonitoringEvent.Record` / `FacilityMonitoringEventRecorded` | `/facilities/*`; `/facility-monitoring/*` | AT-013 facility-output dependency only; primary AT-013 owner is WP-V5-06/F01 |
 | FR-EXT-008 | §4.8; §9.5.1; §9.5; §11.1; §6.2–6.3 | Sponsor Cohort and Outcome Indicators | `sponsor_cohorts`; `funded_interventions`; `indicator_definitions`; `indicator_observations`; `indicator_reports` | `SponsorCohort.Record`; `FundedIntervention.Record`; `IndicatorDefinition.Publish`; `IndicatorObservation.Record`; `IndicatorReport.Generate` / corresponding events | `/sponsor-cohorts/*`; `/funded-interventions/*`; `/indicators/definitions/*`; `/indicators/observations/*`; `/indicator-reports/*` | AT-055 |
 | FR-EXT-009 | §4.1; §4.8; §9.5.1; §11.1; §6.2–6.3 | Agreement-Scoped Enterprise Affiliation | `enterprise_affiliations`; `affiliation_agreements`; `affiliation_events` | `Affiliation.Propose`; `Affiliation.Approve`; `Affiliation.End` / corresponding events | `/affiliations/*` | AT-075 |
 | FR-EXT-010 | §4.8; §9.5.1; §9.8; §6.2–6.3; §11.1 | Cooperative Guarantee Support Record | `guarantee_support_records`; `guarantee_instruments`; `guarantee_obligations`; `guarantee_events` | `GuaranteeSupport.Record` / `GuaranteeSupportRecorded`; no guarantee-issuance command | `/guarantee-support/*` | AT-022 |

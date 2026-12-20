@@ -110,7 +110,7 @@ describe.skipIf(!adminDatabaseUrl || !appDatabaseUrl)('WP1.4 terminal conflict r
       "SELECT current_database() AS database_name, current_setting('server_version_num') AS server_version_num, current_user AS database_role",
     );
     expect(identity.rows[0]?.database_name.endsWith('_test')).toBe(true);
-    expect(Number(identity.rows[0]?.server_version_num)).toBe(180000);
+    expect(Math.floor(Number(identity.rows[0]?.server_version_num) / 10000)).toBe(18);
     expect(process.env['DATA_MODE']).toBe('test');
     const appIdentity = await commandPool.query<{ database_name: string; database_role: string }>(
       'SELECT current_database() AS database_name, current_user AS database_role',

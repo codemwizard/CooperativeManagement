@@ -16,29 +16,78 @@
     "kind": "domain_command_bus",
     "path": "packages/domain/src/kernel/command-bus.ts",
     "export": "CommandBus.dispatchOperational",
-    "assertions": ["deterministic_validation_rejection", "no_aggregate_write", "no_event_write", "no_ledger_write"],
+    "assertions": [
+      "deterministic_validation_rejection",
+      "no_aggregate_write",
+      "no_event_write",
+      "no_ledger_write"
+    ],
     "activity_api_implementation_work_package": "WP-V5-03"
   },
   "scenario_contracts": [
     {
       "scenario_id": "AT-004",
       "primary_requirement_id": "DOM-001",
-      "covered_requirement_ids": ["DOM-001", "FR-PRJ-006", "FR-ACT-001"],
+      "covered_requirement_ids": [
+        "DOM-001",
+        "FR-PRJ-006",
+        "FR-ACT-001"
+      ],
       "owning_qa_card": "C06",
       "expected_outcome": "behavior_assertion_failure"
     }
   ],
   "supporting_scenarios": [
-    { "scenario_id": "AT-010", "work_package": "WP-V5-02", "owning_qa_card": "C06" },
-    { "scenario_id": "AT-006", "work_package": "WP-V5-02", "owning_qa_card": "C02" },
-    { "scenario_id": "AT-007", "work_package": "WP-V5-02", "owning_qa_card": "C02" },
-    { "scenario_id": "AT-001", "work_package": "WP-V5-01", "owning_qa_card": "B01" },
-    { "scenario_id": "AT-008", "work_package": "WP-V5-01", "owning_qa_card": "C03" },
-    { "scenario_id": "AT-062", "work_package": "WP-V5-01", "owning_qa_card": "C03" },
-    { "scenario_id": "AT-066", "work_package": "WP-V5-02", "owning_qa_card": "X01" },
-    { "scenario_id": "AT-022", "work_package": "WP-V5-07", "owning_qa_card": "F01" },
-    { "scenario_id": "AT-030", "work_package": "WP-V5-02", "owning_qa_card": "C02" },
-    { "scenario_id": "AT-059", "work_package": "WP-V5-02", "owning_qa_card": "C01" }
+    {
+      "scenario_id": "AT-010",
+      "work_package": "WP-V5-03",
+      "owning_qa_card": "C06"
+    },
+    {
+      "scenario_id": "AT-006",
+      "work_package": "WP-V5-02",
+      "owning_qa_card": "C02"
+    },
+    {
+      "scenario_id": "AT-007",
+      "work_package": "WP-V5-02",
+      "owning_qa_card": "C02"
+    },
+    {
+      "scenario_id": "AT-001",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "B01"
+    },
+    {
+      "scenario_id": "AT-008",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "C03"
+    },
+    {
+      "scenario_id": "AT-062",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "C03"
+    },
+    {
+      "scenario_id": "AT-066",
+      "work_package": "WP-V5-07",
+      "owning_qa_card": "X01"
+    },
+    {
+      "scenario_id": "AT-022",
+      "work_package": "WP-V5-07",
+      "owning_qa_card": "F01"
+    },
+    {
+      "scenario_id": "AT-030",
+      "work_package": "WP-V5-02",
+      "owning_qa_card": "C02"
+    },
+    {
+      "scenario_id": "AT-059",
+      "work_package": "WP-V5-02",
+      "owning_qa_card": "C01"
+    }
   ],
   "non_bdd_checks": [
     "npm run verify:v5:wp00-scope",

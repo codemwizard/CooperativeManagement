@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 import { After, Before, Given, Then, When, setDefaultTimeout } from '@cucumber/cucumber';
 import pg from 'pg';
+import { provisionPostgisForTestDatabase } from './provision_test_postgis.mjs';
 import { CredentialLifecycleService } from '@symphony/domain/identity/credential-lifecycle';
 import { createAuthComposition } from '../apps/api/src/authentication-composition.js';
 import { buildApiServer } from '../apps/api/src/server.js';
@@ -57,6 +58,8 @@ Before({ tags: liveTag }, async function (this: SymphonyWorld) {
   const admin = new pg.Pool({ connectionString: adminBase, max: 3 });
   const quoted = `"${database.replaceAll('"', '""')}"`;
   await admin.query(`CREATE DATABASE ${quoted}`);
+  const isolatedAdminUrl = new URL(adminBase); isolatedAdminUrl.pathname = `/${database}`;
+  await provisionPostgisForTestDatabase(isolatedAdminUrl.toString());
   const migrationRole = decodeURIComponent(new URL(migrationBase).username);
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(migrationRole)) throw new Error('Migration role is not a valid PostgreSQL identifier.');
   await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quoted} TO "${migrationRole}"`);
@@ -73,7 +76,6 @@ Before({ tags: liveTag }, async function (this: SymphonyWorld) {
     await admin.query(`DROP DATABASE IF EXISTS ${quoted}`).catch(() => undefined);
     throw new Error(`WP1.6 isolated PostgreSQL migrations failed: ${migrated.stderr}\n${migrated.stdout}`);
   }
-  const isolatedAdminUrl = new URL(adminBase); isolatedAdminUrl.pathname = `/${database}`;
   const isolatedAppUrl = new URL(appBase); isolatedAppUrl.pathname = `/${database}`;
   const state: LiveState = {
     admin: new pg.Pool({ connectionString: isolatedAdminUrl.toString(), max: 3 }),

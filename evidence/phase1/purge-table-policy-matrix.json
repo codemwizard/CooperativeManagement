@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Current migration inventory through 0061, including WP-V5-01 tenant-owned identity, project, and recipient-observation tables; all deletion entries remain tenant-scoped.",
+  "source": "Current migration inventory through 0068, including WP-V5-01 and WP-V5-02 tenant-owned site/project/geography records; all deletion entries remain tenant-scoped.",
   "status": "WP4.1 read-only preflight passed; WP4.2 targets one deterministic synthetic tenant with auth-session history preserved by scoped revocation/unlink",
   "target": {
     "database": "symphony_phase1_test",
@@ -24,6 +24,20 @@
     "all tables/row policies below are acknowledged"
   ],
   "delete_dependency_order": [
+    "land_eligibility_assessment_components",
+    "project_lifecycle_versions",
+    "land_overlap_review_findings",
+    "project_funding_arrangements",
+    "project_site_areas",
+    "land_use_authority_attestations",
+    "project_sites",
+    "land_eligibility_assessments",
+    "site_responsible_parties",
+    "site_water_sources",
+    "site_area_boundary_versions",
+    "land_use_authorities",
+    "site_areas",
+    "sites",
     "bank_account_verification_assessments",
     "company_governance_profiles",
     "identity_delegations",
@@ -469,6 +483,76 @@
       "table": "verification_findings",
       "disposition": "delete_test_tenant_rows_only",
       "predicate": "EXISTS (SELECT 1 FROM symphony.verification_assignments a JOIN symphony.evidence_items i ON i.id = a.evidence_item_id JOIN symphony.organizations o ON o.id = i.organization_id WHERE a.id = assignment_id AND a.evidence_version_id = evidence_version_id AND o.tenant_id::text = NULLIF(current_setting('app.tenant_id', true), ''))"
+    },
+    {
+      "table": "sites",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "site_areas",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "site_area_boundary_versions",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "land_use_authorities",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "land_use_authority_attestations",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "site_water_sources",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "site_responsible_parties",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "project_sites",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "project_site_areas",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "project_funding_arrangements",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "land_eligibility_assessments",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "land_eligibility_assessment_components",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "project_lifecycle_versions",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "land_overlap_review_findings",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     }
   ],
   "preserve_tables": [
@@ -525,6 +609,11 @@
       "table": "tenants",
       "disposition": "preserve_fixed_synthetic_tenant_anchor",
       "reason": "Keep the fixed synthetic tenant row as the stable purge scope anchor so preserved append-only security attempts and other retained control-plane evidence keep valid tenant references. Fail closed if its name conflicts; create it only when absent."
+    },
+    {
+      "table": "land_threshold_policies",
+      "disposition": "preserve_global_threshold_policy_catalogue",
+      "reason": "The versioned threshold policy is shared configuration and must not be deleted with tenant test data."
     }
   ],
   "audit_ledger": {

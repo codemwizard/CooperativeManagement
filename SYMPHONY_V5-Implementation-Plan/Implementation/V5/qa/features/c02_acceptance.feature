@@ -14,7 +14,7 @@ Scenario: AT-007 — One site used by multiple projects
   Given one site with separately demarcated areas
   When two distinct projects link to that site/areas
   Then both projects are valid and remain separately owned and scoped
-  And assert one project’s costs, stock and activities do not leak to the other.
+  And assert each project retains its own separately recorded funding arrangement and project-site association; costs, stock and activities remain in the AT-061/WP-V5-03/WP-V5-06 integrated acceptance scope.
 
 @AT-030 @FR-PRJ-003 @FR-PRJ-004 @FR-GEO-001 @FR-GEO-002 @DOM-010
 Scenario: AT-030 — Multi-site project activation

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { startTestOpenBao } from './test-openbao.mjs';
+import { provisionPostgisForTestDatabase } from './provision_test_postgis.mjs';
 import { assertDisposableDatabaseAdministrator, roleContractErrors } from './phase0-migration-role.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -116,6 +117,7 @@ try {
   if (collision.rowCount) throw new Error('Refusing to reuse an existing WP6.2 temporary database name.');
   await admin.query(`CREATE DATABASE ${quoteIdentifier(database)}`);
   created = true;
+  await provisionPostgisForTestDatabase(setDatabase(adminBase, database).toString());
   await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quoteIdentifier(database)} TO symphony_migrator`);
   await admin.query(`GRANT CONNECT ON DATABASE ${quoteIdentifier(database)} TO symphony_app, symphony_phase1_purger`);
   await admin.query(`COMMENT ON DATABASE ${quoteIdentifier(database)} IS ${quoteLiteral(marker)}`);

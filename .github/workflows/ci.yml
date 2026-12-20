@@ -77,7 +77,7 @@ jobs:
       - run: npm ci
       - name: Verify the local PostgreSQL lifecycle commands
         run: npm run db:start && npm run db:stop
-      - name: Start the isolated PostgreSQL 18.0 test service
+      - name: Start the isolated PostgreSQL 18/PostGIS 3.7 test service
         run: npm run db:test:start
       - name: Provision WP1.5 ephemeral roles
         run: node tools/bootstrap_wp1_5_database.mjs
@@ -271,7 +271,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:18.0-alpine
+        image: postgis/postgis:18-3.7-alpine
         env:
           POSTGRES_DB: symphony_test
           POSTGRES_USER: symphony
@@ -476,6 +476,11 @@ jobs:
       V5_PHASE_GATE: ${{ needs.phase-routing.outputs.phase_gate }}
       V5_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
       V5_TEST_ONLY_SHA: ${{ github.sha }}
+      DATA_MODE: test
+      NODE_ENV: test
+      SYNTHETIC_ONLY: 'true'
+      PHASE1_TEST_ADMIN_DATABASE_URL: postgresql://symphony:symphony_dev@localhost:5433/symphony_test
+      MIGRATION_TEST_DATABASE_URL: postgresql://symphony_migrator:migrator_dev@localhost:5433/symphony_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -490,6 +495,23 @@ jobs:
           test "$(command -v npm)" = "$NPM_BIN"
           npm --version
       - run: npm ci
+      - name: Start isolated PostgreSQL 18/PostGIS test database
+        run: |
+          npm run db:test:start
+          healthy=false
+          for attempt in {1..60}; do
+            if pg_isready -h localhost -p 5433 -U symphony -d symphony_test >/dev/null; then healthy=true; break; fi
+            sleep 1
+          done
+          if [ "$healthy" != true ]; then
+            echo 'PostgreSQL test service did not become healthy within 60 seconds.'
+            exit 1
+          fi
+      - name: Provision isolated WP1.5 test roles
+        id: v5-db-bootstrap
+        run: node tools/bootstrap_wp1_5_database.mjs
+      - name: Apply candidate migrations to the isolated test database
+        run: npm run db:migrate:test
       - name: Select the classifier-routed work package
         run: |
           wp_suffix="${V5_PHASE_GATE##*-}"
@@ -516,6 +538,12 @@ jobs:
             artifacts/v5/wp-v5-*/expected-red/**
           if-no-files-found: warn
           retention-days: 90
+      - name: Revoke temporary migration membership and verify test roles
+        if: always() && steps.v5-db-bootstrap.outcome == 'success'
+        run: node tools/finalize_wp1_5_database.mjs
+      - name: Stop isolated PostgreSQL test database
+        if: always()
+        run: npm run db:test:stop
 
   phase1-regression:
     name: Phase 1 behavior regression without historical closure
@@ -524,7 +552,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:18.0-alpine
+        image: postgis/postgis:18-3.7-alpine
         env:
           POSTGRES_DB: symphony_test
           POSTGRES_USER: symphony
@@ -585,6 +613,8 @@ jobs:
         run: |
           node tools/bootstrap_wp1_5_database.mjs
           npx playwright install --with-deps chromium
+      - name: Apply candidate migrations for Phase 1 regression
+        run: npm run db:migrate:test
       - name: Run the Phase 1 behavior-only regression manifest
         run: npm run verify:phase1:regression
       - name: Revoke temporary migration membership and verify test roles

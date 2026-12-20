@@ -115,6 +115,15 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
         const quotedMigrationRole = `"${migrationRole.replaceAll('"', '""')}"`;
         await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quotedDatabase} TO ${quotedMigrationRole}`);
         await admin.query(`GRANT CONNECT ON DATABASE ${quotedDatabase} TO symphony_app`);
+        const isolatedAdminUrl=new URL(adminDatabaseUrl);
+        isolatedAdminUrl.pathname=`/${isolatedDatabaseName}`;
+        const isolatedAdmin=new pg.Client({connectionString:isolatedAdminUrl.toString()});
+        await isolatedAdmin.connect();
+        try {
+          const postgis=await isolatedAdmin.query("SELECT default_version FROM pg_available_extensions WHERE name='postgis'");
+          expect(postgis.rows[0]?.default_version).toMatch(/^3\.7/);
+          await isolatedAdmin.query('CREATE EXTENSION IF NOT EXISTS postgis');
+        } finally { await isolatedAdmin.end(); }
         const isolatedUrl = new URL(migrationBaseUrl);
         isolatedUrl.pathname = `/${isolatedDatabaseName}`;
         testDatabaseUrl = isolatedUrl.toString();
@@ -226,6 +235,12 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
       let fixture: pg.Client | undefined;
       try {
         await admin.query(`CREATE DATABASE ${quotedDatabase}`);
+        const isolatedAdminUrl=new URL(adminDatabaseUrl!);
+        isolatedAdminUrl.pathname=`/${upgradeName}`;
+        const isolatedAdmin=new pg.Client({connectionString:isolatedAdminUrl.toString()});
+        await isolatedAdmin.connect();
+        try { await isolatedAdmin.query('CREATE EXTENSION IF NOT EXISTS postgis'); }
+        finally { await isolatedAdmin.end(); }
         const migrationUser = decodeURIComponent(new URL(migrationBaseUrl!).username);
         await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quotedDatabase} TO "${migrationUser.replaceAll('"', '""')}"`);
         const migrationUrl = new URL(migrationBaseUrl!);
@@ -795,6 +810,74 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
         "SELECT rule_value::text AS value FROM symphony.membership_rules WHERE organization_id IS NULL AND rule_type = 'allow_minor_members' ORDER BY id LIMIT 1",
       );
       expect(membership.rows[0]?.value).toBe('false');
+    });
+
+    it('installs the WP-V5-02 geography tables with forced tenant RLS and append-only grants', async () => {
+      const expectedTables = [
+        'sites', 'site_areas', 'site_area_boundary_versions', 'land_use_authorities',
+        'land_use_authority_attestations', 'site_water_sources','site_responsible_parties','project_sites', 'project_site_areas',
+        'project_funding_arrangements', 'land_eligibility_assessments',
+        'land_eligibility_assessment_components','project_lifecycle_versions', 'land_overlap_review_findings',
+      ];
+      const tables = await pool.query<{
+        relname: string; rls_enabled: boolean; rls_forced: boolean;
+        can_select: boolean; can_insert: boolean; can_update: boolean; can_delete: boolean; can_truncate: boolean;
+      }>(
+        `SELECT relation.relname, relation.relrowsecurity AS rls_enabled,
+                relation.relforcerowsecurity AS rls_forced,
+                has_table_privilege('symphony_app', relation.oid, 'SELECT') AS can_select,
+                has_table_privilege('symphony_app', relation.oid, 'INSERT') AS can_insert,
+                has_table_privilege('symphony_app', relation.oid, 'UPDATE') AS can_update,
+                has_table_privilege('symphony_app', relation.oid, 'DELETE') AS can_delete,
+                has_table_privilege('symphony_app', relation.oid, 'TRUNCATE') AS can_truncate
+           FROM pg_catalog.pg_class AS relation
+           JOIN pg_catalog.pg_namespace AS namespace ON namespace.oid = relation.relnamespace
+          WHERE namespace.nspname = 'symphony' AND relation.relname = ANY($1::text[])
+          ORDER BY relation.relname`,
+        [expectedTables],
+      );
+      expect(tables.rows.map((row) => row.relname)).toEqual([...expectedTables].sort());
+      expect(tables.rows.every((row) => row.rls_enabled && row.rls_forced)).toBe(true);
+      expect(tables.rows.every((row) => row.can_select && row.can_insert)).toBe(true);
+      expect(tables.rows.every((row) => !row.can_update && !row.can_delete && !row.can_truncate)).toBe(true);
+
+      const policies = await pool.query<{ tablename: string; permissive: string; policyname: string }>(
+        `SELECT tablename, permissive, policyname FROM pg_catalog.pg_policies
+          WHERE schemaname = 'symphony' AND tablename = ANY($1::text[])
+          ORDER BY tablename, policyname`,
+        [expectedTables],
+      );
+      for (const table of expectedTables) {
+        expect(policies.rows.filter((policy) => policy.tablename === table).map((policy) => policy.permissive).sort())
+          .toEqual(['PERMISSIVE', 'RESTRICTIVE']);
+      }
+      const spatial=await pool.query<{version:string;area_hectares:string;contiguous:boolean;adjoining_pair_contiguous:boolean;overlap_union_hectares:string}>(
+        `WITH g AS (SELECT ord,ST_SetSRID(ST_GeomFromText(wkt),4326) geom FROM unnest(ARRAY[
+          'POLYGON((28 -15,28.003 -15,28.003 -15.003,28 -15.003,28 -15))',
+          'POLYGON((28.003 -15,28.006 -15,28.006 -15.003,28.003 -15.003,28.003 -15))',
+          'POLYGON((28.020 -15,28.023 -15,28.023 -15.003,28.020 -15.003,28.020 -15))'
+        ]) WITH ORDINALITY AS pieces(wkt,ord)), u AS (SELECT ST_UnaryUnion(ST_Collect(geom)) geom,
+          ST_UnaryUnion(ST_Collect(geom) FILTER(WHERE ord<3)) pair_geom FROM g)
+        SELECT PostGIS_Full_Version() AS version,ST_Area(geom::geography)/10000 AS area_hectares,
+          ST_NumGeometries(ST_CollectionExtract(geom,3))=1 AS contiguous,
+          ST_NumGeometries(ST_CollectionExtract(pair_geom,3))=1 AS adjoining_pair_contiguous,
+          ST_Area(ST_UnaryUnion(ST_Collect(ARRAY[geom,geom]))::geography)/10000 AS overlap_union_hectares FROM u`);
+      expect(spatial.rows[0]?.version).toContain('POSTGIS="3.7.0');
+      expect(Number(spatial.rows[0]?.area_hectares)).toBeGreaterThan(30);
+      expect(spatial.rows[0]?.contiguous).toBe(false); // one adjoining pair plus one remote parcel forms two land units
+      expect(spatial.rows[0]?.adjoining_pair_contiguous).toBe(true);
+      expect(Number(spatial.rows[0]?.overlap_union_hectares)).toBeCloseTo(Number(spatial.rows[0]?.area_hectares),6);
+      const policy=await pool.query<{id:string;version:number;threshold_hectares:string;status:string;synthetic_only:boolean;source_reference:string|null;effective_from:string|null;approving_authority:string|null}>(
+        `SELECT id,version,threshold_hectares,status,synthetic_only,source_reference,effective_from::text,approving_authority
+           FROM symphony.land_threshold_policies WHERE id='wp-v5-02-default' ORDER BY version`);
+      expect(policy.rows).toEqual([
+        {id:'wp-v5-02-default',version:1,threshold_hectares:'5.000000',status:'provisional',synthetic_only:true,
+          source_reference:'WP-V5-02 development baseline before PB-02 reconciliation',effective_from:'2026-12-20',
+          approving_authority:'Development policy record; superseded by version 2'},
+        {id:'wp-v5-02-default',version:2,threshold_hectares:'5.000000',status:'approved',synthetic_only:false,
+          source_reference:'BRD v2.0 §6.1; PRS v2.0 §4.2 and PB-02 (CLOSED)',effective_from:'2026-12-14',
+          approving_authority:'Product Owner decision recorded in the v2.0 business requirements baseline'},
+      ]);
     });
 
     it('installs the WP1.1 receipt schema constraints', async () => {

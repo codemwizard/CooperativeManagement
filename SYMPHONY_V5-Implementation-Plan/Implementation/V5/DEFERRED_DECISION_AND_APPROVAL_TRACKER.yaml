@@ -1488,8 +1488,9 @@ decisions:
       PB-01."
     decision_status: CLOSED_IN_SOURCE_REGISTER
     current_status: CLOSED
-    why_pending: Canonical register marks the design decision closed; implementation
-      verification remains separately unassessed.
+    why_pending: PB-02 design is CLOSED in the canonical PRS. WP-V5-02
+      implementation is tested; live project activation remains subject to the
+      separate land-authority validation decision PB-01 and release gates.
     competence_or_authority_required: Product Owner and the qualified discipline or
       accountable stakeholder identified by the canonical source; names remain
       unassigned until recorded.
@@ -1499,7 +1500,7 @@ decisions:
       - Canonical decision register entry PB-02; reconcile affected
         requirements, scenarios and WP against the traceability matrix before
         closure.
-    implementation_state: NOT_ASSESSED
+    implementation_state: TESTED
     interim_implementation_treatment: Apply the resolved design direction with
       configurable thresholds and synthetic evidence; do not infer legal
       sufficiency.
@@ -1519,8 +1520,12 @@ decisions:
       Non-contiguous parcels and activity hubs do not aggregate into eligibility
       area. Legal sufficiency of land-use evidence remains separately open under
       PB-01."
-    implementation_and_verification_references: []
-    activation_state: DISABLED
+    implementation_and_verification_references:
+      - migrations/0069_wp_v5_02_lifecycle_cancellation_and_policy_provenance.sql
+      - apps/api/src/site-repository.ts
+      - apps/api/src/__tests__/site-geography.postgres.integration.test.ts
+      - SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/WP-V5-02-LOCAL-SLICE-ACCEPTANCE.md
+    activation_state: CONFIGURABLE_NOT_LIVE
     decision_owner_confirmation: PENDING
     source_register_sha256: 125103bdaf0d669dcd285058fe80258fe1bd363a971dfc8a8eabcae7c27da55a
   - source_id: PB-03

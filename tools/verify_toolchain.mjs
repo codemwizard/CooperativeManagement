@@ -44,7 +44,7 @@ try {
     process.exitCode = 1;
   } else {
     const expected = JSON.parse(expectedText);
-    console.log(`PASS: Node ${process.versions.node}, npm ${npmVersion}, PostgreSQL ${expected.postgresqlVersion} (package build ${expected.postgresqlPackageVersion}).`);
+    console.log(`PASS: Node ${process.versions.node}, npm ${npmVersion}, PostgreSQL ${expected.postgresqlVersion}, PostGIS ${expected.postgisVersion}.`);
   }
 } catch (error) {
   console.error(`Toolchain verification failed: ${error instanceof Error ? error.message : String(error)}`);

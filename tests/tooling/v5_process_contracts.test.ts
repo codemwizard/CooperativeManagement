@@ -17,14 +17,19 @@ describe('V5 process acceptance inventory', () => {
     expect(validated.scenario_count).toBeGreaterThan(90);
     expect(validated.scenario_count).toBe(inventory.scenarios.length);
     expect(inventory.scenarios.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id).sort()).toEqual([
-      'AT-001', 'AT-002', 'AT-003', 'AT-004', 'AT-005', 'AT-008', 'AT-014', 'AT-015', 'AT-021', 'AT-023',
-      'AT-025', 'AT-027', 'AT-028', 'AT-029', 'AT-047', 'AT-049', 'AT-050', 'AT-056', 'AT-057', 'AT-058',
-      'AT-062', 'AT-081',
+      'AT-001', 'AT-002', 'AT-003', 'AT-004', 'AT-005', 'AT-006', 'AT-007', 'AT-008', 'AT-011', 'AT-014', 'AT-015', 'AT-021', 'AT-023',
+      'AT-025', 'AT-027', 'AT-028', 'AT-029', 'AT-030', 'AT-031', 'AT-047', 'AT-049', 'AT-050', 'AT-056',
+      'AT-057', 'AT-058', 'AT-059', 'AT-062', 'AT-078', 'AT-081',
     ]);
     const wp01 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-01');
     expect(wp01.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')).toBe(true);
-    const futureWps = inventory.scenarios.filter((scenario: { work_package: string }) => !['WP-V5-00', 'WP-V5-01'].includes(scenario.work_package));
-    expect(futureWps).toHaveLength(77);
+    const wp02 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-02');
+    expect(wp02).toHaveLength(9);
+    expect(wp02.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE')).toHaveLength(7);
+    expect(wp02.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED')).toHaveLength(7);
+    expect(wp02.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toHaveLength(2);
+    const futureWps = inventory.scenarios.filter((scenario: { work_package: string }) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02'].includes(scenario.work_package));
+    expect(futureWps).toHaveLength(68);
     expect(futureWps.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE')).toBe(true);
     expect(inventory.scenarios.every((scenario: { result?: unknown }) => scenario.result === undefined)).toBe(true);
     expect(inventory.scenarios.find((scenario: { scenario_id: string }) => scenario.scenario_id === 'AT-019')?.work_package).toBe('WP-V5-08');
@@ -159,6 +164,18 @@ describe('V5 process acceptance inventory', () => {
       .toThrow(/implementation_state is stale/);
   });
 
+  it('tracks WP-V5-02 implementation separately from its accepted expected-red start evidence', () => {
+    const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-02.json'), 'utf8'));
+    const inventory = JSON.parse(readFileSync(path.join(root, manifest.inventory_path), 'utf8'));
+    const selected = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-02');
+    expect(manifest.implementation_status).toBe('IN_PROGRESS');
+    expect(manifest.expected_red.scenario_ids).toEqual(['AT-078']);
+    expect(selected).toHaveLength(9);
+    expect(selected.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE')).toHaveLength(7);
+    expect(selected.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED')).toHaveLength(7);
+    expect(selected.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toHaveLength(2);
+  });
+
   it('rejects a WP start manifest that reassigns scenario ownership or omits selected scenarios', () => {
     const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
     const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-00.json'), 'utf8'));
@@ -176,8 +193,8 @@ describe('V5 process acceptance inventory', () => {
   it('rejects edits and reordering in the canonical decision history chain', () => {
     const trackerRoot = path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5');
     const events = readFileSync(path.join(trackerRoot, 'decision-tracker-history.jsonl'), 'utf8').trim().split(/\r?\n/).map((line) => JSON.parse(line));
-    expect(events).toHaveLength(55);
-    expect(validateDecisionHistory(events).event_count).toBe(55);
+    expect(events).toHaveLength(56);
+    expect(validateDecisionHistory(events).event_count).toBe(56);
     expect(validateDecisionTracker({ root }).decision_count).toBe(55);
     const edited = structuredClone(events);
     edited[0].payload.current_status = 'APPROVED';

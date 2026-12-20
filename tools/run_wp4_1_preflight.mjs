@@ -6,6 +6,7 @@ import path from 'node:path';
 import pg from 'pg';
 import { fileURLToPath } from 'node:url';
 import { preflightPurgeTarget, PurgePreflightError, PURGE_TARGET } from '../packages/db/src/purge-target-guard.ts';
+import { provisionPostgisForTestDatabase } from './provision_test_postgis.mjs';
 
 const { Client, Pool } = pg;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -95,6 +96,7 @@ try {
   await admin.query(`CREATE ROLE ${quoteIdentifier(PURGE_TARGET.role)} LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(purgerPassword)}`);
   await admin.query('GRANT symphony_outbox_writer TO symphony_migrator');
   await admin.query(`CREATE DATABASE ${quoteIdentifier(PURGE_TARGET.database)}`);
+  await provisionPostgisForTestDatabase(databaseUrl(adminBase, basePort, PURGE_TARGET.database).toString());
   await admin.query(`REVOKE CONNECT ON DATABASE postgres FROM PUBLIC`);
   await admin.query(`REVOKE CONNECT ON DATABASE template1 FROM PUBLIC`);
   await admin.query(`REVOKE CONNECT ON DATABASE ${quoteIdentifier(PURGE_TARGET.database)} FROM PUBLIC`);

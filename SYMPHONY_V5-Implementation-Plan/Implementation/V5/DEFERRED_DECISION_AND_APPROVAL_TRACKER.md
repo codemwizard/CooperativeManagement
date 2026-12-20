@@ -1,6 +1,6 @@
 # Deferred Decision and Approval Tracker
 
-Decision tracker SHA-256: 733a4e9bd68c08c7c96c113da1f1fc095fee7287f4a32aa8d0109361d4d60046
+Decision tracker SHA-256: 68df470375f65b23d5c05abb1b49a87b878ae2dfcd47c051e138c98c5c1d859c
 
 Canonical source: `SYMPHONY_V5-Implementation-Plan/05_CONSOLIDATED_DECISION_REGISTER_v2.0_DRAFT.md`
 Canonical register SHA-256: `125103bdaf0d669dcd285058fe80258fe1bd363a971dfc8a8eabcae7c27da55a`
@@ -41,7 +41,7 @@ Tracked canonical IDs: 55
 | OD-09 | Define indicator package schema, version, provenance, import integrity and aggregation lineage in downstream specifications. | DEFERRED_FOR_DEVELOPMENT | NOT_STARTED | CONFIGURABLE_NOT_LIVE | Follow the recorded design direction; use synthetic or replaceable configuration and preserve live-use restrictions. |
 | OD-10 | Keep these IDs consistent across the PRS, SDD and Master Traceability Matrix; regenerate downstream artefacts from the approved core documents after sign-off. | DEFERRED_FOR_DEVELOPMENT | NOT_STARTED | CONFIGURABLE_NOT_LIVE | Follow the recorded design direction; use synthetic or replaceable configuration and preserve live-use restrictions. |
 | PB-01 | Model configurable authority types and synthetic evidence; do not claim legal sufficiency. | RELEASE_BLOCKED | NOT_STARTED | DISABLED | Use synthetic inputs and configurable rules/adapters; keep the affected live activation disabled. |
-| PB-02 | **PB-02 — CLOSED.** Project initiation eligibility is measured against the project-creating entity/profile and one contiguous qualifying core site, with a default configurable 5 ha threshold. Non-contiguous parcels and activity hubs do not aggregate into eligibility area. Legal sufficiency of land-use evidence remains separately open under PB-01. | CLOSED | NOT_ASSESSED | DISABLED | Apply the resolved design direction with configurable thresholds and synthetic evidence; do not infer legal sufficiency. |
+| PB-02 | **PB-02 — CLOSED.** Project initiation eligibility is measured against the project-creating entity/profile and one contiguous qualifying core site, with a default configurable 5 ha threshold. Non-contiguous parcels and activity hubs do not aggregate into eligibility area. Legal sufficiency of land-use evidence remains separately open under PB-01. | CLOSED | TESTED | CONFIGURABLE_NOT_LIVE | Apply the resolved design direction with configurable thresholds and synthetic evidence; do not infer legal sufficiency. |
 | PB-03 | Build policy hooks and use synthetic data. | RELEASE_BLOCKED | NOT_STARTED | DISABLED | Use synthetic inputs and configurable rules/adapters; keep the affected live activation disabled. |
 | PB-04 | Build server-side provider-neutral job adapter and simulated responses. | RELEASE_BLOCKED | NOT_STARTED | DISABLED | Use synthetic inputs and configurable rules/adapters; keep the affected live activation disabled. |
 | PB-05 | Model indicative/pending/contracted states; do not treat supplied templates or user-stated prices as executed contracts. | RELEASE_BLOCKED | NOT_STARTED | DISABLED | Use synthetic inputs and configurable rules/adapters; keep the affected live activation disabled. |
@@ -64,7 +64,7 @@ Tracked canonical IDs: 55
 | Q-11 | RESOLVED: flag as missing where applicable; do not make it a universal member/profile enrolment blocker. Apply configured legal/institution/transaction gates only where validated. | DEFERRED_FOR_DEVELOPMENT | NOT_STARTED | CONFIGURABLE_NOT_LIVE | Follow the recorded design direction; use synthetic or replaceable configuration and preserve live-use restrictions. |
 | Q-12 | RESOLVED: full V5 product capability, outside pilot KPIs/journeys unless separately approved; normal authority and permission rules apply when invoked. | DEFERRED_FOR_DEVELOPMENT | NOT_STARTED | CONFIGURABLE_NOT_LIVE | Follow the recorded design direction; use synthetic or replaceable configuration and preserve live-use restrictions. |
 
-History events: 55
-History head SHA-256: `5b4fd66c783f0a5a8069ac2b4c1f8aa0dd122a73217da1d64f4f9547fe1b137f`
+History events: 56
+History head SHA-256: `2958ad7f96ff5612e87a5d6d1e8af15b7073adb510407e03aa77b9b9f1203c0e`
 
 Generated view; edit the YAML source only through reviewed correction events. Status does not imply approval, implementation acceptance or live activation.

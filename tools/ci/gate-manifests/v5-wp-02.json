@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "gate_id": "v5-wp-02",
+  "phase": 2,
+  "work_package": "WP-V5-02",
+  "status": "EXPECTED_RED_ACCEPTED",
+  "implementation_status": "IN_PROGRESS",
+  "source": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-02-sites-land-authority-and-project-geography.md",
+  "work_package_card_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-02-sites-land-authority-and-project-geography.md",
+  "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-02-[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "primary_qa_card": "C01",
+  "primary_qa_cards": [
+    "C01",
+    "C02",
+    "C05"
+  ],
+  "inventory_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
+  "scope_reconciliation_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-02-scope-reconciliation.json",
+  "test_boundary": {
+    "kind": "api_route_contract",
+    "path": "apps/api/src/server.ts",
+    "export": "buildApiServer",
+    "route": "POST /sites",
+    "scenario_id": "AT-078",
+    "assertions": [
+      "synthetic authorized tenant request reaches the API handler boundary",
+      "site and area metadata, geometry, use, source and effective dates are returned",
+      "land-use authority evidence records holder, grantor, coverage and validation status without implying legal sufficiency"
+    ],
+    "synthetic_only": true,
+    "product_behavior_changed": false
+  },
+  "scenario_contracts": [
+    {
+      "scenario_id": "AT-006",
+      "primary_requirement_id": "FR-PRJ-003",
+      "covered_requirement_ids": [
+        "FR-PRJ-003",
+        "FR-PRJ-004",
+        "FR-GEO-001",
+        "DOM-002",
+        "DOM-010"
+      ],
+      "owning_qa_card": "C02",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-007",
+      "primary_requirement_id": "FR-PRJ-004",
+      "covered_requirement_ids": [
+        "FR-PRJ-004",
+        "FR-GEO-001",
+        "DOM-003",
+        "DOM-004"
+      ],
+      "owning_qa_card": "C02",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-011",
+      "primary_requirement_id": "FR-GEO-002",
+      "covered_requirement_ids": [
+        "FR-GEO-002",
+        "FR-GEO-003"
+      ],
+      "owning_qa_card": "C01",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-030",
+      "primary_requirement_id": "FR-PRJ-003",
+      "covered_requirement_ids": [
+        "FR-PRJ-003",
+        "FR-PRJ-004",
+        "FR-GEO-001",
+        "FR-GEO-002",
+        "DOM-010"
+      ],
+      "owning_qa_card": "C02",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-031",
+      "primary_requirement_id": "FR-GEO-002",
+      "covered_requirement_ids": [
+        "FR-GEO-002",
+        "FR-GEO-003"
+      ],
+      "owning_qa_card": "C05",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-059",
+      "primary_requirement_id": "FR-PRJ-003",
+      "covered_requirement_ids": [
+        "FR-PRJ-003",
+        "FR-PRJ-004",
+        "FR-GEO-002",
+        "DOM-010"
+      ],
+      "owning_qa_card": "C01",
+      "expected_outcome": "behavior_assertion_failure"
+    },
+    {
+      "scenario_id": "AT-078",
+      "primary_requirement_id": "FR-PRJ-001",
+      "covered_requirement_ids": [
+        "FR-PRJ-001",
+        "FR-PRJ-002",
+        "FR-GEO-002"
+      ],
+      "owning_qa_card": "C01",
+      "expected_outcome": "behavior_assertion_failure"
+    }
+  ],
+  "supporting_scenarios": [
+    {
+      "scenario_id": "AT-004",
+      "work_package": "WP-V5-00",
+      "owning_qa_card": "C06",
+      "primary_requirement_id": "DOM-001"
+    },
+    {
+      "scenario_id": "AT-005",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "C03",
+      "primary_requirement_id": "FR-ID-014"
+    },
+    {
+      "scenario_id": "AT-008",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "C03",
+      "primary_requirement_id": "FR-ID-014"
+    },
+    {
+      "scenario_id": "AT-012",
+      "work_package": "WP-V5-03",
+      "owning_qa_card": "C06",
+      "primary_requirement_id": "FR-ACT-002"
+    },
+    {
+      "scenario_id": "AT-025",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "C03",
+      "primary_requirement_id": "FR-ID-014"
+    },
+    {
+      "scenario_id": "AT-026",
+      "work_package": "WP-V5-03",
+      "owning_qa_card": "C03",
+      "primary_requirement_id": "FR-SCP-001"
+    },
+    {
+      "scenario_id": "AT-028",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "X01",
+      "primary_requirement_id": "FR-ID-019"
+    },
+    {
+      "scenario_id": "AT-029",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "C04",
+      "primary_requirement_id": "FR-ID-018"
+    },
+    {
+      "scenario_id": "AT-033",
+      "work_package": "WP-V5-03",
+      "owning_qa_card": "C06",
+      "primary_requirement_id": "FR-ACT-003"
+    },
+    {
+      "scenario_id": "AT-034",
+      "work_package": "WP-V5-03",
+      "owning_qa_card": "C03",
+      "primary_requirement_id": "FR-SCP-002"
+    },
+    {
+      "scenario_id": "AT-035",
+      "work_package": "WP-V5-03",
+      "owning_qa_card": "C03",
+      "primary_requirement_id": "FR-SCP-004"
+    },
+    {
+      "scenario_id": "AT-060",
+      "work_package": "WP-V5-07",
+      "owning_qa_card": "C04",
+      "primary_requirement_id": "FR-TEN-001"
+    }
+  ],
+  "non_bdd_checks": [
+    "npm run verify:v5:wp02-scope",
+    "npm run verify:v5:wp-step-definitions",
+    "npm run verify:v5:inventory",
+    "npm run verify:ci-manifests",
+    "npm run verify:v5:runner-wiring",
+    "npm run verify:workflow-routing"
+  ],
+  "expected_red": {
+    "mode": "assertion_failure",
+    "signature": "AT-078: site and project geography behavior assertion",
+    "scenario_ids": [
+      "AT-078"
+    ],
+    "test_only_runner": "tools/ci/run_v5_expected_red.mjs",
+    "infrastructure_failure_is_red": false,
+    "unexpected_pass_is_red": false,
+    "accepted_evidence": {
+      "status": "EXPECTED_RED",
+      "base_sha": "267129689178f0d3d34372b3566b017475a2d4e6",
+      "test_only_sha": "128e7943502e858ca64b8538e8d4dc6c7b547c7e20eee58aef261d0ca4889220",
+      "test_only_sha_kind": "working_tree_sha256",
+      "report_sha256": "a79fe33cb3ff2947d54dc1b747e5b920a954f728cbcd0ab199b94a1d8bc4e20f",
+      "pointer_object_key": "evidence/v5/wp-v5-02/expected-red/evidence-pointer.json",
+      "pointer_sha256": "8b213c47f1b9570bfa2d29b45fb05b1cbce22e4fe2f20032fa19b80ebb9795cc"
+    }
+  },
+  "durable_evidence": {
+    "required": true,
+    "provider": "SeaweedFS",
+    "provider_status": "DEVELOPMENT_LOCAL",
+    "upload": true,
+    "read_after_write_verification": true,
+    "reviewer_retrieval": false,
+    "sha256_verification": true,
+    "retention_class": "development",
+    "hosted_ci_snapshot": "tools/ci/fixtures/v5/wp-v5-02/expected-red"
+  },
+  "evidence_paths": {
+    "raw": "artifacts/v5/wp-v5-02/expected-red.raw.log",
+    "structured": "artifacts/v5/wp-v5-02/expected-red.json",
+    "manifest": "artifacts/v5/wp-v5-02/evidence-manifest.json"
+  },
+  "environment": "Local development runner; SeaweedFS development CI identity; synthetic tenant/site/authority fixtures; no external provider calls",
+  "timeout_seconds": 1800,
+  "expected_scenarios": 7,
+  "primary_scenario_ids": [
+    "AT-006",
+    "AT-007",
+    "AT-011",
+    "AT-030",
+    "AT-031",
+    "AT-059",
+    "AT-078"
+  ],
+  "composite_scenario_ids": [
+    "AT-061",
+    "AT-079"
+  ],
+  "start_gate_resolution": {
+    "status": "RESOLVED_FOR_RECORDED_CANDIDATE",
+    "check": "V5-WP-START",
+    "candidate_sha": "25aa504fd4d6353db45e0c146bd1d62cc89b17be",
+    "hosted_run_id": "50526759902",
+    "expected_red_status": "EXPECTED_RED_ACCEPTED",
+    "reconciled_working_tree_preflight": {
+      "status": "PASS",
+      "date": "2026-12-20",
+      "checks": ["wp02-scope", "step-definition-dry-run", "acceptance-inventory", "ci-manifests", "runner-wiring", "workflow-routing", "SeaweedFS-reachability", "expected-red-pointer-read-and-hash"],
+      "hosted_check_for_reconciled_mapping": "NOT_RUN"
+    },
+    "note": "This historical start authorization does not assert WP-V5-02 product acceptance or exit."
+  }
+}

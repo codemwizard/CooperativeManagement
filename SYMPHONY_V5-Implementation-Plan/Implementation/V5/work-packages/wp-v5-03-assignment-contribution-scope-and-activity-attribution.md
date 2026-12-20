@@ -24,16 +24,20 @@ Project assignments, versioned scopes, activity locations/participants, member c
 
 ## 3. Primary requirement coverage
 
-`FR-ACT-001`, `FR-ACT-002`, `FR-ACT-003`, `FR-SCP-001`, `FR-SCP-002`, `FR-SCP-003`, `FR-SCP-004`, `FR-SCP-005`
+`FR-ACT-001`, `FR-ACT-002`, `FR-ACT-003`, `FR-SCP-001`, `FR-SCP-002`, `FR-SCP-003`, `FR-SCP-004`, `FR-SCP-005`, `FR-PRJ-006`, `FR-PRJ-007`, `FR-PRJ-009`, `FR-PRJ-010`
 
 ## 4. Acceptance coverage
 
-`AT-004`, `AT-009`, `AT-032`, `AT-008`, `AT-012`, `AT-010`, `AT-033`, `AT-026`, `AT-057`, `AT-034`, `AT-035`
+`AT-004`, `AT-009`, `AT-032`, `AT-008`, `AT-012`, `AT-010`, `AT-033`, `AT-026`, `AT-057`, `AT-034`, `AT-035`, `AT-079` (access/assignment slice), `AT-061` (allocation/activity slice)
 
 ## 5. Design contracts and implementation constraints
 
 | PRS ID | SDD design location | Owning component | Persistence | Commands/events | API contract | Acceptance |
 | --- | --- | --- | --- | --- | --- | --- |
+| FR-PRJ-006 | §4.2–4.3; §4.8; §6.2–6.3; §9.1–9.2; §11.1 | Project Activity Context | `activities`; `shared_allocations`; `shared_allocation_lines` | `Activity.Record`; `SharedAllocation.Create` / `ActivityRecorded`; `SharedAllocationCreated` | `/activities/*`; `/shared-allocations/*` | AT-004; AT-010 |
+| FR-PRJ-007 | §4.2–4.3; §4.8; §9.2; §9.7–9.8; §11.1 | Shared Resource Allocation | `shared_allocations`; `shared_allocation_lines`; `assets`; `inventory_movements`; `cashbook_entries` | `SharedAllocation.Create`; `SharedAllocation.Adjust` / `SharedAllocationCreated`; `SharedAllocationAdjusted` | `/shared-allocations/*` | AT-010; AT-033; AT-061 allocation/activity slice |
+| FR-PRJ-009 | §4.2; §4.8; §7.3; §8.2; §11.1 | Project Access Policy | `project_access_policies`; `project_assignments`; `contribution_scope_versions`; `disclosure_authorisations` | `ProjectAccessPolicy.Set`; `ProjectAssignment.Create`; `ContributionScope.Activate` / corresponding events | `/projects/{id}/access-policies/*`; `/projects/{id}/assignments/*` | AT-005; AT-028; AT-029; AT-079 access/assignment slice |
+| FR-PRJ-010 | §4.2; §4.8; §6.2; §8.2; §11.1 | Cooperative Project and Member Assignment | `projects`; `project_sites`; `project_assignments`; `contribution_scope_versions` | `ProjectSite.Link`; `ProjectAssignment.Create`; `ContributionScope.Activate` / corresponding events | `/projects/{id}/sites/*`; `/projects/{id}/assignments/*` | AT-005; AT-008; AT-025; AT-026; AT-034; AT-035; AT-079 access/assignment slice |
 | FR-ACT-001 | §4.2–4.3; §4.8; §6.2–6.3; §7.2; §9.1–9.2; §11.1 | Activity & Attribution module | `activities`; `activity_locations`; `activity_participants`; `member_contributions`; `shared_allocations`; `shared_allocation_lines` | `Activity.Record`; `ActivityLocation.Link`; `ActivityParticipant.Link`; `SharedAllocation.Create` / corresponding events | `/activities/*`; `/shared-allocations/*` | AT-004, AT-009, AT-032 |
 | FR-ACT-002 | §4.2–4.3; §4.8; §6.2–6.3; §7.2; §9.1–9.2; §11.1 | Activity & Attribution module | `activities`; `activity_locations`; `activity_participants`; `member_contributions`; `shared_allocations`; `shared_allocation_lines` | `Activity.Record`; `ActivityLocation.Link`; `ActivityParticipant.Link`; `SharedAllocation.Create` / corresponding events | `/activities/*`; `/shared-allocations/*` | AT-008, AT-009, AT-012, AT-032 |
 | FR-ACT-003 | §4.2–4.3; §4.8; §6.2–6.3; §7.2; §9.1–9.2; §11.1 | Activity & Attribution module | `activities`; `activity_locations`; `activity_participants`; `member_contributions`; `shared_allocations`; `shared_allocation_lines` | `Activity.Record`; `ActivityLocation.Link`; `ActivityParticipant.Link`; `SharedAllocation.Create` / corresponding events | `/activities/*`; `/shared-allocations/*` | AT-009, AT-010, AT-032, AT-033 |

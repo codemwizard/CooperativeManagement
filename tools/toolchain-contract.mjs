@@ -21,9 +21,7 @@ export function validateToolchain({
   if (!readme.includes(`Node.js ${expected.node}`)) failures.push('README Node version');
   if (!readme.includes(`npm ${expected.npm}`)) failures.push('README npm version');
   if (!readme.includes(`PostgreSQL ${expected.postgresqlVersion}`)) failures.push('README PostgreSQL version');
-  if (expected.postgresqlPackageVersion && !readme.includes(`package build ${expected.postgresqlPackageVersion}`)) {
-    failures.push('README PostgreSQL package build');
-  }
+  if (expected.postgisVersion && !readme.includes(`PostGIS ${expected.postgisVersion}`)) failures.push('README PostGIS version');
 
   const ciNodeVersions = [...workflow.matchAll(/node-version:\s*['"]?([^\s'"#]+)/g)].map((match) => match[1]);
   if (ciNodeVersions.length === 0 || ciNodeVersions.some((version) => version !== expected.node)) {
@@ -52,14 +50,15 @@ export function validateToolchain({
   if (!/^defaults:\s*\r?\n\s+run:\s*\r?\n\s+shell:\s*bash\s*$/m.test(workflow)) {
     failures.push('CI run steps must default to Bash with pipefail');
   }
-  const ciPostgresVersions = [...workflow.matchAll(/image:\s*postgres:(\d+\.\d+(?:\.\d+)?)(?:-[^\s]+)?/g)].map((match) => match[1]);
-  if (ciPostgresVersions.length === 0 || ciPostgresVersions.some((version) => version !== expected.postgresqlVersion)) {
-    failures.push('CI PostgreSQL versions');
-  }
-  const postgresVersions = [...compose.matchAll(/image:\s*postgres:(\d+\.\d+(?:\.\d+)?)(?:-[^\s]+)?/g)].map((match) => match[1]);
-  if (postgresVersions.length === 0 || postgresVersions.some((version) => version !== expected.postgresqlVersion)) {
-    failures.push('Docker Compose PostgreSQL versions');
-  }
+  const expectedPostgisMinor = expected.postgisVersion?.split('.').slice(0, 2).join('.');
+  const matchesExpectedDatabaseImage = (source) => {
+    const images = [...source.matchAll(/image:\s*([^\s]+)/g)].map((match) => match[1]);
+    const databaseImages = images.filter((image) => /^(?:postgres|postgis\/postgis):/.test(image));
+    const expectedPattern = new RegExp(`^postgis/postgis:${expected.postgresqlVersion}-${expectedPostgisMinor}(?:-[^\\s]+)?$`);
+    return databaseImages.length > 0 && databaseImages.every((image) => expectedPattern.test(image));
+  };
+  if (!matchesExpectedDatabaseImage(workflow)) failures.push('CI PostgreSQL/PostGIS image versions');
+  if (!matchesExpectedDatabaseImage(compose)) failures.push('Docker Compose PostgreSQL/PostGIS image versions');
   if (actualNode !== expected.node) failures.push(`running Node (${actualNode})`);
   if (actualNpm !== expected.npm) failures.push(`running npm (${actualNpm})`);
   return failures;

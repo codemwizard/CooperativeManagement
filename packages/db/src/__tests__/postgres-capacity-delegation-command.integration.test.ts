@@ -72,7 +72,7 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.3 PostgreSQL capacity and TA comm
       "SELECT current_database() AS database_name,current_setting('server_version_num') AS server_version_num",
     );
     expect(identity.rows[0]?.database_name.endsWith('_test')).toBe(true);
-    expect(Number(identity.rows[0]?.server_version_num)).toBe(180000);
+    expect(Math.floor(Number(identity.rows[0]?.server_version_num) / 10000)).toBe(18);
     const runtimeIdentity = await sql<{ current_user: string; current_database: string }>`
       SELECT current_user, current_database()
     `.execute(db);

@@ -24,16 +24,17 @@ Compliance catalogue/obligations/actions, procurement, inventory, assets, produc
 
 ## 3. Primary requirement coverage
 
-`FR-CMP-001`, `FR-CMP-002`, `FR-CMP-003`, `FR-CMP-004`, `FR-CMP-005`, `FR-CMP-006`, `FR-CMP-007`, `FR-EXT-001`, `FR-EXT-002`, `FR-EXT-003`, `FR-EXT-004`, `FR-FIN-001`, `FR-FIN-002`, `FR-FIN-003`, `FR-FIN-004`, `FR-FIN-005`, `FR-FIN-006`, `FR-FIN-007`, `FR-FIN-008`, `FR-FIN-009`, `FR-OPS-001`, `FR-OPS-002`, `FR-OPS-003`, `FR-OPS-004`, `FR-OPS-005`, `FR-OPS-006`, `FR-OPS-007`, `FR-OPS-008`, `FR-OPS-009`
+`FR-CMP-001`, `FR-CMP-002`, `FR-CMP-003`, `FR-CMP-004`, `FR-CMP-005`, `FR-CMP-006`, `FR-CMP-007`, `FR-EXT-001`, `FR-EXT-002`, `FR-EXT-003`, `FR-EXT-004`, `FR-FIN-001`, `FR-FIN-002`, `FR-FIN-003`, `FR-FIN-004`, `FR-FIN-005`, `FR-FIN-006`, `FR-FIN-007`, `FR-FIN-008`, `FR-FIN-009`, `FR-OPS-001`, `FR-OPS-002`, `FR-OPS-003`, `FR-OPS-004`, `FR-OPS-005`, `FR-OPS-006`, `FR-OPS-007`, `FR-OPS-008`, `FR-OPS-009`, `FR-PRJ-005`
 
 ## 4. Acceptance coverage
 
-`AT-048`, `AT-047`, `AT-072`, `AT-073`, `AT-053`, `AT-013`, `AT-033`, `AT-076`, `AT-074`, `AT-051`, `AT-077`, `AT-052`, `AT-009`, `AT-012`
+`AT-048`, `AT-047`, `AT-072`, `AT-073`, `AT-053`, `AT-013`, `AT-033`, `AT-076`, `AT-074`, `AT-051`, `AT-077`, `AT-052`, `AT-009`, `AT-012`, `AT-061` (funding/finance slice)
 
 ## 5. Design contracts and implementation constraints
 
 | PRS ID | SDD design location | Owning component | Persistence | Commands/events | API contract | Acceptance |
 | --- | --- | --- | --- | --- | --- | --- |
+| FR-PRJ-005 | §4.2; §4.8; §6.2–6.3; §11.1 | Project Configuration | `projects`; `project_funding_arrangements`; `project_budgets`; `project_responsible_parties` | `Project.Configure` / `ProjectConfigured` | `/projects/*`; `/projects/{id}/funding/*`; `/projects/{id}/responsible-parties/*` | AT-013; AT-061 funding/finance slice |
 | FR-CMP-001 | §4.8; §9.6; §6.2–6.3; §11.1 | Requirement Catalogue | `requirement_catalogue_entries`; `requirement_catalogue_versions` | `RequirementCatalogueEntry.Publish` / `RequirementCatalogueEntryPublished` | `/requirement-catalogue/*` | AT-048 |
 | FR-CMP-002 | §4.8; §9.6; §6.2–6.3; §11.1 | Applicability Assessment | `requirement_applicability_assessments`; versioned applicability rules and context snapshots | `RequirementApplicability.Evaluate` / `RequirementApplicabilityEvaluated` | `/compliance/applicability/*` | AT-047; AT-048 |
 | FR-CMP-003 | §4.8; §9.6; §6.2–6.3; §11.1 | Requirement Obligation and Submission | `requirement_obligations`; `requirement_submissions`; `requirement_obligation_events`; evidence links | `RequirementObligation.Open/Transition`; `RequirementEvidence.Attach`; `RequirementSubmission.Record` / corresponding events | `/compliance/obligations/*`; `/compliance/submissions/*` | AT-048 |

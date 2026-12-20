@@ -55,6 +55,10 @@ try {
   if (identityResult.rows[0].database_name !== adminDatabaseName) {
     throw new Error('Administrator URL database does not match the requested isolated test database.');
   }
+  const postgis=await admin.query("SELECT default_version FROM pg_available_extensions WHERE name='postgis'");
+  if(!postgis.rows[0]||!String(postgis.rows[0].default_version).startsWith('3.7'))
+    throw new Error('PostgreSQL test service must provide PostGIS 3.7.');
+  await admin.query('CREATE EXTENSION IF NOT EXISTS postgis');
 
   const rolesResult = await admin.query(
     `SELECT rolname, rolcanlogin, rolinherit, rolsuper, rolcreatedb, rolcreaterole, rolbypassrls,
