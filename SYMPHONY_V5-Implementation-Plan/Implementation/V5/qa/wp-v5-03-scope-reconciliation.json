@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "work_package": "WP-V5-03",
+  "status": "SCOPE_RECONCILED_GATE_CANDIDATE",
+  "start_gate_status": "LOCAL_EXPECTED_RED_ACCEPTED_HOSTED_V5_WP_START_PENDING",
+  "serial_order": 4,
+  "primary_qa_cards": [
+    "C03",
+    "C06"
+  ],
+  "source_card": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-03-assignment-contribution-scope-and-activity-attribution.md",
+  "source_acceptance_table": "SYMPHONY_V5-Implementation-Plan/02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md §14.3",
+  "traceability_source": "SYMPHONY_V5-Implementation-Plan/04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+  "dependencies": [
+    {
+      "work_package": "WP-V5-01",
+      "status": "ACCEPTED_FOR_DEVELOPMENT",
+      "evidence": "evidence/v5/wp-v5-01/candidate/exit-decision.md; SYMPHONY_V5-Implementation-Plan/Implementation/V5/WP-V5-01-IMPLEMENTATION-CLOSEOUT.md",
+      "base_commit": "267129689178f0d3d34372b3566b017475a2d4e6"
+    },
+    {
+      "work_package": "WP-V5-02",
+      "status": "DEVELOPMENT_EXIT_ACCEPTED",
+      "evidence": "evidence/v5/wp-v5-02/candidate/exit-decision.md; evidence/v5/wp-v5-02/manifest/exit-evidence-manifest.json",
+      "base_commit": "eec90a10c1cb7cbd8f34b7f961f2b709ba537274"
+    }
+  ],
+  "primary_requirement_ids": [
+    "FR-ACT-001",
+    "FR-ACT-002",
+    "FR-ACT-003",
+    "FR-SCP-001",
+    "FR-SCP-002",
+    "FR-SCP-003",
+    "FR-SCP-004",
+    "FR-SCP-005",
+    "FR-PRJ-006",
+    "FR-PRJ-007",
+    "FR-PRJ-009",
+    "FR-PRJ-010"
+  ],
+  "scenario_count": 8,
+  "scenario_ids": [
+    "AT-009",
+    "AT-010",
+    "AT-012",
+    "AT-026",
+    "AT-032",
+    "AT-033",
+    "AT-034",
+    "AT-035"
+  ],
+  "scenario_reconciliation": [
+    {
+      "scenario_id": "AT-009",
+      "primary_requirement_id": "FR-ACT-001",
+      "qa_card": "C06",
+      "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-010",
+      "primary_requirement_id": "FR-PRJ-006",
+      "qa_card": "C06",
+      "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-012",
+      "primary_requirement_id": "FR-ACT-002",
+      "qa_card": "C06",
+      "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-026",
+      "primary_requirement_id": "FR-SCP-001",
+      "qa_card": "C03",
+      "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-032",
+      "primary_requirement_id": "FR-ACT-001",
+      "qa_card": "C06",
+      "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-033",
+      "primary_requirement_id": "FR-ACT-003",
+      "qa_card": "C06",
+      "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-034",
+      "primary_requirement_id": "FR-SCP-002",
+      "qa_card": "C03",
+      "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "scenario_id": "AT-035",
+      "primary_requirement_id": "FR-SCP-004",
+      "qa_card": "C03",
+      "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature",
+      "status": "NOT_IMPLEMENTED"
+    }
+  ],
+  "supporting_predecessor_scenarios": [
+    {
+      "scenario_id": "AT-004",
+      "work_package": "WP-V5-00",
+      "disposition": "CONSUME_SHARED_PROJECT_CONTEXT_INVARIANT"
+    },
+    {
+      "scenario_id": "AT-005",
+      "work_package": "WP-V5-01",
+      "disposition": "CONSUME_ASSIGNMENT_AUTHORITY_AND_COOPERATIVE_OWNERSHIP"
+    },
+    {
+      "scenario_id": "AT-008",
+      "work_package": "WP-V5-01",
+      "disposition": "CONSUME_INDEPENDENT_MEMBER_ASSIGNMENTS"
+    },
+    {
+      "scenario_id": "AT-025",
+      "work_package": "WP-V5-01",
+      "disposition": "CONSUME_MEMBER_WORKSPACE_ASSIGNMENT_CONTEXT"
+    },
+    {
+      "scenario_id": "AT-057",
+      "work_package": "WP-V5-01",
+      "disposition": "PRESERVE_MEMBER_PROFILE_IDENTITY_BOUNDARY"
+    },
+    {
+      "scenario_id": "AT-062",
+      "work_package": "WP-V5-01",
+      "disposition": "PRESERVE_MEMBER_OWNED_PROJECT_BOUNDARY"
+    }
+  ],
+  "composite_slices": [
+    {
+      "scenario_id": "AT-061",
+      "wp_slice": "shared allocation and activity attribution",
+      "other_wp_slices": [
+        "WP-V5-02 geography",
+        "WP-V5-06 funding and budgets"
+      ],
+      "parent_status": "NOT_EXECUTABLE_UNTIL_INTEGRATED"
+    },
+    {
+      "scenario_id": "AT-079",
+      "wp_slice": "project assignments and access policy",
+      "other_wp_slices": [
+        "WP-V5-02 lifecycle"
+      ],
+      "parent_status": "NOT_EXECUTABLE_UNTIL_INTEGRATED"
+    }
+  ],
+  "test_boundary_candidate": {
+    "kind": "api_route_contract",
+    "path": "apps/api/src/server.ts",
+    "export": "buildApiServer",
+    "route": "POST /shared-allocations",
+    "scenario_id": "AT-010",
+    "status": "TEST_ONLY_BINDING_ADDED_EXPECTED_RED_NOT_YET_RUN",
+    "expected_red": "one behavior assertion that the shared-allocation API accepts a valid synthetic source and returns the source/allocation identity; 404/route absence is the candidate reason, never an infrastructure error",
+    "product_behavior_changed": false
+  },
+  "default_test_decisions_to_record": [
+    "Use UTC effective instants for scope versions and activity authorization; preserve immutable scope history.",
+    "Require an explicit allocation basis and explicit units; never infer equal allocation.",
+    "Use deterministic exact reconciliation; money is represented in integer minor units and residuals remain visible.",
+    "Reauthorize offline commands against the current scope at sync; quarantine revoked/out-of-scope commands with an immutable reason and no business writes.",
+    "Derive tenant, actor, project ownership and authority from authenticated server context; reject cross-tenant and unauthorized role attempts."
+  ],
+  "open_specification_questions": [
+    "PRS does not enumerate the complete typed scope vocabulary or whether future-effective scope versions are allowed.",
+    "PRS requires a declared allocation basis and reconciliation but does not fix basis catalogue, quantity precision or residual allocation policy.",
+    "AT-035 permits reject/quarantine wording but does not choose the disposition or define user-visible retry/review behavior."
+  ],
+  "product_behavior_changed": false,
+  "base_commit": "eec90a10c1cb7cbd8f34b7f961f2b709ba537274"
+}

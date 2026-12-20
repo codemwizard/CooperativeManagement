@@ -1,0 +1,97 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "symphony-v5-c06-—-activity/location/member-attribution-and-shared-allocations;at-010-—-shared-activity-allocation-across-projects",
+        "keyword": "Scenario",
+        "line": 20,
+        "name": "AT-010 — Shared activity allocation across projects",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 420495400
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 263500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 21,
+            "name": "one source activity/resource supports two projects",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-03-shared-allocation.steps.ts:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 49805699
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 22,
+            "name": "an authorised actor records a shared-allocation record with project allocation lines and basis",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-03-shared-allocation.steps.ts:42"
+            }
+          },
+          {
+            "result": {
+              "status": "failed",
+              "duration": 3940500,
+              "error_message": "AssertionError [ERR_ASSERTION]: AT-010: shared-allocation API boundary behavior assertion failed\n\n404 !== 201\n\n    + expected - actual\n\n    -404\n    +201\n\n    at V5SharedAllocationWorld.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-03-shared-allocation.steps.ts:64:10)"
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 23,
+            "name": "the source event is stored once, allocated shares reconcile, duplicate source events are rejected, and allocation changes are versioned.",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-03-shared-allocation.steps.ts:63"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AT-010",
+            "line": 19
+          },
+          {
+            "name": "@FR-PRJ-006",
+            "line": 19
+          },
+          {
+            "name": "@FR-PRJ-007",
+            "line": 19
+          },
+          {
+            "name": "@FR-ACT-003",
+            "line": 19
+          },
+          {
+            "name": "@DOM-001",
+            "line": 19
+          },
+          {
+            "name": "@DOM-008",
+            "line": 19
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "symphony-v5-c06-—-activity/location/member-attribution-and-shared-allocations",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Symphony V5 C06 — Activity/location/member attribution and shared allocations",
+    "tags": [],
+    "uri": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\features\\c06_acceptance.feature"
+  }
+]

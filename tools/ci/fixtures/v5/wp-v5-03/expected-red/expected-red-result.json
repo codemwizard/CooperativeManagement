@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-03",
+  "status": "EXPECTED_RED",
+  "reason": "the selected behavior assertion failed with the declared signature",
+  "base_sha": "eec90a10c1cb7cbd8f34b7f961f2b709ba537274",
+  "test_only_sha": "e1ec80db5b65c2917e380e648a4991b5b397ccf17bb02bed107af2d5a3a2bece",
+  "test_only_sha_kind": "working_tree_sha256",
+  "command": "node tools/ci/run_v5_expected_red.mjs WP-V5-03",
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "win32",
+    "arch": "x64",
+    "endpoint": "http://127.0.0.1:8333",
+    "evidence_bucket": "symphony-v5-candidate-evidence"
+  },
+  "expected_signature": "AT-010: shared-allocation API boundary behavior assertion failed",
+  "scenario_ids": [
+    "AT-010"
+  ],
+  "report_path": "artifacts/v5/bdd/WP-V5-03/cucumber-report.json",
+  "report_sha256": "683657828f2215001255abb5f830ba66c96aab2f3c4dbae417e69ca381d6de45",
+  "scenarios": [
+    {
+      "scenario_id": "AT-010",
+      "steps": [
+        {
+          "keyword": "Before",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "Given ",
+          "name": "one source activity/resource supports two projects",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "When ",
+          "name": "an authorised actor records a shared-allocation record with project allocation lines and basis",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "Then ",
+          "name": "the source event is stored once, allocated shares reconcile, duplicate source events are rejected, and allocation changes are versioned.",
+          "status": "failed",
+          "error_message": "AssertionError [ERR_ASSERTION]: AT-010: shared-allocation API boundary behavior assertion failed\n\n404 !== 201\n\n    + expected - actual\n\n    -404\n    +201\n\n    at V5SharedAllocationWorld.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-03-shared-allocation.steps.ts:64:10)"
+        }
+      ]
+    }
+  ]
+}

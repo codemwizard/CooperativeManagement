@@ -44,7 +44,16 @@ assert.ok(wp02Owned.filter((scenario) => wp02Manifest.primary_scenario_ids.inclu
   .every((scenario) => scenario.test_readiness === 'EXECUTABLE'), 'WP-V5-02 primary scenarios must have mapped steps.');
 assert.ok(wp02Owned.filter((scenario) => wp02Manifest.composite_scenario_ids.includes(scenario.scenario_id))
   .every((scenario) => scenario.test_readiness === 'NOT_EXECUTABLE'), 'Composite parents must stay non-executable until all WP slices are integrated.');
-const futureScenarios = inventory.scenarios.filter((scenario) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02'].includes(scenario.work_package));
-assert.equal(futureScenarios.length, 68, 'Later-WP ATs moved out of WP-V5-02 must remain future/non-executable.');
-assert.ok(futureScenarios.every((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE'), 'Scenarios owned by later WPs must remain individually non-executable.');
-console.log('PASS V5 Cucumber configuration, WP-V5-00/01 accepted wiring, WP-V5-02 primary/composite scope, and later-WP carry-forward non-executable state.');
+const wp03Manifest = JSON.parse(readFileSync('tools/ci/gate-manifests/v5-wp-03.json', 'utf8'));
+validateV5WpStartManifest(wp03Manifest, { root: process.cwd(), inventory });
+assert.ok(['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(wp03Manifest.status));
+assert.equal(wp03Manifest.implementation_status, 'NOT_STARTED');
+assert.deepEqual(wp03Manifest.expected_red.scenario_ids, ['AT-010']);
+const wp03Owned = inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-03');
+assert.equal(wp03Owned.length, 8);
+assert.ok(wp03Owned.filter((scenario) => scenario.scenario_id === 'AT-010').every((scenario) => scenario.test_readiness === 'EXECUTABLE' && scenario.implementation_state === 'NOT_IMPLEMENTED'));
+assert.ok(wp03Owned.filter((scenario) => scenario.scenario_id !== 'AT-010').every((scenario) => scenario.test_readiness === 'NOT_EXECUTABLE' && scenario.implementation_state === 'NOT_IMPLEMENTED'));
+const laterScenarios = inventory.scenarios.filter((scenario) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02', 'WP-V5-03'].includes(scenario.work_package));
+assert.equal(laterScenarios.length, 60, 'WP-V5-04 through WP-V5-08 remain future/non-executable.');
+assert.ok(laterScenarios.every((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE'));
+console.log('PASS V5 Cucumber configuration, WP-V5-00/01 accepted wiring, WP-V5-02 primary/composite scope, WP-V5-03 test-only expected-red selection, and later-WP carry-forward state.');

@@ -73,7 +73,9 @@
     "AT-007": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
     ],
-    "AT-010": [],
+    "AT-010": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-shared-allocation.steps.ts"
+    ],
     "AT-011": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
     ],
@@ -93,7 +95,14 @@
     "AT-078": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
     ],
-    "AT-079": []
+    "AT-079": [],
+    "AT-009": [],
+    "AT-012": [],
+    "AT-026": [],
+    "AT-032": [],
+    "AT-033": [],
+    "AT-034": [],
+    "AT-035": []
   },
   "implementation_states": {
     "AT-004": "IMPLEMENTED",
@@ -130,6 +139,13 @@
     "AT-063": "NOT_IMPLEMENTED",
     "AT-066": "NOT_IMPLEMENTED",
     "AT-078": "IMPLEMENTED",
-    "AT-079": "NOT_IMPLEMENTED"
+    "AT-079": "NOT_IMPLEMENTED",
+    "AT-009": "NOT_IMPLEMENTED",
+    "AT-012": "NOT_IMPLEMENTED",
+    "AT-026": "NOT_IMPLEMENTED",
+    "AT-032": "NOT_IMPLEMENTED",
+    "AT-033": "NOT_IMPLEMENTED",
+    "AT-034": "NOT_IMPLEMENTED",
+    "AT-035": "NOT_IMPLEMENTED"
   }
 }

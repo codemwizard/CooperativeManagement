@@ -20,8 +20,7 @@ Scenario: AT-009 — Activity across multiple locations and members
 Scenario: AT-010 — Shared activity allocation across projects
   Given one source activity/resource supports two projects
   When an authorised actor records a shared-allocation record with project allocation lines and basis
-  Then the source event is stored once and allocated shares reconcile
-  And assert duplicate source events are rejected and allocation changes are versioned.
+  Then the source event is stored once, allocated shares reconcile, duplicate source events are rejected, and allocation changes are versioned.
 
 @AT-012 @FR-ACT-002 @FR-GEO-001 @FR-OPS-007
 Scenario: AT-012 — Activity location must be within project geography

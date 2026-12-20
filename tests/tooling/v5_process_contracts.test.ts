@@ -28,9 +28,13 @@ describe('V5 process acceptance inventory', () => {
     expect(wp02.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE')).toHaveLength(7);
     expect(wp02.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED')).toHaveLength(7);
     expect(wp02.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toHaveLength(2);
-    const futureWps = inventory.scenarios.filter((scenario: { work_package: string }) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02'].includes(scenario.work_package));
-    expect(futureWps).toHaveLength(68);
-    expect(futureWps.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE')).toBe(true);
+    const laterWps = inventory.scenarios.filter((scenario: { work_package: string }) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02', 'WP-V5-03'].includes(scenario.work_package));
+    expect(laterWps).toHaveLength(60);
+    expect(laterWps.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE')).toBe(true);
+    const wp03 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-03');
+    expect(wp03).toHaveLength(8);
+    expect(wp03.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-010']);
+    expect(wp03.every((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toBe(true);
     expect(inventory.scenarios.every((scenario: { result?: unknown }) => scenario.result === undefined)).toBe(true);
     expect(inventory.scenarios.find((scenario: { scenario_id: string }) => scenario.scenario_id === 'AT-019')?.work_package).toBe('WP-V5-08');
   });
@@ -174,6 +178,23 @@ describe('V5 process acceptance inventory', () => {
     expect(selected.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE')).toHaveLength(7);
     expect(selected.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED')).toHaveLength(7);
     expect(selected.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toHaveLength(2);
+  });
+
+  it('keeps WP-V5-03 at test-only expected-red readiness with only AT-010 executable', () => {
+    const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-03.json'), 'utf8'));
+    const inventory = JSON.parse(readFileSync(path.join(root, manifest.inventory_path), 'utf8'));
+    const selected = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-03');
+    expect(manifest.status).toBe('EXPECTED_RED_ACCEPTED');
+    expect(manifest.implementation_status).toBe('NOT_STARTED');
+    expect(manifest.expected_red.scenario_ids).toEqual(['AT-010']);
+    expect(manifest.expected_red.accepted_evidence.status).toBe('EXPECTED_RED');
+    expect(manifest.durable_evidence.hosted_ci_snapshot).toBe('tools/ci/fixtures/v5/wp-v5-03/expected-red');
+    expect(manifest.primary_scenario_ids).toEqual(['AT-009', 'AT-010', 'AT-012', 'AT-026', 'AT-032', 'AT-033', 'AT-034', 'AT-035']);
+    expect(selected.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-010']);
+    expect(selected.every((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toBe(true);
+    expect(validateV5WpStartManifest(manifest, { root, inventory }).selected).toHaveLength(8);
+    expect(verifyV5HostedExpectedRedSnapshot(manifest, { root }).verified).toBe(true);
+    expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-03', { expectedRed: true, scenarioIds: ['AT-010'] }).ready).toBe(true);
   });
 
   it('rejects a WP start manifest that reassigns scenario ownership or omits selected scenarios', () => {

@@ -28,7 +28,13 @@ Project assignments, versioned scopes, activity locations/participants, member c
 
 ## 4. Acceptance coverage
 
-`AT-004`, `AT-009`, `AT-032`, `AT-008`, `AT-012`, `AT-010`, `AT-033`, `AT-026`, `AT-057`, `AT-034`, `AT-035`, `AT-079` (access/assignment slice), `AT-061` (allocation/activity slice)
+**Primary WP-V5-03 scenarios (8):** `AT-009`, `AT-010`, `AT-012`, `AT-026`, `AT-032`, `AT-033`, `AT-034`, `AT-035`.
+
+**Supporting predecessor scenarios:** `AT-004` (WP-V5-00 project-context invariant), `AT-005`, `AT-008`, `AT-025`, `AT-057`, and `AT-062` (WP-V5-01 identity/ownership/assignment context). WP-V5-03 must consume these contracts without claiming their primary acceptance ownership.
+
+**Cross-WP composite slices:** `AT-061` shared allocation/activity slice and `AT-079` assignment/access-policy slice. Their parent scenarios remain non-executable until the WP-V5-02, WP-V5-03 and, for AT-061, WP-V5-06 slices are integrated and run together.
+
+See the [WP-V5-03 gate-opening dry run](../qa/WP-V5-03-START-GATE-DRY-RUN.md) for the scenario matrix and the pre-product expected-red sequence.
 
 ## 5. Design contracts and implementation constraints
 

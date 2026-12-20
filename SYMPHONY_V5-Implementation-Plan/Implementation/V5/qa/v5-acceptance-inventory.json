@@ -283,7 +283,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-shared-allocation.steps.ts"
+      ],
       "tags": [
         "AT-010",
         "FR-PRJ-006",
@@ -294,7 +296,7 @@
       ],
       "runner_profile": "v5-wp-03",
       "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-011",
