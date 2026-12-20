@@ -5,6 +5,7 @@ import path from 'node:path';
 import pg from 'pg';
 import { fileURLToPath } from 'node:url';
 import { localTestDatabaseUrl } from './phase0-migration-role.mjs';
+import { provisionPostgisForTestDatabase } from './provision_test_postgis.mjs';
 
 const { Client } = pg;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -99,6 +100,7 @@ try {
     await admin.query(`CREATE DATABASE ${quoteIdentifier(targetName)} OWNER ${quoteIdentifier(originalTargetOwner)}`);
     targetCreated = true;
   }
+  await provisionPostgisForTestDatabase(databaseUrl(adminBase, targetName).toString());
 
   const roles = await admin.query(`SELECT r.rolname, r.rolcanlogin, r.rolinherit, r.rolsuper, r.rolcreatedb, r.rolcreaterole,
       r.rolbypassrls, EXISTS (SELECT 1 FROM pg_auth_members m JOIN pg_roles g ON g.oid=m.roleid

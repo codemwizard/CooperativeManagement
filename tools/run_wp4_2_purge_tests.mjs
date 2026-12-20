@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import pg from 'pg';
+import { provisionPostgisForTestDatabase } from './provision_test_postgis.mjs';
 import { fileURLToPath } from 'node:url';
 
 const { Client } = pg;
@@ -74,6 +75,7 @@ try {
   await admin.query(`CREATE ROLE symphony_phase1_purger LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${quoteLiteral(purgerPassword)}`);
   await admin.query('GRANT symphony_outbox_writer TO symphony_migrator');
   await admin.query(`CREATE DATABASE ${quoteIdentifier('symphony_phase1_test')}`);
+  await provisionPostgisForTestDatabase(localUrl(adminBase, port, 'symphony_phase1_test').toString());
   await admin.query('REVOKE CONNECT ON DATABASE postgres FROM PUBLIC');
   await admin.query('REVOKE CONNECT ON DATABASE template1 FROM PUBLIC');
   await admin.query('REVOKE CONNECT ON DATABASE symphony_phase1_test FROM PUBLIC');

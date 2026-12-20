@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { startTestOpenBao } from './test-openbao.mjs';
+import { provisionPostgisForTestDatabase } from './provision_test_postgis.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const adminUrl = process.env.PHASE1_TEST_ADMIN_DATABASE_URL;
@@ -60,6 +61,8 @@ async function migrateTestDatabase() {
     isolatedDatabaseName = `symphony_wp63_${suffix}_test`;
     const quotedDatabase = `"${isolatedDatabaseName}"`;
     await admin.query(`CREATE DATABASE ${quotedDatabase}`);
+    const isolatedAdminUrl = new URL(adminUrl); isolatedAdminUrl.pathname = `/${isolatedDatabaseName}`;
+    await provisionPostgisForTestDatabase(isolatedAdminUrl.toString());
     await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quotedDatabase} TO "${migrationRole}"`);
     await admin.query(`GRANT CONNECT ON DATABASE ${quotedDatabase} TO symphony_app`);
     const membership = await admin.query("SELECT pg_catalog.pg_has_role($1::name,'symphony_outbox_writer','SET') AS can_set_writer", [migrationRole]);
