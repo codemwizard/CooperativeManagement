@@ -100,7 +100,8 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
     const appIdentity = await app.query<{ current_user: string; current_database: string; server_version_num: string }>(
       "SELECT current_user, current_database(), current_setting('server_version_num') AS server_version_num",
     );
-    expect(appIdentity.rows[0]).toMatchObject({ current_user: 'symphony_app', current_database: databaseName, server_version_num: '180000' });
+    expect(appIdentity.rows[0]).toMatchObject({ current_user: 'symphony_app', current_database: databaseName });
+    expect(Math.floor(Number(appIdentity.rows[0]?.server_version_num) / 10000)).toBe(18);
 
     // FORCE RLS intentionally gives the application no outbox read path. Add a
     // test-database-only inspection policy for the fixture administrator so

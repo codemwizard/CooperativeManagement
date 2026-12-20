@@ -77,7 +77,7 @@ jobs:
       - run: npm ci
       - name: Verify the local PostgreSQL lifecycle commands
         run: npm run db:start && npm run db:stop
-      - name: Start the isolated PostgreSQL 18.0 test service
+      - name: Start the isolated PostgreSQL 18/PostGIS 3.7 test service
         run: npm run db:test:start
       - name: Provision WP1.5 ephemeral roles
         run: node tools/bootstrap_wp1_5_database.mjs

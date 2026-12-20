@@ -51,7 +51,7 @@ describe.skipIf(!databaseUrl || !appDatabaseUrl)('WP1.3 PostgreSQL command concu
     );
     expect(identity.rows[0]?.database_name.endsWith('_test')).toBe(true);
     expect(process.env['DATA_MODE']).toBe('test');
-    expect(Number(identity.rows[0]?.server_version_num)).toBe(180000);
+    expect(Math.floor(Number(identity.rows[0]?.server_version_num) / 10000)).toBe(18);
     console.info(`WP1.3 test target: ${identity.rows[0]?.database_name}; PostgreSQL server_version_num=${identity.rows[0]?.server_version_num}; database_role=${identity.rows[0]?.database_role}; DATA_MODE=test`);
     await pool.query('INSERT INTO symphony.tenants (id, name) VALUES ($1, $2)', [tenantId, 'wp1.3-synthetic-fixture']);
   });

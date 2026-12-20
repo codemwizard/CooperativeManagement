@@ -26,7 +26,7 @@ function fixture() {
     },
     commit: sha,
     environment: {
-      node: 'v26.7.0', npm: '12.2.0', postgres: 'PostgreSQL 18.0',
+      node: 'v26.7.0', npm: '12.2.0', postgres: 'PostgreSQL 18',
       database_role: 'not-applicable', data_mode: 'test', key_provider: 'unknown',
     },
     commands: [{ command: 'fixture check', result: 'passed', artifact: 'fixture.log' }],

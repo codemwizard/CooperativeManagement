@@ -393,7 +393,7 @@ When(
        WHERE r.rolname = current_user`,
     );
     assert.ok(adminIdentity.rows[0]?.database_name.toLowerCase().endsWith('_test'), 'BDD-AUD-001 must use an isolated *_test database.');
-    assert.equal(Number(adminIdentity.rows[0]?.server_version_num), 180000, 'BDD-AUD-001 requires PostgreSQL 18.0.');
+    assert.equal(Math.floor(Number(adminIdentity.rows[0]?.server_version_num) / 10000), 18, 'BDD-AUD-001 requires PostgreSQL 18.');
     assert.ok(adminIdentity.rows[0]?.can_manage_events, 'BDD-AUD-001 fixture role must own the append-only event table or be superuser.');
     const appIdentity = await sql<{ role_name: string }>`SELECT current_user AS role_name`.execute(db);
     assert.equal(appIdentity.rows[0]?.role_name, 'symphony_app', 'BDD-AUD-001 command must use the restricted app role.');
@@ -495,7 +495,7 @@ Given('a command captured offline two days ago and synced now', async function (
     'SELECT current_database() AS database_name, current_setting(\'server_version_num\') AS server_version_num',
   );
   assert.ok(identity.rows[0]?.database_name.toLowerCase().endsWith('_test'), 'BDD-AUD-015 must use an isolated *_test database.');
-  assert.equal(Number(identity.rows[0]?.server_version_num), 180000, 'BDD-AUD-015 requires PostgreSQL 18.0.');
+  assert.equal(Math.floor(Number(identity.rows[0]?.server_version_num) / 10000), 18, 'BDD-AUD-015 requires PostgreSQL 18.');
   await admin.query('INSERT INTO symphony.tenants (id, name) VALUES ($1, $2)', [tenantId, 'BDD-AUD-015 synthetic timestamp fixture']);
   const resultSchema = z.object({ sequence: z.number().int().positive() }).strict();
   const bus = new CommandBus<BddTestAggregate>({
@@ -752,7 +752,7 @@ When(
        FROM pg_roles r JOIN pg_class c ON c.oid = 'symphony.security_attempts'::regclass
        WHERE r.rolname = current_user`,
     );
-    if (!adminIdentity.rows[0]?.database_name.endsWith('_test') || Number(adminIdentity.rows[0]?.server_version_num) !== 180000) {
+    if (!adminIdentity.rows[0]?.database_name.endsWith('_test') || Math.floor(Number(adminIdentity.rows[0]?.server_version_num) / 10000) !== 18) {
       throw new Error('BDD-AUD-005 must use the isolated PostgreSQL 18 *_test database.');
     }
     if (!adminIdentity.rows[0]?.can_clean_append_only) {

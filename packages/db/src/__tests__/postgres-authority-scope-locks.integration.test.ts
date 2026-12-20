@@ -39,7 +39,7 @@ describe.skipIf(!adminUrl || !appUrl)('REM-WP2.6 PostgreSQL authority scope infr
       "SELECT current_database(), current_setting('server_version_num') AS server_version_num",
     );
     expect(identity.rows[0]?.current_database.endsWith('_test')).toBe(true);
-    expect(Number(identity.rows[0]?.server_version_num)).toBe(180000);
+    expect(Math.floor(Number(identity.rows[0]?.server_version_num) / 10000)).toBe(18);
     const migration = await admin.query<{ applied: boolean }>(
       "SELECT EXISTS (SELECT 1 FROM symphony.schema_migrations WHERE name='0019_authority_scope_versions.sql') AS applied",
     );
