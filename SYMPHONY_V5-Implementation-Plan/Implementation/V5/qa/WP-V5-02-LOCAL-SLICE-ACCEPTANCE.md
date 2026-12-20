@@ -2,7 +2,7 @@
 
 **Date:** 20 December 2026  
 **Environment:** Local synthetic test data; PostgreSQL 18 with PostGIS 3.7  
-**Status:** Local acceptance passed, and the hosted V5 implementation job passed on 20 December 2026; overall hosted CI remains failed on separate restricted-role DB and Phase 1 regression jobs. Independent review and WP exit are pending.
+**Status:** Local and hosted acceptance passed on 20 December 2026. Push workflow run `50577572455` and PR workflow run `50577575502` both passed on candidate `7d2cf1ea63ae0550f7d1c7c9b568c06a6f396dbe`, including WP-V5-02 start and behavior, restricted-role DB integration, Phase 0, legacy E2E and Phase 1 behavior regression. Independent review and owner WP exit decision are pending.
 
 ## WP-owned composite slices
 
@@ -25,7 +25,7 @@ node --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env ../..
 
 Result: **1 test file passed, 1 test passed**. The test uses synthetic tenants and site geometry. It does not approve the current lifecycle transition table for live use.
 
-The seven primary Cucumber scenarios are recorded in `artifacts/v5/bdd/WP-V5-02/cucumber-report.json` (7 scenarios, 42 steps passed, zero skipped). The local `V5-WP-START` preflight passed after loading the local CI development identity; SeaweedFS retrieval and accepted expected-red pointer hash verification passed. The original hosted start check passed in run `50526759902` on start-gate candidate `25aa504fd4d6353db45e0c146bd1d62cc89b17be`. The hosted V5 job then passed both start preflight and implementation behavior acceptance on exact candidate `7fa8135c40ad744a578b097885047990d95027f9` in run `50575116201`. The overall workflow run failed in separate restricted-role DB and Phase 1 behavior regression jobs; their raw logs remain unavailable to this session. No WP exit is claimed.
+The seven primary Cucumber scenarios are recorded in `artifacts/v5/bdd/WP-V5-02/cucumber-report.json` (7 scenarios, 42 steps passed, zero skipped). The local `V5-WP-START` preflight passed after loading the local CI development identity; SeaweedFS retrieval and accepted expected-red pointer hash verification passed. The original hosted start check passed in run `50526759902` on start-gate candidate `25aa504fd4d6353db45e0c146bd1d62cc89b17be`. The first full hosted candidate `7fa8135c40ad744a578b097885047990d95027f9` passed the WP-specific checks but exposed restricted-role DB and Phase 1 regression failures. Inspection of the retained failure logs showed that Phase 1 isolated databases lacked administrator-provisioned PostGIS. `tools/provision_test_postgis.mjs` now provisions and verifies PostGIS 3.7 before migrations in each isolated Phase 1 harness. Final hosted runs `50577572455` (push) and `50577575502` (PR) passed all active required jobs on exact candidate `7d2cf1ea63ae0550f7d1c7c9b568c06a6f396dbe`, including both WP-specific checks, restricted-role database integration and Phase 1 regression. No WP exit is claimed pending independent review and owner decision.
 
 ## Regression and verifier results
 
