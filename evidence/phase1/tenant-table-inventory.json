@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Root migrations 0001-0049; includes WP6.3 explicit institutional cooperative read scope.",
+  "source": "Root migrations 0001-0068; post-Phase-1 additions include WP-V5-01 (0050-0061) and WP-V5-02 (0062-0068).",
   "tables": [
     {
       "table": "acceptance_policies",
@@ -573,6 +573,111 @@
       "scope_basis": "Direct tenant_id and composite ownership references; project workspace records are scoped to one tenant.",
       "rls_current": true,
       "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "sites",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned site geometry and provenance",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "site_areas",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned activity areas linked to sites",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "site_area_boundary_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only site-area geometry history",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_use_authorities",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-local land-use evidence",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_use_authority_attestations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only holder authority attestations",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "site_water_sources",
+      "classification": "tenant_scoped",
+      "scope_basis": "Provisional capture-only site water source data",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "site_responsible_parties",
+      "classification": "tenant_scoped",
+      "scope_basis": "Provisional site custodian contact data",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "project_sites",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant project-to-site associations",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "project_site_areas",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant project-to-area boundary associations",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "project_funding_arrangements",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant project funding arrangements",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_eligibility_assessments",
+      "classification": "tenant_scoped",
+      "scope_basis": "Versioned tenant project eligibility results",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_eligibility_assessment_components",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant eligibility geometry and authority components",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "project_lifecycle_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only project lifecycle versions",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_overlap_review_findings",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant spatial overlap review findings",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_threshold_policies",
+      "classification": "global_catalogue_read_only",
+      "scope_basis": "Shared versioned land threshold policy catalogue",
+      "rls_current": false,
+      "origin": "WP-V5-02 migrations 0062-0068"
     }
   ]
 }

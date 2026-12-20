@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,7 +65,13 @@ function sanitizeOutput(value, env) {
 export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPath = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json', reportPath, expectedRed = false, scenarioIds } = {}) {
   const inventory = JSON.parse(readFileSync(path.join(root, inventoryPath), 'utf8'));
   validateV5AcceptanceInventory(inventory, root);
-  const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed, scenarioIds });
+  let selectedScenarioIds = scenarioIds;
+  const manifestPath = `tools/ci/gate-manifests/${wpId?.toLowerCase().replace('wp-v5-', 'v5-wp-')}.json`;
+  if (!selectedScenarioIds && existsSync(path.join(root, manifestPath))) {
+    const manifest = JSON.parse(readFileSync(path.join(root, manifestPath), 'utf8'));
+    selectedScenarioIds = manifest.primary_scenario_ids;
+  }
+  const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed, scenarioIds: selectedScenarioIds });
   assert.ok(readiness.scenario_ids.length > 0, `No V5 scenarios selected for ${wpId}.`);
   const destination = reportPath ?? `artifacts/v5/bdd/${wpId}/cucumber-report.json`;
   const absoluteReportPath = path.join(root, destination);
@@ -76,7 +82,7 @@ export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPa
     console.error(`${wpId} is not executable; ${readiness.blockers.length} scenario(s) remain NOT_IMPLEMENTED.`);
     return { exit_code: 1, report_path: destination, status: record.status };
   }
-  const selection = buildV5CucumberArgs(inventory, wpId, destination, { expectedRed, scenarioIds });
+  const selection = buildV5CucumberArgs(inventory, wpId, destination, { expectedRed, scenarioIds: selectedScenarioIds });
   const cucumberCli = fileURLToPath(new URL('../../node_modules/@cucumber/cucumber/bin/cucumber.js', import.meta.url));
   const child = spawnSync(process.execPath, ['--import=tsx', cucumberCli, ...selection.args], { cwd: root, env: process.env, encoding: 'utf8', timeout: 60 * 60 * 1000 });
   const raw = sanitizeOutput(`${child.stdout ?? ''}${child.stderr ? `${child.stdout ? '\n' : ''}${child.stderr}` : child.error ? `\n${child.error.message}` : ''}`, process.env);

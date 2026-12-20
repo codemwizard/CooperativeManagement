@@ -1,0 +1,236 @@
+{
+  "schema_version": 2,
+  "document_id": "SYMPHONY-WP-V5-02-AT-RES-001",
+  "status": "IMPLEMENTATION_RESOLUTION_APPLIED_TO_WORKING_RECORDS",
+  "work_package": "WP-V5-02",
+  "start_gate_resolution": {
+    "status": "RESOLVED_FOR_RECORDED_CANDIDATE",
+    "candidate_sha": "25aa504fd4d6353db45e0c146bd1d62cc89b17be",
+    "hosted_check": "V5-WP-START",
+    "hosted_run_id": "50526759902",
+    "reconciled_working_tree_preflight": "PASS on 2026-12-20; current ownership/scope checks and evidence-store retrieval passed; no hosted check was run for the revised working-tree mapping.",
+    "limitation": "This records the historical start authorization only; it is not WP-V5-02 product acceptance, exit, or a hosted pass for later ownership-map edits."
+  },
+  "primary_scenario_ids": [
+    "AT-006",
+    "AT-007",
+    "AT-011",
+    "AT-030",
+    "AT-031",
+    "AT-059",
+    "AT-078"
+  ],
+  "cross_work_package_scenarios": {
+    "AT-061": {
+      "status": "COMPOSITE",
+      "slices": [
+        {
+          "slice": "GEO",
+          "owner": "WP-V5-02",
+          "requirements": [
+            "FR-PRJ-004"
+          ]
+        },
+        {
+          "slice": "ASSIGNMENT-ALLOCATION",
+          "owner": "WP-V5-03",
+          "requirements": [
+            "FR-PRJ-007",
+            "FR-ACT-003"
+          ]
+        },
+        {
+          "slice": "FINANCE-OPERATIONS",
+          "owner": "WP-V5-06",
+          "requirements": [
+            "FR-PRJ-005",
+            "FR-FIN-003"
+          ]
+        }
+      ],
+      "parent_pass_rule": "Parent AT-061 remains pending until all slices are implemented and integrated."
+    },
+    "AT-079": {
+      "status": "COMPOSITE",
+      "slices": [
+        {
+          "slice": "LIFECYCLE",
+          "owner": "WP-V5-02",
+          "requirements": [
+            "FR-PRJ-008"
+          ]
+        },
+        {
+          "slice": "ACCESS",
+          "owner": "WP-V5-03",
+          "requirements": [
+            "FR-PRJ-009",
+            "FR-PRJ-010"
+          ]
+        },
+        {
+          "slice": "INTEGRATION",
+          "owner": "WP-V5-02+WP-V5-03",
+          "requirements": [
+            "FR-PRJ-008",
+            "FR-PRJ-009",
+            "FR-PRJ-010"
+          ]
+        }
+      ],
+      "parent_pass_rule": "Parent AT-079 remains pending until lifecycle and access slices pass together."
+    }
+  },
+  "reassigned_scenarios": [
+    {
+      "scenario_id": "AT-010",
+      "owner": "WP-V5-03",
+      "qa_card": "C06",
+      "primary_requirement_id": "FR-PRJ-006"
+    },
+    {
+      "scenario_id": "AT-013",
+      "owner": "WP-V5-06",
+      "qa_card": "F01",
+      "primary_requirement_id": "FR-PRJ-005"
+    },
+    {
+      "scenario_id": "AT-063",
+      "owner": "WP-V5-07",
+      "qa_card": "X01",
+      "primary_requirement_id": "FR-PRJ-011"
+    },
+    {
+      "scenario_id": "AT-066",
+      "owner": "WP-V5-07",
+      "qa_card": "X01",
+      "primary_requirement_id": "FR-PRJ-012"
+    }
+  ],
+  "primary_scenario_owners": {
+    "AT-006": {
+      "qa_card": "C02",
+      "primary_requirement_id": "FR-PRJ-003"
+    },
+    "AT-007": {
+      "qa_card": "C02",
+      "primary_requirement_id": "FR-PRJ-004"
+    },
+    "AT-011": {
+      "qa_card": "C01",
+      "primary_requirement_id": "FR-GEO-002"
+    },
+    "AT-030": {
+      "qa_card": "C02",
+      "primary_requirement_id": "FR-PRJ-003"
+    },
+    "AT-031": {
+      "qa_card": "C05",
+      "primary_requirement_id": "FR-GEO-002"
+    },
+    "AT-059": {
+      "qa_card": "C01",
+      "primary_requirement_id": "FR-PRJ-003"
+    },
+    "AT-078": {
+      "qa_card": "C01",
+      "primary_requirement_id": "FR-PRJ-001"
+    }
+  },
+  "open_decisions": [
+    {
+      "id": "WP02-DEC-01",
+      "topic": "Authority acceptance policy and validation states",
+      "effect": "Live activation policy remains gated."
+    },
+    {
+      "id": "WP02-DEC-03",
+      "topic": "Site water-source data contract",
+      "effect": "FR-PRJ-001 cannot be fully accepted until specified."
+    },
+    {
+      "id": "WP02-DEC-04",
+      "topic": "Meaning and ownership of site responsible parties",
+      "effect": "Do not conflate site responsibility with project responsible parties."
+    },
+    {
+      "id": "WP02-DEC-05",
+      "topic": "Complete project lifecycle transition matrix",
+      "effect": "Activation guard may proceed; full AT-079 transition matrix awaits approval."
+    },
+    {
+      "id": "WP02-DEC-06",
+      "topic": "Geometry measurement method, tolerance and rounding",
+      "effect": "Version the method; no client-supplied area accepted as authoritative."
+    }
+  ],
+  "acceptance_constraints": {
+    "dry_run_is_behavior_evidence": false,
+    "fake_repository_contract_is_full_acceptance_evidence": false,
+    "wp_exit_requires_real_application_and_persistence": true,
+    "dom_010_owner": "WP-V5-00",
+    "dom_010_implementation_owner": "WP-V5-02"
+  },
+  "supporting_scenarios": [
+    {
+      "scenario_id": "AT-004",
+      "owner": "WP-V5-00",
+      "qa_card": "C06"
+    },
+    {
+      "scenario_id": "AT-005",
+      "owner": "WP-V5-01",
+      "qa_card": "C03"
+    },
+    {
+      "scenario_id": "AT-008",
+      "owner": "WP-V5-01",
+      "qa_card": "C03"
+    },
+    {
+      "scenario_id": "AT-025",
+      "owner": "WP-V5-01",
+      "qa_card": "C03"
+    },
+    {
+      "scenario_id": "AT-012",
+      "owner": "WP-V5-03",
+      "qa_card": "C06"
+    },
+    {
+      "scenario_id": "AT-026",
+      "owner": "WP-V5-03",
+      "qa_card": "C03"
+    },
+    {
+      "scenario_id": "AT-033",
+      "owner": "WP-V5-03",
+      "qa_card": "C06"
+    },
+    {
+      "scenario_id": "AT-034",
+      "owner": "WP-V5-03",
+      "qa_card": "C03"
+    },
+    {
+      "scenario_id": "AT-035",
+      "owner": "WP-V5-03",
+      "qa_card": "C03"
+    },
+    {
+      "scenario_id": "AT-028",
+      "owner": "WP-V5-01",
+      "qa_card": "X01"
+    },
+    {
+      "scenario_id": "AT-029",
+      "owner": "WP-V5-01",
+      "qa_card": "C04"
+    },
+    {
+      "scenario_id": "AT-060",
+      "owner": "WP-V5-07",
+      "qa_card": "C04"
+    }
+  ]
+}

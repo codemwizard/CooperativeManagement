@@ -5,7 +5,7 @@
   "phase": 2,
   "work_package": "WP-V5-02",
   "status": "EXPECTED_RED_ACCEPTED",
-  "implementation_status": "NOT_STARTED",
+  "implementation_status": "IN_PROGRESS",
   "source": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-02-sites-land-authority-and-project-geography.md",
   "work_package_card_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-02-sites-land-authority-and-project-geography.md",
   "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-02-[a-z0-9]+(?:-[a-z0-9]+)*$",
@@ -58,19 +58,6 @@
       "expected_outcome": "behavior_assertion_failure"
     },
     {
-      "scenario_id": "AT-010",
-      "primary_requirement_id": "FR-PRJ-006",
-      "covered_requirement_ids": [
-        "FR-PRJ-006",
-        "FR-PRJ-007",
-        "FR-ACT-003",
-        "DOM-001",
-        "DOM-008"
-      ],
-      "owning_qa_card": "C06",
-      "expected_outcome": "behavior_assertion_failure"
-    },
-    {
       "scenario_id": "AT-011",
       "primary_requirement_id": "FR-GEO-002",
       "covered_requirement_ids": [
@@ -78,17 +65,6 @@
         "FR-GEO-003"
       ],
       "owning_qa_card": "C01",
-      "expected_outcome": "behavior_assertion_failure"
-    },
-    {
-      "scenario_id": "AT-013",
-      "primary_requirement_id": "FR-PRJ-005",
-      "covered_requirement_ids": [
-        "FR-PRJ-005",
-        "FR-FIN-003",
-        "FR-EXT-007"
-      ],
-      "owning_qa_card": "F01",
       "expected_outcome": "behavior_assertion_failure"
     },
     {
@@ -127,43 +103,6 @@
       "expected_outcome": "behavior_assertion_failure"
     },
     {
-      "scenario_id": "AT-061",
-      "primary_requirement_id": "FR-PRJ-004",
-      "covered_requirement_ids": [
-        "FR-PRJ-004",
-        "FR-PRJ-005",
-        "FR-PRJ-007"
-      ],
-      "owning_qa_card": "C02",
-      "expected_outcome": "behavior_assertion_failure"
-    },
-    {
-      "scenario_id": "AT-063",
-      "primary_requirement_id": "FR-PRJ-011",
-      "covered_requirement_ids": [
-        "FR-PRJ-011",
-        "FR-TEN-001",
-        "FR-XCH-001"
-      ],
-      "owning_qa_card": "X01",
-      "expected_outcome": "behavior_assertion_failure"
-    },
-    {
-      "scenario_id": "AT-066",
-      "primary_requirement_id": "FR-PRJ-012",
-      "covered_requirement_ids": [
-        "FR-PRJ-012",
-        "FR-TA-001",
-        "FR-TA-002",
-        "FR-TA-003",
-        "FR-TA-004",
-        "SEC-ACC-004",
-        "DOM-007"
-      ],
-      "owning_qa_card": "X01",
-      "expected_outcome": "behavior_assertion_failure"
-    },
-    {
       "scenario_id": "AT-078",
       "primary_requirement_id": "FR-PRJ-001",
       "covered_requirement_ids": [
@@ -172,17 +111,6 @@
         "FR-GEO-002"
       ],
       "owning_qa_card": "C01",
-      "expected_outcome": "behavior_assertion_failure"
-    },
-    {
-      "scenario_id": "AT-079",
-      "primary_requirement_id": "FR-PRJ-008",
-      "covered_requirement_ids": [
-        "FR-PRJ-008",
-        "FR-PRJ-009",
-        "FR-PRJ-010"
-      ],
-      "owning_qa_card": "C02",
       "expected_outcome": "behavior_assertion_failure"
     }
   ],
@@ -305,5 +233,32 @@
   },
   "environment": "Local development runner; SeaweedFS development CI identity; synthetic tenant/site/authority fixtures; no external provider calls",
   "timeout_seconds": 1800,
-  "expected_scenarios": 13
+  "expected_scenarios": 7,
+  "primary_scenario_ids": [
+    "AT-006",
+    "AT-007",
+    "AT-011",
+    "AT-030",
+    "AT-031",
+    "AT-059",
+    "AT-078"
+  ],
+  "composite_scenario_ids": [
+    "AT-061",
+    "AT-079"
+  ],
+  "start_gate_resolution": {
+    "status": "RESOLVED_FOR_RECORDED_CANDIDATE",
+    "check": "V5-WP-START",
+    "candidate_sha": "25aa504fd4d6353db45e0c146bd1d62cc89b17be",
+    "hosted_run_id": "50526759902",
+    "expected_red_status": "EXPECTED_RED_ACCEPTED",
+    "reconciled_working_tree_preflight": {
+      "status": "PASS",
+      "date": "2026-12-20",
+      "checks": ["wp02-scope", "step-definition-dry-run", "acceptance-inventory", "ci-manifests", "runner-wiring", "workflow-routing", "SeaweedFS-reachability", "expected-red-pointer-read-and-hash"],
+      "hosted_check_for_reconciled_mapping": "NOT_RUN"
+    },
+    "note": "This historical start authorization does not assert WP-V5-02 product acceptance or exit."
+  }
 }

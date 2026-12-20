@@ -20,6 +20,8 @@ import { createDemoResetRoutes, createPostgresDemoResetTargetInspector, readDemo
 import { createMemberEnrollmentRoutes } from './routes/member-enrollment.js';
 import { PostgresMemberEnrollmentRepository } from './member-enrollment-repository.js';
 import { createIdentityWorkflowRoutes } from './routes/identity-workflows.js';
+import { createSiteRoutes } from './routes/sites.js';
+import { PostgresSiteRepository } from './site-repository.js';
 import { createProjectAssignmentRoutes } from './routes/project-assignments.js';
 import { createProjectObservationRoutes } from './routes/project-observations.js';
 import { PostgresIdentityWorkflowRepository } from './identity-workflow-repository.js';
@@ -73,6 +75,7 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       identity: createMemberEnrollmentRoutes(new PostgresMemberEnrollmentRepository(pool)),
       identityWorkflows: createIdentityWorkflowRoutes(new PostgresIdentityWorkflowRepository(pool, identifierKeys.provider)),
       projectAssignments: createProjectAssignmentRoutes(new PostgresProjectAssignmentRepository(pool)),
+      sites: createSiteRoutes(new PostgresSiteRepository(pool)),
       projectObservations: createProjectObservationRoutes(new PostgresProjectAssignmentRepository(pool)),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),

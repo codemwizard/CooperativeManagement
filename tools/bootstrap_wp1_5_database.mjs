@@ -26,6 +26,11 @@ try {
   if (!identity.rows[0]?.rolsuper && !identity.rows[0]?.rolcreaterole) {
     throw new Error('WP1.5 bootstrap identity cannot provision isolated test roles.');
   }
+  const postgisAvailable=await db.query("SELECT default_version FROM pg_available_extensions WHERE name='postgis'");
+  if(!postgisAvailable.rows[0]||!String(postgisAvailable.rows[0].default_version).startsWith('3.7')){
+    throw new Error('PostgreSQL test service must provide PostGIS 3.7 before WP migrations run.');
+  }
+  await db.query('CREATE EXTENSION IF NOT EXISTS postgis');
   const existing = await db.query(
     "SELECT rolname FROM pg_roles WHERE rolname = ANY($1::text[])",
     [['symphony_migrator', 'symphony_app', 'symphony_outbox_writer', 'symphony_phase1_purger']],

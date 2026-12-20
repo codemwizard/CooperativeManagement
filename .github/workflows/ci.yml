@@ -271,7 +271,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:18.0-alpine
+        image: postgis/postgis:18-3.7-alpine
         env:
           POSTGRES_DB: symphony_test
           POSTGRES_USER: symphony
@@ -524,7 +524,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:18.0-alpine
+        image: postgis/postgis:18-3.7-alpine
         env:
           POSTGRES_DB: symphony_test
           POSTGRES_USER: symphony

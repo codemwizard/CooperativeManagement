@@ -40,30 +40,17 @@
     "FR-PRJ-002",
     "FR-PRJ-003",
     "FR-PRJ-004",
-    "FR-PRJ-005",
-    "FR-PRJ-006",
-    "FR-PRJ-007",
-    "FR-PRJ-008",
-    "FR-PRJ-009",
-    "FR-PRJ-010",
-    "FR-PRJ-011",
-    "FR-PRJ-012"
+    "FR-PRJ-008"
   ],
-  "scenario_count": 13,
+  "scenario_count": 7,
   "scenario_ids": [
     "AT-006",
     "AT-007",
-    "AT-010",
     "AT-011",
-    "AT-013",
     "AT-030",
     "AT-031",
     "AT-059",
-    "AT-061",
-    "AT-063",
-    "AT-066",
-    "AT-078",
-    "AT-079"
+    "AT-078"
   ],
   "supporting_scenarios": [
     {
@@ -186,29 +173,6 @@
       "expected_red_scenario": false
     },
     {
-      "scenario_id": "AT-010",
-      "title": "AT-010 — Shared activity allocation across projects",
-      "primary_requirement_id": "FR-PRJ-006",
-      "covered_requirement_ids": [
-        "FR-PRJ-006",
-        "FR-PRJ-007",
-        "FR-ACT-003",
-        "DOM-001",
-        "DOM-008"
-      ],
-      "qa_owner": "C06",
-      "work_package": "WP-V5-02",
-      "feature_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
-      ],
-      "step_definition_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
-      ],
-      "runner_profile": "v5-wp-02",
-      "start_gate_test": "Synthetic contract against the real buildApiServer Fastify boundary; request and response contract is scenario-specific.",
-      "expected_red_scenario": false
-    },
-    {
       "scenario_id": "AT-011",
       "title": "AT-011 — Land-use authority and overlap review",
       "primary_requirement_id": "FR-GEO-002",
@@ -220,27 +184,6 @@
       "work_package": "WP-V5-02",
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c01_acceptance.feature"
-      ],
-      "step_definition_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
-      ],
-      "runner_profile": "v5-wp-02",
-      "start_gate_test": "Synthetic contract against the real buildApiServer Fastify boundary; request and response contract is scenario-specific.",
-      "expected_red_scenario": false
-    },
-    {
-      "scenario_id": "AT-013",
-      "title": "AT-013 — Separate projects and funding arrangements",
-      "primary_requirement_id": "FR-PRJ-005",
-      "covered_requirement_ids": [
-        "FR-PRJ-005",
-        "FR-FIN-003",
-        "FR-EXT-007"
-      ],
-      "qa_owner": "F01",
-      "work_package": "WP-V5-02",
-      "feature_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
       ],
       "step_definition_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
@@ -315,73 +258,6 @@
       "expected_red_scenario": false
     },
     {
-      "scenario_id": "AT-061",
-      "title": "AT-061 — Same site supports distinct projects and funding",
-      "primary_requirement_id": "FR-PRJ-004",
-      "covered_requirement_ids": [
-        "FR-PRJ-004",
-        "FR-PRJ-005",
-        "FR-PRJ-007"
-      ],
-      "qa_owner": "C02",
-      "work_package": "WP-V5-02",
-      "feature_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
-      ],
-      "step_definition_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
-      ],
-      "runner_profile": "v5-wp-02",
-      "start_gate_test": "Synthetic contract against the real buildApiServer Fastify boundary; request and response contract is scenario-specific.",
-      "expected_red_scenario": false
-    },
-    {
-      "scenario_id": "AT-063",
-      "title": "AT-063 — Live source-generated projection for external institution",
-      "primary_requirement_id": "FR-PRJ-011",
-      "covered_requirement_ids": [
-        "FR-PRJ-011",
-        "FR-TEN-001",
-        "FR-XCH-001"
-      ],
-      "qa_owner": "X01",
-      "work_package": "WP-V5-02",
-      "feature_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
-      ],
-      "step_definition_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
-      ],
-      "runner_profile": "v5-wp-02",
-      "start_gate_test": "Synthetic contract against the real buildApiServer Fastify boundary; request and response contract is scenario-specific.",
-      "expected_red_scenario": false
-    },
-    {
-      "scenario_id": "AT-066",
-      "title": "AT-066 — Provider remediation return workflow",
-      "primary_requirement_id": "FR-PRJ-012",
-      "covered_requirement_ids": [
-        "FR-PRJ-012",
-        "FR-TA-001",
-        "FR-TA-002",
-        "FR-TA-003",
-        "FR-TA-004",
-        "SEC-ACC-004",
-        "DOM-007"
-      ],
-      "qa_owner": "X01",
-      "work_package": "WP-V5-02",
-      "feature_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/x01_acceptance.feature"
-      ],
-      "step_definition_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
-      ],
-      "runner_profile": "v5-wp-02",
-      "start_gate_test": "Synthetic contract against the real buildApiServer Fastify boundary; request and response contract is scenario-specific.",
-      "expected_red_scenario": false
-    },
-    {
       "scenario_id": "AT-078",
       "title": "AT-078 — Site and activity-area enrolment with land authority",
       "primary_requirement_id": "FR-PRJ-001",
@@ -401,27 +277,6 @@
       "runner_profile": "v5-wp-02",
       "start_gate_test": "Synthetic contract against the real buildApiServer Fastify boundary; request and response contract is scenario-specific.",
       "expected_red_scenario": true
-    },
-    {
-      "scenario_id": "AT-079",
-      "title": "AT-079 — Project lifecycle and project-specific access policy",
-      "primary_requirement_id": "FR-PRJ-008",
-      "covered_requirement_ids": [
-        "FR-PRJ-008",
-        "FR-PRJ-009",
-        "FR-PRJ-010"
-      ],
-      "qa_owner": "C02",
-      "work_package": "WP-V5-02",
-      "feature_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c02_acceptance.feature"
-      ],
-      "step_definition_paths": [
-        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
-      ],
-      "runner_profile": "v5-wp-02",
-      "start_gate_test": "Synthetic contract against the real buildApiServer Fastify boundary; request and response contract is scenario-specific.",
-      "expected_red_scenario": false
     }
   ],
   "boundary": {
@@ -438,18 +293,106 @@
       "C05"
     ],
     "scenario_qa_owner_is_wp_primary_qa_card_conflict": false,
-    "note": "Scenario owners remain the canonical QA cards in PRS; WP primary QA cards describe package-level coordination."
+    "note": "Canonical QA cards remain as recorded in the PRS. Owning WP is determined by the primary requirement in the master traceability matrix; cross-WP parents retain explicit per-WP slices."
   },
   "test_layers": [
-    "AT-078 synthetic API route contract against buildApiServer",
-    "all 13 WP-V5-02 feature scenarios pass Cucumber --dry-run with their mapped step definitions",
-    "inventory and scope mapping validated against PRS, traceability matrix and WP card"
+    "AT-078 expected-red contract exercises the real buildApiServer boundary before the WP-V5-02 site behavior exists.",
+    "Seven primary WP-V5-02 scenarios are selected for the start gate; AT-061 and AT-079 are composite parent scenarios with owned slices tracked separately.",
+    "AT-010, AT-013, AT-063 and AT-066 are carried to WP-V5-03, WP-V5-06 and WP-V5-07; their planned tests are not reported executable under WP-V5-02.",
+    "Inventory, traceability and ownership mapping are validated against the PRS and owning WP cards."
   ],
   "interim_decisions": [
     {
       "id": "DOM-010",
       "treatment": "Eligibility threshold remains configurable; 5 ha is represented as a synthetic fixture value from the current draft contract and is not a newly approved production default.",
       "live_activation": "disabled until policy evidence is supplied"
+    }
+  ],
+  "cross_work_package_scenarios": {
+    "AT-061": {
+      "status": "COMPOSITE",
+      "slices": [
+        {
+          "slice": "GEO",
+          "owner": "WP-V5-02",
+          "requirements": [
+            "FR-PRJ-004"
+          ]
+        },
+        {
+          "slice": "ASSIGNMENT-ALLOCATION",
+          "owner": "WP-V5-03",
+          "requirements": [
+            "FR-PRJ-007",
+            "FR-ACT-003"
+          ]
+        },
+        {
+          "slice": "FINANCE-OPERATIONS",
+          "owner": "WP-V5-06",
+          "requirements": [
+            "FR-PRJ-005",
+            "FR-FIN-003"
+          ]
+        }
+      ],
+      "parent_pass_rule": "Parent AT-061 remains pending until all slices are implemented and integrated."
+    },
+    "AT-079": {
+      "status": "COMPOSITE",
+      "slices": [
+        {
+          "slice": "LIFECYCLE",
+          "owner": "WP-V5-02",
+          "requirements": [
+            "FR-PRJ-008"
+          ]
+        },
+        {
+          "slice": "ACCESS",
+          "owner": "WP-V5-03",
+          "requirements": [
+            "FR-PRJ-009",
+            "FR-PRJ-010"
+          ]
+        },
+        {
+          "slice": "INTEGRATION",
+          "owner": "WP-V5-02+WP-V5-03",
+          "requirements": [
+            "FR-PRJ-008",
+            "FR-PRJ-009",
+            "FR-PRJ-010"
+          ]
+        }
+      ],
+      "parent_pass_rule": "Parent AT-079 remains pending until lifecycle and access slices pass together."
+    }
+  },
+  "reassigned_scenarios": [
+    {
+      "scenario_id": "AT-010",
+      "owner": "WP-V5-03",
+      "qa_card": "C06",
+      "primary_requirement_id": "FR-PRJ-006"
+    },
+    {
+      "scenario_id": "AT-013",
+      "owner": "WP-V5-06",
+      "qa_card": "F01",
+      "primary_requirement_id": "FR-PRJ-005"
+    },
+    {
+      "scenario_id": "AT-063",
+      "owner": "WP-V5-07",
+      "qa_card": "X01",
+      "primary_requirement_id": "FR-PRJ-011"
+    },
+    {
+      "scenario_id": "AT-066",
+      "owner": "WP-V5-07",
+      "qa_card": "X01",
+      "primary_requirement_id": "FR-PRJ-012"
     }
   ]
 }

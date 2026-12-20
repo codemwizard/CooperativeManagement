@@ -13,10 +13,15 @@ const manifestPath = path.join(root, 'tools/ci/gate-manifests', `${wpId.toLowerC
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const inventory = buildV5AcceptanceInventory(root);
 validateV5AcceptanceInventory(inventory, root);
-const scenarios = inventory.scenarios.filter((item) => item.work_package === wpId);
+const ownedScenarios = inventory.scenarios.filter((item) => item.work_package === wpId);
+const selectedIds = manifest.primary_scenario_ids ?? ownedScenarios.map((item) => item.scenario_id);
+const scenarios = ownedScenarios.filter((item) => selectedIds.includes(item.scenario_id));
 assert.equal(scenarios.length, manifest.expected_scenarios, `${wpId} step readiness must include its complete inventory scope.`);
 assert.ok(scenarios.every((item) => item.test_readiness === 'EXECUTABLE'), `${wpId} has scenarios without executable Cucumber steps.`);
-const selection = buildV5CucumberArgs(inventory, wpId, 'artifacts/v5/step-readiness/unused.json');
+for (const id of manifest.composite_scenario_ids ?? []) {
+  assert.ok(ownedScenarios.some((item) => item.scenario_id === id), `${id} composite parent must remain visible in the owning WP inventory.`);
+}
+const selection = buildV5CucumberArgs(inventory, wpId, 'artifacts/v5/step-readiness/unused.json', { scenarioIds: selectedIds });
 const args = [];
 for (let index = 0; index < selection.args.length; index += 1) {
   if (selection.args[index] === '--format') { index += 1; continue; }
@@ -31,5 +36,5 @@ if (result.status !== 0 || /Ambiguous scenarios:|Multiple matching step definiti
   console.error(`${wpId} has undefined, ambiguous, or invalid step definitions.`);
   process.exitCode = result.status ?? 1;
 } else {
-  console.log(`PASS ${wpId}: all ${scenarios.length} primary acceptance scenarios have executable Cucumber step definitions.`);
+  console.log(`PASS ${wpId}: Cucumber step bindings are syntactically executable for ${scenarios.length} primary scenarios. Composite parent slices are tracked separately. This --dry-run does not execute scenario behavior or validate persistence.`);
 }

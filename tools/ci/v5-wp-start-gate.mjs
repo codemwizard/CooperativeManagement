@@ -72,7 +72,16 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   const acceptedInventory = inventory ?? JSON.parse(readFileSync(path.join(root, inventoryPath), 'utf8'));
   validateV5AcceptanceInventory(acceptedInventory, root);
 
-  const selected = acceptedInventory.scenarios.filter((item) => item.work_package === manifest.work_package);
+  const inventoryOwned = acceptedInventory.scenarios.filter((item) => item.work_package === manifest.work_package);
+  let selected = inventoryOwned;
+  if (manifest.primary_scenario_ids !== undefined || manifest.composite_scenario_ids !== undefined) {
+    const primaryIds = manifest.primary_scenario_ids ?? [];
+    const compositeIds = manifest.composite_scenario_ids ?? [];
+    assert.ok(Array.isArray(primaryIds) && Array.isArray(compositeIds), 'V5 primary/composite scenario IDs must be arrays.');
+    assert.equal(new Set([...primaryIds, ...compositeIds]).size, primaryIds.length + compositeIds.length, 'V5 primary and composite scenario IDs cannot overlap or repeat.');
+    assert.deepEqual([...primaryIds, ...compositeIds].sort(), inventoryOwned.map((item) => item.scenario_id).sort(), 'V5 primary and composite scenario classification must account for every WP-owned inventory scenario.');
+    selected = inventoryOwned.filter((item) => primaryIds.includes(item.scenario_id));
+  }
   if (manifest.implementation_status === 'NOT_STARTED') {
     assert.ok(selected.every((item) => item.implementation_state === 'NOT_IMPLEMENTED'), 'NOT_STARTED work packages must not claim an implemented acceptance scenario.');
   }
@@ -102,10 +111,12 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   assert.ok(existsSync(wpCardPath), `V5 WP card is missing: ${wpCardPath}`);
   const wpCard = readFileSync(wpCardPath, 'utf8');
   const acceptanceSection = wpCard.match(/^## 4\. Acceptance coverage\s*([\s\S]*?)(?=^## 5\.)/m)?.[1] ?? '';
-  const cardScenarioIds = [...acceptanceSection.matchAll(/\b(?:AT|NAT)-\d{3}\b/g)].map((match) => match[0]).sort();
+  const ownedAcceptanceText = acceptanceSection.replace(/^\*\*Moved to owning WPs:\*\*.*$/gm, '');
+  const cardScenarioIds = [...ownedAcceptanceText.matchAll(/\b(?:AT|NAT)-\d{3}\b/g)].map((match) => match[0]).sort();
   const selectedSet = new Set(selectedIds);
   const supportingIds = manifest.supporting_scenarios.map((item) => item.scenario_id).sort();
-  assert.deepEqual([...selectedIds, ...supportingIds].sort(), cardScenarioIds, 'WP card acceptance IDs must reconcile to selected primary scenarios plus explicitly owned supporting scenarios.');
+  const compositeIds = manifest.composite_scenario_ids ?? [];
+  assert.deepEqual([...selectedIds, ...supportingIds, ...compositeIds].sort(), cardScenarioIds, 'WP card acceptance IDs must reconcile to primary scenarios, explicit cross-WP composites, and supporting scenarios.');
   assert.equal(new Set(supportingIds).size, supportingIds.length, 'WP start manifest has duplicate supporting scenario IDs.');
   for (const support of manifest.supporting_scenarios) {
     assert.ok(!selectedSet.has(support.scenario_id), `${support.scenario_id} cannot be both selected and supporting.`);

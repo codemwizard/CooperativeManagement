@@ -94,6 +94,11 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
     isolatedDatabase=`symphony_wp53_${randomSuffix}_test`;
     const quote=`"${isolatedDatabase.replaceAll('"','""')}"`;
     await admin.query(`CREATE DATABASE ${quote}`);
+    const isolatedAdminUrl=new URL(adminUrl);isolatedAdminUrl.pathname=`/${isolatedDatabase}`;
+    const isolatedAdminClient=new pg.Client({connectionString:isolatedAdminUrl.toString()});
+    await isolatedAdminClient.connect();
+    try{await isolatedAdminClient.query('CREATE EXTENSION IF NOT EXISTS postgis');}
+    finally{await isolatedAdminClient.end();}
     const migrationRole=decodeURIComponent(new URL(migrationBaseUrl).username);
     if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(migrationRole))throw new Error('Migration URL role name is not a valid PostgreSQL identifier.');
     const migrationMembership=await admin.query<{can_set_writer:boolean}>(
