@@ -255,7 +255,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-attribution.steps.ts"
+      ],
       "tags": [
         "AT-009",
         "FR-ACT-001",
@@ -264,8 +266,8 @@
         "FR-OPS-007"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-010",
@@ -295,7 +297,7 @@
         "DOM-008"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED",
+      "implementation_state": "IMPLEMENTED",
       "test_readiness": "EXECUTABLE"
     },
     {
@@ -337,7 +339,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-geography.steps.ts"
+      ],
       "tags": [
         "AT-012",
         "FR-ACT-002",
@@ -345,8 +349,8 @@
         "FR-OPS-007"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-013",
@@ -695,7 +699,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-contribution-scope.steps.ts"
+      ],
       "tags": [
         "AT-026",
         "FR-SCP-001",
@@ -705,8 +711,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-027",
@@ -863,7 +869,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-attribution.steps.ts"
+      ],
       "tags": [
         "AT-032",
         "FR-ACT-001",
@@ -871,8 +879,8 @@
         "FR-ACT-003"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-033",
@@ -888,7 +896,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-attribution.steps.ts"
+      ],
       "tags": [
         "AT-033",
         "FR-ACT-003",
@@ -896,8 +906,8 @@
         "FR-FIN-003"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-034",
@@ -913,7 +923,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-contribution-scope.steps.ts"
+      ],
       "tags": [
         "AT-034",
         "FR-SCP-002",
@@ -921,8 +933,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-035",
@@ -939,7 +951,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-contribution-scope.steps.ts"
+      ],
       "tags": [
         "AT-035",
         "FR-SCP-004",
@@ -948,8 +962,8 @@
         "FR-PRJ-010"
       ],
       "runner_profile": "v5-wp-03",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-036",

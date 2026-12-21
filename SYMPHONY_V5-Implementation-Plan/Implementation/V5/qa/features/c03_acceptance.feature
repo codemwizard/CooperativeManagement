@@ -39,7 +39,8 @@ Scenario: AT-034 — Contribution scope versioning
 
 @AT-035 @FR-SCP-004 @NFR-OFF-001 @NFR-OFF-002 @FR-PRJ-010
 Scenario: AT-035 — Revoked assignment and offline commands
-  Given a member captures a command offline under an active scope and the assignment is revoked before sync
+  Given an active assignment and scope version 1
+  And a member captures a command offline before the assignment is revoked
   When the command syncs
   Then it is re-authorised against current scope and rejected/quarantined if no longer permitted
   And assert no material effect is committed and the original submission remains auditable.

@@ -13,6 +13,8 @@ export interface ApiRouteComposition {
   readonly identityWorkflows?: FastifyPluginAsync;
   readonly projectAssignments?: FastifyPluginAsync;
   readonly projectObservations?: FastifyPluginAsync;
+  readonly sharedAllocations?: FastifyPluginAsync;
+  readonly activities?: FastifyPluginAsync;
   readonly sites?: FastifyPluginAsync;
   /** Server guarded synthetic demo fixture reset; UI build flags never authorize this route. */
   readonly demo?: FastifyPluginAsync;
@@ -155,6 +157,8 @@ export function buildApiServer(options: ApiServerOptions): FastifyInstance {
   if (options.routes?.identityWorkflows) app.register(options.routes.identityWorkflows);
   if (options.routes?.projectAssignments) app.register(options.routes.projectAssignments);
   if (options.routes?.projectObservations) app.register(options.routes.projectObservations);
+  if (options.routes?.sharedAllocations) app.register(options.routes.sharedAllocations);
+  if (options.routes?.activities) app.register(options.routes.activities);
   if (options.routes?.sites) app.register(options.routes.sites);
   if (options.routes?.demo) app.register(options.routes.demo);
   return app;

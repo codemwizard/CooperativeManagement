@@ -96,13 +96,27 @@
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
     ],
     "AT-079": [],
-    "AT-009": [],
-    "AT-012": [],
-    "AT-026": [],
-    "AT-032": [],
-    "AT-033": [],
-    "AT-034": [],
-    "AT-035": []
+    "AT-009": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-attribution.steps.ts"
+    ],
+    "AT-012": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-geography.steps.ts"
+    ],
+    "AT-026": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-contribution-scope.steps.ts"
+    ],
+    "AT-032": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-attribution.steps.ts"
+    ],
+    "AT-033": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-attribution.steps.ts"
+    ],
+    "AT-034": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-contribution-scope.steps.ts"
+    ],
+    "AT-035": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-contribution-scope.steps.ts"
+    ]
   },
   "implementation_states": {
     "AT-004": "IMPLEMENTED",
@@ -129,7 +143,7 @@
     "AT-081": "IMPLEMENTED",
     "AT-006": "IMPLEMENTED",
     "AT-007": "IMPLEMENTED",
-    "AT-010": "NOT_IMPLEMENTED",
+    "AT-010": "IMPLEMENTED",
     "AT-011": "IMPLEMENTED",
     "AT-013": "NOT_IMPLEMENTED",
     "AT-030": "IMPLEMENTED",
@@ -140,12 +154,12 @@
     "AT-066": "NOT_IMPLEMENTED",
     "AT-078": "IMPLEMENTED",
     "AT-079": "NOT_IMPLEMENTED",
-    "AT-009": "NOT_IMPLEMENTED",
-    "AT-012": "NOT_IMPLEMENTED",
-    "AT-026": "NOT_IMPLEMENTED",
-    "AT-032": "NOT_IMPLEMENTED",
-    "AT-033": "NOT_IMPLEMENTED",
-    "AT-034": "NOT_IMPLEMENTED",
-    "AT-035": "NOT_IMPLEMENTED"
+    "AT-009": "IMPLEMENTED",
+    "AT-012": "IMPLEMENTED",
+    "AT-026": "IMPLEMENTED",
+    "AT-032": "IMPLEMENTED",
+    "AT-033": "IMPLEMENTED",
+    "AT-034": "IMPLEMENTED",
+    "AT-035": "IMPLEMENTED"
   }
 }

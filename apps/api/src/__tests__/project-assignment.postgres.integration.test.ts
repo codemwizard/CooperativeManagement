@@ -8,6 +8,10 @@ import { createProjectObservationRoutes } from '../routes/project-observations.j
 
 const appUrl = process.env.PHASE1_TEST_APP_DATABASE_URL;
 const adminUrl = process.env.PHASE1_TEST_ADMIN_DATABASE_URL;
+const contributionScope = (projectId: string, operation: string) => ({ projectId, activityClasses: ['field_work'],
+  recordTypes: ['field_activity'], operations: [operation], locationIds: ['synthetic-site-a'],
+  agreementBases: ['synthetic-cooperative-agreement'], effectiveFrom: '2026-01-01T00:00:00.000Z',
+  effectiveUntil: null, restrictions: [] });
 
 describe.skipIf(!appUrl || !adminUrl)('WP-V5-01 cooperative project assignments with PostgreSQL', () => {
   const tenantId = randomUUID();
@@ -122,25 +126,38 @@ describe.skipIf(!appUrl || !adminUrl)('WP-V5-01 cooperative project assignments 
     await server.ready();
 
     const first = await server.inject({ method: 'POST', url: `/projects/${projectIds[0]}/assignments`,
-      payload: { personId: memberPersonId, role: 'field_contributor', scope: { actions: ['record_activity'] } } });
+      payload: { personId: memberPersonId, role: 'field_contributor', scope: contributionScope(projectIds[0]!, 'create') } });
     expect(first.statusCode).toBe(201);
     const firstAssignmentId = first.json<{ assignmentId: string }>().assignmentId;
     const second = await server.inject({ method: 'POST', url: `/projects/${projectIds[1]}/assignments`,
-      payload: { personId: memberPersonId, role: 'livestock_recorder', scope: { actions: ['record_livestock'] } } });
+      payload: { personId: memberPersonId, role: 'livestock_recorder', scope: contributionScope(projectIds[1]!, 'create') } });
     expect(second.statusCode).toBe(201);
     const secondAssignmentId = second.json<{ assignmentId: string }>().assignmentId;
 
+    const mismatchedScopeProject = await server.inject({ method: 'POST', url: `/projects/${projectIds[0]}/assignments`,
+      payload: { personId: memberPersonId, role: 'field_contributor', scope: contributionScope(projectIds[1]!, 'create') } });
+    expect(mismatchedScopeProject.statusCode, mismatchedScopeProject.body).toBe(422);
+    const untypedScope = await server.inject({ method: 'POST', url: `/projects/${projectIds[0]}/assignments`,
+      payload: { personId: memberPersonId, role: 'field_contributor', scope: { actions: ['record_activity'] } } });
+    expect(untypedScope.statusCode).toBe(400);
+
+    const revisedScope = { ...contributionScope(projectIds[0]!, 'read'), effectiveFrom: '2026-03-01T00:00:00.000Z' };
+    const scopeChange = await server.inject({ method: 'PATCH', url: `/projects/${projectIds[0]}/assignments/${firstAssignmentId}/scope`,
+      payload: { scope: revisedScope, reason: 'synthetic scope narrows to read-only from March' } });
+    expect(scopeChange.statusCode, scopeChange.body).toBe(200);
+    expect(scopeChange.json()).toMatchObject({ assignmentVersion: 2, scope: revisedScope });
+
     const memberAdmin = await server.inject({ method: 'POST', url: `/projects/${projectIds[0]}/assignments`,
       headers: { 'x-test-actor': 'member' },
-      payload: { personId: memberPersonId, role: 'administrator', scope: { actions: ['administer_project'] } } });
+      payload: { personId: memberPersonId, role: 'administrator', scope: contributionScope(projectIds[0]!, 'administer_project') } });
     expect(memberAdmin.statusCode).toBe(403);
     const memberScopeEdit = await server.inject({ method: 'PATCH', url: `/projects/${projectIds[0]}/assignments/${firstAssignmentId}/scope`,
-      headers: { 'x-test-actor': 'member' }, payload: { scope: { actions: ['administer_project'] }, reason: 'synthetic unauthorized edit' } });
+      headers: { 'x-test-actor': 'member' }, payload: { scope: contributionScope(projectIds[0]!, 'administer_project'), reason: 'synthetic unauthorized edit' } });
     expect(memberScopeEdit.statusCode).toBe(403);
 
     const workspace = await server.inject({ method: 'GET', url: `/projects/${projectIds[1]}/workspace`, headers: { 'x-test-actor': 'member' } });
     expect(workspace.statusCode).toBe(200);
-    expect(workspace.json()).toMatchObject({ ownerKind: 'cooperative', assignments: [{ assignmentId: secondAssignmentId, role: 'livestock_recorder', scope: { actions: ['record_livestock'] } }] });
+    expect(workspace.json()).toMatchObject({ ownerKind: 'cooperative', assignments: [{ assignmentId: secondAssignmentId, role: 'livestock_recorder', scope: contributionScope(projectIds[1]!, 'create') }] });
     expect((await server.inject({ method: 'GET', url: `/projects/${projectIds[0]}/workspace`, headers: { 'x-test-actor': 'unassigned' } })).statusCode).toBe(404);
 
     const ended = await server.inject({ method: 'POST', url: `/projects/${projectIds[0]}/assignments/${firstAssignmentId}/ends`,
@@ -155,21 +172,27 @@ describe.skipIf(!appUrl || !adminUrl)('WP-V5-01 cooperative project assignments 
       [tenantId, [firstAssignmentId, secondAssignmentId]],
     );
     expect(stored.rows.filter((row) => row.assignment_id === firstAssignmentId).map((row) => [row.assignment_version, row.active]))
-      .toEqual([[1, true], [2, false]]);
+      .toEqual([[1, true], [2, true], [3, false]]);
     expect(stored.rows.find((row) => row.assignment_id === firstAssignmentId && row.assignment_version === 2)?.change_reason)
+      .toBe('synthetic scope narrows to read-only from March');
+    const retainedScopes = await admin.query<{ assignment_version: number; contribution_scope: Record<string, unknown> }>(
+      `SELECT assignment_version,contribution_scope FROM symphony.project_assignment_versions
+        WHERE tenant_id=$1 AND assignment_id=$2 ORDER BY assignment_version`, [tenantId, firstAssignmentId]);
+    expect(retainedScopes.rows.map((row) => [row.assignment_version, row.contribution_scope.operations])).toEqual([[1, ['create']], [2, ['read']], [3, ['read']]]);
+    expect(stored.rows.find((row) => row.assignment_id === firstAssignmentId && row.assignment_version === 3)?.change_reason)
       .toBe('synthetic member left first project');
     expect(stored.rows.filter((row) => row.assignment_id === secondAssignmentId).map((row) => [row.assignment_version, row.active]))
       .toEqual([[1, true]]);
 
     const independentProjectAttempt = await server.inject({ method: 'POST', url: `/projects/${projectIds[2]}/assignments`,
-      payload: { personId: memberPersonId, role: 'administrator', scope: { actions: ['write_source_records'] } } });
+      payload: { personId: memberPersonId, role: 'administrator', scope: contributionScope(projectIds[2]!, 'create') } });
     expect(independentProjectAttempt.statusCode).toBe(403);
     const memberOwnedView = await server.inject({ method: 'GET', url: `/projects/${projectIds[3]}/workspace` });
     expect(memberOwnedView.statusCode).toBe(200);
     expect(memberOwnedView.json()).toMatchObject({ ownerKind: 'member', ownerProfileId: memberProfileId,
       cooperativeOwnership: false, workspaceAccess: 'read_only', assignments: [] });
     const memberOwnedAdminAttempt = await server.inject({ method: 'POST', url: `/projects/${projectIds[3]}/assignments`,
-      payload: { personId: memberPersonId, role: 'administrator', scope: { actions: ['administer_project'] } } });
+      payload: { personId: memberPersonId, role: 'administrator', scope: contributionScope(projectIds[3]!, 'administer_project') } });
     expect(memberOwnedAdminAttempt.statusCode).toBe(403);
     const denied = await admin.query<{ action: string; reason_code: string }>(
       `SELECT action,reason_code FROM symphony.project_access_audit WHERE tenant_id=$1 AND project_id=ANY($2::uuid[]) ORDER BY occurred_at`,

@@ -566,6 +566,51 @@
   ],
   "planned_preserve_tables": [
     {
+      "table": "activities",
+      "disposition": "preserve_until_wp_v5_03_purge_disposition_is_reviewed",
+      "reason": "WP-V5-03 activity attribution data is outside the approved Phase 1 purge execution plan; preserve it until a later purge work package defines and reviews exact dependency-ordered deletion semantics."
+    },
+    {
+      "table": "activity_locations",
+      "disposition": "preserve_until_wp_v5_03_purge_disposition_is_reviewed",
+      "reason": "WP-V5-03 activity location records are outside the approved Phase 1 purge execution plan; preserve until exact dependency-ordered deletion semantics are reviewed."
+    },
+    {
+      "table": "activity_participants",
+      "disposition": "preserve_until_wp_v5_03_purge_disposition_is_reviewed",
+      "reason": "WP-V5-03 participant attribution records are outside the approved Phase 1 purge execution plan; preserve until exact dependency-ordered deletion semantics are reviewed."
+    },
+    {
+      "table": "activity_revisions",
+      "disposition": "preserve_until_wp_v5_03_purge_disposition_is_reviewed",
+      "reason": "WP-V5-03 append-only activity revisions are outside the approved Phase 1 purge execution plan; preserve until retention and deletion semantics are reviewed."
+    },
+    {
+      "table": "member_contributions",
+      "disposition": "preserve_until_wp_v5_03_purge_disposition_is_reviewed",
+      "reason": "WP-V5-03 member contribution facts are outside the approved Phase 1 purge execution plan; preserve until exact dependency-ordered deletion semantics are reviewed."
+    },
+    {
+      "table": "offline_activity_commands",
+      "disposition": "preserve_until_wp_v5_03_purge_disposition_is_reviewed",
+      "reason": "WP-V5-03 offline command receipts and quarantine records are outside the approved Phase 1 purge execution plan; preserve until replay and retention semantics are reviewed."
+    },
+    {
+      "table": "shared_allocation_lines",
+      "disposition": "preserve_until_wp_v5_03_purge_disposition_is_reviewed",
+      "reason": "WP-V5-03 allocation line facts are outside the approved Phase 1 purge execution plan; preserve until exact dependency-ordered deletion semantics are reviewed."
+    },
+    {
+      "table": "shared_allocation_versions",
+      "disposition": "preserve_until_wp_v5_03_purge_disposition_is_reviewed",
+      "reason": "WP-V5-03 allocation version history is outside the approved Phase 1 purge execution plan; preserve until version retention and deletion semantics are reviewed."
+    },
+    {
+      "table": "shared_allocations",
+      "disposition": "preserve_until_wp_v5_03_purge_disposition_is_reviewed",
+      "reason": "WP-V5-03 shared allocation records are outside the approved Phase 1 purge execution plan; preserve until exact tenant-safe deletion semantics are reviewed."
+    },
+    {
       "table": "auth_attempt_events",
       "disposition": "preserve_short_lived_authentication_security_history",
       "reason": "HMAC-keyed account/source attempt history is cross-tenant security control state with a fixed 15-minute retention window and remains outside the purge allowlist."

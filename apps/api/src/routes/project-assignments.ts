@@ -3,7 +3,17 @@ import { z } from 'zod';
 import type { ProjectAssignmentError, ProjectAssignmentPort } from '../project-assignment-repository.js';
 
 const uuid = z.string().uuid();
-const scopeSchema = z.record(z.string(), z.unknown()).refine((scope) => Object.keys(scope).length > 0);
+const scopeSchema = z.object({
+  projectId: uuid,
+  activityClasses: z.array(z.string().trim().min(1)).min(1),
+  recordTypes: z.array(z.string().trim().min(1)).min(1),
+  operations: z.array(z.string().trim().min(1)).min(1),
+  locationIds: z.array(z.string().trim().min(1)).min(1),
+  agreementBases: z.array(z.string().trim().min(1)).min(1),
+  effectiveFrom: z.string().datetime({ offset: true }),
+  effectiveUntil: z.string().datetime({ offset: true }).nullable(),
+  restrictions: z.array(z.string().trim().min(1)),
+}).strict();
 
 export function createProjectAssignmentRoutes(repository: ProjectAssignmentPort): FastifyPluginAsync {
   return async (fastify) => {

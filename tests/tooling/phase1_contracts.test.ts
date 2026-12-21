@@ -720,6 +720,7 @@ describe('REM-WP0.3 migrated table inventory', () => {
     expect(validateTenantTableInventory(inventory, migrations)).toEqual([]);
     expect(inventory.tables.length).toBeGreaterThan(40);
     expect(inventory.tables.filter((table: { rls_current: boolean }) => table.rls_current).map((table: { table: string }) => table.table).sort()).toEqual(['acting_officer_appointment_endings', 'acting_officer_appointments', 'command_receipts', 'cooperative_transaction_evidence', 'domain_events', 'identifier_index_rotation_audit', 'institutional_cooperative_read_scopes', 'reconciliation_inbox', 'reconciliation_inbox_access_audit', 'reconciliation_takeover_assignments', 'tenants', 'transaction_evidence_lifecycle_audit', 'verification_finding_attributions']);
+    expect(inventory.post_phase1_tables.filter((table: { origin: string }) => table.origin.startsWith('WP-V5-03')).map((table: { table: string }) => table.table).sort()).toEqual(['activities', 'activity_locations', 'activity_participants', 'activity_revisions', 'member_contributions', 'offline_activity_commands', 'shared_allocation_lines', 'shared_allocation_versions', 'shared_allocations']);
   });
 
   it('defines a least-privilege RLS/grant policy for every migrated table and keeps baseline inventory distinct from REM-WP1.5 deployment proof', () => {

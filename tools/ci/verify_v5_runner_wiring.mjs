@@ -47,13 +47,13 @@ assert.ok(wp02Owned.filter((scenario) => wp02Manifest.composite_scenario_ids.inc
 const wp03Manifest = JSON.parse(readFileSync('tools/ci/gate-manifests/v5-wp-03.json', 'utf8'));
 validateV5WpStartManifest(wp03Manifest, { root: process.cwd(), inventory });
 assert.ok(['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(wp03Manifest.status));
-assert.equal(wp03Manifest.implementation_status, 'NOT_STARTED');
+assert.equal(wp03Manifest.implementation_status, 'IN_PROGRESS');
 assert.deepEqual(wp03Manifest.expected_red.scenario_ids, ['AT-010']);
 const wp03Owned = inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-03');
 assert.equal(wp03Owned.length, 8);
-assert.ok(wp03Owned.filter((scenario) => scenario.scenario_id === 'AT-010').every((scenario) => scenario.test_readiness === 'EXECUTABLE' && scenario.implementation_state === 'NOT_IMPLEMENTED'));
-assert.ok(wp03Owned.filter((scenario) => scenario.scenario_id !== 'AT-010').every((scenario) => scenario.test_readiness === 'NOT_EXECUTABLE' && scenario.implementation_state === 'NOT_IMPLEMENTED'));
+assert.ok(wp03Owned.filter((scenario) => ['AT-009', 'AT-010', 'AT-012', 'AT-026', 'AT-032', 'AT-033', 'AT-034', 'AT-035'].includes(scenario.scenario_id)).every((scenario) => scenario.test_readiness === 'EXECUTABLE' && scenario.implementation_state === 'IMPLEMENTED'));
+assert.ok(wp03Owned.filter((scenario) => !['AT-009', 'AT-010', 'AT-012', 'AT-026', 'AT-032', 'AT-033', 'AT-034', 'AT-035'].includes(scenario.scenario_id)).every((scenario) => scenario.test_readiness === 'NOT_EXECUTABLE' && scenario.implementation_state === 'NOT_IMPLEMENTED'));
 const laterScenarios = inventory.scenarios.filter((scenario) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02', 'WP-V5-03'].includes(scenario.work_package));
 assert.equal(laterScenarios.length, 60, 'WP-V5-04 through WP-V5-08 remain future/non-executable.');
 assert.ok(laterScenarios.every((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE'));
-console.log('PASS V5 Cucumber configuration, WP-V5-00/01 accepted wiring, WP-V5-02 primary/composite scope, WP-V5-03 test-only expected-red selection, and later-WP carry-forward state.');
+console.log('PASS V5 Cucumber configuration, WP-V5-00/01 accepted wiring, WP-V5-02 primary/composite scope, WP-V5-03 in-progress status with its retained AT-010 start-gate selection, and later-WP carry-forward state.');

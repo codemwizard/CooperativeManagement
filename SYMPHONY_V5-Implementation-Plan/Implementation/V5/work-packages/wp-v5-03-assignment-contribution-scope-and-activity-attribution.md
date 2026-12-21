@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Implementation status:** IN_PROGRESS. Typed contribution scopes and immutable assignment versions are implemented locally. AT-009, AT-010, AT-012, AT-026, AT-032, AT-033, AT-034 and AT-035 pass locally through scenario-specific API/PostgreSQL behavior tests; AT-026 covers allowed create/read/update, out-of-scope dimensions, unauthorized roles and cross-tenant denial, while AT-034 proves immutable scope history and pre/post-effective-time version selection. No primary AT scenario remains open.
 - **Serial order:** 4 of 9
 - **Primary QA cards:** C03; C06
 - **Dependencies:** WP-V5-01; WP-V5-02
@@ -36,7 +36,7 @@ Project assignments, versioned scopes, activity locations/participants, member c
 
 See the [WP-V5-03 gate-opening dry run](../qa/WP-V5-03-START-GATE-DRY-RUN.md) for the scenario matrix and the pre-product expected-red sequence.
 
-**Start gate:** `V5-WP-START` passed for candidate `8faab1087d92bed382eb0e7eb43bbc93c7bc46b9` (hosted run `50670657634`). Expected-red evidence is accepted. WP-V5-03 product implementation has not started.
+**Start gate:** `V5-WP-START` passed for candidate `8faab1087d92bed382eb0e7eb43bbc93c7bc46b9` (hosted run `50670657634`). Expected-red evidence is accepted as historical pre-implementation evidence. Product implementation has started. AT-010 passes locally through the real Fastify API and PostgreSQL persistence, covering source deduplication, exact reconciliation, immutable adjustment snapshots, stale-version rejection, authority denial and tenant isolation. AT-012 passes its scenario-specific Cucumber/API/PostgreSQL flow: an unlinked area is denied without activity/event writes, an authorized project-site/area link enables the activity, and an outside location is still denied. AT-009 and AT-032 pass scenario-specific Cucumber/API/PostgreSQL flows with independent location, participant, and member/location contribution quantities and evidence across two linked sites; an authorized but unlinked third area is denied without partial writes. AT-026 passes its Cucumber/API/PostgreSQL action matrix for create/read/update, denied scope dimensions and administrative requests, plus cross-tenant denial. AT-034 passes its Cucumber/API/PostgreSQL transition checks: version 1 is immutable, version 2 carries the declared effective instant, and requests before/after that instant persist scope versions 1/2. Local passes are not hosted or owner-accepted WP exit evidence. See `qa/wp-v5-03-scope-reconciliation.json` for current scenario and implementation status.
 
 ## 5. Design contracts and implementation constraints
 
