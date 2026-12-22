@@ -38,7 +38,7 @@ const cliPath = fileURLToPath(new URL('../../node_modules/@cucumber/cucumber/bin
 const result = spawnSync(process.execPath, ['--import=tsx', cliPath, ...args], { cwd: root, env: process.env, encoding: 'utf8' });
 const output = `${result.stdout ?? ''}${result.stderr ? `${result.stdout ? '\n' : ''}${result.stderr}` : ''}`;
 if (output) process.stdout.write(output);
-if (result.status !== 0 || /Ambiguous scenarios:|Multiple matching step definitions found:|Undefined steps?:/i.test(output)) {
+if (result.status !== 0 || /Ambiguous scenarios:|Multiple matching step definitions found:|Undefined steps?:|Undefined scenarios:/i.test(output)) {
   console.error(`${wpId} has undefined, ambiguous, or invalid step definitions.`);
   process.exitCode = result.status ?? 1;
 } else {

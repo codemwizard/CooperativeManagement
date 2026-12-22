@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const COMPONENT_READY_TIMEOUT_MS = 45_000;
+const COMPONENT_READY_TIMEOUT_MS = 90_000;
 
 async function openComponents(page: Page): Promise<void> {
   // Vite may need to compile the legacy route's dependency graph on a fresh CI
@@ -11,7 +11,7 @@ async function openComponents(page: Page): Promise<void> {
 }
 
 test.describe('Phase 2 component shell', () => {
-  test.describe.configure({ timeout: 60_000 });
+  test.describe.configure({ timeout: 120_000 });
 
   test('opens the governed requirement chain and evidence drawer in two clicks', async ({ page }) => {
     await openComponents(page);

@@ -55,5 +55,10 @@ assert.ok(wp03Owned.filter((scenario) => ['AT-009', 'AT-010', 'AT-012', 'AT-026'
 assert.ok(wp03Owned.filter((scenario) => !['AT-009', 'AT-010', 'AT-012', 'AT-026', 'AT-032', 'AT-033', 'AT-034', 'AT-035'].includes(scenario.scenario_id)).every((scenario) => scenario.test_readiness === 'NOT_EXECUTABLE' && scenario.implementation_state === 'NOT_IMPLEMENTED'));
 const laterScenarios = inventory.scenarios.filter((scenario) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02', 'WP-V5-03'].includes(scenario.work_package));
 assert.equal(laterScenarios.length, 60, 'WP-V5-04 through WP-V5-08 remain future/non-executable.');
-assert.ok(laterScenarios.every((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE'));
-console.log('PASS V5 Cucumber configuration, WP-V5-00/01/02/03 accepted wiring, WP-V5-02/03 primary/composite scope, and later-WP carry-forward state.');
+assert.ok(laterScenarios.every((scenario) => scenario.implementation_state === 'NOT_IMPLEMENTED'), 'Later WP product behavior must remain unimplemented.');
+const wp04Scenarios = laterScenarios.filter((scenario) => scenario.work_package === 'WP-V5-04');
+assert.equal(wp04Scenarios.length, 10, 'WP-V5-04 must retain its full ten-scenario inventory.');
+assert.ok(wp04Scenarios.filter((scenario) => scenario.scenario_id === 'AT-017').every((scenario) => scenario.test_readiness === 'EXECUTABLE'), 'Only WP-V5-04 expected-red AT-017 may have test-only executable bindings before implementation.');
+assert.ok(wp04Scenarios.filter((scenario) => scenario.scenario_id !== 'AT-017').every((scenario) => scenario.test_readiness === 'NOT_EXECUTABLE'), 'WP-V5-04 full acceptance scenarios must remain open until their bindings exist.');
+assert.ok(laterScenarios.filter((scenario) => scenario.work_package !== 'WP-V5-04').every((scenario) => scenario.test_readiness === 'NOT_EXECUTABLE'), 'Later WP scenarios remain unbound.');
+console.log('PASS V5 Cucumber configuration, WP-V5-00/01/02/03 wiring, WP-V5-02/03 primary/composite scope, WP-V5-04 focused expected-red support, and later-WP carry-forward state.');

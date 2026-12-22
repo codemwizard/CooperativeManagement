@@ -14,8 +14,8 @@ Scenario: AT-016 — Independent external verification
 Scenario: AT-017 — Evidence provenance and derivation
   Given an original evidence object and a derived report/transcript
   When the derivation is recorded
-  Then the provenance graph identifies source entity, processing activity, responsible agent, tool/version and output
-  And assert provenance can be exported and reconstructed.
+  Then the derivation API returns a response
+  And assert provenance identifies source entity, processing activity, responsible agent, tool/version and output, and can be exported and reconstructed.
 
 @AT-018 @FR-EVD-003 @FR-EVD-007
 Scenario: AT-018 — Evidence correction and dispute

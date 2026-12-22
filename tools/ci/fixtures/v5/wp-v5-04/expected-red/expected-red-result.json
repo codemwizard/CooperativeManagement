@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-04",
+  "status": "EXPECTED_RED",
+  "reason": "the selected behavior assertion failed with the declared signature",
+  "base_sha": "c9a4a19f9ff4f125ea0b232d838624e7fa1a6728",
+  "test_only_sha": "8b9c81a612af442b9905556673c2c9279bf8032fbbfccda3fd440405f2d81963",
+  "test_only_sha_kind": "working_tree_sha256",
+  "command": "node tools/ci/run_v5_expected_red.mjs WP-V5-04",
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "win32",
+    "arch": "x64",
+    "endpoint": "http://127.0.0.1:8333",
+    "evidence_bucket": "symphony-v5-candidate-evidence"
+  },
+  "expected_signature": "AT-017: evidence provenance API behavior assertion failed",
+  "scenario_ids": [
+    "AT-017"
+  ],
+  "report_path": "artifacts/v5/bdd/WP-V5-04/cucumber-report.json",
+  "report_sha256": "0ead5eb461dc385ea4ae2cc3ab74901ee5e2b6b4df625f33d31084a8a087b1c4",
+  "scenarios": [
+    {
+      "scenario_id": "AT-017",
+      "steps": [
+        {
+          "keyword": "Before",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "Given ",
+          "name": "an original evidence object and a derived report/transcript",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "When ",
+          "name": "the derivation is recorded",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "Then ",
+          "name": "the derivation API returns a response",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "And ",
+          "name": "assert provenance identifies source entity, processing activity, responsible agent, tool/version and output, and can be exported and reconstructed.",
+          "status": "failed",
+          "error_message": "AssertionError [ERR_ASSERTION]: AT-017: evidence provenance API behavior assertion failed\n\n404 !== 201\n\n    + expected - actual\n\n    -404\n    +201\n\n    at V5EvidenceWorld.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-04-evidence.steps.ts:86:10)"
+        },
+        {
+          "keyword": "After",
+          "status": "passed",
+          "error_message": ""
+        }
+      ]
+    }
+  ]
+}
