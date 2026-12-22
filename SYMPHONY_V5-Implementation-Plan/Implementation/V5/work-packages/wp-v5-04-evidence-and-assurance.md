@@ -28,7 +28,11 @@ Evidence identity/version, acquisition, provenance, custody, integrity, attestat
 
 ## 4. Acceptance coverage
 
-`AT-014`, `AT-017`, `AT-036`, `AT-064`, `AT-018`, `AT-037`, `AT-016`, `AT-038`, `AT-015`, `AT-024`, `AT-039`, `AT-082`, `AT-020`, `AT-040`
+**Primary scenarios owned by WP-V5-04:** `AT-016`, `AT-017`, `AT-018`, `AT-020`, `AT-024`, `AT-036`, `AT-037`, `AT-038`, `AT-039`, `AT-040`.
+
+**Supporting scenarios owned by other WPs:** `AT-014` and `AT-015` (WP-V5-01/B03); `AT-064` (WP-V5-07/X01); `AT-082` (WP-V5-08/R01). These remain supporting references and are not counted as WP-V5-04 primary acceptance.
+
+Scenario behavior contracts and boundary-level test oracles are reconciled in [WP-V5-04 scope reconciliation](../qa/wp-v5-04-scope-reconciliation.md). The start-gate manifest is `tools/ci/gate-manifests/v5-wp-04.json`; its current `NOT_READY` status records preparation only.
 
 ## 5. Design contracts and implementation constraints
 

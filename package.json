@@ -45,6 +45,7 @@
     "verify:v5:wp00-scope": "node tools/ci/verify_v5_wp00_scope.mjs",
     "verify:v5:wp02-scope": "node tools/ci/verify_v5_wp02_scope.mjs",
     "verify:v5:wp03-scope": "node tools/ci/verify_v5_wp03_scope.mjs",
+    "verify:v5:wp04-scope": "node tools/ci/verify_v5_wp04_scope.mjs",
     "verify:v5:evidence": "node tools/ci/verify_v5_evidence.mjs",
     "verify:v5:runner-wiring": "node tools/ci/verify_v5_runner_wiring.mjs",
     "verify:v5:wp-start": "node tools/ci/verify_v5_wp_start.mjs",
