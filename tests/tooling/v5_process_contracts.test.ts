@@ -28,9 +28,14 @@ describe('V5 process acceptance inventory', () => {
     expect(wp02.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE')).toHaveLength(7);
     expect(wp02.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED')).toHaveLength(7);
     expect(wp02.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toHaveLength(2);
+    const wp04 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-04');
+    expect(wp04).toHaveLength(10);
+    expect(wp04.every((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toBe(true);
+    expect(wp04.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-017']);
     const laterWps = inventory.scenarios.filter((scenario: { work_package: string }) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02', 'WP-V5-03'].includes(scenario.work_package));
     expect(laterWps).toHaveLength(60);
-    expect(laterWps.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'NOT_EXECUTABLE')).toBe(true);
+    expect(laterWps.every((scenario: { work_package: string; implementation_state: string; test_readiness: string }) =>
+      scenario.implementation_state === 'NOT_IMPLEMENTED' && (scenario.work_package === 'WP-V5-04' || scenario.test_readiness === 'NOT_EXECUTABLE'))).toBe(true);
     const wp03 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-03');
     expect(wp03).toHaveLength(8);
     expect(wp03.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-009', 'AT-010', 'AT-012', 'AT-026', 'AT-032', 'AT-033', 'AT-034', 'AT-035']);
