@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "1.0.0",
   "work_package": "WP-V5-03",
-  "status": "IMPLEMENTATION_IN_PROGRESS",
+  "status": "DEVELOPMENT_EXIT_ACCEPTED",
   "start_gate_status": "RESOLVED_FOR_RECORDED_CANDIDATE",
   "start_gate_resolution": {
     "check": "V5-WP-START",
@@ -51,37 +51,37 @@
   "implementation_progress": [
     {
       "slice": "typed contribution scope and immutable effective-time assignment versions",
-      "status": "IMPLEMENTED_LOCALLY_NOT_ACCEPTED",
+      "status": "DEVELOPMENT_EXIT_ACCEPTED",
       "evidence": "packages/domain/src/projects/__tests__/contribution-scope.test.ts; apps/api/src/__tests__/project-assignment.postgres.integration.test.ts"
     },
     {
       "slice": "shared source allocation persistence, duplicate rejection, exact reconciliation and append-only adjustment history",
-      "status": "IMPLEMENTED_LOCALLY_NOT_ACCEPTED",
+      "status": "DEVELOPMENT_EXIT_ACCEPTED",
       "evidence": "apps/api/src/__tests__/shared-allocation.postgres.integration.test.ts; migrations/0070_wp_v5_03_shared_allocations.sql; migrations/0071_wp_v5_03_tenant_scoped_source_references.sql"
     },
     {
       "slice": "multi-site activity locations, assigned member participation and member/location contribution evidence",
-      "status": "IMPLEMENTED_LOCALLY_NOT_ACCEPTED",
+      "status": "DEVELOPMENT_EXIT_ACCEPTED",
       "evidence": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-attribution.steps.ts; migrations/0074_wp_v5_03_activity_contribution_links.sql; apps/api/src/activity-repository.ts"
     },
     {
       "slice": "effective-time contribution scope enforcement for create/read/update and denied administrative or out-of-scope actions",
-      "status": "IMPLEMENTED_LOCALLY_NOT_ACCEPTED",
+      "status": "DEVELOPMENT_EXIT_ACCEPTED",
       "evidence": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-contribution-scope.steps.ts; apps/api/src/activity-repository.ts; migrations/0075_wp_v5_03_activity_revisions.sql"
     },
     {
       "slice": "immutable assignment scope versions and action authorization before and after a declared effective-time transition",
-      "status": "IMPLEMENTED_LOCALLY_NOT_ACCEPTED",
+      "status": "DEVELOPMENT_EXIT_ACCEPTED",
       "evidence": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-contribution-scope.steps.ts; apps/api/src/project-assignment-repository.ts; apps/api/src/activity-repository.ts"
     },
     {
       "slice": "offline activity sync reauthorization, idempotent accepted/quarantined command receipts and immutable revoked-assignment audit",
-      "status": "IMPLEMENTED_LOCALLY_NOT_ACCEPTED",
+      "status": "DEVELOPMENT_EXIT_ACCEPTED",
       "evidence": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-contribution-scope.steps.ts; apps/api/src/activity-repository.ts; migrations/0076_wp_v5_03_offline_activity_quarantine.sql; migrations/0077_wp_v5_03_offline_activity_acceptance.sql"
     },
     {
       "slice": "member/location activity contribution quantity reconciliation, shared project cost allocation and visible nonzero residual",
-      "status": "IMPLEMENTED_LOCALLY_NOT_ACCEPTED",
+      "status": "DEVELOPMENT_EXIT_ACCEPTED",
       "evidence": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-03-activity-attribution.steps.ts; apps/api/src/shared-allocation-repository.ts; apps/api/src/routes/shared-allocations.ts; apps/api/src/__tests__/shared-allocation.postgres.integration.test.ts"
     }
   ],
@@ -102,56 +102,56 @@
       "primary_requirement_id": "FR-ACT-001",
       "qa_card": "C06",
       "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
-      "status": "PASSED_LOCAL_NOT_ACCEPTED"
+      "status": "DEVELOPMENT_EXIT_ACCEPTED"
     },
     {
       "scenario_id": "AT-010",
       "primary_requirement_id": "FR-PRJ-006",
       "qa_card": "C06",
       "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
-      "status": "PASSED_LOCAL_NOT_ACCEPTED"
+      "status": "DEVELOPMENT_EXIT_ACCEPTED"
     },
     {
       "scenario_id": "AT-012",
       "primary_requirement_id": "FR-ACT-002",
       "qa_card": "C06",
       "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
-      "status": "PASSED_LOCAL_NOT_ACCEPTED"
+      "status": "DEVELOPMENT_EXIT_ACCEPTED"
     },
     {
       "scenario_id": "AT-026",
       "primary_requirement_id": "FR-SCP-001",
       "qa_card": "C03",
       "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature",
-      "status": "PASSED_LOCAL_NOT_ACCEPTED"
+      "status": "DEVELOPMENT_EXIT_ACCEPTED"
     },
     {
       "scenario_id": "AT-032",
       "primary_requirement_id": "FR-ACT-001",
       "qa_card": "C06",
       "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
-      "status": "PASSED_LOCAL_NOT_ACCEPTED"
+      "status": "DEVELOPMENT_EXIT_ACCEPTED"
     },
     {
       "scenario_id": "AT-033",
       "primary_requirement_id": "FR-ACT-003",
       "qa_card": "C06",
       "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c06_acceptance.feature",
-      "status": "PASSED_LOCAL_NOT_ACCEPTED"
+      "status": "DEVELOPMENT_EXIT_ACCEPTED"
     },
     {
       "scenario_id": "AT-034",
       "primary_requirement_id": "FR-SCP-002",
       "qa_card": "C03",
       "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature",
-      "status": "PASSED_LOCAL_NOT_ACCEPTED"
+      "status": "DEVELOPMENT_EXIT_ACCEPTED"
     },
     {
       "scenario_id": "AT-035",
       "primary_requirement_id": "FR-SCP-004",
       "qa_card": "C03",
       "feature_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/c03_acceptance.feature",
-      "status": "PASSED_LOCAL_NOT_ACCEPTED"
+      "status": "DEVELOPMENT_EXIT_ACCEPTED"
     }
   ],
   "supporting_predecessor_scenarios": [
@@ -195,7 +195,7 @@
         "WP-V5-06 funding and budgets"
       ],
       "parent_status": "NOT_EXECUTABLE_UNTIL_INTEGRATED",
-      "wp_v5_03_slice_status": "PASSED_LOCAL_NOT_ACCEPTED"
+      "wp_v5_03_slice_status": "DEVELOPMENT_EXIT_ACCEPTED"
     },
     {
       "scenario_id": "AT-079",
@@ -204,7 +204,7 @@
         "WP-V5-02 lifecycle"
       ],
       "parent_status": "NOT_EXECUTABLE_UNTIL_INTEGRATED",
-      "wp_v5_03_slice_status": "IMPLEMENTED_LOCALLY_NOT_ACCEPTED"
+      "wp_v5_03_slice_status": "DEVELOPMENT_EXIT_ACCEPTED"
     }
   ],
   "test_boundary_candidate": {

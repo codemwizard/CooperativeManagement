@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-03",
+  "record_type": "candidate_exit_evidence_manifest",
+  "candidate": {
+    "full_sha": "c9a4a19f9ff4f125ea0b232d838624e7fa1a6728",
+    "branch": "codex/phase2/wp-v5-03-assignment-contribution-scope-and-activity-attribution",
+    "worktree_clean_at_freeze": true,
+    "hosted_ci_merge_sha": "cbaf2ce5294f8b6fe26f336fa892207a895cc7e3"
+  },
+  "specification_baseline": {
+    "brd": "v2.0 DRAFT",
+    "prs": "v2.0 DRAFT",
+    "sdd": "v2.0 DRAFT",
+    "process": "PROCESS_AND_CI_REMEDIATION_PLAN.md; WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md"
+  },
+  "disposition": "DEVELOPMENT_EXIT_ACCEPTED",
+  "acceptance_scope": {
+    "primary_requirements": [
+      "FR-ACT-001",
+      "FR-ACT-002",
+      "FR-ACT-003",
+      "FR-SCP-001",
+      "FR-SCP-002",
+      "FR-SCP-003",
+      "FR-SCP-004",
+      "FR-SCP-005",
+      "FR-PRJ-006",
+      "FR-PRJ-007",
+      "FR-PRJ-009",
+      "FR-PRJ-010"
+    ],
+    "primary_scenarios": [
+      "AT-009",
+      "AT-010",
+      "AT-012",
+      "AT-026",
+      "AT-032",
+      "AT-033",
+      "AT-034",
+      "AT-035"
+    ],
+    "primary_scenario_count": 8,
+    "supporting_predecessor_scenarios": [
+      "AT-004",
+      "AT-005",
+      "AT-008",
+      "AT-025",
+      "AT-057",
+      "AT-062"
+    ],
+    "composite_slices": [
+      "AT-061",
+      "AT-079"
+    ]
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "Windows (local) / Ubuntu (hosted CI)",
+    "postgres": "18.0",
+    "data_mode": "test",
+    "external_providers_called": false,
+    "fixture_profile": "synthetic tenants, projects, assignments, scopes, activities, and shared allocations"
+  },
+  "checks": [
+    {
+      "id": "bdd-primary",
+      "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/ci/v5-bdd-runner.mjs WP-V5-03",
+      "exit_code": 0,
+      "result": "PASS",
+      "scenarios": 8,
+      "steps": {
+        "passed": 41,
+        "failed": 0,
+        "skipped": 0,
+        "undefined": 0,
+        "pending": 0
+      }
+    },
+    {
+      "id": "postgres-activity-scope-allocation",
+      "command": "vitest run src/__tests__/activity-scope.postgres.integration.test.ts src/__tests__/project-assignment.postgres.integration.test.ts src/__tests__/shared-allocation.postgres.integration.test.ts --reporter=verbose (workspace @symphony/api)",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 3,
+      "tests_passed": 3
+    },
+    {
+      "id": "api-typecheck",
+      "command": "npm run typecheck --workspace @symphony/api",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "domain-unit",
+      "command": "npm run test:unit --workspace @symphony/domain",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 27,
+      "tests_passed": 278
+    },
+    {
+      "id": "migration-gate",
+      "command": "npm run test:db:migrations",
+      "exit_code": 0,
+      "result": "PASS",
+      "files_passed": 3,
+      "tests_passed": 22
+    },
+    {
+      "id": "wp-scope-inventory-runner-decisions-routing",
+      "command": "npm run verify:v5:wp03-scope; npm run verify:v5:wp-step-definitions -- WP-V5-03; npm run verify:v5:inventory; npm run verify:v5:runner-wiring; npm run verify:v5:evidence; npm run verify:v5:decisions; npm run verify:process-docs; npm run test:phase-routing",
+      "exit_code": 0,
+      "result": "PASS",
+      "primary_scenarios": 8,
+      "inventory_scenarios": 99,
+      "canonical_decisions": 55,
+      "history_events": 56,
+      "tooling_tests_passed": 45
+    }
+  ],
+  "hosted_ci": {
+    "start_gate_candidate": "8faab1087d92bed382eb0e7eb43bbc93c7bc46b9",
+    "start_gate_run_id": "50670657634",
+    "start_gate_status": "PASS",
+    "implementation_merge_sha": "cbaf2ce5294f8b6fe26f336fa892207a895cc7e3",
+    "retained_evidence_dir": "CI-Results/WP-V5-03_CI/WP-V5-03-Closeout-PASS",
+    "status": "PASS",
+    "bdd_scenarios_passed": 8,
+    "bdd_steps_passed": 41,
+    "phase1_regression_jobs_passed": 15,
+    "playwright_e2e_passed": 35
+  },
+  "independent_review": {
+    "status": "ACCEPTED",
+    "record": "evidence/v5/wp-v5-03/review/review-record.md"
+  },
+  "exit_decision": {
+    "status": "ACCEPTED",
+    "record": "evidence/v5/wp-v5-03/candidate/exit-decision.md",
+    "signed_by": "Mwiza"
+  }
+}

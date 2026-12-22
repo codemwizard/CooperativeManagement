@@ -183,15 +183,19 @@ describe('V5 process acceptance inventory', () => {
   it('preserves WP-V5-03 expected-red start evidence and validates its completed implementation inventory', () => {
     const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-03.json'), 'utf8'));
     const inventory = JSON.parse(readFileSync(path.join(root, manifest.inventory_path), 'utf8'));
+    const reconciliation = JSON.parse(readFileSync(path.join(root, manifest.scope_reconciliation_path), 'utf8'));
     const selected = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-03');
     expect(manifest.status).toBe('EXPECTED_RED_ACCEPTED');
-    expect(manifest.implementation_status).toBe('IN_PROGRESS');
+    expect(manifest.implementation_status).toBe('IMPLEMENTED');
     expect(manifest.expected_red.scenario_ids).toEqual(['AT-010']);
     expect(manifest.expected_red.accepted_evidence.status).toBe('EXPECTED_RED');
     expect(manifest.durable_evidence.hosted_ci_snapshot).toBe('tools/ci/fixtures/v5/wp-v5-03/expected-red');
     expect(manifest.primary_scenario_ids).toEqual(['AT-009', 'AT-010', 'AT-012', 'AT-026', 'AT-032', 'AT-033', 'AT-034', 'AT-035']);
     expect(selected.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(manifest.primary_scenario_ids);
     expect(selected.every((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED')).toBe(true);
+    expect(reconciliation.status).toBe('DEVELOPMENT_EXIT_ACCEPTED');
+    expect(reconciliation.scenario_reconciliation.every((scenario: { status: string }) => scenario.status === 'DEVELOPMENT_EXIT_ACCEPTED')).toBe(true);
+    expect(reconciliation.composite_slices.every((scenario: { wp_v5_03_slice_status: string }) => scenario.wp_v5_03_slice_status === 'DEVELOPMENT_EXIT_ACCEPTED')).toBe(true);
     expect(validateV5WpStartManifest(manifest, { root, inventory }).selected).toHaveLength(8);
     expect(verifyV5HostedExpectedRedSnapshot(manifest, { root }).verified).toBe(true);
     expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-03', { scenarioIds: manifest.primary_scenario_ids }).ready).toBe(true);
