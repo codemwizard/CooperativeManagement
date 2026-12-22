@@ -11,7 +11,7 @@ const scenarioIds = ['AT-009', 'AT-010', 'AT-012', 'AT-026', 'AT-032', 'AT-033',
 const requirementIds = ['FR-ACT-001', 'FR-ACT-002', 'FR-ACT-003', 'FR-SCP-001', 'FR-SCP-002', 'FR-SCP-003', 'FR-SCP-004', 'FR-SCP-005', 'FR-PRJ-006', 'FR-PRJ-007', 'FR-PRJ-009', 'FR-PRJ-010'];
 assert.equal(manifest.work_package, 'WP-V5-03');
 assert.ok(['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status));
-assert.equal(manifest.implementation_status, 'IN_PROGRESS');
+assert.equal(manifest.implementation_status, 'IMPLEMENTED');
 assert.deepEqual(manifest.primary_qa_cards, ['C03', 'C06']);
 assert.deepEqual(selected.map((item) => item.scenario_id).sort(), scenarioIds.slice().sort());
 assert.deepEqual(reconciliation.scenario_ids.slice().sort(), scenarioIds.slice().sort());
@@ -45,6 +45,8 @@ for (const scenarioId of ['AT-009', 'AT-012', 'AT-026', 'AT-032', 'AT-033', 'AT-
   assert.deepEqual(stepMap.scenarios[scenarioId], selected.find((item) => item.scenario_id === scenarioId).step_definition_paths);
   assert.equal(stepMap.implementation_states[scenarioId], 'IMPLEMENTED');
 }
-assert.equal(reconciliation.status, 'IMPLEMENTATION_IN_PROGRESS');
+assert.equal(reconciliation.status, 'DEVELOPMENT_EXIT_ACCEPTED');
 assert.equal(reconciliation.product_behavior_changed, true);
-console.log('PASS WP-V5-03 scope: 12 primary requirements, AT-009/010/012/026/032/033/034/035 implemented locally, zero primary scenarios still open, six predecessor supports and two composite slices.');
+assert.ok(reconciliation.scenario_reconciliation.every((item) => item.status === 'DEVELOPMENT_EXIT_ACCEPTED'), 'Every primary scenario disposition must reflect the accepted WP exit.');
+assert.ok(reconciliation.composite_slices.every((item) => item.wp_v5_03_slice_status === 'DEVELOPMENT_EXIT_ACCEPTED'), 'WP-V5-03 slices of composite parents must reflect this WP exit while parent integration stays open.');
+console.log('PASS WP-V5-03 scope: 12 primary requirements, AT-009/010/012/026/032/033/034/035 development exit accepted, zero primary scenarios still open, six predecessor supports and two composite slices.');
