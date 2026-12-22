@@ -678,6 +678,69 @@
       "scope_basis": "Shared versioned land threshold policy catalogue",
       "rls_current": false,
       "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "shared_allocations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned allocation record; every project and participant reference is tenant-bound.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0070"
+    },
+    {
+      "table": "shared_allocation_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Immutable tenant-owned versions of shared allocation decisions.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0070"
+    },
+    {
+      "table": "shared_allocation_lines",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned allocation line amounts linked to a version and participant.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0070"
+    },
+    {
+      "table": "activities",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned activity with exact project, reporting period and actor scope.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0072"
+    },
+    {
+      "table": "activity_locations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned activity location linked to its parent activity and project scope.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0072"
+    },
+    {
+      "table": "activity_participants",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned participant attribution linked to an authorized activity.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0074"
+    },
+    {
+      "table": "member_contributions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned member contribution quantities linked to an authorized activity participant.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0074"
+    },
+    {
+      "table": "activity_revisions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only activity revision and correction history in the owning tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0075"
+    },
+    {
+      "table": "offline_activity_commands",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-bound offline command receipts and quarantined payload references.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0076"
     }
   ]
 }

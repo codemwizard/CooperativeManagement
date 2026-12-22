@@ -15,13 +15,19 @@ const inventory = buildV5AcceptanceInventory(root);
 validateV5AcceptanceInventory(inventory, root);
 const ownedScenarios = inventory.scenarios.filter((item) => item.work_package === wpId);
 const selectedIds = manifest.primary_scenario_ids ?? ownedScenarios.map((item) => item.scenario_id);
-const scenarios = ownedScenarios.filter((item) => selectedIds.includes(item.scenario_id));
-assert.equal(scenarios.length, manifest.expected_scenarios, `${wpId} step readiness must include its complete inventory scope.`);
+const readinessIds = ['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status) && manifest.implementation_status === 'NOT_STARTED'
+  ? manifest.expected_red.scenario_ids
+  : selectedIds;
+const scenarios = ownedScenarios.filter((item) => readinessIds.includes(item.scenario_id));
+assert.equal(scenarios.length, readinessIds.length, `${wpId} step readiness selection must match its inventory scope.`);
+if (!(['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status) && manifest.implementation_status === 'NOT_STARTED')) {
+  assert.equal(scenarios.length, manifest.expected_scenarios, `${wpId} step readiness must include its complete inventory scope.`);
+}
 assert.ok(scenarios.every((item) => item.test_readiness === 'EXECUTABLE'), `${wpId} has scenarios without executable Cucumber steps.`);
 for (const id of manifest.composite_scenario_ids ?? []) {
   assert.ok(ownedScenarios.some((item) => item.scenario_id === id), `${id} composite parent must remain visible in the owning WP inventory.`);
 }
-const selection = buildV5CucumberArgs(inventory, wpId, 'artifacts/v5/step-readiness/unused.json', { scenarioIds: selectedIds });
+const selection = buildV5CucumberArgs(inventory, wpId, 'artifacts/v5/step-readiness/unused.json', { scenarioIds: readinessIds });
 const args = [];
 for (let index = 0; index < selection.args.length; index += 1) {
   if (selection.args[index] === '--format') { index += 1; continue; }
@@ -36,5 +42,5 @@ if (result.status !== 0 || /Ambiguous scenarios:|Multiple matching step definiti
   console.error(`${wpId} has undefined, ambiguous, or invalid step definitions.`);
   process.exitCode = result.status ?? 1;
 } else {
-  console.log(`PASS ${wpId}: Cucumber step bindings are syntactically executable for ${scenarios.length} primary scenarios. Composite parent slices are tracked separately. This --dry-run does not execute scenario behavior or validate persistence.`);
+  console.log(`PASS ${wpId}: Cucumber step bindings are syntactically executable for ${scenarios.length} ${manifest.implementation_status === 'NOT_STARTED' ? 'expected-red' : 'primary'} scenarios. Composite parent slices are tracked separately. This --dry-run does not execute scenario behavior or validate persistence.`);
 }

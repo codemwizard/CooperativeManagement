@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-03",
+  "status": "EXPECTED_RED",
+  "base_sha": "eec90a10c1cb7cbd8f34b7f961f2b709ba537274",
+  "test_only_sha": "e1ec80db5b65c2917e380e648a4991b5b397ccf17bb02bed107af2d5a3a2bece",
+  "objects": [
+    {
+      "bucket": "symphony-v5-candidate-evidence",
+      "object_key": "evidence/v5/wp-v5-03/expected-red/cucumber-report.json",
+      "bytes": 3427,
+      "sha256": "683657828f2215001255abb5f830ba66c96aab2f3c4dbae417e69ca381d6de45",
+      "retrieved_and_verified": true
+    },
+    {
+      "bucket": "symphony-v5-candidate-evidence",
+      "object_key": "evidence/v5/wp-v5-03/expected-red/expected-red-result.json",
+      "bytes": 2133,
+      "sha256": "810c5978984ffadcdbeb3541006a1f241401f2ccb4e5af3f587f0435df5e533c",
+      "retrieved_and_verified": true
+    },
+    {
+      "bucket": "symphony-v5-candidate-evidence",
+      "object_key": "evidence/v5/wp-v5-03/expected-red/expected-red-summary.txt",
+      "bytes": 243,
+      "sha256": "2faf78b3b38af2a1c3ac549248f33ca039b337c5bcb1c81c9b2f497c07254161",
+      "retrieved_and_verified": true
+    }
+  ]
+}

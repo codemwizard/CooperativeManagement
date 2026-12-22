@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
 import { assignMemberToProject, createSyntheticProjectObservation, endProjectAssignment, type CooperativeProject, type ProjectAssignment } from '@symphony/domain';
+import { validateContributionScope, type ContributionScope } from '@symphony/domain';
 
 export class ProjectAssignmentError extends Error {
   constructor(readonly code: 'NOT_FOUND' | 'NOT_AUTHORIZED' | 'CONFLICT' | 'INVALID') {
@@ -9,8 +10,8 @@ export class ProjectAssignmentError extends Error {
 }
 
 export interface ProjectAssignmentPort {
-  assign(input: { tenantId: string; actorUserId: string; projectId: string; personId: string; role: string; scope: Readonly<Record<string, unknown>> }): Promise<Record<string, unknown>>;
-  updateScope(input: { tenantId: string; actorUserId: string; projectId: string; assignmentId: string; scope: Readonly<Record<string, unknown>>; reason: string }): Promise<Record<string, unknown>>;
+  assign(input: { tenantId: string; actorUserId: string; projectId: string; personId: string; role: string; scope: ContributionScope }): Promise<Record<string, unknown>>;
+  updateScope(input: { tenantId: string; actorUserId: string; projectId: string; assignmentId: string; scope: ContributionScope; reason: string }): Promise<Record<string, unknown>>;
   end(input: { tenantId: string; actorUserId: string; projectId: string; assignmentId: string; reason: string }): Promise<Record<string, unknown>>;
   workspace(input: { tenantId: string; actorUserId: string; projectId: string }): Promise<Record<string, unknown>>;
 }
@@ -123,7 +124,7 @@ export class PostgresProjectAssignmentRepository implements ProjectAssignmentPor
     return this.transition(input, async (client, project, current) => {
       const ended = endProjectAssignment({ id: current.assignment_id, tenantId: input.tenantId,
         projectId: input.projectId, personId: current.person_id, role: current.role_code,
-        scope: current.contribution_scope, version: current.assignment_version, active: current.active });
+        scope: validateContributionScope(current.contribution_scope), version: current.assignment_version, active: current.active });
       await this.insertVersion(client, input, project, current, ended, input.reason);
       await this.event(client, input.tenantId, current.assignment_id, 'ProjectAssignmentEnded', {
         actorId: input.actorUserId, projectId: input.projectId, assignmentId: current.assignment_id,

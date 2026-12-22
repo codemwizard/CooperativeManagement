@@ -20,8 +20,7 @@ Scenario: AT-009 — Activity across multiple locations and members
 Scenario: AT-010 — Shared activity allocation across projects
   Given one source activity/resource supports two projects
   When an authorised actor records a shared-allocation record with project allocation lines and basis
-  Then the source event is stored once and allocated shares reconcile
-  And assert duplicate source events are rejected and allocation changes are versioned.
+  Then the source event is stored once, allocated shares reconcile, duplicate source events are rejected, and allocation changes are versioned.
 
 @AT-012 @FR-ACT-002 @FR-GEO-001 @FR-OPS-007
 Scenario: AT-012 — Activity location must be within project geography
@@ -39,9 +38,9 @@ Scenario: AT-032 — Activity allocated across several sites and members
 
 @AT-033 @FR-ACT-003 @FR-PRJ-007 @FR-FIN-003
 Scenario: AT-033 — Member contributions and shared costs reconcile
-  Given member contributions and shared project costs
-  When allocation lines are posted using a declared basis
-  Then member/project/location totals reconcile to the source quantity or amount
+  Given a project spanning two sites and several assigned members
+  When member contributions and shared project costs are recorded using declared bases
+  Then member and location quantities reconcile to the activity source and project cost lines reconcile to their source amount
   And assert unallocated residuals are visible and cannot be silently dropped.
 
 # Provenance: Symphony V5 v2.0 draft PRS/SDD and master traceability matrix; generated/revised 14 December 2026; DRAFT_PENDING_REVIEW; specification only, not test execution evidence.

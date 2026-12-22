@@ -26,6 +26,10 @@ import { createProjectAssignmentRoutes } from './routes/project-assignments.js';
 import { createProjectObservationRoutes } from './routes/project-observations.js';
 import { PostgresIdentityWorkflowRepository } from './identity-workflow-repository.js';
 import { PostgresProjectAssignmentRepository } from './project-assignment-repository.js';
+import { createSharedAllocationRoutes } from './routes/shared-allocations.js';
+import { createActivityRoutes } from './routes/activities.js';
+import { PostgresActivityRecordRepository } from './activity-repository.js';
+import { PostgresSharedAllocationRepository } from './shared-allocation-repository.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -77,6 +81,8 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       projectAssignments: createProjectAssignmentRoutes(new PostgresProjectAssignmentRepository(pool)),
       sites: createSiteRoutes(new PostgresSiteRepository(pool)),
       projectObservations: createProjectObservationRoutes(new PostgresProjectAssignmentRepository(pool)),
+      sharedAllocations: createSharedAllocationRoutes(new PostgresSharedAllocationRepository(pool)),
+        activities: createActivityRoutes(new PostgresActivityRecordRepository(pool)),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,

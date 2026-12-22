@@ -112,7 +112,7 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   const wpCard = readFileSync(wpCardPath, 'utf8');
   const acceptanceSection = wpCard.match(/^## 4\. Acceptance coverage\s*([\s\S]*?)(?=^## 5\.)/m)?.[1] ?? '';
   const ownedAcceptanceText = acceptanceSection.replace(/^\*\*Moved to owning WPs:\*\*.*$/gm, '');
-  const cardScenarioIds = [...ownedAcceptanceText.matchAll(/\b(?:AT|NAT)-\d{3}\b/g)].map((match) => match[0]).sort();
+  const cardScenarioIds = [...new Set([...ownedAcceptanceText.matchAll(/\b(?:AT|NAT)-\d{3}\b/g)].map((match) => match[0]))].sort();
   const selectedSet = new Set(selectedIds);
   const supportingIds = manifest.supporting_scenarios.map((item) => item.scenario_id).sort();
   const compositeIds = manifest.composite_scenario_ids ?? [];
@@ -139,7 +139,7 @@ export function assessV5WpStartReadiness(manifest, { root = process.cwd(), inven
       blockers.push('accepted expected-red evidence reference is missing or malformed');
     }
   }
-  const readinessScope = manifest.status === 'READY_FOR_EXPECTED_RED'
+  const readinessScope = ['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status) && manifest.implementation_status === 'NOT_STARTED'
     ? selected.filter((scenario) => (manifest.expected_red?.scenario_ids ?? manifest.scenario_contracts.map((item) => item.scenario_id)).includes(scenario.scenario_id))
     : selected;
   for (const scenario of readinessScope) {

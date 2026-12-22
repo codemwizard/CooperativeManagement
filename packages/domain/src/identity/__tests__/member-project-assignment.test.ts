@@ -3,25 +3,28 @@ import { assignMemberToProject, canAdministerProject, endProjectAssignment, memb
 import { createSyntheticProjectObservation } from '../project-observation.js';
 
 const project = { id: 'project-a', tenantId: 'tenant-a', organizationId: 'coop-a', ownerProfileId: 'enterprise-a', ownerKind: 'cooperative' as const };
+const scope = (projectId: string, operation: string) => ({ projectId, activityClasses: ['planting'], recordTypes: ['field_activity'],
+  operations: [operation], locationIds: ['site-a'], agreementBases: ['synthetic-cooperative-agreement'],
+  effectiveFrom: '2026-01-01T00:00:00.000Z', effectiveUntil: null, restrictions: [] });
 
 describe('WP-V5-01 cooperative project participation', () => {
   it('creates a tenant-local assignment whose contribution scope is not project ownership', () => {
     const assignment = assignMemberToProject({ id: 'assignment-a', project, tenantId: 'tenant-a',
-      personId: 'person-a', role: 'field_contributor', scope: { actions: ['record_activity'] } });
+      personId: 'person-a', role: 'field_contributor', scope: scope(project.id, 'create') });
     expect(assignment).toMatchObject({ tenantId: 'tenant-a', projectId: 'project-a', role: 'field_contributor', active: true });
     expect(project.ownerKind).toBe('cooperative');
   });
 
   it('rejects cross-tenant and non-cooperative assignment inputs', () => {
     expect(() => assignMemberToProject({ id: 'assignment-a', project, tenantId: 'tenant-b',
-      personId: 'person-a', role: 'member', scope: { actions: ['read'] } })).toThrow();
+      personId: 'person-a', role: 'member', scope: scope(project.id, 'read') })).toThrow();
     expect(() => assignMemberToProject({ id: 'assignment-a', project: { ...project, ownerKind: 'member' }, tenantId: 'tenant-a',
-      personId: 'person-a', role: 'member', scope: { actions: ['read'] } })).toThrow('PROJECT_NOT_COOPERATIVE_OWNED');
+      personId: 'person-a', role: 'member', scope: scope(project.id, 'read') })).toThrow('PROJECT_NOT_COOPERATIVE_OWNED');
   });
 
   it('ends one project assignment without making it visible in that workspace', () => {
     const assignment = assignMemberToProject({ id: 'assignment-a', project, tenantId: 'tenant-a',
-      personId: 'person-a', role: 'field_contributor', scope: { actions: ['record_activity'] } });
+      personId: 'person-a', role: 'field_contributor', scope: scope(project.id, 'create') });
     const ended = endProjectAssignment(assignment);
     expect(ended).toMatchObject({ version: 2, active: false });
     expect(projectWorkspaceVisibleTo({ project, actorPersonId: 'person-a', assignments: [ended] })).toBe(false);
@@ -29,7 +32,7 @@ describe('WP-V5-01 cooperative project participation', () => {
 
   it('does not expose workspace to an unassigned member', () => {
     const assignment = assignMemberToProject({ id: 'assignment-a', project, tenantId: 'tenant-a',
-      personId: 'person-a', role: 'field_contributor', scope: { actions: ['record_activity'] } });
+      personId: 'person-a', role: 'field_contributor', scope: scope(project.id, 'create') });
     expect(projectWorkspaceVisibleTo({ project, actorPersonId: 'person-b', assignments: [assignment] })).toBe(false);
   });
 

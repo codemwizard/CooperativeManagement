@@ -1,3 +1,5 @@
+import { validateContributionScope, type ContributionScope } from '../projects/contribution-scope.js';
+
 export interface CooperativeProject {
   readonly id: string;
   readonly tenantId: string;
@@ -12,22 +14,24 @@ export interface ProjectAssignment {
   readonly projectId: string;
   readonly personId: string;
   readonly role: string;
-  readonly scope: Readonly<Record<string, unknown>>;
+  readonly scope: ContributionScope;
   readonly version: number;
   readonly active: boolean;
 }
 
 export function assignMemberToProject(input: {
   readonly id: string; readonly project: CooperativeProject; readonly tenantId: string;
-  readonly personId: string; readonly role: string; readonly scope: Readonly<Record<string, unknown>>;
+  readonly personId: string; readonly role: string; readonly scope: ContributionScope;
 }): ProjectAssignment {
   if (!input.id.trim() || !input.personId.trim() || !input.role.trim()
-    || input.tenantId !== input.project.tenantId || Object.keys(input.scope).length === 0) {
+    || input.tenantId !== input.project.tenantId) {
     throw new TypeError('A project assignment requires tenant-local project and member identities, role, and scope');
   }
   if (input.project.ownerKind !== 'cooperative') throw new Error('PROJECT_NOT_COOPERATIVE_OWNED');
+  const scope = validateContributionScope(input.scope);
+  if (scope.projectId !== input.project.id) throw new TypeError('Contribution scope project must match its assignment project');
   return { id: input.id, tenantId: input.tenantId, projectId: input.project.id,
-    personId: input.personId, role: input.role, scope: { ...input.scope }, version: 1, active: true };
+    personId: input.personId, role: input.role, scope, version: 1, active: true };
 }
 
 export function endProjectAssignment(assignment: ProjectAssignment): ProjectAssignment {
