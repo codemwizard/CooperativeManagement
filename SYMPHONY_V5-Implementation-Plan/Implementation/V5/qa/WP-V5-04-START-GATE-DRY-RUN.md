@@ -25,6 +25,7 @@ AT-017 alone is mapped to test-only API/PostgreSQL Cucumber support for the expe
 | Local `V5-WP-START` preflight with CI identity | PASS | All manifest-selected checks passed and SeaweedFS was reachable. |
 | `run_v5_expected_red.mjs WP-V5-04` | PASS / `EXPECTED_RED` | Exactly one AT-017 assertion failed with the declared behavior signature and no steps were skipped. Report, result, summary and pointer were uploaded, retrieved, and SHA-256 verified in the candidate bucket. Accepted references are recorded in the gate manifest. |
 | Local `verify:v5:wp-start -- WP-V5-04` with accepted evidence | PASS | Retrieved the accepted pointer from SeaweedFS, verified its manifest/hash and confirmed `WP-V5-04 start gate passed; implementation is not started`. |
+| Local hosted-snapshot verification path (`GITHUB_ACTIONS=true`) | PASS | Verified `tools/ci/fixtures/v5/wp-v5-04/expected-red` against manifest hashes and confirmed `WP-V5-04 start gate passed; implementation is not started`. This exercised the hosted-snapshot code path locally; it is not a GitHub Actions workflow run. |
 
 The test-only diagnostic command was:
 
@@ -34,9 +35,9 @@ node --env-file-if-exists=.env.local --env-file-if-exists=.env --import=tsx node
 
 ## Remaining start blockers
 
-1. The hosted `V5-WP-START` check has not run. The user has prohibited all pushes; hosted branch CI cannot be initiated by pushing this branch. No hosted pass is claimed.
+1. A real GitHub Actions workflow run has not occurred. The hosted-snapshot validation path passes locally, but the user has prohibited pushes; no hosted workflow pass is claimed.
 2. Nine primary scenarios still need their own real-boundary step definitions before full WP acceptance. They do not block the local AT-017 test-only gate stage.
 
-Accepted evidence reference: base `c9a4a19f9ff4f125ea0b232d838624e7fa1a6728`; test-only working-tree SHA-256 `8b9c81a612af442b9905556673c2c9279bf8032fbbfccda3fd440405f2d81963`; report SHA-256 `0ead5eb461dc385ea4ae2cc3ab74901ee5e2b6b4df625f33d31084a8a087b1c4`; evidence pointer SHA-256 `603984eda473b70659bee4fdd260c306f1ab23ea6b4a91bf110d1a6d92ed1c93`. All evidence objects were retrieved and hash-verified from `symphony-v5-candidate-evidence`.
+Accepted evidence reference: base `c9a4a19f9ff4f125ea0b232d838624e7fa1a6728`; test-only working-tree SHA-256 `8b9c81a612af442b9905556673c2c9279bf8032fbbfccda3fd440405f2d81963`; report SHA-256 `0ead5eb461dc385ea4ae2cc3ab74901ee5e2b6b4df625f33d31084a8a087b1c4`; evidence pointer SHA-256 `603984eda473b70659bee4fdd260c306f1ab23ea6b4a91bf110d1a6d92ed1c93`. All evidence objects were retrieved and hash-verified from `symphony-v5-candidate-evidence`. The manifest also configures the four-object hosted snapshot fixture for offline/hosted verifier replay.
 
 The checkers exposed a dry-run quality issue as well: Cucumber reports an undefined scenario in a dry-run using the heading `Undefined scenarios`, while the shared verifier initially searched only for `Undefined steps`. The verifier now rejects both headings. This makes the AT-017 binding result meaningful.

@@ -1,0 +1,110 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "symphony-v5-e01-—-evidence-provenance,-custody,-integrity,-verification,-retention-and-export;at-017-—-evidence-provenance-and-derivation",
+        "keyword": "Scenario",
+        "line": 14,
+        "name": "AT-017 — Evidence provenance and derivation",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 495058199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 258699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 15,
+            "name": "an original evidence object and a derived report/transcript",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-04-evidence.steps.ts:58"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 37894800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 16,
+            "name": "the derivation is recorded",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-04-evidence.steps.ts:63"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 123799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 17,
+            "name": "the derivation API returns a response",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-04-evidence.steps.ts:81"
+            }
+          },
+          {
+            "result": {
+              "status": "failed",
+              "duration": 3949699,
+              "error_message": "AssertionError [ERR_ASSERTION]: AT-017: evidence provenance API behavior assertion failed\n\n404 !== 201\n\n    + expected - actual\n\n    -404\n    +201\n\n    at V5EvidenceWorld.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-04-evidence.steps.ts:86:10)"
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "assert provenance identifies source entity, processing activity, responsible agent, tool/version and output, and can be exported and reconstructed.",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-04-evidence.steps.ts:85"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1918999
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AT-017",
+            "line": 13
+          },
+          {
+            "name": "@FR-EVD-001",
+            "line": 13
+          },
+          {
+            "name": "@FR-EVD-002",
+            "line": 13
+          },
+          {
+            "name": "@FR-EVD-003",
+            "line": 13
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "symphony-v5-e01-—-evidence-provenance,-custody,-integrity,-verification,-retention-and-export",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Symphony V5 E01 — Evidence provenance, custody, integrity, verification, retention and export",
+    "tags": [],
+    "uri": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\features\\e01_acceptance.feature"
+  }
+]

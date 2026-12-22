@@ -82,7 +82,8 @@
     "read_after_write_verification": true,
     "reviewer_retrieval": false,
     "sha256_verification": true,
-    "retention_class": "development"
+    "retention_class": "development",
+    "hosted_ci_snapshot": "tools/ci/fixtures/v5/wp-v5-04/expected-red"
   },
   "evidence_paths": {
     "raw": "artifacts/v5/wp-v5-04/expected-red.raw.log",
