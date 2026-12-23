@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** IN_PROGRESS (AT-017, AT-018, AT-020, AT-024, AT-036, AT-037, AT-038, AT-039 and AT-040 evidence scenarios implemented; AT-016 remains)
+- **Implementation status:** IN_PROGRESS_WITH_APPROVED_EXCEPTION; all nine executable primary scenarios pass hosted CI. AT-016 remains unimplemented and unexecuted under the owner-directed CF-EG-09 exception. Formal development exit is pending exact-candidate review/evidence alignment and the owner exit decision.
 - **Serial order:** 5 of 9
 - **Primary QA cards:** E01
 - **Dependencies:** WP-V5-00; WP-V5-01
@@ -32,7 +32,7 @@ Evidence identity/version, acquisition, provenance, custody, integrity, attestat
 
 **Supporting scenarios owned by other WPs:** `AT-014` and `AT-015` (WP-V5-01/B03); `AT-063`, `AT-064` and `AT-066` (WP-V5-07/X01); `AT-082` (WP-V5-08/R01). These remain supporting references and are not counted as WP-V5-04 primary acceptance.
 
-Scenario behavior contracts and boundary-level test oracles are reconciled in [WP-V5-04 scope reconciliation](../qa/wp-v5-04-scope-reconciliation.md). The start-gate manifest is `tools/ci/gate-manifests/v5-wp-04.json`; `EXPECTED_RED_ACCEPTED` records the historical pre-implementation start gate, and `implementation_status=IN_PROGRESS` tracks current work.
+Scenario behavior contracts and boundary-level test oracles are reconciled in [WP-V5-04 scope reconciliation](../qa/wp-v5-04-scope-reconciliation.md). The start-gate manifest is `tools/ci/gate-manifests/v5-wp-04.json`; `EXPECTED_RED_ACCEPTED` records the historical pre-implementation start gate, and `implementation_status=IN_PROGRESS` reflects the unimplemented AT-016 exception. Formal development exit remains pending as described in the [WP-V5-04 closeout status](../WP-V5-04-IMPLEMENTATION-CLOSEOUT.md).
 
 **Mandatory carry-forward input:** Before finalizing this WP's scope reconciliation or changing product behavior, disposition CF-EG-01 through CF-EG-06 in the [Evidence Governance and Institutional Confidence Carry-Forward Assessment](../../AT_Review_and_Carry-Forwards/SYMPHONY_V5_Evidence_Governance_Institutional_Confidence_Carry_Forward_Assessment.md) and record the outcome in the [AT carry-forward register](../../AT_Review_and_Carry-Forwards/V5-AT-CARRY-FORWARD-REGISTER.md). Map accepted elaborations to exact existing requirement IDs and AT/NAT scenarios. Keep the assessment's proposed status until the required owner, architecture and QA reviews are recorded; do not infer new canonical IDs or policy approval from this WP reference.
 

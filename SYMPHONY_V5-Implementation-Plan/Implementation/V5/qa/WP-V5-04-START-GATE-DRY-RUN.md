@@ -4,6 +4,8 @@
 **Branch:** `codex/phase2/wp-v5-04-evidence-assurance`  
 **Disposition:** This record captures the pre-implementation gate dry run. The hosted start-gate pass bundle is now present at `CI-Results/WP-V5-04/wp-v5-04_Startgate-Pass/`. WP-V5-04 implementation has started; AT-017 provenance derivation, AT-018 correction/dispute and structured discrepancy review, AT-020 JSON evidence export and integrity, AT-024 configurable assurance policy, AT-036 multi-source provenance, AT-037 object integrity/custody, and AT-038 signer authority pass against the API and isolated PostgreSQL. This historical dry-run predates AT-039 and AT-040 implementation; only AT-016 remains without passing WP-V5-04 acceptance evidence.
 
+**Historical record notice:** The local and hosted-snapshot checks below describe the pre-implementation start-gate state on 22 December. They are not the current WP status; see [WP-V5-04 implementation closeout status](../WP-V5-04-IMPLEMENTATION-CLOSEOUT.md) and the hosted closeout bundle under `CI-Results/WP-V5-04/WP-V5-04_Closeout_PASS/`.
+
 ## Reconciliation
 
 The gate manifest selects ten E01-owned scenarios (AT-016, AT-017, AT-018, AT-020, AT-024, AT-036, AT-037, AT-038, AT-039 and AT-040). The card lists AT-014/015 (WP-V5-01), AT-063/064/066 (WP-V5-07), and AT-082 (WP-V5-08) as six supporting references. CF-EG-09 assigns WP-V5-07 the provider-tenant exchange implementation needed by AT-016; WP-V5-04 retains AT-016 primary acceptance ownership under the PRS trace.
