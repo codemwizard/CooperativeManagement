@@ -5,34 +5,181 @@
   "phase": 2,
   "work_package": "WP-V5-04",
   "status": "EXPECTED_RED_ACCEPTED",
-  "implementation_status": "NOT_STARTED",
+  "implementation_status": "IN_PROGRESS",
   "source": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-04-evidence-and-assurance.md",
   "work_package_card_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-04-evidence-and-assurance.md",
   "scope_reconciliation_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-04-scope-reconciliation.md",
   "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-04-[a-z0-9]+(?:-[a-z0-9]+)*$",
   "primary_qa_card": "E01",
-  "primary_qa_cards": ["E01"],
+  "primary_qa_cards": [
+    "E01"
+  ],
   "inventory_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
-  "primary_scenario_ids": ["AT-016", "AT-017", "AT-018", "AT-020", "AT-024", "AT-036", "AT-037", "AT-038", "AT-039", "AT-040"],
+  "primary_scenario_ids": [
+    "AT-016",
+    "AT-017",
+    "AT-018",
+    "AT-020",
+    "AT-024",
+    "AT-036",
+    "AT-037",
+    "AT-038",
+    "AT-039",
+    "AT-040"
+  ],
   "composite_scenario_ids": [],
   "expected_scenarios": 10,
   "scenario_contracts": [
-    {"scenario_id":"AT-016","primary_requirement_id":"FR-EVD-006","covered_requirement_ids":["FR-EVD-006","FR-EVD-005"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"POST /verifications against exact evidence version; mandate, scope and independence are persisted and evaluated"},
-    {"scenario_id":"AT-017","primary_requirement_id":"FR-EVD-001","covered_requirement_ids":["FR-EVD-001","FR-EVD-002","FR-EVD-003"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"POST /evidence/{id}/derivations through authenticated API and PostgreSQL; provenance records exact source version, activity, actor, tool/version, time and output"},
-    {"scenario_id":"AT-018","primary_requirement_id":"FR-EVD-003","covered_requirement_ids":["FR-EVD-003","FR-EVD-007"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"evidence correction/dispute API and PostgreSQL; correction appends linked version, dispute is separate, historical finding remains bound to old version"},
-    {"scenario_id":"AT-020","primary_requirement_id":"FR-EVD-008","covered_requirement_ids":["FR-EVD-008","FR-EXT-005","NFR-PORT-001"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"POST /evidence/exports through authenticated API; manifest scope, recipient, versions, provenance and recomputable digests reconcile"},
-    {"scenario_id":"AT-024","primary_requirement_id":"FR-EVD-006","covered_requirement_ids":["FR-EVD-006","SEC-ACC-008"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"verification API and PostgreSQL; out-of-claim/project/time/expired mandate denied and audited, valid in-scope verification succeeds"},
-    {"scenario_id":"AT-036","primary_requirement_id":"FR-EVD-002","covered_requirement_ids":["FR-EVD-002","FR-EVD-003"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"provenance read API and PostgreSQL with multiple source versions; incomplete required lineage cannot be accepted"},
-    {"scenario_id":"AT-037","primary_requirement_id":"FR-EVD-003","covered_requirement_ids":["FR-EVD-003","FR-EVD-004"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"integrity-check API and restricted PostgreSQL role; changed bytes fail digest check and ordinary role cannot update/delete custody history"},
-    {"scenario_id":"AT-038","primary_requirement_id":"FR-EVD-005","covered_requirement_ids":["FR-EVD-005","FR-GOV-002"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"attestation API and PostgreSQL; unauthorised signer denied, authorised signer statement binds exact version and retained authority proof"},
-    {"scenario_id":"AT-039","primary_requirement_id":"FR-EVD-007","covered_requirement_ids":["FR-EVD-007","SEC-ACC-007"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"retention evaluator and disposition API/PostgreSQL; synthetic configured expiry proceeds only under authority, active hold blocks disposal and both decisions are audited"},
-    {"scenario_id":"AT-040","primary_requirement_id":"FR-EVD-008","covered_requirement_ids":["FR-EVD-008","FR-EXT-005"],"owning_qa_card":"E01","expected_outcome":"behavior_assertion_failure","boundary":"portable export package independently verified outside source application; selected versions, provenance, custody, digest, scope and limitations reconcile"}
+    {
+      "scenario_id": "AT-016",
+      "primary_requirement_id": "FR-EVD-006",
+      "covered_requirement_ids": [
+        "FR-EVD-006",
+        "FR-EVD-005"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "Independent VVB result is returned from its own provider tenant through an institution-authorized projection and imported against the exact evidence version with authority, independence, conflict and applicable policy evaluation"
+    },
+    {
+      "scenario_id": "AT-017",
+      "primary_requirement_id": "FR-EVD-001",
+      "covered_requirement_ids": [
+        "FR-EVD-001",
+        "FR-EVD-002",
+        "FR-EVD-003"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "POST /evidence/{id}/derivations through authenticated API and PostgreSQL; provenance records exact source version, activity, actor, tool/version, time and output"
+    },
+    {
+      "scenario_id": "AT-018",
+      "primary_requirement_id": "FR-EVD-003",
+      "covered_requirement_ids": [
+        "FR-EVD-003",
+        "FR-EVD-007"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "correction/dispute and structured discrepancy APIs with PostgreSQL; preserve both exact versions, append investigation/resolution events with authority and rationale, distinguish cooperative internal capacity from institution-independent and external VVB engagement mandates"
+    },
+    {
+      "scenario_id": "AT-020",
+      "primary_requirement_id": "FR-EVD-008",
+      "covered_requirement_ids": [
+        "FR-EVD-008",
+        "FR-EXT-005",
+        "NFR-PORT-001"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "POST /evidence/exports through authenticated API; manifest scope, recipient, versions, provenance and recomputable digests reconcile"
+    },
+    {
+      "scenario_id": "AT-024",
+      "primary_requirement_id": "FR-EVD-006",
+      "covered_requirement_ids": [
+        "FR-EVD-006",
+        "SEC-ACC-008"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "verification API and PostgreSQL; out-of-claim/project/time/expired mandate denied and audited, valid in-scope verification succeeds"
+    },
+    {
+      "scenario_id": "AT-036",
+      "primary_requirement_id": "FR-EVD-002",
+      "covered_requirement_ids": [
+        "FR-EVD-002",
+        "FR-EVD-003"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "provenance read API and PostgreSQL with multiple source versions; incomplete required lineage cannot be accepted"
+    },
+    {
+      "scenario_id": "AT-037",
+      "primary_requirement_id": "FR-EVD-003",
+      "covered_requirement_ids": [
+        "FR-EVD-003",
+        "FR-EVD-004"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "integrity-check API and restricted PostgreSQL role; changed bytes fail digest check and ordinary role cannot update/delete custody history"
+    },
+    {
+      "scenario_id": "AT-038",
+      "primary_requirement_id": "FR-EVD-005",
+      "covered_requirement_ids": [
+        "FR-EVD-005",
+        "FR-GOV-002"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "attestation API and PostgreSQL; unauthorised signer denied, authorised signer statement binds exact version and retained authority proof"
+    },
+    {
+      "scenario_id": "AT-039",
+      "primary_requirement_id": "FR-EVD-007",
+      "covered_requirement_ids": [
+        "FR-EVD-007",
+        "SEC-ACC-007"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "retention evaluator and disposition API/PostgreSQL; synthetic configured expiry proceeds only under authority, active hold blocks disposal and both decisions are audited"
+    },
+    {
+      "scenario_id": "AT-040",
+      "primary_requirement_id": "FR-EVD-008",
+      "covered_requirement_ids": [
+        "FR-EVD-008",
+        "FR-EXT-005"
+      ],
+      "owning_qa_card": "E01",
+      "expected_outcome": "behavior_assertion_failure",
+      "boundary": "portable export package independently verified outside source application; selected versions, provenance, custody, digest, scope and limitations reconcile"
+    }
   ],
   "supporting_scenarios": [
-    {"scenario_id":"AT-014","work_package":"WP-V5-01","owning_qa_card":"B03","primary_requirement_id":"FR-ID-006"},
-    {"scenario_id":"AT-015","work_package":"WP-V5-01","owning_qa_card":"B03","primary_requirement_id":"FR-ID-013"},
-    {"scenario_id":"AT-064","work_package":"WP-V5-07","owning_qa_card":"X01","primary_requirement_id":"FR-XCH-001"},
-    {"scenario_id":"AT-082","work_package":"WP-V5-08","owning_qa_card":"R01","primary_requirement_id":"SEC-ACC-007"}
+    {
+      "scenario_id": "AT-014",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "B03",
+      "primary_requirement_id": "FR-ID-006"
+    },
+    {
+      "scenario_id": "AT-015",
+      "work_package": "WP-V5-01",
+      "owning_qa_card": "B03",
+      "primary_requirement_id": "FR-ID-013"
+    },
+    {
+      "scenario_id": "AT-063",
+      "work_package": "WP-V5-07",
+      "owning_qa_card": "X01",
+      "primary_requirement_id": "FR-PRJ-011"
+    },
+    {
+      "scenario_id": "AT-064",
+      "work_package": "WP-V5-07",
+      "owning_qa_card": "X01",
+      "primary_requirement_id": "FR-XCH-001"
+    },
+    {
+      "scenario_id": "AT-066",
+      "work_package": "WP-V5-07",
+      "owning_qa_card": "X01",
+      "primary_requirement_id": "FR-PRJ-012"
+    },
+    {
+      "scenario_id": "AT-082",
+      "work_package": "WP-V5-08",
+      "owning_qa_card": "R01",
+      "primary_requirement_id": "SEC-ACC-007"
+    }
   ],
   "test_boundary": {
     "kind": "api_postgres_contract",
@@ -60,7 +207,9 @@
   "expected_red": {
     "mode": "assertion_failure",
     "signature": "AT-017: evidence provenance API behavior assertion failed",
-    "scenario_ids": ["AT-017"],
+    "scenario_ids": [
+      "AT-017"
+    ],
     "test_only_runner": "tools/ci/run_v5_expected_red.mjs",
     "infrastructure_failure_is_red": false,
     "unexpected_pass_is_red": false,
@@ -91,5 +240,16 @@
     "manifest": "artifacts/v5/wp-v5-04/evidence-manifest.json"
   },
   "environment": "Synthetic tenant, actor, evidence bytes and provenance records; PostgreSQL restricted application role; no live personal data or external provider calls",
-  "timeout_seconds": 1800
+  "timeout_seconds": 1800,
+  "owner_approved_exceptions": [
+    {
+      "scenario_id": "AT-016",
+      "disposition": "DEFERRED_TO_SUCCESSOR_WP",
+      "assigned_work_package": "WP-V5-07",
+      "carry_forward_id": "CF-EG-09",
+      "owner_authorization": "PRODUCT_OWNER_DIRECTIVE",
+      "authorization_scope": "Defer AT-016 provider-tenant exchange implementation and passing acceptance evidence from WP-V5-04 development closeout to WP-V5-07; retain WP-V5-04 primary ownership and reopen AT-016 there when the WP-V5-07 exchange is delivered.",
+      "review_required": true
+    }
+  ]
 }

@@ -15,13 +15,14 @@ const inventory = buildV5AcceptanceInventory(root);
 validateV5AcceptanceInventory(inventory, root);
 const ownedScenarios = inventory.scenarios.filter((item) => item.work_package === wpId);
 const selectedIds = manifest.primary_scenario_ids ?? ownedScenarios.map((item) => item.scenario_id);
+const deferredExceptions = manifest.implementation_status === 'NOT_STARTED' ? [] : (manifest.owner_approved_exceptions ?? []);
 const readinessIds = ['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status) && manifest.implementation_status === 'NOT_STARTED'
   ? manifest.expected_red.scenario_ids
-  : selectedIds;
+  : selectedIds.filter((id) => !deferredExceptions.some((exception) => exception.scenario_id === id));
 const scenarios = ownedScenarios.filter((item) => readinessIds.includes(item.scenario_id));
 assert.equal(scenarios.length, readinessIds.length, `${wpId} step readiness selection must match its inventory scope.`);
 if (!(['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status) && manifest.implementation_status === 'NOT_STARTED')) {
-  assert.equal(scenarios.length, manifest.expected_scenarios, `${wpId} step readiness must include its complete inventory scope.`);
+  assert.equal(scenarios.length, manifest.expected_scenarios - deferredExceptions.length, `${wpId} step readiness must include all executable scenarios and account for every owner-approved exception.`);
 }
 assert.ok(scenarios.every((item) => item.test_readiness === 'EXECUTABLE'), `${wpId} has scenarios without executable Cucumber steps.`);
 for (const id of manifest.composite_scenario_ids ?? []) {
@@ -42,5 +43,5 @@ if (result.status !== 0 || /Ambiguous scenarios:|Multiple matching step definiti
   console.error(`${wpId} has undefined, ambiguous, or invalid step definitions.`);
   process.exitCode = result.status ?? 1;
 } else {
-  console.log(`PASS ${wpId}: Cucumber step bindings are syntactically executable for ${scenarios.length} ${manifest.implementation_status === 'NOT_STARTED' ? 'expected-red' : 'primary'} scenarios. Composite parent slices are tracked separately. This --dry-run does not execute scenario behavior or validate persistence.`);
+  console.log(`PASS ${wpId}: Cucumber step bindings are syntactically executable for ${scenarios.length} ${manifest.implementation_status === 'NOT_STARTED' ? 'expected-red' : 'primary'} scenarios; ${deferredExceptions.length} owner-approved exception(s) remain separately accounted. Composite parent slices are tracked separately. This --dry-run does not execute scenario behavior or validate persistence.`);
 }

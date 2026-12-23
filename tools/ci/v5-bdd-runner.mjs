@@ -53,6 +53,13 @@ export function validateV5CucumberReport(report, expectedScenarios) {
   return { passed_scenarios: expectedScenarios.length, failed_scenarios: 0, skipped_scenarios: 0 };
 }
 
+export function resolveV5ExecutionScenarioIds(manifest, { expectedRed = false } = {}) {
+  const primaryIds = manifest.primary_scenario_ids ?? [];
+  if (expectedRed || manifest.implementation_status === 'NOT_STARTED') return primaryIds;
+  const deferredIds = (manifest.owner_approved_exceptions ?? []).map((item) => item.scenario_id);
+  return primaryIds.filter((scenarioId) => !deferredIds.includes(scenarioId));
+}
+
 function sanitizeOutput(value, env) {
   let output = String(value ?? '');
   for (const [key, secret] of Object.entries(env)) {
@@ -69,7 +76,7 @@ export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPa
   const manifestPath = `tools/ci/gate-manifests/${wpId?.toLowerCase().replace('wp-v5-', 'v5-wp-')}.json`;
   if (!selectedScenarioIds && existsSync(path.join(root, manifestPath))) {
     const manifest = JSON.parse(readFileSync(path.join(root, manifestPath), 'utf8'));
-    selectedScenarioIds = manifest.primary_scenario_ids;
+    selectedScenarioIds = resolveV5ExecutionScenarioIds(manifest, { expectedRed });
   }
   const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed, scenarioIds: selectedScenarioIds });
   assert.ok(readiness.scenario_ids.length > 0, `No V5 scenarios selected for ${wpId}.`);
@@ -92,7 +99,15 @@ export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPa
   if (child.status !== 0) return { exit_code: child.status ?? 1, report_path: destination, raw_log: rawPath, status: 'FAILED' };
   const report = JSON.parse(readFileSync(absoluteReportPath, 'utf8'));
   const summary = validateV5CucumberReport(report, inventory.scenarios.filter((scenario) => scenario.work_package === wpId && readiness.scenario_ids.includes(scenario.scenario_id)));
-  return { exit_code: 0, report_path: destination, raw_log: rawPath, status: 'PASSED', summary };
+  const manifest = JSON.parse(readFileSync(path.join(root, manifestPath), 'utf8'));
+  const exceptions = expectedRed ? [] : (manifest.owner_approved_exceptions ?? []).filter((item) => !readiness.scenario_ids.includes(item.scenario_id));
+  const accountingPath = destination.replace(/cucumber-report\.json$/i, 'execution-accounting.json');
+  const accounting = { schema_version: 1, work_package: wpId,
+    status: exceptions.length ? 'PASSED_WITH_OWNER_APPROVED_EXCEPTION' : 'PASSED',
+    passed_scenario_ids: readiness.scenario_ids, passed_scenario_count: summary.passed_scenarios,
+    approved_exceptions: exceptions, unaccounted_scenario_ids: [] };
+  writeFileSync(path.join(root, accountingPath), `${JSON.stringify(accounting, null, 2)}\n`, 'utf8');
+  return { exit_code: 0, report_path: destination, raw_log: rawPath, accounting_path: accountingPath, status: accounting.status, summary };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

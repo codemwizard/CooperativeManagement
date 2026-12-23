@@ -88,6 +88,19 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   if (manifest.implementation_status === 'IMPLEMENTED') {
     assert.ok(selected.every((item) => item.implementation_state === 'IMPLEMENTED'), 'IMPLEMENTED work packages must have every selected acceptance scenario marked implemented.');
   }
+  const exceptions = manifest.owner_approved_exceptions ?? [];
+  assert.ok(Array.isArray(exceptions), 'V5 owner_approved_exceptions must be an array when supplied.');
+  assert.equal(new Set(exceptions.map((item) => item.scenario_id)).size, exceptions.length, 'V5 closeout exceptions cannot repeat scenario IDs.');
+  for (const exception of exceptions) {
+    const scenario = selected.find((item) => item.scenario_id === exception.scenario_id);
+    assert.ok(scenario, `Closeout exception ${exception.scenario_id} is outside the WP primary scenario scope.`);
+    assert.equal(exception.disposition, 'DEFERRED_TO_SUCCESSOR_WP', `${exception.scenario_id} exception disposition is invalid.`);
+    assert.equal(exception.assigned_work_package, 'WP-V5-07', `${exception.scenario_id} must be assigned to WP-V5-07.`);
+    assert.equal(exception.carry_forward_id, 'CF-EG-09', `${exception.scenario_id} must cite CF-EG-09.`);
+    assert.equal(exception.owner_authorization, 'PRODUCT_OWNER_DIRECTIVE', `${exception.scenario_id} exception requires direct owner authorization.`);
+    assert.equal(exception.review_required, true, `${exception.scenario_id} exception remains subject to independent review.`);
+    assert.equal(scenario.implementation_state, 'NOT_IMPLEMENTED', `${exception.scenario_id} cannot be represented as implemented by this WP.`);
+  }
   const selectedIds = selected.map((item) => item.scenario_id).sort();
   assert.equal(manifest.expected_scenarios, selected.length, 'V5 WP start manifest expected scenario count disagrees with its primary inventory scope.');
   const contractedIds = manifest.scenario_contracts.map((item) => item.scenario_id).sort();
@@ -141,7 +154,7 @@ export function assessV5WpStartReadiness(manifest, { root = process.cwd(), inven
   }
   const readinessScope = ['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status) && manifest.implementation_status === 'NOT_STARTED'
     ? selected.filter((scenario) => (manifest.expected_red?.scenario_ids ?? manifest.scenario_contracts.map((item) => item.scenario_id)).includes(scenario.scenario_id))
-    : selected;
+    : selected.filter((scenario) => !(manifest.owner_approved_exceptions ?? []).some((exception) => exception.scenario_id === scenario.scenario_id));
   for (const scenario of readinessScope) {
     if (scenario.test_readiness !== 'EXECUTABLE') blockers.push(`${scenario.scenario_id} has no executable test steps`);
     if (scenario.step_definition_paths.length === 0) continue;

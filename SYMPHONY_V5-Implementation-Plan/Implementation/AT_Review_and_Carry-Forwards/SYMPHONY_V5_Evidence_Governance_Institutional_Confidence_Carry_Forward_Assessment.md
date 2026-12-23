@@ -258,6 +258,38 @@ Task IDs below are local identifiers for this carry-forward document only. They 
 - Platform assurance statements are traceable to actual control evidence and do not claim certification or universal security.
 - Institutional disclosures contain only approved summaries and do not expose secrets or exploitable configurations.
 
+### CF-EG-09 — Configurable assurance-rule applicability and VVB provider-tenant assignment
+
+**Primary owners:** WP-V5-04 for assurance profiles, verifier history and rule evaluation; WP-V5-07 for institution assignment, controlled projection, provider-tenant task workspace and returned submission.
+**Supporting:** WP-V5-00 for tenant isolation and exchange invariants; WP-V5-08 for audit/security assurance.
+**Existing requirement trace:** `FR-EVD-004`, `FR-EVD-006`, `FR-EVD-008`, `FR-PRJ-011`, `FR-PRJ-012`, `FR-TA-001`–`FR-TA-004`, `FR-TEN-001`, `FR-XCH-001`; AT-024 remains WP-V5-04 assurance-policy ownership and AT-016 remains its primary acceptance scenario; WP-V5-07 is assigned the separate-provider-tenant VVB exchange implementation required by AT-016, with AT-063/066 covering projection and provider assignment. Applicable security assertions apply across both WPs.
+
+**Requirements to add to WP-V5-04:**
+
+1. Record validation and verification engagements, verifier body, personnel/team roles, applicable registration/accreditation, competence scope, conflict/impartiality declarations and independent review, whether or not a reuse restriction is active.
+2. Bind each project assurance profile to a version, effective period, jurisdiction and activity-classification basis, instrument/program and cited rule/version. Preserve profile history and the rule-evaluation result used for each assignment.
+3. Support `record_only`, `warn` and `block` outcomes. With no applicable profile/rule, record history without applying a global same-verifier reuse block.
+4. Resolve mandatory legal rules independently of the project's weaker configured preference. When Zambia SI No. 5 of 2026 regulation 26 applies to a carbon credit generation activity, block a verifier body or person involved in validation from verification of that same activity; the project cannot opt out.
+5. Apply additional restrictions for green bonds or other instruments only when their applicable framework/program requires them. ISO 14065 impartiality requirements must not be represented as a universal same-VVB prohibition.
+6. Keep rule applicability source/basis and resulting rationale reviewable. A profile configuration is not proof that a credential, accreditation or legal classification was independently verified.
+
+**Requirements to add to WP-V5-07:**
+
+1. Institution portfolio/workflow assignment issues a minimized, authorized, scope-bounded project/evidence projection to the VVB's own provider tenant.
+2. VVB users authenticate only in their provider tenant. Do not create a source cooperative/institution tenant user or grant source-row access to the provider.
+3. Carry opaque source projection/task references, provider identity, activity and exact evidence versions, assignment scope, applicable assurance-policy evaluation, team/qualification/conflict information and returned finding provenance through the task/submission lifecycle.
+4. Return the submission for explicit source/institution review and application. Assignment or provider completion is not itself an accepted verification conclusion.
+5. Evaluate the WP-V5-04 assurance profile before dispatch and persist the rule/profile version and allow/warn/block result. Preserve revocation/expiry and audit history on both sides without sharing source tenant records.
+
+**Acceptance evidence required:**
+
+- Small-ticket enterprise project with no applicable separation rule records reuse and proceeds; no global block is applied.
+- A configured `warn` produces a visible, persisted warning; a configured `block` denies the assignment and retains the evaluation.
+- A covered Zambia carbon credit activity cannot disable the regulation 26 same-activity prohibition.
+- A green-bond project is not blocked solely by its instrument label; the selected applicable framework rule determines the result.
+- The institution issues a bounded projection, the VVB sees the task in its own tenant, and submission returns for explicit review; provider users have no source-tenant account or direct source access.
+- Engagement and policy histories remain append-only and tied to exact activity, evidence version, provider assignment and assurance-profile version.
+
 ## 4. Cross-WP boundaries and non-duplication rules
 
 1. **WP-V5-04 is the system-of-record owner for generic evidence governance.** It owns evidence identity/version, provenance, custody, integrity, attestation, verification, claim relationships, evidence-level challenge and assurance assessment.
@@ -277,8 +309,8 @@ Apply the existing process documented in:
 - `Implementation/PHASE_AND_WP_GOVERNANCE_AND_EXECUTION_MODEL.md`
 - `Implementation/V5/IMPLEMENTATION_SEQUENCE.md`
 - `Implementation/V5/WORK_PACKAGE_TEMPLATE.md`
-- `Implementation/PROCESS_AND_CI_REMEDIATION_PLAN.md`
-- `Implementation/WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md`
+- `Implementation/V5/PROCESS_AND_CI_REMEDIATION_PLAN.md`
+- `Implementation/V5/WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md`
 
 This document is a routing and task-definition input to that process. It is not a substitute for the following updates.
 
@@ -298,6 +330,7 @@ Update, as applicable:
 ### 5.2 WP-V5-07 updates
 
 Incorporate CF-EG-07 as an institutional exchange and recipient-package elaboration. Explicitly identify WP-V5-04 as the authoritative source of assurance assessment data and define the immutable package/snapshot boundary. Map to existing exchange and lender workflow requirements and scenarios.
+Incorporate the WP-V5-07 portion of CF-EG-09 into AT-063/AT-066 provider workflows: institution-initiated scoped projection to the VVB's own tenant, provider task/submission, source-side review, and use of the WP-V5-04 profile evaluation before dispatch. Keep verifier identity and evidence assurance history sourced from WP-V5-04.
 
 Update, as applicable:
 
@@ -306,6 +339,8 @@ Update, as applicable:
 - Projection/package schema and disclosure-profile contracts, subject to architecture review.
 - Recipient question/response and package-version traceability.
 - Acceptance inventory and step-definition map.
+
+**WP-V5-04 closeout routing update:** Per Product Owner direction, AT-016's provider-tenant exchange implementation and passing acceptance evidence are deferred to WP-V5-07 under CF-EG-09. The WP-V5-04 gate manifest records this as an owner-approved development-closeout review exception. AT-016 remains a WP-V5-04 primary scenario and is not represented as passed; the exception permits independent closeout review to proceed and requires the reviewer to assess it explicitly. WP-V5-07's assigned exchange and AT-063/AT-066 acceptance obligations remain active, and WP-V5-04 must reopen integrated AT-016 acceptance when that work is delivered.
 
 ### 5.3 WP-V5-08 updates
 
@@ -366,4 +401,4 @@ This assessment was prepared by reviewing the supplied `Prototype.zip` implement
 
 It is a static architectural and work-package routing assessment. It does not claim that repository files have been modified, that the proposed carry-forwards have been formally accepted, or that any implementation or acceptance test has been executed.
 
-**Recommended disposition:** Accept as a proposed carry-forward specification for review. Route CF-EG-01–06 to WP-V5-04, CF-EG-07 to WP-V5-07 and CF-EG-08 to WP-V5-08, with the supporting dependencies and boundaries stated above. Do not revise BRD/PRS/SDD solely to accommodate these elaborations.
+**Recommended disposition:** Accept as a proposed carry-forward specification for review. Route CF-EG-01–06 to WP-V5-04, CF-EG-07 to WP-V5-07, CF-EG-08 to WP-V5-08, and CF-EG-09 across WP-V5-04/WP-V5-07 with the split ownership and supporting dependencies stated above. Do not revise BRD/PRS/SDD solely to accommodate these elaborations.

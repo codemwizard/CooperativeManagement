@@ -30,6 +30,11 @@ import { createSharedAllocationRoutes } from './routes/shared-allocations.js';
 import { createActivityRoutes } from './routes/activities.js';
 import { PostgresActivityRecordRepository } from './activity-repository.js';
 import { PostgresSharedAllocationRepository } from './shared-allocation-repository.js';
+import { PostgresEvidenceProvenanceRepository } from './evidence-provenance-repository.js';
+import { createEvidenceRoutes } from './routes/evidence.js';
+import { S3EvidenceObjectStore } from './evidence-object-store.js';
+import { PostgresAssurancePolicyRepository } from './assurance-policy-repository.js';
+import { createAssurancePolicyRoutes } from './routes/assurance-policy.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -83,6 +88,8 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       projectObservations: createProjectObservationRoutes(new PostgresProjectAssignmentRepository(pool)),
       sharedAllocations: createSharedAllocationRoutes(new PostgresSharedAllocationRepository(pool)),
         activities: createActivityRoutes(new PostgresActivityRecordRepository(pool)),
+      evidence: createEvidenceRoutes(new PostgresEvidenceProvenanceRepository(pool), new S3EvidenceObjectStore()),
+      assurancePolicy: createAssurancePolicyRoutes(new PostgresAssurancePolicyRepository(pool)),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,

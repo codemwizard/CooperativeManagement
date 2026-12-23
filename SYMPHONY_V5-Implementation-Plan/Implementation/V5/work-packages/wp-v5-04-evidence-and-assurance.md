@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Implementation status:** IN_PROGRESS (AT-017, AT-018, AT-020, AT-024, AT-036, AT-037, AT-038, AT-039 and AT-040 evidence scenarios implemented; AT-016 remains)
 - **Serial order:** 5 of 9
 - **Primary QA cards:** E01
 - **Dependencies:** WP-V5-00; WP-V5-01
@@ -30,9 +30,17 @@ Evidence identity/version, acquisition, provenance, custody, integrity, attestat
 
 **Primary scenarios owned by WP-V5-04:** `AT-016`, `AT-017`, `AT-018`, `AT-020`, `AT-024`, `AT-036`, `AT-037`, `AT-038`, `AT-039`, `AT-040`.
 
-**Supporting scenarios owned by other WPs:** `AT-014` and `AT-015` (WP-V5-01/B03); `AT-064` (WP-V5-07/X01); `AT-082` (WP-V5-08/R01). These remain supporting references and are not counted as WP-V5-04 primary acceptance.
+**Supporting scenarios owned by other WPs:** `AT-014` and `AT-015` (WP-V5-01/B03); `AT-063`, `AT-064` and `AT-066` (WP-V5-07/X01); `AT-082` (WP-V5-08/R01). These remain supporting references and are not counted as WP-V5-04 primary acceptance.
 
-Scenario behavior contracts and boundary-level test oracles are reconciled in [WP-V5-04 scope reconciliation](../qa/wp-v5-04-scope-reconciliation.md). The start-gate manifest is `tools/ci/gate-manifests/v5-wp-04.json`; its current `NOT_READY` status records preparation only.
+Scenario behavior contracts and boundary-level test oracles are reconciled in [WP-V5-04 scope reconciliation](../qa/wp-v5-04-scope-reconciliation.md). The start-gate manifest is `tools/ci/gate-manifests/v5-wp-04.json`; `EXPECTED_RED_ACCEPTED` records the historical pre-implementation start gate, and `implementation_status=IN_PROGRESS` tracks current work.
+
+**Mandatory carry-forward input:** Before finalizing this WP's scope reconciliation or changing product behavior, disposition CF-EG-01 through CF-EG-06 in the [Evidence Governance and Institutional Confidence Carry-Forward Assessment](../../AT_Review_and_Carry-Forwards/SYMPHONY_V5_Evidence_Governance_Institutional_Confidence_Carry_Forward_Assessment.md) and record the outcome in the [AT carry-forward register](../../AT_Review_and_Carry-Forwards/V5-AT-CARRY-FORWARD-REGISTER.md). Map accepted elaborations to exact existing requirement IDs and AT/NAT scenarios. Keep the assessment's proposed status until the required owner, architecture and QA reviews are recorded; do not infer new canonical IDs or policy approval from this WP reference.
+
+**Cross-WP carry-forward:** CF-EG-09 in the same assessment routes the versioned assurance-policy and verifier-history work to WP-V5-04. WP-V5-07 is assigned implementation of AT-016's separate-provider-tenant VVB exchange, supported by AT-063/AT-066; WP-V5-04 retains AT-016's primary acceptance ownership for the exact-version assurance result. Do not absorb provider-tenant workflow ownership into WP-V5-04; retain the carry-forward row until WP-V5-07 executes and accepts its assigned exchange work.
+
+**Owner-approved closeout exception:** AT-016 remains a WP-V5-04 primary scenario and is not represented as passed. Per Product Owner direction, its separate-provider-tenant exchange implementation and passing acceptance evidence are deferred to WP-V5-07 under CF-EG-09. The exception is listed in the WP-V5-04 gate manifest so the other nine executable primary scenarios can run and the independent closeout review can proceed. The reviewer must assess the exception explicitly; development exit is not accepted until that review accepts the exception. WP-V5-07 must deliver the exchange and AT-063/AT-066 evidence, after which AT-016 is reopened for integrated acceptance.
+
+AT-014 and AT-015 are supporting scenarios owned by WP-V5-01/B03; they are not WP-V5-04 primary acceptance and must not be reassigned to satisfy a carry-forward. Map accepted WP-V5-04 elaborations to the ten primary scenarios listed above where their assertions prove the behavior. If coverage is insufficient, route new scenario detail or a new canonical AT through QA governance.
 
 ## 5. Design contracts and implementation constraints
 
@@ -42,10 +50,14 @@ Scenario behavior contracts and boundary-level test oracles are reconciled in [W
 | FR-EVD-002 | §4.4; §4.8; §6.2–6.4; §8.6; §11.1 | Evidence Provenance and Derivation | `evidence_items`; `evidence_versions`; `evidence_acquisition_events`; `evidence_derivations`; `evidence_custody_events` | `Evidence.Acquire`; `Evidence.Derive`; `Evidence.RecordCustody`; `Evidence.CheckIntegrity` / corresponding events | `/evidence/*` | AT-014; AT-017; AT-036; AT-064 |
 | FR-EVD-003 | §4.4; §4.8; §6.2–6.4; §8.6; §11.1 | Evidence Versioning and Correction | `evidence_items`; `evidence_versions`; `evidence_derivations`; `evidence_challenges` | `Evidence.Correct`; `Evidence.Dispute`; `Evidence.CheckIntegrity` / corresponding events | `/evidence/*` | AT-017; AT-018; AT-036; AT-037 |
 | FR-EVD-004 | §4.4; §4.8; §6.2–6.4; §8.6; §11.1 | Evidence Assurance Classification | `evidence_items`; `evidence_versions`; `evidence_attestations`; `evidence_verifications` | `Evidence.Attest`; `Evidence.Verify` / corresponding events | `/evidence/*`; `/verifications/*` | AT-037 |
-| FR-EVD-005 | §4.4; §4.8; §6.2–6.4; §8.6; §11.1 | Evidence Custody and Integrity | `evidence_items`; `evidence_versions`; `evidence_custody_events` | `Evidence.RecordCustody`; `Evidence.CheckIntegrity` / `EvidenceCustodyRecorded`; `EvidenceIntegrityChecked` | `/evidence/*` | AT-016; AT-038 |
-| FR-EVD-006 | §4.4; §4.8; §6.2–6.4; §8.6; §11.1 | Evidence Attestation, Verification and Challenge | `evidence_attestations`; `evidence_verifications`; `evidence_challenges`; verifier authority/independence records | `Evidence.Attest`; `Evidence.Verify`; `Evidence.Dispute` / corresponding events | `/evidence/*`; `/verifications/*` | AT-015; AT-016; AT-024 |
+| FR-EVD-005 | §4.4; §4.8; §6.2–6.4; §8.6; §11.1 | Evidence Custody and Integrity | `evidence_items`; `evidence_versions`; `evidence_custody_events`; `evidence_attestations` | `Evidence.RecordCustody`; `Evidence.CheckIntegrity`; `Evidence.Attest` / corresponding events | `/evidence/*` | AT-037; AT-038 |
+| FR-EVD-006 | §4.4; §4.8; §6.2–6.4; §8.6; §11.1 | Evidence Attestation, Verification and Challenge | `evidence_attestations`; `evidence_verifications`; `evidence_challenges`; verifier authority/independence records; `project_assurance_profiles`; `project_verifier_engagements`; `assurance_policy_evaluations` | `Evidence.Attest`; `Evidence.Verify`; `Evidence.Dispute`; `AssuranceProfile.Record`; `VerifierEngagement.Evaluate/Record` / corresponding events | `/evidence/*`; `/verifications/*`; `/projects/{projectId}/assurance-profiles/*`; `/projects/{projectId}/verifier-engagements` | AT-015; AT-024; AT-016 (WP-V5-07 dependent flow) |
 | FR-EVD-007 | §4.4; §4.8; §6.2–6.4; §8.6; §11.1 | Evidence Retention, Legal Hold and Disposition | `evidence_items`; `evidence_versions`; `evidence_legal_holds`; `evidence_disposition_records` | `Evidence.Hold`; `Evidence.ReleaseHold`; `Evidence.Dispose` / `EvidenceHoldPlaced`; `EvidenceHoldReleased`; `EvidenceDisposed` | `/evidence/*`; retention evaluator for hold/disposition subresources | AT-018; AT-039; AT-082 |
 | FR-EVD-008 | §4.4; §4.8; §6.2–6.4; §8.6; §11.1 | Evidence Export and Portability | `evidence_items`; `evidence_versions`; `evidence_derivations`; `evidence_custody_events`; export manifests/digests | `Evidence.Export`; `Evidence.CheckIntegrity` / corresponding events | `/evidence/*`; `/evidence/exports/*` | AT-020; AT-040 |
+
+**AT-018 implementation status:** `evidence_discrepancies` links member and verifier-observation versions without replacing either; append-only events preserve investigation and resolution. Cooperative capacity and institution in-house independent workflow are distinct. The existing `vvb_external` path is only a same-source-tenant mandate representation; it does not implement a separate VVB tenant, projection-backed task, or provider-submission return path. It must not be described as a production external VVB seat. Route that exchange boundary through WP-V5-07 AT-063/AT-066.
+
+**Verifier governance elaboration:** Migration `0085_wp_v5_04_configurable_assurance_policy.sql` adds append-only, effective-dated project assurance profiles, validation/verification engagement history, and policy evaluations. `POST/GET /projects/{projectId}/assurance-profiles/*` records and reads the effective version; `POST/GET /projects/{projectId}/verifier-engagements` records/retrieves history and evaluates reuse. Profiles retain jurisdiction and activity-classification basis references. With no effective profile, the default is `record_only`. A configured profile can select `record_only`, `warn` or `block`; the resolver overrides a weaker selection when Zambia SI No. 5 of 2026 regulation 26 applies to a Zambia carbon-credit-generation activity. Track activity and verifier body, team/person roles, registration/accreditation, technical scope, competence, conflicts, independent reviewer and review separation. Do not apply reuse restrictions globally. Additional green-bond or program restrictions are configured only when the applicable framework requires them. ISO 14065 impartiality risk management is not a universal same-VVB ban. This supports future ISO 14065 alignment and does not claim conformity. VVB references are opaque in source-side records; the provider-tenant task workspace and returned submission remain WP-V5-07 work and are not implemented by these source-side endpoints.
 
 
 ## 6.1 Mandatory legal-hold and disposition contract
@@ -64,10 +76,11 @@ Scenario behavior contracts and boundary-level test oracles are reconciled in [W
 - v2.0 core documents and this WP are approved for implementation; no conflicting core revision exists.
 - Synthetic fixtures, test environment and migration sequence are versioned.
 - Relevant PB/DEP gates are classified; live-only blockers do not prevent permitted synthetic development.
+- CF-EG-01 through CF-EG-06 have explicit dispositions and reviewer/rationale entries in the carry-forward register; accepted tasks have exact requirement and acceptance-contract mappings, and deferred/rejected tasks retain their owner and rationale.
 
 ## 7. Exit criteria
 
-- Every primary requirement has implemented domain/API/persistence behaviour and a passing acceptance scenario.
+- Every primary requirement has implemented domain/API/persistence behaviour and a passing acceptance scenario, or is covered by an explicit owner-approved closeout exception accepted by independent review. AT-016 is the sole exception for this candidate; it remains unimplemented and must be completed and accepted through the WP-V5-07 exchange handoff.
 - Tenant, authority, idempotency, history and negative-path invariants are demonstrated at the relevant boundaries.
 - Migrations replay cleanly from a clean database and preserve Phase 1 foundations.
 - No scenario is skipped or mocked in a way that invalidates its acceptance claim.

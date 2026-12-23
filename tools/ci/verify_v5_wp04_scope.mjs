@@ -7,18 +7,25 @@ const root = process.cwd();
 const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-04.json'), 'utf8'));
 const { selected, inventory } = validateV5WpStartManifest(manifest, { root });
 const primary = ['AT-016', 'AT-017', 'AT-018', 'AT-020', 'AT-024', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040'];
-const supporting = ['AT-014', 'AT-015', 'AT-064', 'AT-082'];
+const supporting = ['AT-014', 'AT-015', 'AT-063', 'AT-064', 'AT-066', 'AT-082'];
 assert.equal(manifest.work_package, 'WP-V5-04');
 assert.equal(manifest.status, 'EXPECTED_RED_ACCEPTED', 'Accepted expected-red evidence must be recorded before this check passes.');
-assert.equal(manifest.implementation_status, 'NOT_STARTED');
+assert.ok(['NOT_STARTED', 'IN_PROGRESS', 'IMPLEMENTED'].includes(manifest.implementation_status));
 assert.equal(manifest.test_boundary.scenario_id, 'AT-017');
 assert.equal(manifest.test_boundary.product_behavior_changed, false);
 assert.deepEqual(selected.map((item) => item.scenario_id).sort(), primary.slice().sort());
 assert.equal(manifest.expected_scenarios, primary.length);
 assert.deepEqual(manifest.supporting_scenarios.map((item) => item.scenario_id).sort(), supporting.slice().sort());
-assert.ok(selected.every((item) => item.implementation_state === 'NOT_IMPLEMENTED'), 'Test support cannot be represented as product implementation.');
-assert.equal(selected.find((item) => item.scenario_id === 'AT-017')?.test_readiness, 'EXECUTABLE', 'Only the expected-red scenario must be executable at start-gate stage.');
-assert.ok(selected.filter((item) => item.scenario_id !== 'AT-017').every((item) => item.test_readiness === 'NOT_EXECUTABLE'), 'Unbound full-acceptance scenarios must remain visible.');
+assert.ok(['AT-017', 'AT-018', 'AT-036'].every((id) => selected.find((item) => item.scenario_id === id)?.test_readiness === 'EXECUTABLE'), 'Implemented provenance and correction/dispute scenarios must be executable.');
+if (manifest.implementation_status === 'NOT_STARTED') {
+  assert.ok(selected.every((item) => item.implementation_state === 'NOT_IMPLEMENTED'), 'Pre-implementation gate cannot claim product behavior.');
+}
+if (manifest.implementation_status === 'IN_PROGRESS') {
+  assert.ok(selected.some((item) => item.implementation_state === 'IMPLEMENTED'), 'IN_PROGRESS requires at least one implemented scenario.');
+}
+if (manifest.implementation_status === 'IMPLEMENTED') {
+  assert.ok(selected.every((item) => item.implementation_state === 'IMPLEMENTED'), 'Completed implementation requires all primary scenarios implemented.');
+}
 for (const item of manifest.supporting_scenarios) {
   const source = inventory.scenarios.find((scenario) => scenario.scenario_id === item.scenario_id);
   assert.ok(source, `${item.scenario_id} is absent from inventory.`);
@@ -30,8 +37,8 @@ const reconciliation = readFileSync(path.join(root, manifest.scope_reconciliatio
 for (const id of [...primary, ...supporting]) assert.ok(reconciliation.includes(id), `Scope reconciliation omits ${id}.`);
 const stepMap = JSON.parse(readFileSync(path.join(root, inventory.step_definition_map_path), 'utf8'));
 for (const id of primary) {
-  assert.equal(stepMap.implementation_states[id], 'NOT_IMPLEMENTED');
+  assert.equal(stepMap.implementation_states[id], selected.find((item) => item.scenario_id === id)?.implementation_state);
 }
-assert.deepEqual(stepMap.scenarios['AT-017'], selected.find((item) => item.scenario_id === 'AT-017').step_definition_paths);
-assert.ok(selected.filter((item) => item.scenario_id !== 'AT-017').every((item) => stepMap.scenarios[item.scenario_id].length === 0));
-console.log('PASS WP-V5-04 scope accounting: ten primary and four supporting scenarios reconcile; AT-017 has test-only expected-red bindings and nine acceptance scenarios remain unimplemented/unexecutable.');
+for (const id of ['AT-017', 'AT-018', 'AT-036']) assert.deepEqual(stepMap.scenarios[id], selected.find((item) => item.scenario_id === id).step_definition_paths);
+for (const item of selected) assert.deepEqual(stepMap.scenarios[item.scenario_id], item.step_definition_paths);
+console.log(`PASS WP-V5-04 scope accounting: ten primary and six supporting scenarios reconcile; ${selected.filter((item) => item.implementation_state === 'IMPLEMENTED').length} primary scenario(s) implemented, ${selected.filter((item) => item.test_readiness === 'NOT_EXECUTABLE').length} remain unexecutable.`);
