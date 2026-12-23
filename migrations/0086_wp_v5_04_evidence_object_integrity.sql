@@ -61,4 +61,5 @@ END $$;
 GRANT SELECT, INSERT ON symphony.evidence_object_registry, symphony.evidence_integrity_checks, symphony.evidence_custody_events TO symphony_app;
 REVOKE UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON symphony.evidence_object_registry, symphony.evidence_integrity_checks, symphony.evidence_custody_events FROM symphony_app, PUBLIC;
 
+REVOKE ALL ON FUNCTION symphony.reject_wp504_custody_mutation() FROM PUBLIC, symphony_app;
 COMMIT;

@@ -311,6 +311,13 @@ export function validateTenantTableInventory(inventory, migrationTexts) {
     for (const match of source.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:symphony\.)?([a-z_][a-z0-9_]*)/gi)) created.add(match[1].toLowerCase());
     for (const match of source.matchAll(/ALTER\s+TABLE\s+(?:symphony\.)?([a-z_][a-z0-9_]*)\s+ENABLE\s+ROW\s+LEVEL\s+SECURITY/gi)) enabled.add(match[1].toLowerCase());
     for (const match of source.matchAll(/ALTER\s+TABLE\s+(?:symphony\.)?([a-z_][a-z0-9_]*)\s+FORCE\s+ROW\s+LEVEL\s+SECURITY/gi)) forced.add(match[1].toLowerCase());
+    // Resolve migrations that apply RLS through EXECUTE format over a declared
+    // table array, so policy accounting includes those tables as well.
+    for (const match of source.matchAll(/FOREACH\s+[a-z_][a-z0-9_]*\s+IN\s+ARRAY\s+ARRAY\s*\[([\s\S]*?)\]\s+LOOP([\s\S]*?)END\s+LOOP/gi)) {
+      const loopTables = [...match[1].matchAll(/'([a-z_][a-z0-9_]*)'/gi)].map((entry) => entry[1].toLowerCase()).filter((table) => table.startsWith('evidence_'));
+      if (/ENABLE\s+ROW\s+LEVEL\s+SECURITY/i.test(match[2])) for (const table of loopTables) enabled.add(table);
+      if (/FORCE\s+ROW\s+LEVEL\s+SECURITY/i.test(match[2])) for (const table of loopTables) forced.add(table);
+    }
   }
   // The successful purge ledger is a separate control-plane classification in
   // purge-table-policy-matrix.json, not part of the tenant RLS inventory.

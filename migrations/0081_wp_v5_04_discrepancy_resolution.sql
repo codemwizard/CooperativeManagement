@@ -199,4 +199,7 @@ COMMENT ON TABLE symphony.evidence_discrepancy_events IS
 COMMENT ON TABLE symphony.evidence_verifier_mandates IS
   'Append-only external VVB engagement mandates. A role label alone cannot confer independent verification.';
 
+REVOKE ALL ON FUNCTION symphony.guard_evidence_discrepancy_event_actor() FROM PUBLIC, symphony_app;
+REVOKE ALL ON FUNCTION symphony.guard_evidence_discrepancy_verifier() FROM PUBLIC, symphony_app;
+
 COMMIT;

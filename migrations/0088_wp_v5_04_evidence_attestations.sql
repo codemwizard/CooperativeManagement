@@ -54,4 +54,6 @@ CREATE POLICY evidence_attestations_app_admission ON symphony.evidence_attestati
 GRANT SELECT, INSERT ON symphony.evidence_attestations TO symphony_app;
 REVOKE UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON symphony.evidence_attestations FROM symphony_app, PUBLIC;
 
+REVOKE ALL ON FUNCTION symphony.reject_evidence_attestation_mutation() FROM PUBLIC, symphony_app;
+REVOKE ALL ON FUNCTION symphony.guard_evidence_attestation_authority() FROM PUBLIC, symphony_app;
 COMMIT;

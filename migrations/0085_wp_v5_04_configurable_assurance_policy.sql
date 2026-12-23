@@ -133,4 +133,6 @@ COMMENT ON TABLE symphony.project_verifier_engagements IS
 COMMENT ON TABLE symphony.assurance_policy_evaluations IS
   'Append-only record of configured and mandatory assurance-rule evaluations, including allowed, warned, and blocked attempts.';
 
+REVOKE ALL ON FUNCTION symphony.reject_project_assurance_mutation() FROM PUBLIC, symphony_app;
+
 COMMIT;

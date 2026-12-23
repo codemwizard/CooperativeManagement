@@ -97,4 +97,7 @@ END $$;
 GRANT SELECT,INSERT ON symphony.evidence_retention_controls,symphony.evidence_retention_evaluations,symphony.evidence_retention_disposition_events TO symphony_app;
 REVOKE UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER ON symphony.evidence_retention_controls,symphony.evidence_retention_evaluations,symphony.evidence_retention_disposition_events FROM symphony_app,PUBLIC;
 
+REVOKE ALL ON FUNCTION symphony.reject_wp504_retention_mutation() FROM PUBLIC, symphony_app;
+REVOKE ALL ON FUNCTION symphony.guard_wp504_retention_control() FROM PUBLIC, symphony_app;
+REVOKE ALL ON FUNCTION symphony.guard_wp504_retention_tenant() FROM PUBLIC, symphony_app;
 COMMIT;

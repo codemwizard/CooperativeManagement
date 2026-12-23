@@ -48,4 +48,7 @@ CREATE TRIGGER evidence_discrepancy_events_verifier_organization_guard
   BEFORE INSERT ON symphony.evidence_discrepancy_events
   FOR EACH ROW EXECUTE FUNCTION symphony.guard_evidence_discrepancy_event_organization();
 
+REVOKE ALL ON FUNCTION symphony.guard_evidence_discrepancy_verifier_organization() FROM PUBLIC, symphony_app;
+REVOKE ALL ON FUNCTION symphony.guard_evidence_discrepancy_event_organization() FROM PUBLIC, symphony_app;
+
 COMMIT;

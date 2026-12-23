@@ -36,3 +36,7 @@ END $$;
 CREATE TRIGGER evidence_custody_events_tenant_guard BEFORE INSERT ON symphony.evidence_custody_events FOR EACH ROW EXECUTE FUNCTION symphony.guard_wp504_custody_tenant();
 
 COMMIT;
+
+REVOKE ALL ON FUNCTION symphony.guard_wp504_object_registry_tenant() FROM PUBLIC, symphony_app;
+REVOKE ALL ON FUNCTION symphony.guard_wp504_integrity_tenant() FROM PUBLIC, symphony_app;
+REVOKE ALL ON FUNCTION symphony.guard_wp504_custody_tenant() FROM PUBLIC, symphony_app;

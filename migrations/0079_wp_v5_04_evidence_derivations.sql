@@ -77,5 +77,7 @@ CREATE POLICY wp504_evidence_derivations_app_admission
   ON symphony.evidence_derivations FOR ALL TO symphony_app USING (true) WITH CHECK (true);
 GRANT SELECT, INSERT ON symphony.evidence_derivations TO symphony_app;
 REVOKE UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON symphony.evidence_derivations FROM symphony_app, PUBLIC;
+REVOKE ALL ON FUNCTION symphony.enforce_evidence_derivation_immutability() FROM PUBLIC, symphony_app;
+REVOKE ALL ON FUNCTION symphony.enforce_evidence_derivation_tenant() FROM PUBLIC, symphony_app;
 
 COMMIT;
