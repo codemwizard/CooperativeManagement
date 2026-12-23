@@ -2,6 +2,7 @@ Feature: Symphony V5 X01 — Source projections, package exchange, institutional
   # Version: v2.0 DRAFT. Derived from PRS §13 and §14.3 and SDD §15–16.
   # Scenarios are normative acceptance contracts. Execution requires step definitions, fixtures and environment.
 
+
 @AT-028 @FR-ID-019 @FR-PRJ-011 @FR-XCH-001 @SEC-ACC-003 @FR-PRJ-009
 Scenario: AT-028 — Non-member project affiliation and projection
   Given a non-member enterprise selects one project for cooperative observation
@@ -61,9 +62,13 @@ Scenario: AT-065 — Projection revocation and recipient-copy non-recall
 @AT-066 @FR-PRJ-012 @FR-TA-001 @FR-TA-002 @FR-TA-003 @FR-TA-004 @SEC-ACC-004 @DOM-007
 Scenario: AT-066 — Provider remediation return workflow
   Given NABII or a DFI identifies a remediation/verification need and assigns a TA/VVB provider
-  When the provider reviews the authorised projection and submits a proposed solution/finding through its own workspace or a task-scoped remediation screen
+  When the institution issues a scope-bounded projection and the provider reviews it and submits a proposed solution/finding through its own tenant workspace
   Then the submission appears in the cooperative’s own workflow for review and application
-  And assert provider never edits source records and cooperative acceptance/rejection is explicit.
+  And assert the provider user has no source-tenant account or direct source-record access and cooperative acceptance/rejection is explicit
+  And assert separation restrictions are selected from the activity’s versioned assurance policy profile rather than applied as a global default
+  And assert a Zambia carbon credit activity governed by SI No. 5 of 2026 regulation 26 cannot disable the same-activity validation/verification prohibition
+  And assert a small-ticket enterprise activity with no applicable separation rule records verifier history without a default reuse block
+  And assert the assignment and returned finding preserve provider identity, activity, exact evidence version, scope, team roles, applicable accreditation/registration evidence, conflict declarations and independent-review attribution.
 
 @AT-074 @FR-EXT-006 @FR-FIN-008 @FR-FIN-009
 Scenario: AT-074 — Lender evidence dossier and decision independence

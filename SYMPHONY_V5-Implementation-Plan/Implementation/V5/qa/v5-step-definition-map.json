@@ -121,14 +121,30 @@
     "AT-017": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
     ],
-    "AT-018": [],
-    "AT-020": [],
-    "AT-024": [],
-    "AT-036": [],
-    "AT-037": [],
-    "AT-038": [],
-    "AT-039": [],
-    "AT-040": []
+    "AT-018": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ],
+    "AT-020": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ],
+    "AT-024": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ],
+    "AT-036": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ],
+    "AT-037": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ],
+    "AT-038": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ],
+    "AT-039": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ],
+    "AT-040": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ]
   },
   "implementation_states": {
     "AT-004": "IMPLEMENTED",
@@ -174,14 +190,14 @@
     "AT-034": "IMPLEMENTED",
     "AT-035": "IMPLEMENTED",
     "AT-016": "NOT_IMPLEMENTED",
-    "AT-017": "NOT_IMPLEMENTED",
-    "AT-018": "NOT_IMPLEMENTED",
-    "AT-020": "NOT_IMPLEMENTED",
-    "AT-024": "NOT_IMPLEMENTED",
-    "AT-036": "NOT_IMPLEMENTED",
-    "AT-037": "NOT_IMPLEMENTED",
-    "AT-038": "NOT_IMPLEMENTED",
-    "AT-039": "NOT_IMPLEMENTED",
-    "AT-040": "NOT_IMPLEMENTED"
+    "AT-017": "IMPLEMENTED",
+    "AT-018": "IMPLEMENTED",
+    "AT-020": "IMPLEMENTED",
+    "AT-024": "IMPLEMENTED",
+    "AT-036": "IMPLEMENTED",
+    "AT-037": "IMPLEMENTED",
+    "AT-038": "IMPLEMENTED",
+    "AT-039": "IMPLEMENTED",
+    "AT-040": "IMPLEMENTED"
   }
 }

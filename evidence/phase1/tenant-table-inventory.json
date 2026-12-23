@@ -477,6 +477,41 @@
   "status": "WP1.5 original 55-table scope passed on candidate d7fbf5851b11b07b65bde36f062db7b21f487947; D-23 adds two RLS-protected tenant tables requiring new exact-candidate effective-policy and grant evidence.",
   "post_phase1_tables": [
     {
+      "table": "activities",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned activity with exact project, reporting period and actor scope.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0072"
+    },
+    {
+      "table": "activity_locations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned activity location linked to its parent activity and project scope.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0072"
+    },
+    {
+      "table": "activity_participants",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned participant attribution linked to an authorized activity.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0074"
+    },
+    {
+      "table": "activity_revisions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only activity revision and correction history in the owning tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0075"
+    },
+    {
+      "table": "assurance_policy_evaluations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only assurance rule evaluations are retained with their tenant and policy version.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migration 0085"
+    },
+    {
       "table": "bank_account_verification_assessments",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id; assessment evidence and consent scope are owned by the tenant that submitted the verification request.",
@@ -498,6 +533,90 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
+      "table": "evidence_attestations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Signer attestations are append-only tenant evidence linked to exact versions and authority.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migration 0088"
+    },
+    {
+      "table": "evidence_custody_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only evidence custody history is tenant-scoped and must be preserved.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migrations 0086-0087"
+    },
+    {
+      "table": "evidence_derivations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Exact source/output evidence-version relationships; tenant scope is bound to the owning evidence items.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migrations 0079-0080"
+    },
+    {
+      "table": "evidence_discrepancies",
+      "classification": "tenant_scoped",
+      "scope_basis": "Evidence discrepancy cases and competing versions are owned by the evidence tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migrations 0081-0084"
+    },
+    {
+      "table": "evidence_discrepancy_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only discrepancy and resolution history is tenant-bound evidence.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migrations 0081-0084"
+    },
+    {
+      "table": "evidence_integrity_checks",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only exact-version integrity results are retained as tenant-scoped evidence.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migrations 0086-0087"
+    },
+    {
+      "table": "evidence_object_registry",
+      "classification": "tenant_scoped",
+      "scope_basis": "Registered evidence object custody and digest references are tenant-scoped records.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migrations 0086-0087"
+    },
+    {
+      "table": "evidence_retention_controls",
+      "classification": "tenant_scoped",
+      "scope_basis": "Retention policy and legal-hold control history is tenant-scoped and preserved.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migration 0089"
+    },
+    {
+      "table": "evidence_retention_disposition_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only evidence disposition history remains preserved for audit and custody.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migration 0089"
+    },
+    {
+      "table": "evidence_retention_evaluations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only retention evaluations record decisions and must remain preserved.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migration 0089"
+    },
+    {
+      "table": "evidence_verifier_mandate_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only verifier mandate lifecycle events remain attached to the originating tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migrations 0081-0084"
+    },
+    {
+      "table": "evidence_verifier_mandates",
+      "classification": "tenant_scoped",
+      "scope_basis": "Verifier engagement mandate and authority records are tenant-bound and immutable in their evidence history.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migrations 0081-0084"
+    },
+    {
       "table": "identity_delegations",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id and composite person/supersession references; authority grants and revocations are tenant-local.",
@@ -510,6 +629,55 @@
       "scope_basis": "Direct tenant_id; representative evidence and onboarding decisions are owned by the initiating tenant.",
       "rls_current": true,
       "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "land_eligibility_assessment_components",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant eligibility geometry and authority components",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_eligibility_assessments",
+      "classification": "tenant_scoped",
+      "scope_basis": "Versioned tenant project eligibility results",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_overlap_review_findings",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant spatial overlap review findings",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_threshold_policies",
+      "classification": "global_catalogue_read_only",
+      "scope_basis": "Shared versioned land threshold policy catalogue",
+      "rls_current": false,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_use_authorities",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-local land-use evidence",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "land_use_authority_attestations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only holder authority attestations",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "member_contributions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-owned member contribution quantities linked to an authorized activity participant.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0074"
     },
     {
       "table": "member_enrollment_receipts",
@@ -533,6 +701,13 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
+      "table": "offline_activity_commands",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-bound offline command receipts and quarantined payload references.",
+      "rls_current": true,
+      "origin": "WP-V5-03 migration 0076"
+    },
+    {
       "table": "person_enterprise_relationships",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id and composite person/enterprise/profile references; authority relationships are tenant-local.",
@@ -554,6 +729,27 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
+      "table": "project_assurance_profiles",
+      "classification": "tenant_scoped",
+      "scope_basis": "Versioned project assurance policy profiles are owned by the project tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-04 migration 0085"
+    },
+    {
+      "table": "project_funding_arrangements",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant project funding arrangements",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "project_lifecycle_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only project lifecycle versions",
+      "rls_current": true,
+      "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
       "table": "project_observation_authorizations",
       "classification": "tenant_scoped",
       "scope_basis": "Direct source tenant_id; source-side authorization evidence is isolated from recipient projection data.",
@@ -568,58 +764,9 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
-      "table": "projects",
+      "table": "project_site_areas",
       "classification": "tenant_scoped",
-      "scope_basis": "Direct tenant_id and composite ownership references; project workspace records are scoped to one tenant.",
-      "rls_current": true,
-      "origin": "WP-V5-01 migrations 0050-0061"
-    },
-    {
-      "table": "sites",
-      "classification": "tenant_scoped",
-      "scope_basis": "Tenant-owned site geometry and provenance",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "site_areas",
-      "classification": "tenant_scoped",
-      "scope_basis": "Tenant-owned activity areas linked to sites",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "site_area_boundary_versions",
-      "classification": "tenant_scoped",
-      "scope_basis": "Append-only site-area geometry history",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "land_use_authorities",
-      "classification": "tenant_scoped",
-      "scope_basis": "Tenant-local land-use evidence",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "land_use_authority_attestations",
-      "classification": "tenant_scoped",
-      "scope_basis": "Append-only holder authority attestations",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "site_water_sources",
-      "classification": "tenant_scoped",
-      "scope_basis": "Provisional capture-only site water source data",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "site_responsible_parties",
-      "classification": "tenant_scoped",
-      "scope_basis": "Provisional site custodian contact data",
+      "scope_basis": "Tenant project-to-area boundary associations",
       "rls_current": true,
       "origin": "WP-V5-02 migrations 0062-0068"
     },
@@ -631,58 +778,23 @@
       "origin": "WP-V5-02 migrations 0062-0068"
     },
     {
-      "table": "project_site_areas",
+      "table": "project_verifier_engagements",
       "classification": "tenant_scoped",
-      "scope_basis": "Tenant project-to-area boundary associations",
+      "scope_basis": "Verifier engagement history and conflict declarations are tenant-bound assurance records.",
       "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
+      "origin": "WP-V5-04 migration 0085"
     },
     {
-      "table": "project_funding_arrangements",
+      "table": "projects",
       "classification": "tenant_scoped",
-      "scope_basis": "Tenant project funding arrangements",
+      "scope_basis": "Direct tenant_id and composite ownership references; project workspace records are scoped to one tenant.",
       "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
+      "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
-      "table": "land_eligibility_assessments",
+      "table": "shared_allocation_lines",
       "classification": "tenant_scoped",
-      "scope_basis": "Versioned tenant project eligibility results",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "land_eligibility_assessment_components",
-      "classification": "tenant_scoped",
-      "scope_basis": "Tenant eligibility geometry and authority components",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "project_lifecycle_versions",
-      "classification": "tenant_scoped",
-      "scope_basis": "Append-only project lifecycle versions",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "land_overlap_review_findings",
-      "classification": "tenant_scoped",
-      "scope_basis": "Tenant spatial overlap review findings",
-      "rls_current": true,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "land_threshold_policies",
-      "classification": "global_catalogue_read_only",
-      "scope_basis": "Shared versioned land threshold policy catalogue",
-      "rls_current": false,
-      "origin": "WP-V5-02 migrations 0062-0068"
-    },
-    {
-      "table": "shared_allocations",
-      "classification": "tenant_scoped",
-      "scope_basis": "Tenant-owned allocation record; every project and participant reference is tenant-bound.",
+      "scope_basis": "Tenant-owned allocation line amounts linked to a version and participant.",
       "rls_current": true,
       "origin": "WP-V5-03 migration 0070"
     },
@@ -694,53 +806,46 @@
       "origin": "WP-V5-03 migration 0070"
     },
     {
-      "table": "shared_allocation_lines",
+      "table": "shared_allocations",
       "classification": "tenant_scoped",
-      "scope_basis": "Tenant-owned allocation line amounts linked to a version and participant.",
+      "scope_basis": "Tenant-owned allocation record; every project and participant reference is tenant-bound.",
       "rls_current": true,
       "origin": "WP-V5-03 migration 0070"
     },
     {
-      "table": "activities",
+      "table": "site_area_boundary_versions",
       "classification": "tenant_scoped",
-      "scope_basis": "Tenant-owned activity with exact project, reporting period and actor scope.",
+      "scope_basis": "Append-only site-area geometry history",
       "rls_current": true,
-      "origin": "WP-V5-03 migration 0072"
+      "origin": "WP-V5-02 migrations 0062-0068"
     },
     {
-      "table": "activity_locations",
+      "table": "site_areas",
       "classification": "tenant_scoped",
-      "scope_basis": "Tenant-owned activity location linked to its parent activity and project scope.",
+      "scope_basis": "Tenant-owned activity areas linked to sites",
       "rls_current": true,
-      "origin": "WP-V5-03 migration 0072"
+      "origin": "WP-V5-02 migrations 0062-0068"
     },
     {
-      "table": "activity_participants",
+      "table": "site_responsible_parties",
       "classification": "tenant_scoped",
-      "scope_basis": "Tenant-owned participant attribution linked to an authorized activity.",
+      "scope_basis": "Provisional site custodian contact data",
       "rls_current": true,
-      "origin": "WP-V5-03 migration 0074"
+      "origin": "WP-V5-02 migrations 0062-0068"
     },
     {
-      "table": "member_contributions",
+      "table": "site_water_sources",
       "classification": "tenant_scoped",
-      "scope_basis": "Tenant-owned member contribution quantities linked to an authorized activity participant.",
+      "scope_basis": "Provisional capture-only site water source data",
       "rls_current": true,
-      "origin": "WP-V5-03 migration 0074"
+      "origin": "WP-V5-02 migrations 0062-0068"
     },
     {
-      "table": "activity_revisions",
+      "table": "sites",
       "classification": "tenant_scoped",
-      "scope_basis": "Append-only activity revision and correction history in the owning tenant.",
+      "scope_basis": "Tenant-owned site geometry and provenance",
       "rls_current": true,
-      "origin": "WP-V5-03 migration 0075"
-    },
-    {
-      "table": "offline_activity_commands",
-      "classification": "tenant_scoped",
-      "scope_basis": "Tenant-bound offline command receipts and quarantined payload references.",
-      "rls_current": true,
-      "origin": "WP-V5-03 migration 0076"
+      "origin": "WP-V5-02 migrations 0062-0068"
     }
   ]
 }

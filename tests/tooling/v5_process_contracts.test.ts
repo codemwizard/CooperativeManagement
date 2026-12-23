@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildV5AcceptanceInventory, validateV5AcceptanceInventory } from '../../tools/ci/v5-acceptance-inventory.mjs';
 import { validateV5EvidenceEntries } from '../../tools/ci/v5-evidence-policy.mjs';
-import { buildV5CucumberArgs, checkV5WorkPackageReadiness, validateV5CucumberReport } from '../../tools/ci/v5-bdd-runner.mjs';
+import { buildV5CucumberArgs, checkV5WorkPackageReadiness, resolveV5ExecutionScenarioIds, validateV5CucumberReport } from '../../tools/ci/v5-bdd-runner.mjs';
 import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot, v5WpPostGateMode } from '../../tools/ci/v5-wp-start-gate.mjs';
 import { extractCanonicalDecisionEntries, validateDecisionHistory, validateDecisionTracker } from '../../tools/ci/v5-decision-tracker.mjs';
 
@@ -17,8 +17,8 @@ describe('V5 process acceptance inventory', () => {
     expect(validated.scenario_count).toBeGreaterThan(90);
     expect(validated.scenario_count).toBe(inventory.scenarios.length);
     expect(inventory.scenarios.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id).sort()).toEqual([
-      'AT-001', 'AT-002', 'AT-003', 'AT-004', 'AT-005', 'AT-006', 'AT-007', 'AT-008', 'AT-009', 'AT-010', 'AT-011', 'AT-012', 'AT-014', 'AT-015', 'AT-021', 'AT-023',
-      'AT-025', 'AT-026', 'AT-027', 'AT-028', 'AT-029', 'AT-030', 'AT-031', 'AT-032', 'AT-033', 'AT-034', 'AT-035', 'AT-047', 'AT-049', 'AT-050', 'AT-056',
+      'AT-001', 'AT-002', 'AT-003', 'AT-004', 'AT-005', 'AT-006', 'AT-007', 'AT-008', 'AT-009', 'AT-010', 'AT-011', 'AT-012', 'AT-014', 'AT-015', 'AT-017', 'AT-018', 'AT-020', 'AT-021', 'AT-023', 'AT-024',
+      'AT-025', 'AT-026', 'AT-027', 'AT-028', 'AT-029', 'AT-030', 'AT-031', 'AT-032', 'AT-033', 'AT-034', 'AT-035', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040', 'AT-047', 'AT-049', 'AT-050', 'AT-056',
       'AT-057', 'AT-058', 'AT-059', 'AT-062', 'AT-078', 'AT-081',
     ]);
     const wp01 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-01');
@@ -30,12 +30,14 @@ describe('V5 process acceptance inventory', () => {
     expect(wp02.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toHaveLength(2);
     const wp04 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-04');
     expect(wp04).toHaveLength(10);
-    expect(wp04.every((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toBe(true);
-    expect(wp04.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-017']);
+    expect(wp04.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-017', 'AT-018', 'AT-020', 'AT-024', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040']);
+    expect(wp04.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'NOT_IMPLEMENTED')).toHaveLength(1);
+    expect(wp04.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-017', 'AT-018', 'AT-020', 'AT-024', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040']);
     const laterWps = inventory.scenarios.filter((scenario: { work_package: string }) => !['WP-V5-00', 'WP-V5-01', 'WP-V5-02', 'WP-V5-03'].includes(scenario.work_package));
     expect(laterWps).toHaveLength(60);
-    expect(laterWps.every((scenario: { work_package: string; implementation_state: string; test_readiness: string }) =>
-      scenario.implementation_state === 'NOT_IMPLEMENTED' && (scenario.work_package === 'WP-V5-04' || scenario.test_readiness === 'NOT_EXECUTABLE'))).toBe(true);
+    expect(laterWps.every((scenario: { scenario_id: string; work_package: string; implementation_state: string; test_readiness: string }) =>
+      (scenario.work_package === 'WP-V5-04' && ['AT-017', 'AT-018', 'AT-020', 'AT-024', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040'].includes(scenario.scenario_id))
+        || (scenario.implementation_state === 'NOT_IMPLEMENTED' && (scenario.work_package === 'WP-V5-04' || scenario.test_readiness === 'NOT_EXECUTABLE')))).toBe(true);
     const wp03 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-03');
     expect(wp03).toHaveLength(8);
     expect(wp03.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE').map((scenario: { scenario_id: string }) => scenario.scenario_id)).toEqual(['AT-009', 'AT-010', 'AT-012', 'AT-026', 'AT-032', 'AT-033', 'AT-034', 'AT-035']);
@@ -206,6 +208,22 @@ describe('V5 process acceptance inventory', () => {
     expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-03', { scenarioIds: manifest.primary_scenario_ids }).ready).toBe(true);
   });
 
+  it('accounts for the owner-approved AT-016 deferral without claiming the scenario passed', () => {
+    const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-04.json'), 'utf8'));
+    const inventory = JSON.parse(readFileSync(path.join(root, manifest.inventory_path), 'utf8'));
+    const exception = manifest.owner_approved_exceptions[0];
+    expect(exception).toMatchObject({ scenario_id: 'AT-016', disposition: 'DEFERRED_TO_SUCCESSOR_WP',
+      assigned_work_package: 'WP-V5-07', carry_forward_id: 'CF-EG-09', review_required: true });
+    expect(validateV5WpStartManifest(manifest, { root, inventory }).selected).toHaveLength(10);
+    const runIds = resolveV5ExecutionScenarioIds(manifest);
+    expect(runIds).toHaveLength(9);
+    expect(runIds).not.toContain('AT-016');
+    expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-04', { scenarioIds: runIds }).ready).toBe(true);
+    const invalid = structuredClone(manifest);
+    invalid.owner_approved_exceptions[0].assigned_work_package = 'WP-V5-04';
+    expect(() => validateV5WpStartManifest(invalid, { root, inventory })).toThrow(/must be assigned to WP-V5-07/);
+  });
+
   it('rejects a WP start manifest that reassigns scenario ownership or omits selected scenarios', () => {
     const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
     const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-00.json'), 'utf8'));
@@ -241,5 +259,24 @@ describe('V5 process acceptance inventory', () => {
     expect(entries.find((item: { source_id: string }) => item.source_id === 'PB-01')?.source_line).toMatch(/^\| PB-01 \|/);
     expect(entries.find((item: { source_id: string }) => item.source_id === 'PB-02')?.source_line).toContain('PB-02 — CLOSED');
     expect(entries.find((item: { source_id: string }) => item.source_id === 'ADR-V5-001')?.source_line).toMatch(/^\| ADR-V5-001 \|/);
+  });
+
+  it('keeps the evidence-governance carry-forward assessment visible in the serial WP process', () => {
+    const implementation = path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation');
+    const assessmentPath = 'AT_Review_and_Carry-Forwards/SYMPHONY_V5_Evidence_Governance_Institutional_Confidence_Carry_Forward_Assessment.md';
+    const assessment = readFileSync(path.join(implementation, assessmentPath), 'utf8');
+    const register = readFileSync(path.join(implementation, 'AT_Review_and_Carry-Forwards/V5-AT-CARRY-FORWARD-REGISTER.md'), 'utf8');
+    const wp04 = readFileSync(path.join(implementation, 'V5/work-packages/wp-v5-04-evidence-and-assurance.md'), 'utf8');
+    const sequenceReadme = readFileSync(path.join(implementation, 'V5/README.md'), 'utf8');
+
+    expect(register).toContain('SYMPHONY_V5_Evidence_Governance_Institutional_Confidence_Carry_Forward_Assessment.md');
+    expect(register).toMatch(/assessment remains proposed until owner, architecture and QA review/i);
+    expect(wp04).toContain('CF-EG-01 through CF-EG-06');
+    expect(wp04).toContain('SYMPHONY_V5_Evidence_Governance_Institutional_Confidence_Carry_Forward_Assessment.md');
+    expect(sequenceReadme).toContain('SYMPHONY_V5_Evidence_Governance_Institutional_Confidence_Carry_Forward_Assessment.md');
+    for (const id of ['CF-EG-01', 'CF-EG-02', 'CF-EG-03', 'CF-EG-04', 'CF-EG-05', 'CF-EG-06', 'CF-EG-07', 'CF-EG-08']) {
+      expect(assessment, `${id} must exist in the assessment`).toContain(id);
+      expect(register, `${id} must be routed in the register`).toContain(id);
+    }
   });
 });

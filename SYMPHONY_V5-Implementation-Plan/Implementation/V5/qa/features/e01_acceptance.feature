@@ -5,10 +5,11 @@ Feature: Symphony V5 E01 — Evidence provenance, custody, integrity, verificati
 
 @AT-016 @FR-EVD-006 @FR-EVD-005
 Scenario: AT-016 — Independent external verification
-  Given an external verifier with a recorded mandate, scope and independence declaration
-  When it submits a verification result against a specific evidence version
-  Then the result is independently_verified with verifier, authority, method, criteria, time and limitations
-  And a provider without the required independence/authority cannot set independent_verified.
+  Given a VVB in its own provider tenant has received an institution-authorized, scope-bounded projection for a specific evidence version and the project has a versioned assurance policy profile
+  When the VVB submits a verification finding through its provider workspace and the source institution imports the submission
+  Then the result is independently_verified with provider, authority, method, criteria, time, exact evidence version and limitations
+  And the policy profile determines whether registration/accreditation and validation/verification separation restrictions apply, while required authority, scope, independence and conflict controls are checked
+  And the VVB user has no source-tenant account or direct source evidence access.
 
 @AT-017 @FR-EVD-001 @FR-EVD-002 @FR-EVD-003
 Scenario: AT-017 — Evidence provenance and derivation
@@ -16,6 +17,7 @@ Scenario: AT-017 — Evidence provenance and derivation
   When the derivation is recorded
   Then the derivation API returns a response
   And assert provenance identifies source entity, processing activity, responsible agent, tool/version and output, and can be exported and reconstructed.
+  And cross-tenant source references and incomplete provenance are rejected without partial writes.
 
 @AT-018 @FR-EVD-003 @FR-EVD-007
 Scenario: AT-018 — Evidence correction and dispute
@@ -23,6 +25,7 @@ Scenario: AT-018 — Evidence correction and dispute
   When a correction/dispute is recorded
   Then the original version remains immutable and a linked new version/state records actor, reason and time
   And assert historical findings continue to point to the exact evidence version reviewed.
+  And the discrepancy is reviewed by an authorised cooperative field verifier
 
 @AT-020 @FR-EVD-008 @FR-EXT-005 @NFR-PORT-001
 Scenario: AT-020 — Evidence export and integrity
@@ -33,10 +36,9 @@ Scenario: AT-020 — Evidence export and integrity
 
 @AT-024 @FR-EVD-006 @SEC-ACC-008
 Scenario: AT-024 — Verifier authority and scope
-  Given a verifier assigned to a specific claim type/project/time scope
-  When the verifier attempts verification outside that scope or after expiry
-  Then the action is denied and audited
-  And assert valid in-scope verification succeeds.
+  Given a project has verifier validation history for an activity, with no assurance profile initially
+  When a verification assignment is evaluated for the same project activity and verifier body
+  Then no profile, record_only, warn, block and applicable mandatory-rule outcomes are returned and retained with the profile version and rule rationale.
 
 @AT-036 @FR-EVD-002 @FR-EVD-003
 Scenario: AT-036 — Derived evidence traces to source and actors

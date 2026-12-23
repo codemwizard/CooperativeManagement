@@ -78,6 +78,7 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
   'PostgreSQL migration runner integration',
   () => {
     let pool: pg.Pool;
+    let migrationMembershipAdded = false;
 
     beforeAll(async () => {
       if (!migrationBaseUrl || !adminDatabaseUrl || !appDatabaseBaseUrl) {
@@ -115,6 +116,14 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
         const quotedMigrationRole = `"${migrationRole.replaceAll('"', '""')}"`;
         await admin.query(`GRANT CONNECT, CREATE ON DATABASE ${quotedDatabase} TO ${quotedMigrationRole}`);
         await admin.query(`GRANT CONNECT ON DATABASE ${quotedDatabase} TO symphony_app`);
+        const canSetWriter = await admin.query<{ allowed: boolean }>(
+          'SELECT pg_has_role($1, $2, \'SET\') AS allowed',
+          [migrationRole, 'symphony_outbox_writer'],
+        );
+        if (!canSetWriter.rows[0]?.allowed) {
+          await admin.query(`GRANT symphony_outbox_writer TO ${quotedMigrationRole}`);
+          migrationMembershipAdded = true;
+        }
         const isolatedAdminUrl=new URL(adminDatabaseUrl);
         isolatedAdminUrl.pathname=`/${isolatedDatabaseName}`;
         const isolatedAdmin=new pg.Client({connectionString:isolatedAdminUrl.toString()});
@@ -147,6 +156,12 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
           const quotedDatabase = `"${isolatedDatabaseName.replaceAll('"', '""')}"`;
           await admin.query(`DROP DATABASE IF EXISTS ${quotedDatabase}`);
         }
+        if (migrationMembershipAdded) {
+          const migrationBase = new URL(migrationBaseUrl!);
+          const migrationRole = decodeURIComponent(migrationBase.username);
+          const quotedMigrationRole = `"${migrationRole.replaceAll('"', '""')}"`;
+          await admin.query(`REVOKE symphony_outbox_writer FROM ${quotedMigrationRole}`);
+        }
       } finally {
         await admin.end();
       }
@@ -155,7 +170,7 @@ describe.skipIf(!migrationBaseUrl || !adminDatabaseUrl || process.env['DATA_MODE
     it('serializes concurrent clean installs and makes replay a no-op', async () => {
       const firstRun = await Promise.all([runMigrationProcess(), runMigrationProcess()]);
       for (const result of firstRun) {
-        expect(`${result.stdout}\n${result.stderr}`).not.toContain('Migration runner failed:');
+        expect(`${result.stdout}\n${result.stderr}`, `${result.stdout}\n${result.stderr}`).not.toContain('Migration runner failed:');
         expect(result.status).toBe(0);
       }
 
