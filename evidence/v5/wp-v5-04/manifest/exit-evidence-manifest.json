@@ -2,12 +2,14 @@
   "schema_version": 1,
   "work_package": "WP-V5-04",
   "record_type": "candidate_exit_evidence_manifest",
-  "review_state": "IMPLEMENTATION_COMPLETE_FORMAL_EXIT_PENDING_CANDIDATE_ALIGNMENT",
+  "review_state": "DEVELOPMENT_EXIT_ACCEPTED_WITH_APPROVED_EXCEPTIONS",
   "candidate": {
-    "full_sha": "daa7267340007850e494cd3ca0859bf69f8dfd6c",
+    "full_sha": "41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae",
+    "tree_sha": "3a17082d1fa745f13a96a215bdd68cd3c2431a28",
     "branch": "codex/phase2/wp-v5-04-evidence-assurance",
     "worktree_clean_at_freeze": true,
-    "commit_message": "Complete WP-V5-04 evidence closeout candidate"
+    "commit_message": "Fix V5 BDD runner type contracts",
+    "historical_pre_fix_candidate": "daa7267340007850e494cd3ca0859bf69f8dfd6c"
   },
   "specification_baseline": {
     "brd": "v2.0 DRAFT under owner implementation authorization",
@@ -67,9 +69,8 @@
   },
   "environment": {
     "node": "v26.7.0",
-    "platform": "Windows local development environment",
+    "platform": "Windows (local) / Ubuntu (hosted CI)",
     "data_mode": "test; synthetic tenant/evidence fixtures",
-    "evidence_store": "SeaweedFS development candidate-evidence bucket; local endpoint used for upload and retrieval verification",
     "external_providers_called": false
   },
   "checks": [
@@ -78,26 +79,34 @@
       "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/ci/v5-bdd-runner.mjs WP-V5-04",
       "exit_code": 0,
       "result": "PASSED_WITH_OWNER_APPROVED_EXCEPTION",
-      "summary": "9/9 executable scenarios passed; 55/55 steps passed; AT-016 separately accounted as deferred exception; no AT-016 pass claimed.",
-      "artifacts": [
-        "cucumber-report.json",
-        "cucumber-run-transcript.txt",
-        "execution-accounting.json"
-      ]
+      "summary": "9/9 executable scenarios passed; 55/55 steps passed; AT-016 separately accounted as deferred exception; no AT-016 pass claimed."
     },
     {
       "id": "wp-start-and-non-bdd",
-      "command": "Load tools/ci/set_v5_dev_evidence_credentials.ps1 -Role ci; set V5_WP_ID=WP-V5-04; npm run verify:v5:wp-start",
+      "command": "npm run verify:v5:wp04-scope; npm run verify:v5:wp-step-definitions -- WP-V5-04; npm run verify:v5:inventory; npm run verify:v5:runner-wiring; npm run verify:v5:decisions; npm run verify:process-docs",
       "exit_code": 0,
       "result": "PASS",
-      "summary": "WP scope, step-definition dry-run for nine scenarios, inventory, CI manifests, runner wiring, workflow routing, workspace typecheck, local SeaweedFS reachability and accepted expected-red pointer retrieval all passed."
+      "summary": "WP scope, step-definition dry-run for nine scenarios, inventory, runner wiring, decision tracker, and process docs all passed on 41cc14a."
     },
     {
       "id": "migration-tests",
       "command": "npm run test:db:migrations",
       "exit_code": 0,
       "result": "PASS",
-      "summary": "3 test files; 22 tests passed, including clean-install/replay and migration rollback/retry coverage."
+      "summary": "3 test files; 22 tests passed, including clean-install/replay and WP-V5-04 migrations 0079-0090."
+    },
+    {
+      "id": "domain-unit",
+      "command": "npm run test:unit --workspace @symphony/domain",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "27 test files; 278 tests passed, 0 skipped, including OpenBao Transit integration."
+    },
+    {
+      "id": "api-typecheck",
+      "command": "npm run typecheck --workspace @symphony/api",
+      "exit_code": 0,
+      "result": "PASS"
     },
     {
       "id": "process-contracts",
@@ -107,28 +116,54 @@
       "summary": "1 test file; 18 tests passed, including AT-016 deferral accounting and invalid-assignment rejection."
     },
     {
-      "id": "evidence-policy",
-      "command": "npm run verify:v5:evidence",
-      "exit_code": 0,
-      "result": "PASS after closeout manifest and status records were updated; 12 permitted files and 70,505 bytes across four WP evidence bundles."
-    },
-    {
       "id": "hosted-closeout-ci",
-      "result": "PASS_ON_LATER_REVIEWED_TREE",
-      "reason": "Hosted workflow passed; merge SHA 2f485868b9721585a9d713dcf2a6dda7f661e703 has the same tree as reviewed branch head 41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae. This differs from frozen manifest candidate daa7267340007850e494cd3ca0859bf69f8dfd6c, so candidate-aligned independent review is still required.",
+      "result": "PASS",
+      "reason": "Hosted workflow run 51294068653 passed on merge SHA 2f485868b9721585a9d713dcf2a6dda7f661e703, whose tree 3a17082d1fa745f13a96a215bdd68cd3c2431a28 matches selected candidate 41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae.",
       "workflow_run_id": "51294068653",
       "workflow_url": "https://github.com/codemwizard/CooperativeManagement/actions/runs/51294068653",
       "run_merge_sha": "2f485868b9721585a9d713dcf2a6dda7f661e703",
       "run_tree_sha": "3a17082d1fa745f13a96a215bdd68cd3c2431a28",
-      "branch_head_sha_with_same_tree": "41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae",
-      "bundle_path": "CI-Results/WP-V5-04/WP-V5-04_Closeout_PASS/"
+      "candidate_sha_with_same_tree": "41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae",
+      "bundle_path": "CI-Results/WP-V5-04/WP-V5-04_Closeout_PASS/",
+      "verified_artifacts": [
+        {
+          "path": "CI-Results/WP-V5-04/WP-V5-04_Closeout_PASS/v5-wp-start-preflight-2f485868b9721585a9d713dcf2a6dda7f661e703/wp-start.raw.log",
+          "bytes": 3679,
+          "sha256": "5d6e2c208db28acf139dd660bdeb14d2b3810bde153becd5677fe94614c2b80d",
+          "reviewer_retrieved_and_verified": true
+        },
+        {
+          "path": "CI-Results/WP-V5-04/WP-V5-04_Closeout_PASS/v5-wp-start-preflight-2f485868b9721585a9d713dcf2a6dda7f661e703/bdd/WP-V5-04/cucumber-report.json",
+          "bytes": 27573,
+          "sha256": "c0d2678167bf50d55a3aa74094a8109574d7fa8eed9b94b3af560a7a058f7aeb",
+          "reviewer_retrieved_and_verified": true
+        },
+        {
+          "path": "CI-Results/WP-V5-04/WP-V5-04_Closeout_PASS/v5-wp-start-preflight-2f485868b9721585a9d713dcf2a6dda7f661e703/bdd/WP-V5-04/cucumber-report.raw.log",
+          "bytes": 19343,
+          "sha256": "47fddcb4f58a651c90f3e501dc9361689ddb7dce4d20168480672b77d0b0d685",
+          "reviewer_retrieved_and_verified": true
+        },
+        {
+          "path": "CI-Results/WP-V5-04/WP-V5-04_Closeout_PASS/verify-all-evidence-2f485868b9721585a9d713dcf2a6dda7f661e703/verify-all.raw.log",
+          "bytes": 17539,
+          "sha256": "da9d725c5f0220ca5a0ba4f48737706ec950a775393de5c0807fa50888556f46",
+          "reviewer_retrieved_and_verified": true
+        }
+      ]
     }
   ],
-  "artifact_store": {
+  "durable_evidence_arrangement": {
+    "arrangement": "Owner-approved development-exit retention via reviewer-accessible GitHub Actions run 51294068653 artifacts. The untracked CI-Results/WP-V5-04/WP-V5-04_Closeout_PASS/ directory is a local retrieval copy only; its indexed files were hash-verified against the reviewer-accessible run and it is not the durable retention authority.",
+    "approved_by": "Mwiza",
+    "reviewer_access_verified": true,
+    "development_local_seaweedfs_sufficient": false,
+    "production_uat_retention_note": "Production/UAT object-store retention remains a separate release gate."
+  },
+  "historical_artifact_store": {
+    "note": "Historical pre-fix candidate daa7267340007850e494cd3ca0859bf69f8dfd6c objects in local development SeaweedFS; superseded by 41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae and hosted run 51294068653.",
     "provider": "SeaweedFS",
     "bucket": "symphony-v5-candidate-evidence",
-    "durability_status": "DEVELOPMENT_LOCAL_ONLY; owner-approved durable reviewer access not established",
-    "retrieval": "Use tools/ci/set_v5_dev_evidence_credentials.ps1 -Role ci then node tools/ci/v5-s3-evidence-store.mjs get <object-key> <output-path>.",
     "objects": [
       {
         "object_key": "evidence/v5/wp-v5-04/closeout/daa7267340007850e494cd3ca0859bf69f8dfd6c/cucumber-report.json",
@@ -152,23 +187,20 @@
     "expected_red_pointer_sha256": "603984eda473b70659bee4fdd260c306f1ab23ea6b4a91bf110d1a6d92ed1c93"
   },
   "review": {
-    "status": "ACCEPTED_WITH_APPROVED_EXCEPTIONS_REVIEW_RECORD_REQUIRES_CANDIDATE_ALIGNMENT",
+    "status": "ACCEPTED_WITH_APPROVED_EXCEPTIONS",
     "required_record": "evidence/v5/wp-v5-04/review/review-record.md",
     "reviewer_must_be_independent_of_implementation_and_primary_evidence_production": true,
-    "candidate_sha_must_match": "daa7267340007850e494cd3ca0859bf69f8dfd6c",
-    "must_disposition_at016_exception": true,
-    "review_record_candidate_sha": "daa7267340007850e494cd3ca0859bf69f8dfd6c",
-    "review_record_checks_sha": "41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae"
+    "candidate_sha_must_match": "41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae",
+    "must_disposition_at016_exception": true
   },
   "exit_decision": {
-    "status": "PENDING_CANDIDATE_ALIGNED_REVIEW_AND_OWNER_DECISION",
-    "record": "evidence/v5/wp-v5-04/candidate/exit-decision.md"
+    "status": "ACCEPTED_WITH_APPROVED_EXCEPTIONS",
+    "record": "evidence/v5/wp-v5-04/candidate/exit-decision.md",
+    "signed_by": "Mwiza"
   },
   "limitations": [
-    "AT-016 has no passing acceptance evidence in this candidate; its provider-tenant exchange is assigned to WP-V5-07.",
-    "The independent review record accepts the AT-016 exception but names candidate daa7267340007850e494cd3ca0859bf69f8dfd6c while its checks section names 41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae. Hosted CI run 51294068653 passed on merge SHA 2f485868b9721585a9d713dcf2a6dda7f661e703, whose tree matches 41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae, not the frozen manifest candidate. The independent reviewer must align their own record to the selected candidate.",
-    "The owner exit decision has not been recorded.",
-    "Evidence is currently in the local development SeaweedFS store; the owner-approved durable reviewer-access arrangement must be recorded before formal exit acceptance.",
+    "AT-016 has no passing acceptance evidence in this candidate; its provider-tenant exchange is deferred to WP-V5-07 under CF-EG-09 while WP-V5-04 retains primary ownership.",
+    "Development-local SeaweedFS is not treated as the durable evidence store; development exit relies on the owner-approved GitHub Actions run 51294068653 and its reviewer-accessible artifacts. The untracked CI-Results/WP-V5-04/WP-V5-04_Closeout_PASS/ directory is only a local hash-verified retrieval copy.",
     "Implementation exit does not approve draft BRD/PRS/SDD, legal/policy decisions, ISO conformity, UAT, production provider activation or release."
   ]
 }
