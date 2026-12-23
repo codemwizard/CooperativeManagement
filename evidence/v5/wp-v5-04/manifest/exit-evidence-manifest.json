@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-04",
+  "record_type": "candidate_exit_evidence_manifest",
+  "review_state": "READY_FOR_INDEPENDENT_REVIEW",
+  "candidate": {
+    "full_sha": "daa7267340007850e494cd3ca0859bf69f8dfd6c",
+    "branch": "codex/phase2/wp-v5-04-evidence-assurance",
+    "worktree_clean_at_freeze": true,
+    "commit_message": "Complete WP-V5-04 evidence closeout candidate"
+  },
+  "specification_baseline": {
+    "brd": "v2.0 DRAFT under owner implementation authorization",
+    "prs": "v2.0 DRAFT under owner implementation authorization",
+    "sdd": "v2.0 DRAFT under owner implementation authorization",
+    "process": "Implementation/PHASE_AND_WP_GOVERNANCE_AND_EXECUTION_MODEL.md; Implementation/V5/WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md"
+  },
+  "acceptance_scope": {
+    "primary_requirements": ["FR-EVD-001", "FR-EVD-002", "FR-EVD-003", "FR-EVD-004", "FR-EVD-005", "FR-EVD-006", "FR-EVD-007", "FR-EVD-008"],
+    "primary_scenario_ids": ["AT-016", "AT-017", "AT-018", "AT-020", "AT-024", "AT-036", "AT-037", "AT-038", "AT-039", "AT-040"],
+    "scenario_accounting": {
+      "passed": ["AT-017", "AT-018", "AT-020", "AT-024", "AT-036", "AT-037", "AT-038", "AT-039", "AT-040"],
+      "passed_count": 9,
+      "owner_approved_exception": {
+        "scenario_id": "AT-016",
+        "inventory_owner": "WP-V5-04",
+        "status": "NOT_IMPLEMENTED; NOT_EXECUTED in this candidate",
+        "disposition": "DEFERRED_TO_SUCCESSOR_WP",
+        "assigned_work_package": "WP-V5-07",
+        "carry_forward_id": "CF-EG-09",
+        "review_required": true,
+        "acceptance_claim": false,
+        "scope": "Defer separate-provider-tenant exchange implementation and passing acceptance evidence to WP-V5-07. Retain WP-V5-04 primary acceptance ownership and reopen integrated AT-016 acceptance when WP-V5-07 delivers the exchange."
+      },
+      "unaccounted": []
+    }
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "Windows local development environment",
+    "data_mode": "test; synthetic tenant/evidence fixtures",
+    "evidence_store": "SeaweedFS development candidate-evidence bucket; local endpoint used for upload and retrieval verification",
+    "external_providers_called": false
+  },
+  "checks": [
+    {
+      "id": "wp04-bdd",
+      "command": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tools/ci/v5-bdd-runner.mjs WP-V5-04",
+      "exit_code": 0,
+      "result": "PASSED_WITH_OWNER_APPROVED_EXCEPTION",
+      "summary": "9/9 executable scenarios passed; 55/55 steps passed; AT-016 separately accounted as deferred exception; no AT-016 pass claimed.",
+      "artifacts": ["cucumber-report.json", "cucumber-run-transcript.txt", "execution-accounting.json"]
+    },
+    {
+      "id": "wp-start-and-non-bdd",
+      "command": "Load tools/ci/set_v5_dev_evidence_credentials.ps1 -Role ci; set V5_WP_ID=WP-V5-04; npm run verify:v5:wp-start",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "WP scope, step-definition dry-run for nine scenarios, inventory, CI manifests, runner wiring, workflow routing, workspace typecheck, local SeaweedFS reachability and accepted expected-red pointer retrieval all passed."
+    },
+    {
+      "id": "migration-tests",
+      "command": "npm run test:db:migrations",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "3 test files; 22 tests passed, including clean-install/replay and migration rollback/retry coverage."
+    },
+    {
+      "id": "process-contracts",
+      "command": "npx vitest run tests/tooling/v5_process_contracts.test.ts",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "1 test file; 18 tests passed, including AT-016 deferral accounting and invalid-assignment rejection."
+    },
+    {
+      "id": "evidence-policy",
+      "command": "npm run verify:v5:evidence",
+      "exit_code": 0,
+      "result": "PASS before closeout manifest/review brief were added; rerun after those records are committed."
+    },
+    {
+      "id": "hosted-closeout-ci",
+      "result": "NOT_RUN_ON_THIS_CANDIDATE",
+      "reason": "The owner has prohibited pushes. The existing hosted expected-red snapshot was retrieved and hash-verified by the local start gate, but no hosted closeout workflow is claimed for candidate daa7267340007850e494cd3ca0859bf69f8dfd6c."
+    }
+  ],
+  "artifact_store": {
+    "provider": "SeaweedFS",
+    "bucket": "symphony-v5-candidate-evidence",
+    "durability_status": "DEVELOPMENT_LOCAL_ONLY; owner-approved durable reviewer access not established",
+    "retrieval": "Use tools/ci/set_v5_dev_evidence_credentials.ps1 -Role ci then node tools/ci/v5-s3-evidence-store.mjs get <object-key> <output-path>.",
+    "objects": [
+      {"object_key": "evidence/v5/wp-v5-04/closeout/daa7267340007850e494cd3ca0859bf69f8dfd6c/cucumber-report.json", "bytes": 27809, "sha256": "03fefd8896bd8a530c6c96478ac48c4fcdfddb16e4d39e588b52fed3dacc4534", "retrieved_and_verified": true},
+      {"object_key": "evidence/v5/wp-v5-04/closeout/daa7267340007850e494cd3ca0859bf69f8dfd6c/cucumber-run-transcript.txt", "bytes": 19508, "sha256": "1f75f05f6359d8e287ae66c1b4b9ac6ac4c0808226c87defc4c382abd65a415f", "retrieved_and_verified": true},
+      {"object_key": "evidence/v5/wp-v5-04/closeout/daa7267340007850e494cd3ca0859bf69f8dfd6c/execution-accounting.json", "bytes": 884, "sha256": "e786fce7e9d77fd4d2a2b875920dcdcfe8449cd51a313a406f3fbc05c617867a", "retrieved_and_verified": true}
+    ],
+    "expected_red_pointer_sha256": "603984eda473b70659bee4fdd260c306f1ab23ea6b4a91bf110d1a6d92ed1c93"
+  },
+  "review": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "required_record": "evidence/v5/wp-v5-04/review/review-record.md",
+    "reviewer_must_be_independent_of_implementation_and_primary_evidence_production": true,
+    "candidate_sha_must_match": "daa7267340007850e494cd3ca0859bf69f8dfd6c",
+    "must_disposition_at016_exception": true
+  },
+  "exit_decision": {
+    "status": "PENDING_REVIEW_AND_OWNER_DECISION",
+    "record": "evidence/v5/wp-v5-04/candidate/exit-decision.md"
+  },
+  "limitations": [
+    "AT-016 has no passing acceptance evidence in this candidate; its provider-tenant exchange is assigned to WP-V5-07.",
+    "Independent review and the owner exit decision have not been recorded.",
+    "No hosted closeout CI run exists for this exact candidate because publishing/pushing it is prohibited.",
+    "Evidence is currently in the local development SeaweedFS store; a durable reviewer-access arrangement must be confirmed before formal exit acceptance.",
+    "Implementation exit does not approve draft BRD/PRS/SDD, legal/policy decisions, ISO conformity, UAT, production provider activation or release."
+  ]
+}
