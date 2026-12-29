@@ -28,6 +28,19 @@ The implementation candidate is frozen before its green evidence is collected. E
 
 The closeout summary may report a hosted CI pass only with the workflow/run identifier, exact head SHA, conclusion and durable artifact pointer recorded in the evidence manifest. An owner-reported pass without those fields is provisional evidence and must be labeled as such. Never push a branch as part of documentation or evidence generation without explicit authorization.
 
+## Controlled re-entry after an accepted exit
+
+An accepted development exit remains a valid historical decision for the candidate it names. A later owner-authorized follow-on does not edit or revoke that record. It creates a separately reviewable re-entry cycle for the same WP, using a new candidate and new evidence.
+
+1. **Record authorization and order.** The Product Owner or delegated authority records the reason, exact carry-forward IDs, primary scenario ownership, sequence position, successor impact, and whether re-entry blocks the next WP. Link the decision from the active carry-forward register. Do not infer authorization from a carry-forward entry alone.
+2. **Define the bounded re-entry scope.** Reconcile exact PRS/SDD requirements, AT/NATs, WP card, affected consumers, data/API/security boundaries, positive and negative acceptance cases, interim restrictions, regression set, and named architecture/QA reviewers. Mark unresolved design decisions explicitly; do not implement an unreviewed contract.
+3. **Freeze start evidence.** Prepare the re-entry scope reconciliation, gate manifest, expected-red evidence, step-definition mapping, and all applicable start-gate inputs. The worktree must be clean at the exact feature-branch candidate before the start gate. A skipped-step dry-run is mapping evidence, not behavior evidence.
+4. **Implement one re-entered WP at a time.** Preserve earlier signed manifests/reviews/decisions. Run the WP-selected hosted gate and required predecessor/successor regressions against the exact new candidate. Record any blocked or skipped checks without converting them to passes.
+5. **Review and decide exit.** Obtain independent review of the exact candidate and durable artifacts, then record the owner's new exit disposition. Update current status and successor handoff only after that decision. If rejected or incomplete, keep the WP open and the dependent successor blocked.
+6. **Return to serial execution.** Start the next WP only after the re-entry exit is accepted and that next WP's own start gate passes. If integrated acceptance is affected, preserve primary ownership and reopen the parent acceptance only through its controlled process.
+
+Owner authorization to re-enter is authorization to run this process. It does not pre-approve a technical design, test result, independent review, exception, pilot, or release.
+
 ## Completion checklist
 
 - [ ] WP card exit criteria all demonstrated.

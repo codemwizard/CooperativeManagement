@@ -1,6 +1,6 @@
-# V5 reconciliation — owner disposition request
+# V5 reconciliation — recorded owner disposition
 
-**Status:** Proposal for an explicit recorded owner/governance decision. Nothing below is approved by this document.
+**Status:** Recorded Product Owner disposition from this session. Controlled re-entry is authorized in the order below. This authorizes the re-entry route and predecessor priority; detailed architecture/QA contracts, scenario results, and WP exit decisions remain subject to their existing review gates.
 
 ## Purpose
 
@@ -19,35 +19,26 @@ The active baseline records WP-V5-04 development exit as accepted with approved 
 | AT-090 buyer instruction/production-quality comparison | FR-EXT-001, FR-OPS-007/008, FR-EVD-002; F01 | WP-V5-06 | Requirement elaboration; pilot scope decision required | Extraction remains draft until an authorized human confirms it; no inferred binding contract or buyer acceptance | Source passage/version, human confirmation, units/effective dates, distinct mismatch outcomes, evidence provenance and tests |
 | AT-077 input-application genealogy | FR-OPS-003/004/007/008/009; O01 | WP-V5-06 | Partial implementation slice; completion remains unaccepted | No application inferred from issue; no unsupported stock decrement or verification; no silent overwrite | Canonical issue/lot/item/cycle/plot links, tenant checks, quantity/area reconciliation, append-only corrections, UI/fixtures and full scenario run |
 
-Use a local carry-forward identifier only after the existing register convention and owner approve it. Keep all proposed items in this document until an owner disposition is recorded; do not edit the canonical register or inventory as if these proposals were accepted.
+Keep canonical AT and requirement IDs. The owner disposition is mirrored in the active carry-forward register; the acceptance inventory and PRS/SDD remain unchanged until each owning WP's scope and traceability review is complete.
 
-## Decisions requested
+## Owner decision
 
-**Implementation-order recommendation:** prioritize the WP-V5-01/WP-V5-04 prerequisite review before WP-V5-05 implementation. AT-085 affects effective authority consumed by governance/operations; AT-086/087 affect evidence acquisition and exact-version/action authority consumed by WP-V5-05/06/07. AT-084 is also predecessor follow-on work, but its direct dependency on WP-V5-05 is less established and should be assessed separately. This recommendation does not itself record the owner decision to hold WP-V5-05.
+**Owner:** Product Owner (user in this session; personal name not supplied)
+**Recorded:** 2026-12-29
 
-Please record one disposition for each predecessor pair and the WP-V5-05 gate impact:
+1. **WP-V5-01 controlled re-entry first:** AT-084 and AT-085 are authorized for scoped re-entry. AT-085 is foundational because later governance and operations need authority resolved by role, evidence, and evaluation time. Include AT-084 in the same bounded identity re-entry to settle account/profile binding, revocation, and duplicate-provisioning behavior before later onboarding consumers.
+2. **WP-V5-04 controlled re-entry second:** AT-086 and AT-087 are authorized, with explicit task-by-task disposition and architecture/QA review of CF-EG-01 through CF-EG-06. Evidence acquisition, exact-version lineage, and action/purpose-scoped authority are foundational to WP-V5-05 audio/governance and WP-V5-06 operations. Preserve CF-EG-09 and the accepted AT-016 exception. Do not move provider-tenant exchange implementation from WP-V5-07.
+3. **Hold WP-V5-05** until each predecessor re-entry has passed its scoped gate, exact-candidate regression, independent review, and owner exit decision. Then reconcile and pass WP-V5-05's own start gate before product implementation. WP-V5-05 has not started and its gate is not ready.
+4. AT-077, AT-089, and AT-090 stay routed to WP-V5-06 after WP-V5-05 exit. AT-089 and AT-090 are not approved as pilot commitments; the WP-V5-06 owner must record a scope disposition before finalizing that WP's scope.
+5. AT-088 stays routed to WP-V5-07, with WP-V5-08 support in serial order. CF-EG-07 and CF-EG-08 remain due for their owning WP reviews.
+6. All existing carry-forwards remain accounted for in the active register. No historical exit, accepted scenario, canonical ID, or decision history is replaced.
 
-| Decision | Option A | Option B | Option C |
-|---|---|---|---|
-| AT-084/085 (WP-V5-01) | Hold WP-V5-05; authorize controlled WP-V5-01 re-entry first | Do not hold WP-V5-05; schedule a separately governed sequential follow-on after WP-V5-05 and before any dependent WP-V5-06 start | Defer/reject with rationale; WP-V5-05 may proceed after its own gate |
-| AT-086/087 (WP-V5-04) | Hold WP-V5-05; authorize controlled WP-V5-04 re-entry first | Do not hold WP-V5-05; schedule a separately governed sequential follow-on after WP-V5-05 and before any dependent WP-V5-06 start | Defer/reject with rationale; WP-V5-05 may proceed after its own gate |
-| AT-089 two-stakeholder comparison | Approve as pilot scope under WP-V5-06 | Keep as planned post-pilot elaboration | Reject/defer with rationale |
-| AT-090 buyer instruction comparison | Approve as pilot scope under WP-V5-06 | Keep as planned post-pilot elaboration | Reject/defer with rationale |
-
-For any re-entry/follow-on, record the owner, reviewer role, exact delivery gate, regression obligations, scenario ownership, due sequence position, and whether it blocks WP-V5-05 or WP-V5-06. For any deferral/rejection, record rationale and the interim restriction.
+This is owner authorization for controlled re-entry, not an acceptance of implementation or evidence. Assign named architecture/QA reviewers in each WP re-entry scope record. The implementation author cannot substitute for independent review. Commits remain local; no push is authorized.
 
 ## WP-V5-05 start-gate status
 
-WP-V5-05 is the next serial package in the active status and sequence documents. Its card is a draft, `tools/ci/gate-manifests/v5-wp-05.json` is absent, and no WP-V5-05 expected-red/start-gate evidence is present in the checked repository. Once the predecessor disposition above is recorded, reconcile the WP-V5-05 acceptance set and create/validate the manifest, then run its expected-red start gate and required preflight/hosted gate. No WP-V5-05 product implementation should start before that gate passes.
+WP-V5-05 is next in the active sequence. Its card is a draft, `tools/ci/gate-manifests/v5-wp-05.json` is absent, and no WP-V5-05 expected-red/start-gate evidence is present. After both predecessor re-entry exits, reconcile its acceptance set and create/validate the manifest, then run its expected-red, preflight, and hosted start gate. No WP-V5-05 product implementation should start before that gate passes.
 
-## Recorded decision
+## Decision record reference
 
-- Owner/governance authority:
-- Date:
-- AT-084/085 disposition and rationale:
-- AT-086/087 disposition and rationale:
-- WP-V5-05 hold/sequence disposition:
-- AT-089 pilot disposition:
-- AT-090 pilot disposition:
-- Reviewer:
-- Decision record/register reference:
+This file records the session-supplied Product Owner disposition and is mirrored in the active carry-forward register. The existing canonical decision tracker is unchanged because no existing source decision status is changed here. Any later correction or status change to an existing canonical decision must use its append-only event process.
