@@ -14,16 +14,23 @@ const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const inventory = buildV5AcceptanceInventory(root);
 validateV5AcceptanceInventory(inventory, root);
 const ownedScenarios = inventory.scenarios.filter((item) => item.work_package === wpId);
-const selectedIds = manifest.primary_scenario_ids ?? ownedScenarios.map((item) => item.scenario_id);
+const primaryIds = manifest.scenario_contracts?.map((scenario) => scenario.scenario_id)
+  ?? manifest.primary_scenario_ids
+  ?? ownedScenarios.map((item) => item.scenario_id);
+assert.equal(primaryIds.length, manifest.expected_scenarios, `${wpId} primary scenario contracts must match the preserved WP gate scope.`);
+const overlayIds = (manifest.controlled_reentry_overlays ?? []).flatMap((overlay) => overlay.scenario_ids ?? []);
+assert.equal(new Set(overlayIds).size, overlayIds.length, `${wpId} controlled re-entry overlays cannot repeat scenarios.`);
+const selectedIds = [...new Set([...primaryIds, ...overlayIds])];
 const deferredExceptions = manifest.implementation_status === 'NOT_STARTED' ? [] : (manifest.owner_approved_exceptions ?? []);
 const readinessIds = ['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status) && manifest.implementation_status === 'NOT_STARTED'
   ? manifest.expected_red.scenario_ids
   : selectedIds.filter((id) => !deferredExceptions.some((exception) => exception.scenario_id === id));
 const scenarios = ownedScenarios.filter((item) => readinessIds.includes(item.scenario_id));
 assert.equal(scenarios.length, readinessIds.length, `${wpId} step readiness selection must match its inventory scope.`);
-if (!(['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status) && manifest.implementation_status === 'NOT_STARTED')) {
-  assert.equal(scenarios.length, manifest.expected_scenarios - deferredExceptions.length, `${wpId} step readiness must include all executable scenarios and account for every owner-approved exception.`);
-}
+const expectedReadinessCount = ['READY_FOR_EXPECTED_RED', 'EXPECTED_RED_ACCEPTED'].includes(manifest.status) && manifest.implementation_status === 'NOT_STARTED'
+  ? manifest.expected_red.scenario_ids.length
+  : selectedIds.length - deferredExceptions.length;
+assert.equal(scenarios.length, expectedReadinessCount, `${wpId} step readiness must include primary and controlled re-entry scenarios and account for every owner-approved exception.`);
 assert.ok(scenarios.every((item) => item.test_readiness === 'EXECUTABLE'), `${wpId} has scenarios without executable Cucumber steps.`);
 for (const id of manifest.composite_scenario_ids ?? []) {
   assert.ok(ownedScenarios.some((item) => item.scenario_id === id), `${id} composite parent must remain visible in the owning WP inventory.`);
@@ -43,5 +50,5 @@ if (result.status !== 0 || /Ambiguous scenarios:|Multiple matching step definiti
   console.error(`${wpId} has undefined, ambiguous, or invalid step definitions.`);
   process.exitCode = result.status ?? 1;
 } else {
-  console.log(`PASS ${wpId}: Cucumber step bindings are syntactically executable for ${scenarios.length} ${manifest.implementation_status === 'NOT_STARTED' ? 'expected-red' : 'primary'} scenarios; ${deferredExceptions.length} owner-approved exception(s) remain separately accounted. Composite parent slices are tracked separately. This --dry-run does not execute scenario behavior or validate persistence.`);
+  console.log(`PASS ${wpId}: Cucumber step bindings are syntactically executable for ${primaryIds.length} primary and ${overlayIds.length} controlled re-entry scenario(s); ${deferredExceptions.length} owner-approved exception(s) remain separately accounted. Composite parent slices are tracked separately. This --dry-run does not execute scenario behavior or validate persistence.`);
 }

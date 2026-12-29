@@ -272,7 +272,7 @@ describe('V5 process acceptance inventory', () => {
       branch_pattern: '^(?:feature|codex)/phase2/wp-v5-01-[a-z0-9]+(?:-[a-z0-9]+)*$',
       authorization_reference: 'docs/agent-bootstrap/v5-reconciliation/OWNER-DISPOSITION-REQUEST.md',
       base_sha: '1'.repeat(40),
-      prior_exit: { disposition: 'ACCEPTED', candidate_sha: '2'.repeat(40), decision_path: 'evidence/v5/wp-v5-01/candidate/exit-decision.md' },
+      prior_exit: { disposition: 'ACCEPTED', candidate_sha: '2'.repeat(40), decision_path: 'evidence/v5/wp-v5-01/candidate/exit-decision.md', approved_exception_ids: [] as string[] },
       inventory_path: 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json',
       scenario_ids: ['AT-001'],
       expected_red: { mode: 'assertion_failure', scenario_ids: ['AT-001'], signature: 'AT-001: expected new re-entry behavior', test_only_runner: 'tools/ci/run_v5_expected_red.mjs' },
@@ -291,8 +291,11 @@ describe('V5 process acceptance inventory', () => {
     expect(paths.pointer).toBe('artifacts/v5/wp-v5-01/re-entry/r001/expected-red/evidence-pointer.json');
     expect(paths.pointer).not.toContain('/wp-v5-01/expected-red/');
     const priorAcceptedWithException = structuredClone(manifest);
-    priorAcceptedWithException.prior_exit.disposition = 'ACCEPTED_WITH_APPROVED_EXCEPTIONS';
-    priorAcceptedWithException.prior_exit.approved_exception_ids = ['AT-016'];
+    priorAcceptedWithException.prior_exit = {
+      ...priorAcceptedWithException.prior_exit,
+      disposition: 'ACCEPTED_WITH_APPROVED_EXCEPTIONS',
+      approved_exception_ids: ['AT-016'],
+    };
     expect(validateV5ReentryManifest(priorAcceptedWithException, { root, inventory: testOnlyInventory }).prior_exit_sha).toBe('2'.repeat(40));
   });
 
