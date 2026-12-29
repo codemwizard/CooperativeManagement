@@ -23,6 +23,8 @@ Use a local carry-forward identifier only after the existing register convention
 
 ## Decisions requested
 
+**Implementation-order recommendation:** prioritize the WP-V5-01/WP-V5-04 prerequisite review before WP-V5-05 implementation. AT-085 affects effective authority consumed by governance/operations; AT-086/087 affect evidence acquisition and exact-version/action authority consumed by WP-V5-05/06/07. AT-084 is also predecessor follow-on work, but its direct dependency on WP-V5-05 is less established and should be assessed separately. This recommendation does not itself record the owner decision to hold WP-V5-05.
+
 Please record one disposition for each predecessor pair and the WP-V5-05 gate impact:
 
 | Decision | Option A | Option B | Option C |
