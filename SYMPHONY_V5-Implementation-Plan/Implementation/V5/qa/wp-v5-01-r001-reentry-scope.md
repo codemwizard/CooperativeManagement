@@ -1,8 +1,9 @@
 # WP-V5-01 controlled re-entry R001 scope and test record
 
-**Status:** IMPLEMENTING  
+**Status:** ACCEPTED (with approved Option 1 process exception)
 **Authorization:** Recorded Product Owner disposition in `docs/agent-bootstrap/v5-reconciliation/OWNER-DISPOSITION-REQUEST.md`  
 **Prior accepted exit:** WP-V5-01 candidate `cb8187c5fac267f69f7aa2fce35408f8ab3682dc`; original exit/review evidence is retained unchanged.  
+**R001 frozen candidate & exit:** Candidate `eafd797d4d54c1a816d0496d7d2bd00e4b28020a`; independent review in `evidence/v5/wp-v5-01/re-entry/r001/review-record.md`; owner exit decision in `evidence/v5/wp-v5-01/re-entry/r001/exit-decision.md`.
 **Active baseline:** feature branch `feature/phase2/wp-v5-01-controlled-reentry`, base commit `e7b5bf420877985683ff3a04587420a220b07034`.
 
 ## Scope
@@ -27,12 +28,12 @@ Tests must cover tenant isolation, duplicate binding/retry, unlink/rebind histor
 
 ## Explicit boundary
 
-This record authorizes the scoped re-entry route and its test-first work. It does not claim AT-084/085 implemented or accepted. Named independent architecture and QA reviewers must be recorded before candidate review; the implementation author cannot act as independent reviewer. No push is authorized.
+At authorization time, this record defined the scoped re-entry route and test-first work. R001 is now accepted: AT-084/085 are implemented and executable in the active inventory, with independent review and the owner exit decision recorded in the R001 evidence namespace. The implementation author did not act as the independent reviewer. No push is authorized.
 
 ## R001 progress and stop register
 
 - The AT-084 test-only expected-red passed with the declared HTTP 404-versus-201 assertion. Its report, result, summary and pointer are retained in the R001 SeaweedFS namespace and verified on read-back.
 - The Cucumber R001 run passed both AT-084 and AT-085 after implementation.
 - API typecheck, domain authority unit tests, focused identity PostgreSQL integration, migration replay/full DB gate, WP01 legacy scope, runner wiring, inventory, process-doc and CI-manifest checks passed.
-- **Process deviation:** the dedicated `verify:v5:reentry-start` gate was not run after expected-red acceptance and before implementation. It cannot be represented as passed now that R001 is implementing. R001 remains `IMPLEMENTING`; do not advance to candidate freeze or closeout until this sequencing deviation receives independent architecture/QA and owner disposition.
-- **Independent review:** named architecture and QA reviewers are not recorded yet. The implementation author cannot satisfy this review gate.
+- **Process deviation (Option 1 Approved):** the dedicated `verify:v5:reentry-start` gate was skipped before implementation and is recorded as **not passed**. On 2026-12-29, the Product Owner approved Option 1 (R001 process exception) based on independent Architecture & QA verification of `eafd797d4d54c1a816d0496d7d2bd00e4b28020a` (`evidence/v5/wp-v5-01/re-entry/r001/review-record.md`).
+- **Independent review & exit:** Completed by Independent Architecture & QA Reviewer (Antigravity review session, distinct from implementation author `codemwizard`). R001 exit is recorded as `ACCEPTED` in `evidence/v5/wp-v5-01/re-entry/r001/exit-decision.md`.
