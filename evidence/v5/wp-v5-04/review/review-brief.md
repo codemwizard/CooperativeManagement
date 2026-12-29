@@ -1,5 +1,7 @@
 # WP-V5-04 Independent Review Brief
 
+> **Historical pre-closeout brief.** This brief captured review instructions against an earlier candidate and is retained as audit context. The review was subsequently amended to candidate `41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae`; the signed owner exit decision records `ACCEPTED_WITH_APPROVED_EXCEPTIONS`. Use [review-record.md](review-record.md), [exit-decision.md](../candidate/exit-decision.md), and [exit-evidence-manifest.json](../manifest/exit-evidence-manifest.json) as the current disposition records.
+
 ## Candidate
 
 - **Commit:** `daa7267340007850e494cd3ca0859bf69f8dfd6c`
