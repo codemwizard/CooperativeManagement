@@ -19,7 +19,7 @@ export function checkV5WorkPackageReadiness(inventory, wpId, { expectedRed = fal
   return { ready: blockers.length === 0 && inventoryEnabled, scenario_ids: executionScope.map((scenario) => scenario.scenario_id), blockers };
 }
 
-export function buildV5CucumberArgs(inventory, wpId, reportPath, { expectedRed = false, scenarioIds } = {}) {
+export function buildV5CucumberArgs(inventory, wpId, reportPath, { expectedRed = false, scenarioIds, dryRun = false } = {}) {
   const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed, scenarioIds });
   assert.ok(readiness.scenario_ids.length > 0, `No acceptance scenarios are mapped to ${wpId}.`);
   const selected = inventory.scenarios.filter((scenario) => scenario.work_package === wpId && readiness.scenario_ids.includes(scenario.scenario_id));
@@ -32,6 +32,7 @@ export function buildV5CucumberArgs(inventory, wpId, reportPath, { expectedRed =
     '--tags', tagExpression,
   ];
   for (const stepPath of stepDefinitionPaths) args.push('--import', stepPath);
+  if (dryRun) args.push('--dry-run');
   return { args, tag_expression: tagExpression, feature_paths: [...new Set(selected.flatMap((scenario) => scenario.feature_paths))].sort(), step_definition_paths: stepDefinitionPaths };
 }
 
@@ -53,6 +54,29 @@ export function validateV5CucumberReport(report, expectedScenarios) {
   return { passed_scenarios: expectedScenarios.length, failed_scenarios: 0, skipped_scenarios: 0 };
 }
 
+export function validateV5CucumberDryRunReport(report, expectedScenarios) {
+  assert.ok(Array.isArray(report), 'V5 Cucumber dry-run report must be a feature array.');
+  const selected = new Map();
+  for (const feature of report) {
+    for (const element of feature.elements ?? []) {
+      const id = (element.tags ?? []).map((tag) => String(tag.name).replace(/^@/, '')).find((tag) => /^(?:AT|NAT)-\d{3}$/.test(tag));
+      if (id) selected.set(id, (selected.get(id) ?? []).concat(element));
+    }
+  }
+  for (const scenario of expectedScenarios) {
+    const matches = selected.get(scenario.scenario_id) ?? [];
+    assert.equal(matches.length, 1, `${scenario.scenario_id} is missing or duplicated in the Cucumber dry-run report.`);
+    const steps = matches[0].steps ?? [];
+    assert.ok(steps.length > 0, `${scenario.scenario_id} has no Cucumber steps.`);
+    const unmapped = steps.filter((step) => !['skipped', 'passed'].includes(step.result?.status));
+    assert.equal(unmapped.length, 0, `${scenario.scenario_id} has undefined or invalid Cucumber steps.`);
+  }
+  return { scenario_count: expectedScenarios.length,
+    step_count: expectedScenarios.reduce((sum, scenario) => sum + (selected.get(scenario.scenario_id)?.[0]?.steps?.length ?? 0), 0),
+    skipped_steps: expectedScenarios.reduce((sum, scenario) => sum + (selected.get(scenario.scenario_id)?.[0]?.steps?.filter((step) => step.result?.status === 'skipped').length ?? 0), 0),
+    behavior_executed: false };
+}
+
 export function resolveV5ExecutionScenarioIds(manifest, { expectedRed = false } = {}) {
   const primaryIds = manifest.primary_scenario_ids ?? [];
   if (expectedRed || manifest.implementation_status === 'NOT_STARTED') return primaryIds;
@@ -69,13 +93,14 @@ function sanitizeOutput(value, env) {
   return output.replace(/(postgres(?:ql)?:\/\/)[^\s/@:]+:[^\s/@]+@/gi, '$1[REDACTED]@');
 }
 
-export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPath = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json', reportPath, expectedRed = false, scenarioIds } = {}) {
+export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPath = 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json', manifestPath: suppliedManifestPath, reportPath, expectedRed = false, scenarioIds, dryRun = false } = {}) {
   const inventory = JSON.parse(readFileSync(path.join(root, inventoryPath), 'utf8'));
   validateV5AcceptanceInventory(inventory, root);
   let selectedScenarioIds = scenarioIds;
-  const manifestPath = `tools/ci/gate-manifests/${wpId?.toLowerCase().replace('wp-v5-', 'v5-wp-')}.json`;
-  if (!selectedScenarioIds && existsSync(path.join(root, manifestPath))) {
-    const manifest = JSON.parse(readFileSync(path.join(root, manifestPath), 'utf8'));
+  const manifestPath = suppliedManifestPath ?? `tools/ci/gate-manifests/${wpId?.toLowerCase().replace('wp-v5-', 'v5-wp-')}.json`;
+  const absoluteManifestPath = path.isAbsolute(manifestPath) ? manifestPath : path.join(root, manifestPath);
+  if (!selectedScenarioIds && existsSync(absoluteManifestPath)) {
+    const manifest = JSON.parse(readFileSync(absoluteManifestPath, 'utf8'));
     selectedScenarioIds = resolveV5ExecutionScenarioIds(manifest, { expectedRed });
   }
   const readiness = checkV5WorkPackageReadiness(inventory, wpId, { expectedRed, scenarioIds: selectedScenarioIds });
@@ -89,7 +114,7 @@ export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPa
     console.error(`${wpId} is not executable; ${readiness.blockers.length} scenario(s) remain NOT_IMPLEMENTED.`);
     return { exit_code: 1, report_path: destination, status: record.status };
   }
-  const selection = buildV5CucumberArgs(inventory, wpId, destination, { expectedRed, scenarioIds: selectedScenarioIds });
+  const selection = buildV5CucumberArgs(inventory, wpId, destination, { expectedRed, scenarioIds: selectedScenarioIds, dryRun });
   const cucumberCli = fileURLToPath(new URL('../../node_modules/@cucumber/cucumber/bin/cucumber.js', import.meta.url));
   const child = spawnSync(process.execPath, ['--import=tsx', cucumberCli, ...selection.args], { cwd: root, env: process.env, encoding: 'utf8', timeout: 60 * 60 * 1000 });
   const raw = sanitizeOutput(`${child.stdout ?? ''}${child.stderr ? `${child.stdout ? '\n' : ''}${child.stderr}` : child.error ? `\n${child.error.message}` : ''}`, process.env);
@@ -98,8 +123,12 @@ export async function runV5WorkPackage({ root = process.cwd(), wpId, inventoryPa
   writeFileSync(path.join(root, rawPath), raw, 'utf8');
   if (child.status !== 0) return { exit_code: child.status ?? 1, report_path: destination, raw_log: rawPath, status: 'FAILED' };
   const report = JSON.parse(readFileSync(absoluteReportPath, 'utf8'));
+  if (dryRun) {
+    const summary = validateV5CucumberDryRunReport(report, inventory.scenarios.filter((scenario) => scenario.work_package === wpId && readiness.scenario_ids.includes(scenario.scenario_id)));
+    return { exit_code: 0, report_path: destination, raw_log: rawPath, status: 'MAPPED_ONLY', summary };
+  }
   const summary = validateV5CucumberReport(report, inventory.scenarios.filter((scenario) => scenario.work_package === wpId && readiness.scenario_ids.includes(scenario.scenario_id)));
-  const manifest = JSON.parse(readFileSync(path.join(root, manifestPath), 'utf8'));
+  const manifest = JSON.parse(readFileSync(absoluteManifestPath, 'utf8'));
   const exceptions = expectedRed ? [] : (manifest.owner_approved_exceptions ?? []).filter((item) => !readiness.scenario_ids.includes(item.scenario_id));
   const accountingPath = destination.replace(/cucumber-report\.json$/i, 'execution-accounting.json');
   const accounting = { schema_version: 1, work_package: wpId,

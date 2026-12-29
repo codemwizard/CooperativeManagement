@@ -30,16 +30,69 @@ The closeout summary may report a hosted CI pass only with the workflow/run iden
 
 ## Controlled re-entry after an accepted exit
 
-An accepted development exit remains a valid historical decision for the candidate it names. A later owner-authorized follow-on does not edit or revoke that record. It creates a separately reviewable re-entry cycle for the same WP, using a new candidate and new evidence.
+An accepted development exit remains a valid historical decision for the candidate it names. Re-entry adds a remediation cycle on top of that exit; it never changes the historical decision to `REJECTED`, deletes its manifest, or replaces its review. A WP may therefore have a historical accepted exit and a current `REOPENED_FOR_REMEDIATION (Rnnn)` lifecycle at the same time.
 
-1. **Record authorization and order.** The Product Owner or delegated authority records the reason, exact carry-forward IDs, primary scenario ownership, sequence position, successor impact, and whether re-entry blocks the next WP. Link the decision from the active carry-forward register. Do not infer authorization from a carry-forward entry alone.
-2. **Define the bounded re-entry scope.** Reconcile exact PRS/SDD requirements, AT/NATs, WP card, affected consumers, data/API/security boundaries, positive and negative acceptance cases, interim restrictions, regression set, and named architecture/QA reviewers. Mark unresolved design decisions explicitly; do not implement an unreviewed contract.
-3. **Freeze start evidence.** Prepare the re-entry scope reconciliation, gate manifest, expected-red evidence, step-definition mapping, and all applicable start-gate inputs. The worktree must be clean at the exact feature-branch candidate before the start gate. A skipped-step dry-run is mapping evidence, not behavior evidence.
-4. **Implement one re-entered WP at a time.** Preserve earlier signed manifests/reviews/decisions. Run the WP-selected hosted gate and required predecessor/successor regressions against the exact new candidate. Record any blocked or skipped checks without converting them to passes.
-5. **Review and decide exit.** Obtain independent review of the exact candidate and durable artifacts, then record the owner's new exit disposition. Update current status and successor handoff only after that decision. If rejected or incomplete, keep the WP open and the dependent successor blocked.
-6. **Return to serial execution.** Start the next WP only after the re-entry exit is accepted and that next WP's own start gate passes. If integrated acceptance is affected, preserve primary ownership and reopen the parent acceptance only through its controlled process.
+### Re-entry cycle identity and records
 
-Owner authorization to re-enter is authorization to run this process. It does not pre-approve a technical design, test result, independent review, exception, pilot, or release.
+Assign a monotonically increasing cycle ID per WP: `R001`, `R002`, and so on. Do not reuse a cycle ID after rejection or interruption. Keep source records in the existing WP directory and add the cycle below it:
+
+```text
+evidence/v5/<wp-id>/re-entry/<rnnn>/
+  authorization.md
+  scope-reconciliation.json
+  manifest/exit-evidence-manifest.json
+  review/review-record.md
+  candidate/exit-decision.md
+```
+
+The test-only expected-red and remediation acceptance artifacts use cycle-specific namespaces:
+
+```text
+artifacts/v5/<wp-id>/re-entry/<rnnn>/expected-red/
+artifacts/v5/<wp-id>/re-entry/<rnnn>/acceptance/
+evidence/v5/<wp-id>/re-entry/<rnnn>/expected-red/
+```
+
+The original `evidence/v5/<wp-id>/manifest/`, `review/`, `candidate/`, hosted fixtures, and accepted expected-red objects remain untouched. The cycle's `authorization.md` records its owner-authorized re-entry, prior exit candidate/disposition and any approved-exception IDs, canonical carry-forward IDs, selected scenarios, order, successor hold, reviewer roles, and the hash of the prior WP start manifest. Existing exceptions remain separately accounted for unless the owner explicitly includes them in the new scope. The active WP card/status may say `REOPENED_FOR_REMEDIATION (Rnnn)` while the prior exit stays accepted.
+
+### Required state sequence
+
+```text
+AUTHORIZED -> SCOPE_RECONCILED -> READY_FOR_EXPECTED_RED
+           -> EXPECTED_RED_ACCEPTED -> IMPLEMENTING -> CANDIDATE_FROZEN
+           -> REVIEW_IN_PROGRESS -> ACCEPTED | ACCEPTED_WITH_APPROVED_EXCEPTIONS | REJECTED
+```
+
+Each transition is recorded in the cycle record. A failed or incomplete check returns the cycle to remediation with a new candidate; it never edits the old exit. A rejected cycle remains preserved and a later attempt gets the next `Rnnn`. A successor WP stays held until the cycle reaches an accepted exit and the successor's own start gate passes.
+
+### Entry and scope gate
+
+1. Record owner authorization in the cycle and link it from the active carry-forward register. Authorization identifies why the closed WP must reopen, the affected contracts and consumers, sequence order, and successor impact.
+2. Prepare `scope-reconciliation.json` with the exact existing PRS/SDD requirement IDs, AT/NAT IDs, QA card ownership, affected API/database/event/UI boundaries, positive and negative behavior, test fixtures, interim limits, regression commands, and architecture/QA reviewers. Preserve primary ownership; an integrated parent scenario stays pending until all WP slices pass together.
+3. Add or revise the normative Cucumber scenarios and step bindings. Add scenarios to the acceptance inventory as `NOT_IMPLEMENTED` and `EXECUTABLE` only when their bindings exist. Update the feature map, implementation-status map, WP card, WP scope verifier, and active WP manifest in the same scoped change. Set the current WP lifecycle to re-entry/in-progress while preserving the old exit and old manifest hash in the cycle record.
+4. Create `tools/ci/re-entry-manifests/<wp-id>-<rnnn>.json`. It names the prior exit, owner authorization, exact base SHA, candidate-path allowlist, preserved user-owned untracked paths, inventory, full cycle scenario IDs, one expected-red scenario/signature, branch pattern, regression scripts, and the required unique artifact/evidence namespaces. Never use the prior WP manifest's expected-red namespace for a re-entry.
+5. Run `npm run verify:v5:reentry-manifest -- <manifest>` and the owning WP scope, inventory, Cucumber step-definition, CI-manifest, and runner-wiring checks. Run Cucumber `--dry-run` through the repository V5 runner and require zero undefined steps; skipped steps at this stage are mapping evidence only.
+
+### Test-first implementation gate
+
+1. Freeze a test-only candidate: only paths listed in `candidate_paths` may participate in its working-tree digest. Any user-owned untracked paths are explicitly listed in `preserved_untracked_paths` and excluded from the digest; unexpected changes fail closed. Do not stage, hash, or upload unrelated user data.
+2. Run `npm run run:v5:reentry-expected-red -- <wp-id> --reentry-manifest <manifest>`. The runner must execute exactly the selected Cucumber behavior scenario and accept exactly one declared behavior assertion failure. Undefined, skipped, infrastructure, database connection, or unrelated failures are not red evidence.
+3. The finalizer uploads and reads back the sanitized report, result, summary, and pointer under that cycle's evidence namespace. The manifest records their SHA-256 values, base SHA and test-only candidate digest. `npm run verify:v5:reentry-start -- <manifest>` verifies the owner authorization, branch, exact pointer/report hashes, store retrieval, test scope, and listed predecessor regressions before implementation.
+4. Implement the remediation only after that gate passes. Keep all DB checks on explicit isolated test roles. For this repository, migration, app, and admin test URLs in `.env.local` target `symphony_phase1_test`; `.env` `DATABASE_URL` is the local runtime database and is not an integration-test fallback. A destructive or migration test must use the repository's isolated test-database harness.
+
+### Behavior, regression, and closeout gate
+
+1. Run the full cycle scenario set with `npm run test:v5:reentry-bdd -- <manifest>`. Every selected Cucumber scenario must pass with zero skipped steps. Keep the normal V5 runner and JSON report validation; do not introduce a second acceptance vocabulary or count a dry-run as behavior.
+2. Run the cycle's listed tests plus the existing WP's complete primary Cucumber suite and non-BDD checks. Add affected consumer tests in dependency order. For database/API changes include typecheck, unit tests, migration replay from clean and supported upgrade baselines, PostgreSQL integration tests using app/admin/migration roles, RLS/tenant negatives, idempotency, append-only history, and API route tests. Run browser/accessibility tests when the re-entry touches UI. Run shared Phase 0/Phase 1 regression and the relevant successor contract checks. Inventory every pass, fail, blocked check, skip, command, environment, and version in the cycle manifest.
+3. Freeze the exact green candidate and populate the cycle's `manifest/exit-evidence-manifest.json`. Durable evidence must be retrievable by the reviewer and hash-verified. Record the diff against the prior accepted candidate and show that only authorized scope changed.
+4. An independent reviewer checks out that exact candidate, re-runs or verifies the full WP and cycle test set, reviews the old-exit preservation and scope, and writes the new cycle review. The implementation author cannot complete this review.
+5. The owner records the cycle's exit decision in `candidate/exit-decision.md`. Only after that decision update the active WP status, carry-forward disposition, inventory and downstream handoff. The new decision supplements the old one; the closeout summary links both.
+
+### Tool contract and legacy compatibility
+
+The ordinary WP commands continue using `tools/ci/gate-manifests/v5-wp-<nn>.json` and the existing `.../<wp-id>/expected-red/` locations. Re-entry commands require an explicit cycle manifest and use only `.../<wp-id>/re-entry/<rnnn>/...`. The re-entry validator rejects a wrong-WP scenario, duplicate scenario IDs, a changed prior-exit reference, missing test bindings, non-unique evidence namespaces, unlisted worktree changes, and an expected-red pointer that points into the historical namespace. No implicit “current cycle” default is permitted.
+
+Owner authorization allows this procedure to run. It does not pre-approve a technical design, test result, exception, independent review, pilot, or release.
 
 ## Completion checklist
 

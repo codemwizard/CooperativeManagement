@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { uploadAndVerifyEvidence } from './v5-s3-evidence-store.mjs';
 import { validateV5EvidenceEntries } from './v5-evidence-policy.mjs';
+import { v5ReentryEvidencePaths } from './v5-controlled-reentry.mjs';
 
 function digest(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
@@ -67,13 +68,19 @@ function sanitizeReportFields(value, env = process.env) {
   return JSON.parse(text);
 }
 
-export async function finalizeV5ExpectedRed({ wpId, reportPath, baseSha, testOnlySha, testOnlyShaKind = 'git_commit', command, runnerError, root = process.cwd(), env = process.env } = {}) {
+export async function finalizeV5ExpectedRed({ wpId, reportPath, baseSha, testOnlySha, testOnlyShaKind = 'git_commit', command, runnerError, manifestPath: suppliedManifestPath, reentryId, root = process.cwd(), env = process.env } = {}) {
   assert.match(wpId ?? '', /^WP-V5-0[0-8]$/, 'A valid V5 work-package ID is required.');
   assert.ok(reportPath, 'The Cucumber report path is required.');
   assert.match(baseSha ?? '', /^[a-f0-9]{40,64}$/i, 'The exact base SHA is required.');
   assert.match(testOnlySha ?? '', /^[a-f0-9]{40,64}$/i, 'The exact test-only SHA is required.');
-  const manifestPath = path.join(root, 'tools/ci/gate-manifests', `${wpId.toLowerCase().replace('wp-v5-', 'v5-wp-')}.json`);
+  const manifestPath = suppliedManifestPath
+    ? path.resolve(root, suppliedManifestPath)
+    : path.join(root, 'tools/ci/gate-manifests', `${wpId.toLowerCase().replace('wp-v5-', 'v5-wp-')}.json`);
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.work_package, wpId, 'Expected-red manifest names a different work package.');
+  assert.equal(Boolean(reentryId), Boolean(manifest.reentry_id), 'Re-entry ID must be supplied only with a controlled re-entry manifest.');
+  if (reentryId) assert.equal(manifest.reentry_id, reentryId, 'Expected-red re-entry ID disagrees with its manifest.');
+  const namespace = reentryId ? v5ReentryEvidencePaths(manifest) : null;
   const absoluteReport = path.resolve(root, reportPath);
   let evaluated;
   let reportDigest = null;
@@ -91,11 +98,14 @@ export async function finalizeV5ExpectedRed({ wpId, reportPath, baseSha, testOnl
   } catch (error) {
     evaluated = { status: 'NOT_EXPECTED_RED', reason: `Cucumber report could not be read or parsed: ${error.message}`, scenarios: [] };
   }
-  const artifactDir = path.join(root, 'artifacts/v5', wpId.toLowerCase(), 'expected-red');
+  const artifactDir = namespace
+    ? path.join(root, namespace.result.replace(/\/expected-red\/expected-red-result\.json$/, ''))
+    : path.join(root, 'artifacts/v5', wpId.toLowerCase(), 'expected-red');
   mkdirSync(artifactDir, { recursive: true });
   const resultRecord = {
     schema_version: 1,
     work_package: wpId,
+    ...(reentryId ? { reentry_id: reentryId } : {}),
     status: evaluated.status,
     reason: evaluated.reason,
     base_sha: baseSha,
@@ -113,14 +123,20 @@ export async function finalizeV5ExpectedRed({ wpId, reportPath, baseSha, testOnl
   const resultPath = path.join(artifactDir, 'expected-red-result.json');
   const summaryPath = path.join(artifactDir, 'expected-red-summary.txt');
   const reportOutputPath = path.join(artifactDir, 'cucumber-report.json');
+  const evidencePaths = namespace ?? {
+    evidenceReport: `evidence/v5/${wpId.toLowerCase()}/expected-red/cucumber-report.json`,
+    evidenceResult: `evidence/v5/${wpId.toLowerCase()}/expected-red/expected-red-result.json`,
+    evidenceSummary: `evidence/v5/${wpId.toLowerCase()}/expected-red/expected-red-summary.txt`,
+    evidencePointer: `evidence/v5/${wpId.toLowerCase()}/expected-red/evidence-pointer.json`,
+  };
   if (sanitizedReportBytes) writeFileSync(reportOutputPath, sanitizedReportBytes);
   const resultBytes = Buffer.from(`${JSON.stringify(resultRecord, null, 2)}\n`);
   const summaryBytes = Buffer.from(`${wpId}: ${evaluated.status}\n${evaluated.reason}\nBase SHA: ${baseSha}\nTest-only SHA (${testOnlyShaKind}): ${testOnlySha}\n`);
   const evidenceEntries = [
-    { path: `evidence/v5/${wpId.toLowerCase()}/expected-red/expected-red-result.json`, bytes: resultBytes },
-    { path: `evidence/v5/${wpId.toLowerCase()}/expected-red/expected-red-summary.txt`, bytes: summaryBytes },
+    { path: evidencePaths.evidenceResult, bytes: resultBytes },
+    { path: evidencePaths.evidenceSummary, bytes: summaryBytes },
   ];
-  if (sanitizedReportBytes) evidenceEntries.push({ path: `evidence/v5/${wpId.toLowerCase()}/expected-red/cucumber-report.json`, bytes: sanitizedReportBytes });
+  if (sanitizedReportBytes) evidenceEntries.push({ path: evidencePaths.evidenceReport, bytes: sanitizedReportBytes });
   validateV5EvidenceEntries(evidenceEntries);
   writeFileSync(resultPath, resultBytes);
   writeFileSync(summaryPath, summaryBytes);
@@ -128,14 +144,14 @@ export async function finalizeV5ExpectedRed({ wpId, reportPath, baseSha, testOnl
   if (sanitizedReportBytes) {
     uploaded.push(await uploadAndVerifyEvidence({
       filePath: reportOutputPath,
-      objectKey: `evidence/v5/${wpId.toLowerCase()}/expected-red/cucumber-report.json`,
+      objectKey: evidencePaths.evidenceReport,
       root,
       env,
     }));
   }
   for (const [filePath, key] of [
-    [resultPath, `evidence/v5/${wpId.toLowerCase()}/expected-red/expected-red-result.json`],
-    [summaryPath, `evidence/v5/${wpId.toLowerCase()}/expected-red/expected-red-summary.txt`],
+    [resultPath, evidencePaths.evidenceResult],
+    [summaryPath, evidencePaths.evidenceSummary],
   ]) {
     uploaded.push(await uploadAndVerifyEvidence({ filePath, objectKey: key, root, env }));
   }
@@ -143,6 +159,7 @@ export async function finalizeV5ExpectedRed({ wpId, reportPath, baseSha, testOnl
   const pointerRecord = {
     schema_version: 1,
     work_package: wpId,
+    ...(reentryId ? { reentry_id: reentryId } : {}),
     status: evaluated.status,
     base_sha: baseSha,
     test_only_sha: testOnlySha,
@@ -153,7 +170,7 @@ export async function finalizeV5ExpectedRed({ wpId, reportPath, baseSha, testOnl
   writeFileSync(pointerPath, pointerBytes);
   const pointer = await uploadAndVerifyEvidence({
     filePath: pointerPath,
-    objectKey: `evidence/v5/${wpId.toLowerCase()}/expected-red/evidence-pointer.json`,
+    objectKey: evidencePaths.evidencePointer,
     root,
     env,
   });
