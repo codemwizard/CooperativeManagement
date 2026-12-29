@@ -189,22 +189,209 @@ export class PostgresIdentityWorkflowRepository {
     });
   }
 
+  async evaluatePersonEnterpriseAuthority(input: {
+    tenantId: string; personId: string; enterpriseId: string; authority: string; evaluatedAt: string;
+  }): Promise<Record<string, unknown>> {
+    return this.transaction(input.tenantId, async (client) => {
+      const result = await client.query<{
+        relationship_id: string | null; authority: string | null; evidence_version_id: string | null;
+        candidate_count: string; evidence_supported: boolean | null; evidence_disputed: boolean | null;
+      }>(
+        `WITH latest AS (
+           SELECT DISTINCT ON (r.id) r.id AS relationship_id, r.person_id, r.enterprise_id,
+             v.authority, v.effective_from, v.effective_until, v.version_state,
+             v.evidence_version_id, v.authority_version
+           FROM symphony.person_enterprise_relationships r
+           JOIN symphony.person_enterprise_authority_versions v
+             ON v.relationship_id=r.id AND v.tenant_id=r.tenant_id
+           WHERE r.tenant_id=$1::uuid AND r.person_id=$2::uuid AND r.enterprise_id=$3::uuid
+           ORDER BY r.id, v.authority_version DESC
+         ), eligible AS (
+           SELECT * FROM latest WHERE authority=$4 AND version_state='active'
+             AND effective_from <= $5::timestamptz
+             AND (effective_until IS NULL OR $5::timestamptz < effective_until)
+         )
+         SELECT e.relationship_id, e.authority, e.evidence_version_id,
+           (SELECT COUNT(*)::text FROM eligible) AS candidate_count,
+           EXISTS (SELECT 1 FROM symphony.evidence_admissions a WHERE a.evidence_version_id=e.evidence_version_id) AS evidence_supported,
+           EXISTS (SELECT 1 FROM symphony.evidence_disputes d WHERE d.evidence_version_id=e.evidence_version_id AND d.status='open') AS evidence_disputed
+         FROM eligible e LIMIT 1`,
+        [input.tenantId, input.personId, input.enterpriseId, input.authority, input.evaluatedAt],
+      );
+      const count = Number(result.rows[0]?.candidate_count ?? 0);
+      const evaluatedAt = new Date(input.evaluatedAt).toISOString();
+      if (count > 1) return { authorized: false, relationshipId: null, authority: input.authority,
+        evaluatedAt, evidenceVersionId: null, reason: 'conflicting_authority' };
+      const candidate = result.rows[0];
+      if (!candidate) return { authorized: false, relationshipId: null, authority: input.authority,
+        evaluatedAt, evidenceVersionId: null, reason: 'no_effective_authority' };
+      if (candidate.evidence_disputed) return { authorized: false, relationshipId: candidate.relationship_id,
+        authority: candidate.authority, evaluatedAt, evidenceVersionId: candidate.evidence_version_id, reason: 'disputed_evidence' };
+      if (!candidate.evidence_supported) return { authorized: false, relationshipId: candidate.relationship_id,
+        authority: candidate.authority, evaluatedAt, evidenceVersionId: candidate.evidence_version_id, reason: 'unsupported_evidence' };
+      return { authorized: true, relationshipId: candidate.relationship_id, authority: candidate.authority,
+        evaluatedAt, evidenceVersionId: candidate.evidence_version_id, reason: 'effective_supported_authority' };
+    });
+  }
+
+  async recordPersonEnterpriseAuthorityVersion(input: {
+    tenantId: string; actorUserId: string; relationshipId: string; authority: string; effectiveFrom: string;
+    effectiveUntil?: string | null; evidenceVersionId: string; authoritySource: string; versionState?: 'active' | 'revoked';
+  }): Promise<Record<string, unknown>> {
+    return this.transaction(input.tenantId, async (client) => {
+      const relationship = await client.query<{ person_id: string; enterprise_id: string }>(
+        `SELECT r.person_id,r.enterprise_id FROM symphony.person_enterprise_relationships r
+          JOIN symphony.user_person_links l ON l.tenant_id=r.tenant_id AND l.person_id=r.person_id
+         WHERE r.tenant_id=$1::uuid AND r.id=$2::uuid AND l.user_id=$3::uuid AND l.unlinked_at IS NULL LIMIT 1`,
+        [input.tenantId, input.relationshipId, input.actorUserId],
+      );
+      if (!relationship.rows[0]) throw new IdentityWorkflowError('NOT_AUTHORIZED');
+      const supported = await client.query(
+        `SELECT 1 FROM symphony.evidence_versions v
+          JOIN symphony.evidence_items i ON i.id=v.evidence_item_id
+          JOIN symphony.organizations o ON o.id=i.organization_id AND o.tenant_id=$1::uuid
+          JOIN symphony.evidence_admissions a ON a.evidence_version_id=v.id
+         WHERE v.id=$2::uuid AND NOT EXISTS(
+           SELECT 1 FROM symphony.evidence_disputes d WHERE d.evidence_version_id=v.id AND d.status='open')`,
+        [input.tenantId, input.evidenceVersionId],
+      );
+      if (!supported.rowCount) throw new IdentityWorkflowError('NOT_AUTHORIZED');
+      const previous = await client.query<{ id: string; authority_version: number }>(
+        `SELECT id,authority_version FROM symphony.person_enterprise_authority_versions
+          WHERE tenant_id=$1::uuid AND relationship_id=$2::uuid ORDER BY authority_version DESC LIMIT 1`,
+        [input.tenantId, input.relationshipId],
+      );
+      const version = (previous.rows[0]?.authority_version ?? 0) + 1;
+      const inserted = await client.query<{ id: string }>(
+        `INSERT INTO symphony.person_enterprise_authority_versions
+          (tenant_id,relationship_id,authority_version,authority,effective_from,effective_until,version_state,
+           evidence_version_id,authority_source,recorded_by_user_id,supersedes)
+         VALUES($1::uuid,$2::uuid,$3,$4,$5::timestamptz,$6::timestamptz,$7,$8::uuid,$9,$10::uuid,$11::uuid)
+         RETURNING id`,
+        [input.tenantId, input.relationshipId, version, input.authority, input.effectiveFrom, input.effectiveUntil ?? null,
+          input.versionState ?? 'active', input.evidenceVersionId, input.authoritySource, input.actorUserId, previous.rows[0]?.id ?? null],
+      );
+      await this.event(client, input.tenantId, input.relationshipId, 'person_enterprise_relationship',
+        input.versionState === 'revoked' ? 'PersonEnterpriseAuthorityRevoked' : 'PersonEnterpriseAuthorityRecorded', {
+          actorId: input.actorUserId, authority: input.authority, authorityVersion: version,
+          effectiveFrom: input.effectiveFrom, effectiveUntil: input.effectiveUntil ?? null,
+          evidenceVersionId: input.evidenceVersionId, authoritySource: input.authoritySource,
+          versionState: input.versionState ?? 'active', authorityVersionRecordId: inserted.rows[0]?.id,
+        });
+      return { relationshipId: input.relationshipId, authority: input.authority, authorityVersion: version,
+        effectiveFrom: input.effectiveFrom, effectiveUntil: input.effectiveUntil ?? null,
+        evidenceVersionId: input.evidenceVersionId, versionState: input.versionState ?? 'active', historyRetained: true };
+    });
+  }
+
+  async bindExistingMemberProfile(input: { tenantId: string; actorUserId: string; memberProfileId: string }): Promise<Record<string, unknown>> {
+    return this.transaction(input.tenantId, async (client) => {
+      await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [`${input.tenantId}:account-binding:${input.actorUserId}`]);
+      const profile = await client.query<{ link_id: string; person_id: string }>(
+        `SELECT l.id AS link_id,l.person_id
+           FROM symphony.user_person_links l
+           JOIN symphony.member_operating_profiles p ON p.id=$3::uuid AND p.tenant_id=l.tenant_id AND p.person_id=l.person_id
+           JOIN symphony.organization_memberships m ON m.tenant_id=p.tenant_id AND m.person_id=p.person_id
+          WHERE l.tenant_id=$1::uuid AND l.user_id=$2::uuid AND l.unlinked_at IS NULL AND m.status='active'
+          ORDER BY m.joined_at DESC LIMIT 1`,
+        [input.tenantId, input.actorUserId, input.memberProfileId],
+      );
+      const verifiedLink = profile.rows[0];
+      if (!verifiedLink) throw new IdentityWorkflowError('NOT_AUTHORIZED');
+      const current = await client.query<{
+        id: string; binding_id: string; binding_version: number; person_id: string; member_profile_id: string;
+        binding_state: 'active' | 'revoked';
+      }>(
+        `SELECT DISTINCT ON (binding_id) id,binding_id,binding_version,person_id,member_profile_id,binding_state
+           FROM symphony.identity_member_account_bindings
+          WHERE tenant_id=$1::uuid AND user_id=$2::uuid
+          ORDER BY binding_id,binding_version DESC`, [input.tenantId, input.actorUserId],
+      );
+      const active = current.rows.find((row) => row.binding_state === 'active');
+      if (active) {
+        if (active.person_id !== verifiedLink.person_id || active.member_profile_id !== input.memberProfileId) throw new IdentityWorkflowError('CONFLICT');
+        return { bindingId: active.binding_id, bindingVersion: active.binding_version, tenantId: input.tenantId,
+          userId: input.actorUserId, personId: active.person_id, memberProfileId: active.member_profile_id,
+          reusedExistingProfile: true, idempotent: true };
+      }
+      const bindingId = randomUUID();
+      await client.query(
+        `INSERT INTO symphony.identity_member_account_bindings
+          (tenant_id,binding_id,binding_version,user_person_link_id,user_id,person_id,member_profile_id,binding_state)
+         VALUES($1::uuid,$2::uuid,1,$3::uuid,$4::uuid,$5::uuid,$6::uuid,'active')`,
+        [input.tenantId, bindingId, verifiedLink.link_id, input.actorUserId, verifiedLink.person_id, input.memberProfileId],
+      );
+      await this.event(client, input.tenantId, bindingId, 'identity_member_account_binding', 'MemberAccountProfileBound', {
+        actorId: input.actorUserId, userId: input.actorUserId, personId: verifiedLink.person_id, memberProfileId: input.memberProfileId,
+      });
+      return { bindingId, bindingVersion: 1, tenantId: input.tenantId, userId: input.actorUserId,
+        personId: verifiedLink.person_id, memberProfileId: input.memberProfileId, reusedExistingProfile: true, idempotent: false };
+    });
+  }
+
+  async revokeMemberAccountBinding(input: { tenantId: string; actorUserId: string; bindingId: string }): Promise<Record<string, unknown>> {
+    return this.transaction(input.tenantId, async (client) => {
+      await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [`${input.tenantId}:account-binding:${input.actorUserId}`]);
+      const current = await client.query<{
+        id: string; binding_id: string; binding_version: number; user_id: string; person_id: string;
+        member_profile_id: string; user_person_link_id: string; binding_state: 'active' | 'revoked';
+      }>(
+        `SELECT DISTINCT ON (binding_id) id,binding_id,binding_version,user_id,person_id,member_profile_id,user_person_link_id,binding_state
+           FROM symphony.identity_member_account_bindings
+          WHERE tenant_id=$1::uuid AND user_id=$2::uuid AND binding_id=$3::uuid
+          ORDER BY binding_id,binding_version DESC`, [input.tenantId, input.actorUserId, input.bindingId],
+      );
+      const binding = current.rows[0];
+      if (!binding) throw new IdentityWorkflowError('NOT_FOUND');
+      if (binding.binding_state === 'revoked') return { bindingId: binding.binding_id, bindingVersion: binding.binding_version,
+        active: false, historyRetained: true, idempotent: true };
+      await client.query("SELECT set_config('app.actor_user_id',$1,true)", [input.actorUserId]);
+      const unlinked = await client.query<{ revoked: boolean }>(
+        'SELECT symphony.revoke_own_user_person_link($1::uuid) AS revoked', [binding.user_person_link_id],
+      );
+      if (!unlinked.rows[0]?.revoked) throw new IdentityWorkflowError('CONFLICT');
+      const version = binding.binding_version + 1;
+      const revoked = await client.query<{ id: string }>(
+        `INSERT INTO symphony.identity_member_account_bindings
+          (tenant_id,binding_id,binding_version,user_person_link_id,user_id,person_id,member_profile_id,binding_state,supersedes)
+         VALUES($1::uuid,$2::uuid,$3,$4::uuid,$5::uuid,$6::uuid,$7::uuid,'revoked',$8::uuid) RETURNING id`,
+        [input.tenantId, binding.binding_id, version, binding.user_person_link_id, input.actorUserId,
+          binding.person_id, binding.member_profile_id, binding.id],
+      );
+      await this.event(client, input.tenantId, binding.binding_id, 'identity_member_account_binding', 'MemberAccountProfileBindingRevoked', {
+        actorId: input.actorUserId, bindingVersion: version, revocationRecordId: revoked.rows[0]?.id,
+      });
+      return { bindingId: binding.binding_id, bindingVersion: version, active: false, historyRetained: true, idempotent: false };
+    });
+  }
+
   async recordCompanyGovernance(input: {
     tenantId: string; actorUserId: string; enterpriseId: string; authorityVocabulary: readonly string[];
     governanceProfile: Readonly<Record<string, unknown>>; evidenceRef: string;
   }): Promise<Record<string, unknown>> {
     return this.transaction(input.tenantId, async (client) => {
       const authorized = await client.query(
-        `SELECT 1 FROM symphony.user_person_links l
+        `SELECT COUNT(DISTINCT r.id) AS matching_relationships FROM symphony.user_person_links l
           JOIN symphony.person_enterprise_relationships r ON r.person_id=l.person_id AND r.tenant_id=l.tenant_id
           JOIN symphony.enterprise_profiles e ON e.id=r.enterprise_id AND e.tenant_id=r.tenant_id
+          JOIN LATERAL (
+            SELECT av.authority,av.effective_from,av.effective_until,av.version_state,av.evidence_version_id
+              FROM symphony.person_enterprise_authority_versions av
+             WHERE av.tenant_id=r.tenant_id AND av.relationship_id=r.id
+             ORDER BY av.authority_version DESC LIMIT 1
+          ) authority_version ON true
          WHERE l.tenant_id=$1::uuid AND l.user_id=$2::uuid AND l.unlinked_at IS NULL
            AND e.id=$3::uuid AND e.legal_form='limited_company'
-           AND r.authority IN ('director','company_secretary','authorised_representative')
-         LIMIT 1`,
-        [input.tenantId, input.actorUserId, input.enterpriseId],
+           AND authority_version.authority IN ('director','company_secretary','authorised_representative')
+           AND authority_version.version_state='active'
+           AND authority_version.effective_from <= $4::timestamptz
+           AND (authority_version.effective_until IS NULL OR $4::timestamptz < authority_version.effective_until)
+           AND EXISTS (SELECT 1 FROM symphony.evidence_admissions a WHERE a.evidence_version_id=authority_version.evidence_version_id)
+           AND NOT EXISTS (SELECT 1 FROM symphony.evidence_disputes d WHERE d.evidence_version_id=authority_version.evidence_version_id AND d.status='open')
+         `,
+        [input.tenantId, input.actorUserId, input.enterpriseId, this.now().toISOString()],
       );
-      if (authorized.rowCount !== 1) throw new IdentityWorkflowError('NOT_AUTHORIZED');
+      if (Number(authorized.rows[0]?.matching_relationships ?? 0) !== 1) throw new IdentityWorkflowError('NOT_AUTHORIZED');
       await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [`${input.tenantId}:company-governance:${input.enterpriseId}`]);
       const current = await client.query<{ version: number; id: string }>(
         `SELECT profile_version AS version,id FROM symphony.company_governance_profiles
@@ -442,15 +629,24 @@ export class PostgresIdentityWorkflowRepository {
 
   private async assertDelegatorAuthority(client: PoolClient, tenantId: string, actorUserId: string, delegatorPersonId: string): Promise<void> {
     const result = await client.query(
-      `SELECT 1 FROM symphony.user_person_links l
-        JOIN symphony.person_enterprise_relationships r
-          ON r.person_id=l.person_id AND r.tenant_id=l.tenant_id AND r.authority='owner'
-        JOIN symphony.users u ON u.id=l.user_id AND u.tenant_id=l.tenant_id
+      `SELECT COUNT(DISTINCT r.id) AS matching_relationships FROM symphony.user_person_links l
+        JOIN symphony.person_enterprise_relationships r ON r.person_id=l.person_id AND r.tenant_id=l.tenant_id
+        JOIN LATERAL (
+          SELECT av.authority,av.effective_from,av.effective_until,av.version_state,av.evidence_version_id
+            FROM symphony.person_enterprise_authority_versions av
+           WHERE av.tenant_id=r.tenant_id AND av.relationship_id=r.id
+           ORDER BY av.authority_version DESC LIMIT 1
+        ) authority_version ON true
        WHERE l.tenant_id=$1::uuid AND l.user_id=$2::uuid AND l.person_id=$3::uuid
-         AND l.unlinked_at IS NULL LIMIT 1`,
-      [tenantId, actorUserId, delegatorPersonId],
+         AND l.unlinked_at IS NULL AND authority_version.authority='owner'
+         AND authority_version.version_state='active'
+         AND authority_version.effective_from <= $4::timestamptz
+         AND (authority_version.effective_until IS NULL OR $4::timestamptz < authority_version.effective_until)
+         AND EXISTS (SELECT 1 FROM symphony.evidence_admissions a WHERE a.evidence_version_id=authority_version.evidence_version_id)
+         AND NOT EXISTS (SELECT 1 FROM symphony.evidence_disputes d WHERE d.evidence_version_id=authority_version.evidence_version_id AND d.status='open')`,
+      [tenantId, actorUserId, delegatorPersonId, this.now().toISOString()],
     );
-    if (result.rowCount !== 1) throw new IdentityWorkflowError('NOT_AUTHORIZED');
+    if (Number(result.rows[0]?.matching_relationships ?? 0) !== 1) throw new IdentityWorkflowError('NOT_AUTHORIZED');
   }
 
   private async event(client: PoolClient, tenantId: string, aggregateId: string, aggregateType: string, eventType: string, payload: Record<string, unknown>): Promise<void> {

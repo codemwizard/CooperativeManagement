@@ -7,6 +7,10 @@ export interface IdentityWorkflowInput {
   createOnboardingCase: { tenantId: string; actorUserId: string; legalForm: LegalForm; registrar: string; registrationEvidenceRef?: string; representatives?: readonly { personId: string; authoritySource: string }[]; requiredDocuments?: readonly string[]; governanceProfile?: Readonly<Record<string, unknown>> };
   registerEnterprise: { tenantId: string; actorUserId: string; personId: string; legalForm: LegalForm; registrar: string; registrationEvidenceRef: string; representatives?: readonly { personId: string; authoritySource: string }[]; governanceProfile?: Readonly<Record<string, unknown>> };
   linkPerson: { tenantId: string; actorUserId: string; personId: string; enterpriseId: string; authority: string; authoritySource: string; projectOwnerId?: string | null };
+  evaluatePersonEnterpriseAuthority: { tenantId: string; personId: string; enterpriseId: string; authority: string; evaluatedAt: string };
+  recordPersonEnterpriseAuthorityVersion: { tenantId: string; actorUserId: string; relationshipId: string; authority: string; effectiveFrom: string; effectiveUntil?: string | null; evidenceVersionId: string; authoritySource: string; versionState?: 'active' | 'revoked' };
+  bindExistingMemberProfile: { tenantId: string; actorUserId: string; memberProfileId: string };
+  revokeMemberAccountBinding: { tenantId: string; actorUserId: string; bindingId: string };
   recordCompanyGovernance: { tenantId: string; actorUserId: string; enterpriseId: string; authorityVocabulary: readonly string[]; governanceProfile: Readonly<Record<string, unknown>>; evidenceRef: string };
   recordDelegation: { tenantId: string; actorUserId: string; delegatorPersonId: string; delegateePersonId: string; scope: Readonly<Record<string, unknown>>; effectiveFrom: string; effectiveUntil: string; authoritySource: string };
   revokeDelegation: { tenantId: string; actorUserId: string; delegationId: string; authoritySource: string };
@@ -40,6 +44,21 @@ const relationshipSchema = z.object({
   authoritySource: z.string().trim().min(1).max(500),
   projectOwnerId: z.string().uuid().nullable().optional(),
 }).strict();
+const authorityEvaluationSchema = z.object({
+  personId,
+  enterpriseId: z.string().uuid(),
+  authority: z.string().trim().min(1).max(100),
+  evaluatedAt: z.string().datetime({ offset: true }),
+}).strict();
+const memberAccountBindingSchema = z.object({ memberProfileId: z.string().uuid() }).strict();
+const personEnterpriseAuthorityVersionSchema = z.object({
+  authority: z.string().trim().min(1).max(100),
+  effectiveFrom: z.string().datetime({ offset: true }),
+  effectiveUntil: z.string().datetime({ offset: true }).nullable().optional(),
+  evidenceVersionId: z.string().uuid(),
+  authoritySource: z.string().trim().min(1).max(500),
+  versionState: z.enum(['active', 'revoked']).optional(),
+}).strict();
 const claimSchema = z.object({
   profileId: z.string().uuid(), kind: z.string().trim().min(1).max(120),
   value: z.unknown(), source: z.string().trim().min(1).max(120), evidenceRef: z.string().trim().max(500).optional(),
@@ -55,6 +74,10 @@ export interface IdentityWorkflowPort {
   createOnboardingCase(input: IdentityWorkflowInput['createOnboardingCase']): Promise<Record<string, unknown>>;
   registerEnterprise(input: IdentityWorkflowInput['registerEnterprise']): Promise<Record<string, unknown>>;
   linkPerson(input: IdentityWorkflowInput['linkPerson']): Promise<Record<string, unknown>>;
+  evaluatePersonEnterpriseAuthority(input: IdentityWorkflowInput['evaluatePersonEnterpriseAuthority']): Promise<Record<string, unknown>>;
+  recordPersonEnterpriseAuthorityVersion(input: IdentityWorkflowInput['recordPersonEnterpriseAuthorityVersion']): Promise<Record<string, unknown>>;
+  bindExistingMemberProfile(input: IdentityWorkflowInput['bindExistingMemberProfile']): Promise<Record<string, unknown>>;
+  revokeMemberAccountBinding(input: IdentityWorkflowInput['revokeMemberAccountBinding']): Promise<Record<string, unknown>>;
   recordCompanyGovernance(input: IdentityWorkflowInput['recordCompanyGovernance']): Promise<Record<string, unknown>>;
   recordDelegation(input: IdentityWorkflowInput['recordDelegation']): Promise<Record<string, unknown>>;
   revokeDelegation(input: IdentityWorkflowInput['revokeDelegation']): Promise<Record<string, unknown>>;
@@ -152,6 +175,54 @@ export function createIdentityWorkflowRoutes(repository: IdentityWorkflowPort): 
         ...(parsed.data.projectOwnerId !== undefined ? { projectOwnerId: parsed.data.projectOwnerId } : {}),
       })); }
       catch (error) { return workflowError(reply, error); }
+    });
+
+    fastify.post<{ Body: unknown }>('/identity/relationships/authority-evaluations', async (request, reply) => {
+      const actor = identityActor(request);
+      if (!actor) return reply.status(401).send({ code: 'UNAUTHENTICATED' });
+      const parsed = authorityEvaluationSchema.safeParse(request.body);
+      if (!parsed.success) return reply.status(400).send({ code: 'INVALID_REQUEST' });
+      try {
+        return reply.status(200).send(await repository.evaluatePersonEnterpriseAuthority({
+          tenantId: actor.tenantId, personId: parsed.data.personId, enterpriseId: parsed.data.enterpriseId,
+          authority: parsed.data.authority, evaluatedAt: parsed.data.evaluatedAt,
+        }));
+      } catch (error) { return workflowError(reply, error); }
+    });
+
+    fastify.post<{ Params: { relationshipId: string }; Body: unknown }>('/identity/relationships/:relationshipId/authority-versions', async (request, reply) => {
+      const actor = identityActor(request);
+      if (!actor) return reply.status(401).send({ code: 'UNAUTHENTICATED' });
+      if (!z.string().uuid().safeParse(request.params.relationshipId).success) return reply.status(400).send({ code: 'INVALID_REQUEST' });
+      const parsed = personEnterpriseAuthorityVersionSchema.safeParse(request.body);
+      if (!parsed.success) return reply.status(400).send({ code: 'INVALID_REQUEST' });
+      try { return reply.status(201).send(await repository.recordPersonEnterpriseAuthorityVersion({
+        tenantId: actor.tenantId, actorUserId: actor.userId, relationshipId: request.params.relationshipId,
+        authority: parsed.data.authority, effectiveFrom: parsed.data.effectiveFrom,
+        ...(parsed.data.effectiveUntil !== undefined ? { effectiveUntil: parsed.data.effectiveUntil } : {}),
+        evidenceVersionId: parsed.data.evidenceVersionId, authoritySource: parsed.data.authoritySource,
+        ...(parsed.data.versionState !== undefined ? { versionState: parsed.data.versionState } : {}),
+      })); } catch (error) { return workflowError(reply, error); }
+    });
+
+    fastify.post<{ Body: unknown }>('/identity/account-bindings', async (request, reply) => {
+      const actor = identityActor(request);
+      if (!actor) return reply.status(401).send({ code: 'UNAUTHENTICATED' });
+      const parsed = memberAccountBindingSchema.safeParse(request.body);
+      if (!parsed.success) return reply.status(400).send({ code: 'INVALID_REQUEST' });
+      try { return reply.status(201).send(await repository.bindExistingMemberProfile({
+        tenantId: actor.tenantId, actorUserId: actor.userId, memberProfileId: parsed.data.memberProfileId,
+      })); } catch (error) { return workflowError(reply, error); }
+    });
+
+    fastify.post<{ Params: { bindingId: string }; Body: unknown }>('/identity/account-bindings/:bindingId/revocations', async (request, reply) => {
+      const actor = identityActor(request);
+      if (!actor) return reply.status(401).send({ code: 'UNAUTHENTICATED' });
+      if (!z.string().uuid().safeParse(request.params.bindingId).success) return reply.status(400).send({ code: 'INVALID_REQUEST' });
+      if (request.body && Object.keys(request.body as Record<string, unknown>).length > 0) return reply.status(400).send({ code: 'INVALID_REQUEST' });
+      try { return reply.status(201).send(await repository.revokeMemberAccountBinding({
+        tenantId: actor.tenantId, actorUserId: actor.userId, bindingId: request.params.bindingId,
+      })); } catch (error) { return workflowError(reply, error); }
     });
 
     fastify.post<{ Body: unknown }>('/identity/delegations', async (request, reply) => {

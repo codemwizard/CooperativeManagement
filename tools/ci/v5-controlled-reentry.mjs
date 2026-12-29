@@ -92,6 +92,13 @@ export function validateV5ReentryManifest(manifest, { root = process.cwd(), inve
   assert.ok(Array.isArray(manifest.candidate_paths) && manifest.candidate_paths.length > 0, 'V5 controlled re-entry must allow-list the test-only candidate paths.');
   assert.equal(new Set(manifest.candidate_paths).size, manifest.candidate_paths.length, 'V5 controlled re-entry candidate paths cannot repeat.');
   for (const candidatePath of manifest.candidate_paths) safeRepoPath(root, candidatePath, 'Test-only candidate path');
+  if (manifest.implementation_candidate_paths !== undefined) {
+    assert.ok(Array.isArray(manifest.implementation_candidate_paths) && manifest.implementation_candidate_paths.length > 0,
+      'V5 controlled re-entry implementation candidate paths must be an explicit non-empty allow-list.');
+    assert.equal(new Set(manifest.implementation_candidate_paths).size, manifest.implementation_candidate_paths.length,
+      'V5 controlled re-entry implementation candidate paths cannot repeat.');
+    for (const candidatePath of manifest.implementation_candidate_paths) safeRepoPath(root, candidatePath, 'Implementation candidate path');
+  }
   const preserved = manifest.preserved_untracked_paths ?? [];
   assert.ok(Array.isArray(preserved), 'V5 preserved untracked paths must be an array.');
   assert.equal(new Set(preserved).size, preserved.length, 'V5 preserved untracked paths cannot repeat.');

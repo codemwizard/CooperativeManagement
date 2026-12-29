@@ -72,7 +72,24 @@ export function validateV5WpStartManifest(manifest, { root = process.cwd(), inve
   const acceptedInventory = inventory ?? JSON.parse(readFileSync(path.join(root, inventoryPath), 'utf8'));
   validateV5AcceptanceInventory(acceptedInventory, root);
 
-  const inventoryOwned = acceptedInventory.scenarios.filter((item) => item.work_package === manifest.work_package);
+  const allInventoryOwned = acceptedInventory.scenarios.filter((item) => item.work_package === manifest.work_package);
+  const overlays = manifest.controlled_reentry_overlays ?? [];
+  assert.ok(Array.isArray(overlays), 'Controlled re-entry overlays must be declared as an array.');
+  const overlayIds = overlays.flatMap((overlay) => {
+    assert.ok(typeof overlay.manifest_path === 'string' && overlay.manifest_path.startsWith('tools/ci/re-entry-manifests/'),
+      'Controlled re-entry overlay must reference its Rnnn manifest namespace.');
+    const overlayPath = path.resolve(root, overlay.manifest_path);
+    assert.ok(overlayPath.startsWith(`${path.resolve(root)}${path.sep}`) && existsSync(overlayPath), 'Controlled re-entry overlay manifest is missing or unsafe.');
+    assert.ok(Array.isArray(overlay.scenario_ids) && overlay.scenario_ids.length > 0, 'Controlled re-entry overlay must declare scenario IDs.');
+    const reentryManifest = JSON.parse(readFileSync(overlayPath, 'utf8'));
+    assert.equal(reentryManifest.work_package, manifest.work_package, 'Controlled re-entry overlay names a different WP.');
+    assert.deepEqual([...reentryManifest.scenario_ids].sort(), [...overlay.scenario_ids].sort(), 'Controlled re-entry overlay and Rnnn manifest scenario scope disagree.');
+    return overlay.scenario_ids;
+  });
+  assert.equal(new Set(overlayIds).size, overlayIds.length, 'Controlled re-entry overlay scenario IDs cannot repeat.');
+  assert.ok(overlayIds.every((scenarioId) => allInventoryOwned.some((scenario) => scenario.scenario_id === scenarioId)),
+    'Controlled re-entry overlays may only exclude scenarios owned by this WP.');
+  const inventoryOwned = allInventoryOwned.filter((item) => !overlayIds.includes(item.scenario_id));
   let selected = inventoryOwned;
   if (manifest.primary_scenario_ids !== undefined || manifest.composite_scenario_ids !== undefined) {
     const primaryIds = manifest.primary_scenario_ids ?? [];

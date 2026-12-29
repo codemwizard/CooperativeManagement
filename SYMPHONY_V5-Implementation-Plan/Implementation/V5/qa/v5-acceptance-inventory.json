@@ -2204,6 +2204,62 @@
       "test_readiness": "NOT_EXECUTABLE"
     },
     {
+      "scenario_id": "AT-084",
+      "title": "AT-084 — Bind a member account to its existing member profile",
+      "primary_requirement_id": "FR-ID-012",
+      "covered_requirement_ids": [
+        "FR-ID-012",
+        "FR-ID-015",
+        "FR-ONB-001",
+        "SEC-ACC-001"
+      ],
+      "owning_qa_card": "B01",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "tags": [
+        "AT-084",
+        "FR-ID-012",
+        "FR-ID-015",
+        "FR-ONB-001",
+        "SEC-ACC-001"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
+    },
+    {
+      "scenario_id": "AT-085",
+      "title": "AT-085 — Resolve person-enterprise authority for role and evaluation time",
+      "primary_requirement_id": "FR-ID-010",
+      "covered_requirement_ids": [
+        "FR-ID-010",
+        "FR-ID-006",
+        "SEC-ACC-002"
+      ],
+      "owning_qa_card": "B03",
+      "work_package": "WP-V5-01",
+      "feature_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature"
+      ],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+      ],
+      "tags": [
+        "AT-085",
+        "FR-ID-010",
+        "FR-ID-006",
+        "SEC-ACC-002"
+      ],
+      "runner_profile": "v5-wp-01",
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
+    },
+    {
       "scenario_id": "NAT-001",
       "title": "NAT-001 — NFR-SEC-001",
       "primary_requirement_id": "NFR-SEC-001",

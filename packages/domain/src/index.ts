@@ -29,3 +29,6 @@ export { DataModeGuard } from './privacy/data-mode-guard.js';
 export type { DataMode, DataModeGuardOptions, IdentifierType, ValidationResult } from './privacy/data-mode-guard.js';
 export { LocalDevKeyProvider, PiiVaultError, createLocalDevKeyProviderFromEnv } from './privacy/key-provider.js';
 export type { KeyProvider as PiiKeyProvider, KeyProviderMetadata, LocalDevKeyProviderOptions, PiiVaultErrorCode } from './privacy/key-provider.js';
+
+export { evaluatePersonEnterpriseAuthority } from './identity/person-enterprise-authority.js';
+export type { PersonEnterpriseAuthorityVersion, PersonEnterpriseAuthorityDecisionReason } from './identity/person-enterprise-authority.js';

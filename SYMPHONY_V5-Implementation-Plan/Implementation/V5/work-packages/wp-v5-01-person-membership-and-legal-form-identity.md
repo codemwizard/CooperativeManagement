@@ -89,3 +89,14 @@ Stop if a requirement has no testable contract, if a cross-tenant source-data pa
 **Generated/revised:** 14 December 2026.  
 **Status:** DRAFT_PENDING_REVIEW.  
 **Generation/review:** Generated or revised from the supplied v2.0 baseline; static review only unless an executed check is explicitly recorded. No formal owner approval is implied.
+
+## WP-V5-01 R001 re-entry addendum
+
+R001 adds acceptance scenarios AT-084 and AT-085 under the recorded owner disposition. The pre-existing 21-scenario WP-V5-01 gate, signed exit, review, and expected-red evidence remain unchanged.
+
+| Scenario | Requirement mapping | QA card | Re-entry implementation boundary |
+|---|---|---|---|
+| AT-084 | FR-ID-012; FR-ID-015; FR-ONB-001; SEC-ACC-001 | B01 | Bind only an authenticated user who already has an active tenant-local user/person link and membership profile. Retries reuse one binding. Revocation appends a binding version. This slice does not create a person, membership, profile, enterprise, tenant, invitation, recovery flow, or identity proof. |
+| AT-085 | FR-ID-010; FR-ID-006; SEC-ACC-002 | B03 | Add append-only role/effective-period versions linked to an admitted evidence version in the same tenant. Resolve by requested role and evaluation time. Revoked, future, expired, disputed, unsupported, or multiple matching relationships deny access. |
+
+The repository now uses the effective authority resolver for company-governance writes and delegation issuance. The migration uses forced tenant RLS, composite tenant FKs, exact evidence-version linkage, and application insert-only grants. R001 regression and independent-review evidence must be recorded under the R001 namespaces.

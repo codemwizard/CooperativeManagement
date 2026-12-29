@@ -8,6 +8,7 @@ import { validateV5WpStartManifest } from './v5-wp-start-gate.mjs';
 import { runV5WorkPackage } from './v5-bdd-runner.mjs';
 import { verifyDevelopmentEvidenceStore } from './v5-s3-evidence-store.mjs';
 import { resolveV5ReentryManifestPath, validateV5ReentryManifest, v5ReentryEvidencePaths } from './v5-controlled-reentry.mjs';
+import { parseGitPorcelainPaths } from './git-status-paths.mjs';
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -47,8 +48,7 @@ function candidateIdentity(reentryManifest) {
     const allowedFiles = new Set(reentryManifest.candidate_paths);
     const allowedPreserved = reentryManifest.preserved_untracked_paths ?? [];
     assert.ok(allowedFiles.size > 0, 'Controlled re-entry manifest must list the exact test-only candidate paths.');
-    const changed = execFileSync('git', ['status', '--porcelain=v1', '--untracked-files=all'], { cwd: root, encoding: 'utf8' })
-      .split(/\r?\n/).filter(Boolean).map((line) => line.slice(3).replaceAll('\\', '/'));
+    const changed = parseGitPorcelainPaths(execFileSync('git', ['status', '--porcelain=v1', '-z', '--untracked-files=all'], { cwd: root, encoding: 'utf8' }));
     const unexpected = changed.filter((relativePath) => !allowedFiles.has(relativePath)
       && !allowedPreserved.some((preserved) => relativePath === preserved || relativePath.startsWith(`${preserved.replace(/\/$/, '')}/`)));
     assert.deepEqual(unexpected, [], `Controlled re-entry candidate has unaccounted worktree changes: ${unexpected.join(', ')}`);

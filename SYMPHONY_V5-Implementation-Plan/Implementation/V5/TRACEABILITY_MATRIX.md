@@ -194,3 +194,12 @@ The feature file set is the 17 lowercase card files listed in the Greenfield gui
 **Generated/revised:** 14 December 2026.  
 **Status:** DRAFT_PENDING_REVIEW.
 **Generation/review:** Generated from the 148 PRS matrix rows and WP/module mapping; proposed target paths have not been implemented or independently approved.
+
+## Controlled re-entry R001: AT-084 and AT-085
+
+R001 is a post-exit overlay on WP-V5-01. It retains the original accepted candidate and closeout evidence while adding test-first implementation evidence in the R001 namespace. Canonical ownership stays with WP-V5-01 (AT-084/B01 and AT-085/B03).
+
+- AT-084 binds an authenticated account only through an existing same-tenant account/person link and active membership profile. Binding retry is idempotent; revocation is versioned and preserves history. No new person, member, legal enterprise or tenant is provisioned.
+- AT-085 versions role-based enterprise authority by effective period and exact admitted evidence version. Resolution at a requested time denies future, expired, revoked, unsupported, disputed and conflicting authority. Company governance and delegation issuance consume this resolver.
+- Migration 0093 adds forced RLS and tenant constraints. The app role cannot update/delete history rows. Existing evidence-version immutability and evidence admission/dispute records remain authoritative.
+- Scope and acceptance evidence are tracked in `qa/wp-v5-01-r001-reentry-scope.md` and `tools/ci/re-entry-manifests/wp-v5-01-r001.json`. No original WP01 gate evidence is overwritten.

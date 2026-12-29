@@ -6,6 +6,7 @@ import {
   type AuthorityDelegation, type LegalForm, type MemberClaim,
 } from '@symphony/domain';
 import type { IdentityWorkflowInput, IdentityWorkflowPort } from '../../../../../apps/api/src/routes/identity-workflows.js';
+import { evaluatePersonEnterpriseAuthority, type PersonEnterpriseAuthorityVersion } from '../../../../../packages/domain/src/identity/person-enterprise-authority.js';
 
 /** Scenario-local synthetic state. HTTP/API acceptance uses real route and domain behavior;
  * PostgreSQL/RLS behavior is verified separately by repository integration tests. */
@@ -15,6 +16,32 @@ export class SyntheticIdentityWorkflowRepository implements IdentityWorkflowPort
   readonly relationships = new Map<string, { personId: string; enterpriseId: string; authority: string }>();
   readonly claims = new Map<string, MemberClaim>();
   readonly delegations = new Map<string, AuthorityDelegation>();
+  readonly authorityVersions: PersonEnterpriseAuthorityVersion[] = [];
+  readonly bindings = new Map<string, { bindingId: string; memberProfileId: string; bindingVersion: number; active: boolean }>();
+
+  async evaluatePersonEnterpriseAuthority(input: IdentityWorkflowInput['evaluatePersonEnterpriseAuthority']) {
+    return evaluatePersonEnterpriseAuthority({ authority: input.authority, evaluatedAt: input.evaluatedAt, versions: this.authorityVersions });
+  }
+
+  async bindExistingMemberProfile(input: IdentityWorkflowInput['bindExistingMemberProfile']) {
+    const existing = this.bindings.get(input.actorUserId);
+    if (existing?.active && existing.memberProfileId !== input.memberProfileId) throw Object.assign(new Error('CONFLICT'), { code: 'CONFLICT' });
+    const binding = existing?.active ? existing : { bindingId: randomUUID(),
+      memberProfileId: input.memberProfileId, bindingVersion: (existing?.bindingVersion ?? 0) + 1, active: true };
+    this.bindings.set(input.actorUserId, binding);
+    return { bindingId: binding.bindingId, bindingVersion: binding.bindingVersion, tenantId: input.tenantId,
+      userId: input.actorUserId, personId: '00000000-0000-4000-8000-000000000301', memberProfileId: binding.memberProfileId,
+      reusedExistingProfile: true, idempotent: Boolean(existing?.active) };
+  }
+
+  async revokeMemberAccountBinding(input: IdentityWorkflowInput['revokeMemberAccountBinding']) {
+    const entry = [...this.bindings.entries()].find(([, binding]) => binding.bindingId === input.bindingId);
+    if (!entry) throw Object.assign(new Error('NOT_FOUND'), { code: 'NOT_FOUND' });
+    const [userId, binding] = entry;
+    if (userId !== input.actorUserId) throw Object.assign(new Error('NOT_AUTHORIZED'), { code: 'NOT_AUTHORIZED' });
+    if (binding.active) this.bindings.set(userId, { ...binding, active: false, bindingVersion: binding.bindingVersion + 1 });
+    return { bindingId: binding.bindingId, bindingVersion: binding.bindingVersion + (binding.active ? 1 : 0), active: false, historyRetained: true };
+  }
 
   async createOnboardingCase(input: IdentityWorkflowInput['createOnboardingCase']) {
     const ready = Boolean(input.registrationEvidenceRef && input.representatives?.length);

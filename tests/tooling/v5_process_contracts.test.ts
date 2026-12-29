@@ -8,10 +8,15 @@ import { buildV5CucumberArgs, checkV5WorkPackageReadiness, resolveV5ExecutionSce
 import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot, v5WpPostGateMode } from '../../tools/ci/v5-wp-start-gate.mjs';
 import { extractCanonicalDecisionEntries, validateDecisionHistory, validateDecisionTracker } from '../../tools/ci/v5-decision-tracker.mjs';
 import { validateV5ReentryManifest, v5ReentryEvidencePaths } from '../../tools/ci/v5-controlled-reentry.mjs';
+import { parseGitPorcelainPaths } from '../../tools/ci/git-status-paths.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 describe('V5 process acceptance inventory', () => {
+  it('parses NUL-delimited Git status paths with spaces without treating them as quoted text', () => {
+    expect(parseGitPorcelainPaths('?? Prototype-Remediation-Directive-v1.1/Prototype/docs/Business/COST BREAKDOWN.pdf\0 M tools/ci/runner.mjs\0'))
+      .toEqual(['Prototype-Remediation-Directive-v1.1/Prototype/docs/Business/COST BREAKDOWN.pdf', 'tools/ci/runner.mjs']);
+  });
   it('accounts for every scenario while exposing only explicitly mapped executable steps', () => {
     const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
     const validated = validateV5AcceptanceInventory(inventory, root);
@@ -20,10 +25,14 @@ describe('V5 process acceptance inventory', () => {
     expect(inventory.scenarios.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id).sort()).toEqual([
       'AT-001', 'AT-002', 'AT-003', 'AT-004', 'AT-005', 'AT-006', 'AT-007', 'AT-008', 'AT-009', 'AT-010', 'AT-011', 'AT-012', 'AT-014', 'AT-015', 'AT-017', 'AT-018', 'AT-020', 'AT-021', 'AT-023', 'AT-024',
       'AT-025', 'AT-026', 'AT-027', 'AT-028', 'AT-029', 'AT-030', 'AT-031', 'AT-032', 'AT-033', 'AT-034', 'AT-035', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040', 'AT-047', 'AT-049', 'AT-050', 'AT-056',
-      'AT-057', 'AT-058', 'AT-059', 'AT-062', 'AT-078', 'AT-081',
+      'AT-057', 'AT-058', 'AT-059', 'AT-062', 'AT-078', 'AT-081', 'AT-084', 'AT-085',
     ]);
-    const wp01 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-01');
+    const wp01Gate = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-01.json'), 'utf8'));
+    const wp01PrimaryIds = wp01Gate.scenario_contracts.map((item: { scenario_id: string }) => item.scenario_id);
+    const wp01 = inventory.scenarios.filter((scenario: { scenario_id: string }) => wp01PrimaryIds.includes(scenario.scenario_id));
     expect(wp01.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')).toBe(true);
+    expect(inventory.scenarios.filter((scenario: { scenario_id: string }) => ['AT-084', 'AT-085'].includes(scenario.scenario_id))
+      .every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')).toBe(true);
     const wp02 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-02');
     expect(wp02).toHaveLength(9);
     expect(wp02.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE')).toHaveLength(7);
@@ -157,7 +166,9 @@ describe('V5 process acceptance inventory', () => {
   it('keeps WP-V5-01 full scope while selecting only AT-001 for the pre-change red candidate', () => {
     const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
     const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-01.json'), 'utf8'));
-    const allWpScenarios = inventory.scenarios.filter((item: { work_package: string }) => item.work_package === 'WP-V5-01');
+    expect(manifest.controlled_reentry_overlays).toEqual([{ manifest_path: 'tools/ci/re-entry-manifests/wp-v5-01-r001.json', scenario_ids: ['AT-084', 'AT-085'] }]);
+    const primaryIds = manifest.scenario_contracts.map((item: { scenario_id: string }) => item.scenario_id);
+    const allWpScenarios = inventory.scenarios.filter((item: { scenario_id: string }) => primaryIds.includes(item.scenario_id));
     const selection = buildV5CucumberArgs(inventory, 'WP-V5-01', 'artifacts/v5/wp-v5-01/cucumber-report.json', {
       expectedRed: true,
       scenarioIds: manifest.expected_red.scenario_ids,

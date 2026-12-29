@@ -49,6 +49,8 @@ const contracts: Record<string, AcceptanceContract> = {
   'AT-058': { method: 'POST', path: '/onboarding/cases', status: 201, expectedFields: ['caseId', 'legalForm', 'competentRegistrar', 'pacraRequired'], expectedValues: { pacraRequired: false } },
   'AT-062': { method: 'GET', path: `/projects/${projectFixtureIds.memberOwnedProject}/workspace`, status: 200, expectedFields: ['projectId', 'ownerKind', 'ownerProfileId', 'cooperativeOwnership', 'workspaceAccess'], expectedValues: { ownerKind: 'member', cooperativeOwnership: false, workspaceAccess: 'read_only' } },
   'AT-081': { method: 'POST', path: '/onboarding/cases', status: 201, expectedFields: ['caseId', 'authorisedRepresentatives', 'governanceProfile', 'tenantProvisioned', 'requiredChecksComplete'], expectedValues: { tenantProvisioned: true, requiredChecksComplete: true } },
+  'AT-084': { method: 'POST', path: '/identity/account-bindings', status: 201, expectedFields: ['tenantId', 'userId', 'personId', 'memberProfileId', 'bindingId', 'bindingVersion', 'reusedExistingProfile'], expectedValues: { reusedExistingProfile: true } },
+  'AT-085': { method: 'POST', path: '/identity/relationships/authority-evaluations', status: 200, expectedFields: ['authorized', 'relationshipId', 'authority', 'evaluatedAt', 'evidenceVersionId', 'reason'], expectedValues: { authorized: true, authority: 'director' } },
 };
 
 interface IdentityWorld extends World {
@@ -99,6 +101,9 @@ Before(function (this: IdentityWorld, { pickle, gherkinDocument }) {
   workflowFixture.people.add(ids.person);
   workflowFixture.enterprises.set(ids.enterprise, { legalForm: 'limited_company', legalPerson: true });
   workflowFixture.relationships.set('fixture-owner', { personId: ids.delegator, enterpriseId: ids.enterprise, authority: 'owner' });
+  if (this.scenarioId === 'AT-085') workflowFixture.authorityVersions.push({ relationshipId: 'fixture-director', authority: 'director',
+    effectiveFrom: '2026-01-01T00:00:00.000Z', effectiveUntil: '2027-01-01T00:00:00.000Z', revokedAt: null,
+    evidenceVersionId: '00000000-0000-4000-8000-000000000309', evidenceSupported: true, evidenceDisputed: false });
   for (const claimScenario of ['AT-015', 'AT-023']) {
     const claimId = claimScenario === 'AT-023' ? ids.reviewClaim : ids.claim;
     const claim = selfAttestClaim({ id: claimId, kind: 'livestock_count', value: 12,
@@ -172,6 +177,8 @@ Before(function (this: IdentityWorld, { pickle, gherkinDocument }) {
     'AT-058': { legalForm: 'ngo', registrar: 'competent_non_profit_registrar', requiredDocuments: ['certificate_of_registration', 'constitution'] },
     'AT-062': {},
     'AT-081': { legalForm: 'cooperative', registrar: 'competent_cooperative_registrar', registrationEvidenceRef: 'SYN-COOP-REG-2026-0008', representatives: [{ personId: ids.person, authoritySource: 'synthetic_cooperative_resolution_081' }], requiredDocuments: ['registration_certificate', 'initial_governance_resolution'], governanceProfile: { initialAuthority: 'cooperative_board', status: 'synthetic_pending_validation' } },
+    'AT-084': { memberProfileId: ids.profile },
+    'AT-085': { personId: ids.person, enterpriseId: ids.enterprise, authority: 'director', evaluatedAt: '2026-12-16T12:00:00.000Z' },
   };
   this.payload['scenarioBody'] = this.contract.path === '/memberships'
     ? { tenantId: this.payload['tenantId'], actorId: this.payload['actorId'], organizationId: this.payload['organizationId'], evidenceRef: this.payload['evidenceRef'] }
@@ -258,6 +265,31 @@ defineStep(/(.+)/, async function (this: IdentityWorld, text: string) {
         headers: { 'x-synthetic-tenant': ids.observationTenant } });
       assert.equal(recipientWorkspace.statusCode, 200, 'AT-028: authorized recipient workspace can read its own projection copy.');
       assert.deepEqual((recipientWorkspace.json() as { observations: Record<string, unknown>[] }).observations[0]?.['ownershipClass'], 'independent_enterprise_project');
+    }
+    if (this.scenarioId === 'AT-085' && this.response.statusCode === 200) {
+      const future = await this.app.inject({ method: 'POST', url: this.contract.path,
+        payload: { ...this.payload['scenarioBody'], evaluatedAt: '2028-01-01T00:00:00.000Z' }, headers: syntheticHeaders() });
+      assert.deepEqual((future.json() as Record<string, unknown>).reason, 'no_effective_authority',
+        'AT-085: future or expired authority must fail closed at the requested evaluation time.');
+      const wrongRole = await this.app.inject({ method: 'POST', url: this.contract.path,
+        payload: { ...this.payload['scenarioBody'], authority: 'owner' }, headers: syntheticHeaders() });
+      assert.deepEqual((wrongRole.json() as Record<string, unknown>).authorized, false,
+        'AT-085: authority for another role must not authorize the requested action.');
+    }
+    if (this.scenarioId === 'AT-084' && this.response.statusCode === 201) {
+      const first = this.response.json() as Record<string, unknown>;
+      const retry = await this.app.inject({ method: 'POST', url: this.contract.path,
+        payload: this.payload['scenarioBody'], headers: syntheticHeaders() });
+      assert.equal(retry.statusCode, 201, 'AT-084: repeating an account/profile binding must succeed idempotently.');
+      const retried = retry.json() as Record<string, unknown>;
+      assert.equal(retried['bindingId'], first['bindingId'], 'AT-084: a retry must reuse the same account binding.');
+      assert.equal(retried['idempotent'], true, 'AT-084: a retry is reported as idempotent.');
+      const revoked = await this.app.inject({ method: 'POST', url: `/identity/account-bindings/${String(first['bindingId'])}/revocations`,
+        payload: {}, headers: syntheticHeaders() });
+      assert.equal(revoked.statusCode, 201, 'AT-084: the account holder can revoke future profile access.');
+      const revokedBody = revoked.json() as Record<string, unknown>;
+      assert.equal(revokedBody['active'], false);
+      assert.equal(revokedBody['historyRetained'], true);
     }
     if (this.scenarioId === 'AT-062' && this.response.statusCode === 200) {
       const attempt = await this.app.inject({ method: 'POST', url: `/projects/${projectFixtureIds.memberOwnedProject}/assignments`,
