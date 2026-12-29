@@ -47,6 +47,7 @@
     "verify:v5:wp03-scope": "node tools/ci/verify_v5_wp03_scope.mjs",
     "verify:v5:wp04-scope": "node tools/ci/verify_v5_wp04_scope.mjs",
     "verify:v5:evidence": "node tools/ci/verify_v5_evidence.mjs",
+    "verify:v5:reconciliation-bootstrap": "node tools/ci/verify_v5_reconciliation_bootstrap.mjs",
     "verify:v5:runner-wiring": "node tools/ci/verify_v5_runner_wiring.mjs",
     "verify:v5:wp-start": "node tools/ci/verify_v5_wp_start.mjs",
     "run:v5:expected-red": "node tools/ci/run_v5_expected_red.mjs",
