@@ -1,3 +1,15 @@
+## V5 reconciliation task bootstrap (mandatory)
+
+For any task involving V5 implementation planning, stakeholder/competitor reconciliation, evidence or requirement reconciliation, carry-forwards, WP re-entry, AT-077, or AT-084–AT-090, first read the tracked bootstrap package at [`docs/agent-bootstrap/v5-reconciliation/README.md`](docs/agent-bootstrap/v5-reconciliation/README.md) and the complete v1.1 directive linked there. This scope-specific bootstrap supplements the instructions below; it does not replace the active V5 governance, WP closeout, or evidence processes.
+
+Before editing, perform the directive's Stage 0 read-only baseline: record repository root, branch, `HEAD` and tree, worktree state including untracked files, current WP, and the exact signed exit/review/manifest/CI evidence. Treat the active repository and its candidate-bound evidence as authoritative; treat the reconciliation snapshot only as proposed input. Produce the required path and compatibility disposition, then stop before implementation changes until the Stage 0 result is reviewable.
+
+Do not copy the supplied `Prototype/` subtree wholesale, overwrite historical or signed records, silently reopen a closed WP, change scenario ownership, or infer owner approval. For post-exit changes, prepare a carry-forward/re-entry decision and wait for recorded owner/governance disposition before code or canonical-scope changes. Preserve pre-existing user changes and untracked files. **Do not push to GitHub; local commits only.**
+
+If a required source, candidate-bound evidence, validator, or approval is missing or contradictory, report the precise gap and stop at the corresponding gate. Do not mark a scenario implemented/executable/passed or a WP accepted without fresh evidence for the exact candidate.
+
+---
+
 > **V4 NOTE (4 November 2026):** A database-driven V4 workspace is being built alongside this legacy prototype in `packages/` and `apps/`. The statements below ("no real backend", "static deploy", "zero-network") apply to this **legacy prototype only** (`src/`, `data/`, `tests/`). The V4 workspace is governed by `Implementation-Plan-V4/` documents and ADR-001–ADR-021 in `DECISIONS.md`. The V4 workspace is quarantined from this legacy app (ADR-007): neither imports from the other.
 
 # AGENT.md: Symphony Interactive Prototype
