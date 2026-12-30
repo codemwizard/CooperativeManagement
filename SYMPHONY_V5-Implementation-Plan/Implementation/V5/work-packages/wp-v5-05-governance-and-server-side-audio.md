@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Current lifecycle:** CANDIDATE_FROZEN on `120ac20e137d3ce065b9c472695e9d798230e7a8`; local runtime checks pass. Formal development exit is pending an exact-candidate independent review and hosted CI evidence. This lifecycle note does not approve the draft BRD/PRS/SDD or separate provider, privacy, QA/UAT, pilot or release gates.
+- **Current lifecycle:** Original candidate `120ac20e137d3ce065b9c472695e9d798230e7a8` passed local runtime checks. Hosted test-only candidate `b3e4a26cff3ad5bec4a3d02abbdf73b6a0a88f2f` exposed an evidence-store setup gap (AT-067/068 returned 503); an ephemeral SeaweedFS service and signed bucket readiness check are now in the CI workflow, and the corrected candidate still needs hosted verification. Formal development exit, exact-candidate review and owner decision remain pending. This lifecycle note does not approve the draft BRD/PRS/SDD or separate provider, privacy, QA/UAT, pilot or release gates. See [runtime validation](../../../../evidence/v5/wp-v5-05/runtime-validation.md) and the [UAT/QA-to-Staging Readiness Register](../UAT_QA_TO_STAGING_READINESS_REGISTER.md).
 - **Serial order:** 6 of 9
 - **Primary QA cards:** G01
 - **Dependencies:** WP-V5-01; WP-V5-04

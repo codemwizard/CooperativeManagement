@@ -1,6 +1,6 @@
 # WP-V5-05 implementation closeout status
 
-**Lifecycle:** candidate frozen; formal development exit is pending.
+**Lifecycle:** original implementation candidate frozen; hosted CI exposed an evidence-store environment gap. A follow-up CI correction is in progress and has not yet been frozen as a new candidate. Formal development exit remains pending.
 
 **Candidate:** `120ac20e137d3ce065b9c472695e9d798230e7a8`
 **Tree:** `f1adc298b7e938a8f9667a6bfb4fea44bd4d5513`
@@ -18,6 +18,8 @@
 
 The existing independent review recommends candidate freeze, but its record identifies the reviewed state as an uncommitted working tree and does not name this candidate SHA. That review record is preserved unchanged. An independent reviewer must inspect this exact candidate and update the review through their own process.
 
-Hosted CI has not run because this candidate is local and no push was performed. The owner exit decision is therefore pending; WP-V5-06 remains held. This record does not change the accepted AT-080 pre-implementation expected-red evidence.
+Hosted CI did run on test-only candidate `b3e4a26cff3ad5bec4a3d02abbdf73b6a0a88f2f` against base `dc6a81202e4141dc090d2f5296248583c71548be`. Five of seven WP-V5-05 scenarios passed; AT-067 and AT-068 failed because the `v5-wp-start` job lacked an S3-compatible evidence store. The CI workflow remediation is recorded in [runtime validation](../../../evidence/v5/wp-v5-05/runtime-validation.md); the exact-candidate hosted rerun is still pending. The owner exit decision remains pending, and WP-V5-06 remains held. This record does not change the accepted AT-080 pre-implementation expected-red evidence.
+
+Persistent UAT/QA and staging evidence-store setup is tracked separately in the [UAT/QA-to-Staging Readiness Register](UAT_QA_TO_STAGING_READINESS_REGISTER.md). No staging bucket is provisioned by the CI remediation.
 
 The production audio provider remains unselected. The test processor is synthetic, and provider/residency/retention/accuracy/pricing approvals remain separate gates.

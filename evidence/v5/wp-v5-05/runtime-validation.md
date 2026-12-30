@@ -1,6 +1,6 @@
 # WP-V5-05 runtime implementation validation
 
-Status: candidate frozen at `120ac20e137d3ce065b9c472695e9d798230e7a8` (tree `f1adc298b7e938a8f9667a6bfb4fea44bd4d5513`); local runtime validation passed. Formal development exit remains pending exact-candidate independent review and hosted CI evidence.
+Status: original implementation candidate `120ac20e137d3ce065b9c472695e9d798230e7a8` (tree `f1adc298b7e938a8f9667a6bfb4fea44bd4d5513`) passed local runtime validation. Hosted CI later exposed an evidence-store environment gap; its workflow correction is being prepared on the feature branch and is not yet frozen as a new candidate. Formal development exit remains pending exact-candidate review and hosted CI evidence.
 
 ## Implemented runtime slices
 
@@ -35,3 +35,11 @@ The accepted AT-080 test-only expected-red evidence remains pinned to its pre-im
 3. Update the implementation status and exit evidence only after those records are complete.
 
 No GitHub push has been performed.
+
+## Hosted CI evidence-store remediation
+
+The retained hosted CI artifact at `CI-Results/Remediation/wp-v5-05_CI-Fail-2` records test-only candidate `b3e4a26cff3ad5bec4a3d02abbdf73b6a0a88f2f` against base `dc6a81202e4141dc090d2f5296248583c71548be`: five of seven WP-V5-05 scenarios passed; AT-067 and AT-068 received HTTP 503 on original-audio upload. The hosted `v5-wp-start` job had PostgreSQL but no configured S3-compatible evidence store. The API therefore rejected the object-store upload before creating either audio job.
+
+The CI workflow now starts an ephemeral SeaweedFS S3 service with a test-only candidate bucket and credentials, and waits for a signed bucket check before the WP start gate and BDD runner. This service is isolated to the GitHub Actions job; it does not provision a UAT, QA or staging bucket. Local verification of the workflow and process contracts is recorded by the current change, but the fix still requires a hosted rerun. Do not mark WP-V5-05 exit accepted from these local checks.
+
+Future persistent UAT/QA and staging object-store setup is tracked separately in [the UAT/QA-to-Staging Readiness Register](../../../SYMPHONY_V5-Implementation-Plan/Implementation/V5/UAT_QA_TO_STAGING_READINESS_REGISTER.md). It is not a new acceptance scenario or a CF-EG item.

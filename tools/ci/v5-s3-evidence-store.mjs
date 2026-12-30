@@ -116,11 +116,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const [operation, first, second] = process.argv.slice(2);
   const action = operation === 'init'
     ? initializeDevelopmentBuckets()
+    : operation === 'check'
+      ? verifyDevelopmentEvidenceStore()
     : operation === 'put'
     ? uploadAndVerifyEvidence({ filePath: first, objectKey: second })
     : operation === 'get'
       ? retrieveAndVerifyEvidence({ objectKey: first, outputPath: second })
-      : Promise.reject(new Error('Usage: node tools/ci/v5-s3-evidence-store.mjs init | put <file> <object-key> | get <object-key> <output-file>'));
+      : Promise.reject(new Error('Usage: node tools/ci/v5-s3-evidence-store.mjs check | init | put <file> <object-key> | get <object-key> <output-file>'));
   action.then((result) => console.log(JSON.stringify(result))).catch((error) => {
     console.error(error.message);
     process.exitCode = 1;
