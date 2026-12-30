@@ -75,4 +75,20 @@ Scenario: AT-040 — Evidence export supports independent checking
   Then the package contains the selected evidence versions, provenance, custody, integrity metadata, scope and limitations
   And import/verify outside the source application and reconcile the manifest.
 
+@AT-086 @FR-EVD-001 @FR-EVD-002 @FR-ID-012 @NFR-OFF-001 @NFR-REL-001
+Scenario: AT-086 — Evidence acquisition resumes safely and finalizes an immutable version
+  Given an authorised tenant actor and a synthetic evidence object with a declared SHA-256 digest
+  When the actor opens a resumable evidence acquisition session
+  Then the API creates a tenant-bound upload session with a stable idempotency key and staging reference
+  And retrying the same idempotency key returns the same session
+  When the actor uploads and finalizes the complete evidence object
+  Then the API verifies its digest and records one immutable evidence version with custody evidence
+
+@AT-087 @FR-EVD-006 @SEC-ACC-001 @SEC-ACC-002 @SEC-ACC-005
+Scenario: AT-087 — Evidence actions require exact version and purpose authority
+  Given an actor with a mandate scoped to one evidence item and version
+  When the actor evaluates a verification action for its declared assurance purpose
+  Then only an active mandate matching tenant, item, version, action, purpose and validity authorizes it
+  And a changed version, action or purpose is denied
+
 # Provenance: Symphony V5 v2.0 draft PRS/SDD and master traceability matrix; generated/revised 14 December 2026; DRAFT_PENDING_REVIEW; specification only, not test execution evidence.

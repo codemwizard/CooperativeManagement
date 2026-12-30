@@ -1,37 +1,23 @@
-# WP-V5-04 controlled re-entry R001 readiness
+# WP-V5-04 R001 active implementation record
 
-**Disposition:** Owner-authorized; preparation recorded; R001 cycle is not yet opened.  
-**Predecessor:** WP-V5-01 R001 is accepted. Its hosted CI evidence is run `52664040276`, commit `a9317bfc8e25cc839101f791b4306c7565cbd6b5`, with 23/23 WP-V5-01 scenarios passed. The WP-V5-01 R001 start-gate exception remains recorded as skipped/not passed.  
-**Next work location:** A new WP-V5-04 feature branch worktree after the owner pushes the reviewed documentation commit. Do not use `main` or the WP-V5-01 branch for implementation.
+**Lifecycle:** `IMPLEMENTING` under owner-authorized controlled re-entry. This record supersedes the pre-start readiness checklist formerly stored at this path.
 
-This readiness note layers a new remediation cycle over the accepted WP-V5-04 closeout. It does not modify the original WP-V5-04 exit, review, expected-red evidence, or closeout artifacts. The historical WP-V5-04 dry-run and closeout remain evidence for their original candidates only. The active re-entry lifecycle and artifacts will be recorded under `evidence/v5/wp-v5-04/re-entry/r001/` after the new worktree is prepared.
+**Preserved predecessor:** WP-V5-04 accepted closeout candidate `41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae`; the AT-016 exception remains under CF-EG-09. R001 layers remediation over that closeout and does not amend its signed evidence.
 
-## Re-entry scope to reconcile
+## R001 gate state
 
-The owner-authorized scope is AT-086 and AT-087, plus an explicit accepted/deferred/rejected disposition for each existing carry-forward CF-EG-01 through CF-EG-06. Existing source IDs and WP ownership remain canonical. AT-016's accepted WP-V5-04 exception under CF-EG-09 remains unchanged; WP-V5-07 retains its provider-tenant exchange assignment and WP-V5-04 retains integrated AT-016 primary acceptance ownership.
+- Owner authorization and AT-086/087 plus CF-EG-01–06 reconciliation are recorded in `evidence/v5/wp-v5-04/re-entry/r001/`.
+- The test-only AT-086 expected-red failed on its declared behavior assertion. Its report, result, summary and pointer were uploaded and retrieved with digest verification. The R001 manifest records the exact evidence hashes.
+- The R001 start gate passed and reran its declared regression commands before implementation.
+- Product implementation is in `tools/ci/re-entry-manifests/wp-v5-04-r001.json` under `implementation_candidate_paths`.
+- All 11 executable WP-V5-04 Cucumber scenarios pass against the isolated PostgreSQL test database and local SeaweedFS. AT-016 remains the separate approved CF-EG-09 exception. AT-086 covers resumable chunks, idempotency, conflicting writes, server digest, mismatch quarantine, immutable version registration and custody records. AT-087 covers exact active mandate scope, altered scope denial, expiry, revocation and append-only decision audit.
+- The five R001 tenant tables are now recorded in the active tenant and purge inventories. The frozen WP1.5 policy manifest remains unchanged; a separate R001 policy overlay and the expanded restricted-role integration check cover exact RLS expressions, policy roles and grants. Migration `0100_wp_v5_04_r001_tenant_policy_inventory_alignment.sql` applies the canonical admission policy names and includes the migration owner under forced RLS.
+- The full isolated PostgreSQL database gate passes: 21 test files passed, 1 skipped; 117 tests passed, 6 skipped. The full WP-V5-04 runner and focused R001 runner also pass against local PostgreSQL and SeaweedFS (11/11 WP04 scenarios; 2/2 R001 scenarios).
+- API typecheck passes. The API suite passes 22 files, with 80 tests passed and 1 skipped; the phase-routing suite passes 51 tests. V5 inventory, WP-V5-04 scope, runner wiring, CI manifests, process docs, bootstrap and R001 manifest validators pass.
+- R001 remains `IMPLEMENTING`. The current local acceptance result is not independent review, hosted CI, frozen-candidate approval or an owner exit decision.
 
-| Carry-forward | Required review and contract decision before scope freeze | Existing scenario anchors |
-|---|---|---|
-| CF-EG-01 claim-level assurance profile | Separate item assurance from claim/use assessment; preserve exact versions, criteria, limitations, and reassessment history. | AT-016, AT-024, AT-020, AT-040 |
-| CF-EG-02 claim/evidence relationships | Define support/challenge links to exact propositions and versions; preserve derived lineage and contradictions. | AT-017, AT-018, AT-036, AT-040 |
-| CF-EG-03 source independence/dependency | Define how common-origin records are prevented from counting as independent corroboration; preserve unknown dependencies as unknown. | AT-016, AT-024, AT-036 |
-| CF-EG-04 sufficiency/materiality/intended use | Preserve criteria identity/version and distinguish mandatory evidence from context without inventing universal thresholds. | AT-016, AT-024, AT-039 |
-| CF-EG-05 verifier governance | Keep competence scope, credential status, mandate, engagement scope, conflicts, and exact-version findings distinct. | AT-016, AT-024, AT-038 |
-| CF-EG-06 contradiction and uncertainty | Preserve challenged/superseded records, findings, and residual uncertainty; correction does not itself resolve a dispute. | AT-018, AT-036, AT-037, AT-039 |
+## Next gates
 
-These are review prompts, not approved implementation contracts. Before product changes, Architecture and QA must record each item’s disposition, exact requirement/AT/NAT links, boundary behavior, evidence oracle, reviewer, and any unresolved decision or interim restriction. Any new or materially expanded acceptance assertion requires the canonical inventory and QA governance update before it can count toward acceptance. AT-086/087 are currently absent from the active inventory; the scope reconciliation must resolve their canonical mapping before test implementation or acceptance claims.
+The complete executable WP-V5-04 acceptance set, full isolated database gate and targeted tooling/API checks have passed locally. Run the remaining CI regression commands on the exact candidate, freeze it, publish and retrieve review evidence, obtain independent Architecture and QA review of that SHA, then record the owner exit decision. Keep WP-V5-05 held until R001 exits and WP-V5-05 passes its own scope reconciliation and start gate.
 
-## Required R001 cycle sequence
-
-1. Create a new WP-V5-04 feature branch worktree from the pushed, reviewed baseline. Verify branch, base SHA, clean worktree, bootstrap hashes, and current WP status. Do not work on `main`.
-2. Record cycle authorization and prior accepted exit in `evidence/v5/wp-v5-04/re-entry/r001/authorization.md`. Create the cycle manifest using the controlled re-entry process; pin scope, candidate paths, prior exit SHA, reviewer roles, regression commands, and preserved untracked paths. Do not alter the old WP-V5-04 exit manifest or decision.
-3. Reconcile AT-086/087 ownership and all six carry-forwards. Produce candidate-bound scope and reviewer records; preserve the CF-EG-09 exception and WP-V5-07 boundary.
-4. Implement only after the scope review is recorded. Add or adjust behavior tests at the API/PostgreSQL boundary and Cucumber acceptance bindings. Preserve existing tests and their runner wiring. Cover positive and negative behavior, tenant/version/action authority, retry/idempotency, immutability, provenance, uncertainty, and regression consumers as scoped.
-5. Freeze a test-only candidate and run the declared expected-red check. Record exact intended behavior failure, hashes, artifacts, and pointer. Pass `verify:v5:reentry-start` for R001 before product behavior changes. A mapping dry-run is not expected-red or acceptance evidence.
-6. Implement the approved scope and run focused tests, all relevant existing WP-V5-04 regressions, database/migration and process gates, and hosted CI. Account for every selected scenario and keep AT-016 separately marked as the existing approved exception unless its integrated obligation is explicitly in scope and completed.
-7. Freeze the green candidate, publish/retrieve and hash-verify durable review evidence, obtain independent Architecture/QA review of that exact SHA, then record the owner exit decision. Update active statuses only after the exit decision. Preserve all original WP-V5-04 closeout records.
-8. Keep WP-V5-05 held until WP-V5-04 R001 is accepted; then perform WP-V5-05 scope reconciliation and its own start gate.
-
-## Current readiness boundary
-
-No WP-V5-04 remediation code, cycle manifest, expected-red claim, or start-gate pass is recorded by this note. R001 starts only in the new feature branch worktree after the owner pushes this documentation update. The existing WP-V5-04 status remains its accepted original closeout until a separate R001 cycle is formally opened and later exited under [the controlled re-entry process](../WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md).
+The current scope and task-by-task CF-EG-01–06 dispositions are in `evidence/v5/wp-v5-04/re-entry/r001/scope-reconciliation.json`; the executable contract is in `SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature`.

@@ -59,6 +59,144 @@ export class EvidenceProvenanceError extends Error {
 export class PostgresEvidenceProvenanceRepository {
   constructor(private readonly pool: pg.Pool) {}
 
+  async openAcquisitionSession(input: { tenantId: string; evidenceItemId: string; actorUserId: string; idempotencyKey: string;
+    evidenceType: string; claimRef: string; sourceChannel: 'offline_capture'|'online_upload'|'assisted_capture'; captureMethod: 'chunked_upload';
+    purpose: string; contentLength: number; sha256: string }): Promise<Record<string, unknown>> {
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query("SELECT set_config('app.tenant_id',$1,true)", [input.tenantId]);
+      const existing = await client.query<{id:string;staging_reference:string;evidence_type:string;claim_ref:string;source_channel:string;capture_method:string;purpose:string;content_length:string;expected_sha256:string}>(
+        `SELECT id,staging_reference,evidence_type,claim_ref,source_channel,capture_method,purpose,content_length::text,expected_sha256
+           FROM symphony.evidence_acquisition_sessions WHERE tenant_id=$1::uuid AND evidence_item_id=$2::uuid
+             AND actor_user_id=$3::uuid AND idempotency_key=$4`,
+        [input.tenantId,input.evidenceItemId,input.actorUserId,input.idempotencyKey]);
+      let row = existing.rows[0];
+      if (row) {
+        if (row.evidence_type!==input.evidenceType || row.claim_ref!==input.claimRef || row.source_channel!==input.sourceChannel
+          || row.capture_method!==input.captureMethod || row.purpose!==input.purpose || Number(row.content_length)!==input.contentLength
+          || row.expected_sha256!==input.sha256) throw new EvidenceProvenanceError('CONFLICT');
+      } else {
+        const inserted=await client.query<{id:string;staging_reference:string;evidence_type:string;claim_ref:string;source_channel:string;capture_method:string;purpose:string;content_length:string;expected_sha256:string}>(
+          `INSERT INTO symphony.evidence_acquisition_sessions
+           (tenant_id,evidence_item_id,actor_user_id,idempotency_key,evidence_type,claim_ref,source_channel,capture_method,purpose,content_length,expected_sha256,staging_reference)
+           VALUES($1::uuid,$2::uuid,$3::uuid,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+           RETURNING id,staging_reference,evidence_type,claim_ref,source_channel,capture_method,purpose,content_length::text,expected_sha256`,
+          [input.tenantId,input.evidenceItemId,input.actorUserId,input.idempotencyKey,input.evidenceType,input.claimRef,input.sourceChannel,input.captureMethod,input.purpose,input.contentLength,input.sha256,`staging/${input.tenantId}/${randomUUID()}`]);
+        row=inserted.rows[0];
+      }
+      await client.query('COMMIT');
+      return { uploadSession:{ id:row!.id, stagingReference:row!.staging_reference, evidenceItemId:input.evidenceItemId, tenantId:input.tenantId, expectedSha256:input.sha256 } };
+    } catch(error) {
+      await client.query('ROLLBACK').catch(()=>undefined);
+      if(error instanceof EvidenceProvenanceError) throw error;
+      const code=(error as {code?:string}).code;
+      if(code==='42501') throw new EvidenceProvenanceError('AUTHORITY');
+      if(['23503','23514','22P02'].includes(code??'')) throw new EvidenceProvenanceError('INVALID');
+      if(code==='23505') throw new EvidenceProvenanceError('CONFLICT');
+      throw error;
+    } finally { client.release(); }
+  }
+
+  async appendAcquisitionChunk(input:{tenantId:string;sessionId:string;actorUserId:string;chunkNumber:number;bytes:Uint8Array}):Promise<Record<string,unknown>> {
+    const client=await this.pool.connect();
+    const chunkHash=createHash('sha256').update(input.bytes).digest('hex');
+    try {
+      await client.query('BEGIN'); await client.query("SELECT set_config('app.tenant_id',$1,true)",[input.tenantId]);
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[input.sessionId]);
+      const session=await client.query(`SELECT id FROM symphony.evidence_acquisition_sessions WHERE id=$1::uuid AND tenant_id=$2::uuid AND actor_user_id=$3::uuid`,[input.sessionId,input.tenantId,input.actorUserId]);
+      if(!session.rowCount) throw new EvidenceProvenanceError('NOT_FOUND');
+      const final=await client.query('SELECT 1 FROM symphony.evidence_acquisition_finalizations WHERE tenant_id=$1::uuid AND session_id=$2::uuid',[input.tenantId,input.sessionId]);
+      if(final.rowCount) throw new EvidenceProvenanceError('CONFLICT');
+      const existing=await client.query<{chunk_sha256:string}>(`SELECT chunk_sha256 FROM symphony.evidence_acquisition_chunks WHERE tenant_id=$1::uuid AND session_id=$2::uuid AND chunk_number=$3`,[input.tenantId,input.sessionId,input.chunkNumber]);
+      if(existing.rowCount && existing.rows[0]!.chunk_sha256!==chunkHash) throw new EvidenceProvenanceError('CONFLICT');
+      if(!existing.rowCount) await client.query(`INSERT INTO symphony.evidence_acquisition_chunks(tenant_id,session_id,chunk_number,chunk_sha256,chunk_bytes)
+        VALUES($1::uuid,$2::uuid,$3,$4,$5)`,[input.tenantId,input.sessionId,input.chunkNumber,chunkHash,Buffer.from(input.bytes)]);
+      await client.query('COMMIT'); return {sessionId:input.sessionId,chunkNumber:input.chunkNumber,chunkSha256:chunkHash,replayed:!!existing.rowCount};
+    } catch(error) { await client.query('ROLLBACK').catch(()=>undefined); if(error instanceof EvidenceProvenanceError) throw error;
+      const code=(error as {code?:string}).code; if(code==='42501') throw new EvidenceProvenanceError('AUTHORITY'); if(['23503','23514','22P02'].includes(code??'')) throw new EvidenceProvenanceError('INVALID'); throw error;
+    } finally { client.release(); }
+  }
+
+  async finalizeAcquisition(input:{tenantId:string;sessionId:string;actorUserId:string;objectStore:EvidenceObjectStore}):Promise<Record<string,unknown>> {
+    const client=await this.pool.connect(); let session:{id:string;evidence_item_id:string;expected_sha256:string;content_length:string;evidence_type:string;claim_ref:string;source_channel:string;purpose:string};
+    let bytes:Buffer; let key:string;
+    try {
+      await client.query('BEGIN'); await client.query("SELECT set_config('app.tenant_id',$1,true)",[input.tenantId]);
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[input.sessionId]);
+      const prior=await client.query<{evidence_version_id:string}>(`SELECT evidence_version_id FROM symphony.evidence_acquisition_finalizations WHERE tenant_id=$1::uuid AND session_id=$2::uuid`,[input.tenantId,input.sessionId]);
+      if(prior.rowCount) { await client.query('COMMIT'); return {sessionId:input.sessionId,evidenceVersionId:prior.rows[0]!.evidence_version_id,replayed:true}; }
+      const selected=await client.query<typeof session>(`SELECT id,evidence_item_id,expected_sha256,content_length::text,evidence_type,claim_ref,source_channel,purpose
+        FROM symphony.evidence_acquisition_sessions WHERE id=$1::uuid AND tenant_id=$2::uuid AND actor_user_id=$3::uuid`,[input.sessionId,input.tenantId,input.actorUserId]);
+      if(!selected.rowCount) throw new EvidenceProvenanceError('NOT_FOUND'); session=selected.rows[0]!;
+      const chunks=await client.query<{chunk_number:number;chunk_bytes:Buffer}>(`SELECT chunk_number,chunk_bytes FROM symphony.evidence_acquisition_chunks
+        WHERE tenant_id=$1::uuid AND session_id=$2::uuid ORDER BY chunk_number`,[input.tenantId,input.sessionId]);
+      if(!chunks.rowCount || chunks.rows.some((chunk,index)=>chunk.chunk_number!==index)) throw new EvidenceProvenanceError('INVALID');
+      bytes=Buffer.concat(chunks.rows.map((chunk)=>Buffer.from(chunk.chunk_bytes)));
+      if(bytes.byteLength!==Number(session.content_length)) throw new EvidenceProvenanceError('INVALID');
+      if(createHash('sha256').update(bytes).digest('hex')!==session.expected_sha256) {
+        await client.query(`INSERT INTO symphony.evidence_acquisition_events(tenant_id,session_id,actor_user_id,event_kind,reason)
+          VALUES($1::uuid,$2::uuid,$3::uuid,'quarantined','declared_digest_mismatch')`,[input.tenantId,input.sessionId,input.actorUserId]);
+        await client.query('COMMIT'); throw new EvidenceProvenanceError('INVALID');
+      }
+      await client.query('COMMIT');
+    } catch(error) { await client.query('ROLLBACK').catch(()=>undefined); if(error instanceof EvidenceProvenanceError) throw error; throw error; }
+    finally { client.release(); }
+    key=`evidence/${input.tenantId}/${session!.evidence_item_id}/${input.sessionId}`;
+    await input.objectStore.putObject(key,bytes!);
+    const write=await this.pool.connect();
+    try {
+      await write.query('BEGIN'); await write.query("SELECT set_config('app.tenant_id',$1,true)",[input.tenantId]);
+      const prior=await write.query<{evidence_version_id:string}>(`SELECT evidence_version_id FROM symphony.evidence_acquisition_finalizations WHERE tenant_id=$1::uuid AND session_id=$2::uuid`,[input.tenantId,input.sessionId]);
+      if(prior.rowCount) { await write.query('COMMIT'); return {sessionId:input.sessionId,evidenceVersionId:prior.rows[0]!.evidence_version_id,replayed:true}; }
+      await write.query('SELECT pg_advisory_xact_lock(hashtext($1))',[session!.evidence_item_id]);
+      const versionNumber=await write.query<{next_number:number}>(`SELECT COALESCE(MAX(version_number),0)+1 AS next_number FROM symphony.evidence_versions WHERE evidence_item_id=$1::uuid`,[session!.evidence_item_id]);
+      const versionId=randomUUID();
+      await write.query(`INSERT INTO symphony.evidence_versions(id,evidence_item_id,version_number,supplier_user_id,collector_user_id,origin,stage,payload)
+        VALUES($1::uuid,$2::uuid,$3,$4::uuid,$4::uuid,'resumable_upload','submitted',$5::jsonb)`,[versionId,session!.evidence_item_id,versionNumber.rows[0]!.next_number,input.actorUserId,
+          JSON.stringify({evidenceType:session!.evidence_type,claimRef:session!.claim_ref,sourceChannel:session!.source_channel,purpose:session!.purpose,sha256:session!.expected_sha256,byteLength:bytes!.byteLength})]);
+      const registry=await write.query<{id:string}>(`INSERT INTO symphony.evidence_object_registry(tenant_id,evidence_version_id,storage_provider,object_key,content_sha256,byte_length,registered_by)
+        VALUES($1::uuid,$2::uuid,'seaweedfs',$3,$4,$5,$6::uuid) RETURNING id`,[input.tenantId,versionId,key,session!.expected_sha256,bytes!.byteLength,input.actorUserId]);
+      const check=await write.query<{id:string}>(`INSERT INTO symphony.evidence_integrity_checks(tenant_id,evidence_version_id,object_registry_id,checked_by,result,expected_sha256,observed_sha256,expected_byte_length,observed_byte_length)
+        VALUES($1::uuid,$2::uuid,$3::uuid,$4::uuid,'passed',$5,$5,$6,$6) RETURNING id`,[input.tenantId,versionId,registry.rows[0]!.id,input.actorUserId,session!.expected_sha256,bytes!.byteLength]);
+      await write.query(`INSERT INTO symphony.evidence_custody_events(tenant_id,evidence_version_id,integrity_check_id,event_kind,result,actor_user_id)
+        VALUES($1::uuid,$2::uuid,$3::uuid,'integrity_checked','passed',$4::uuid)`,[input.tenantId,versionId,check.rows[0]!.id,input.actorUserId]);
+      await write.query(`INSERT INTO symphony.evidence_acquisition_finalizations(tenant_id,session_id,evidence_version_id,object_registry_id)
+        VALUES($1::uuid,$2::uuid,$3::uuid,$4::uuid)`,[input.tenantId,input.sessionId,versionId,registry.rows[0]!.id]);
+      await write.query('COMMIT'); return {sessionId:input.sessionId,evidenceItemId:session!.evidence_item_id,evidenceVersionId:versionId,objectKey:key,sha256:session!.expected_sha256,byteLength:bytes!.byteLength,replayed:false};
+    } catch(error) { await write.query('ROLLBACK').catch(()=>undefined); if(error instanceof EvidenceProvenanceError) throw error; const code=(error as {code?:string}).code;
+      if(code==='42501') throw new EvidenceProvenanceError('AUTHORITY'); if(['23503','23514','22P02'].includes(code??'')) throw new EvidenceProvenanceError('INVALID'); throw error;
+    } finally { write.release(); }
+  }
+
+  async evaluateEvidenceAuthority(input: { tenantId:string; evidenceItemId:string; evidenceVersionId:string; actorUserId:string;
+    action:string; purpose:string; mandateId:string }): Promise<Record<string,unknown>> {
+    const client=await this.pool.connect();
+    try {
+      await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ');
+      await client.query("SELECT set_config('app.tenant_id',$1,true)",[input.tenantId]);
+      const result=await client.query<{seat_kind:string}>(`SELECT mandate.seat_kind FROM symphony.evidence_verifier_mandates mandate
+        JOIN symphony.evidence_versions version ON version.id=$3::uuid AND version.evidence_item_id=$2::uuid
+        JOIN symphony.evidence_items item ON item.id=version.evidence_item_id
+        JOIN symphony.organizations organization ON organization.id=item.organization_id AND organization.tenant_id=$1::uuid
+        WHERE mandate.id=$6::uuid AND mandate.tenant_id=$1::uuid AND mandate.verifier_user_id=$4::uuid
+          AND mandate.independence_declared AND NOT mandate.conflict_declared
+          AND mandate.granted_at<=clock_timestamp() AND (mandate.expires_at IS NULL OR mandate.expires_at>clock_timestamp())
+          AND mandate.scope @> jsonb_build_object('evidenceItemId',$2::text,'evidenceVersionId',$3::text,'action',$5::text,'purpose',$7::text)
+          AND NOT EXISTS(SELECT 1 FROM symphony.evidence_verifier_mandate_events event WHERE event.mandate_id=mandate.id AND event.event_kind='revoked')`,
+        [input.tenantId,input.evidenceItemId,input.evidenceVersionId,input.actorUserId,input.action,input.mandateId,input.purpose]);
+      const authorized=!!result.rowCount;
+      await client.query(`INSERT INTO symphony.evidence_authority_evaluation_events
+        (tenant_id,actor_user_id,evidence_item_id,evidence_version_id,mandate_id,action,purpose,authorized,decision_reason,assurance_role)
+        VALUES($1::uuid,$2::uuid,$3::uuid,$4::uuid,$5::uuid,$6,$7,$8,$9,$10)`,
+        [input.tenantId,input.actorUserId,input.evidenceItemId,input.evidenceVersionId,input.mandateId,input.action,input.purpose,authorized,
+          authorized?'matched_active_mandate':'no_matching_active_mandate',result.rows[0]?.seat_kind??null]);
+      await client.query('COMMIT');
+      return {authorized,assuranceRole:result.rows[0]?.seat_kind??null,evaluatedScope:{tenantId:input.tenantId,evidenceItemId:input.evidenceItemId,evidenceVersionId:input.evidenceVersionId,action:input.action,purpose:input.purpose,mandateId:input.mandateId}};
+    } catch(error) { await client.query('ROLLBACK').catch(()=>undefined); throw error; }
+    finally { client.release(); }
+  }
+
   async recordAttestation(input: RecordEvidenceAttestationInput): Promise<Record<string, unknown>> {
     const client = await this.pool.connect();
     try {

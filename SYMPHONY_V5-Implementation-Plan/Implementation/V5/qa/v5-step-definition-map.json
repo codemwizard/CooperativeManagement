@@ -150,6 +150,12 @@
     ],
     "AT-040": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ],
+    "AT-086": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
+    ],
+    "AT-087": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-04-evidence.steps.ts"
     ]
   },
   "implementation_states": {
@@ -206,6 +212,8 @@
     "AT-039": "IMPLEMENTED",
     "AT-040": "IMPLEMENTED",
     "AT-084": "IMPLEMENTED",
-    "AT-085": "IMPLEMENTED"
+    "AT-085": "IMPLEMENTED",
+    "AT-086": "IMPLEMENTED",
+    "AT-087": "IMPLEMENTED"
   }
 }

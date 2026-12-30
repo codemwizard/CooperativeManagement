@@ -5,6 +5,7 @@ import pg from 'pg';
 import { buildApiServer } from '../../../../../apps/api/src/server.js';
 import type { ApiRuntimeConfig } from '../../../../../apps/api/src/runtime-config.js';
 import { PostgresEvidenceProvenanceRepository } from '../../../../../apps/api/src/evidence-provenance-repository.js';
+import { S3EvidenceObjectStore } from '../../../../../apps/api/src/evidence-object-store.js';
 import { createEvidenceRoutes } from '../../../../../apps/api/src/routes/evidence.js';
 import { verifyPortableEvidencePackage } from '../../../../../apps/api/src/evidence-export-package.js';
 import { PostgresAssurancePolicyRepository } from '../../../../../apps/api/src/assurance-policy-repository.js';
@@ -28,6 +29,9 @@ interface EvidenceWorld extends World {
   vvbOrganizationId?: string;
   foreignSourceEvidenceItemId?: string;
   foreignSourceVersionId?: string;
+  foreignMandateId?: string;
+  expiredMandateId?: string;
+  revokedMandateId?: string;
   sourceVersionId?: string;
   verifierVersionId?: string;
   institutionIndependentVersionId?: string;
@@ -55,12 +59,19 @@ interface EvidenceWorld extends World {
   disputeResponse?: { statusCode: number; body: string; json(): unknown };
   derivationResponse?: { statusCode: number; body: string; json(): unknown };
   provenanceResponse?: { statusCode: number; body: string; json(): unknown };
+  acquisitionBytes?: Uint8Array;
+  acquisitionDigest?: string;
+  acquisitionResponse?: { statusCode: number; body: string; json(): unknown };
+  acquisitionSessionId?: string;
+  acquisitionFinalizationResponse?: { statusCode:number; body:string; json():unknown };
+  acquiredObjectKeys?: string[];
+  authorityEvaluationResponse?: { statusCode: number; body: string; json(): unknown };
 }
 
 class V5EvidenceWorld extends World implements EvidenceWorld {}
 setWorldConstructor(V5EvidenceWorld);
 
-Before({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 or @AT-038 or @AT-039 or @AT-040)' }, async function (this: EvidenceWorld) {
+Before({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 or @AT-038 or @AT-039 or @AT-040 or @AT-086 or @AT-087)' }, async function (this: EvidenceWorld) {
   const adminUrl = process.env['PHASE1_TEST_ADMIN_DATABASE_URL'];
   const appUrl = process.env['PHASE1_TEST_APP_DATABASE_URL'];
   assert.ok(adminUrl && appUrl, 'WP-V5-04 API acceptance requires isolated PostgreSQL administrator and application URLs.');
@@ -80,6 +91,7 @@ Before({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 
   this.vvbOrganizationId = randomUUID();
   this.foreignSourceEvidenceItemId = randomUUID();
   this.foreignSourceVersionId = randomUUID();
+  this.foreignMandateId=randomUUID();
   this.sourceVersionId = randomUUID();
   this.verifierVersionId = randomUUID();
   this.institutionIndependentVersionId = randomUUID();
@@ -95,6 +107,7 @@ Before({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 
   this.assuranceProjectId = randomUUID();
   this.assuranceEnterpriseId = randomUUID();
   this.signerCapacityGrantId = randomUUID();
+  this.acquiredObjectKeys=[];
   const admin = new pg.Pool({ connectionString: adminUrl, max: 1 });
   const appPool = new pg.Pool({ connectionString: appUrl, max: 2 });
   this.admin = admin;
@@ -140,10 +153,21 @@ Before({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 
     [this.internalVerifierUserId, this.organizationId, this.actorUserId]);
   await admin.query(`INSERT INTO symphony.evidence_verifier_mandates
     (id,tenant_id,verifier_user_id,verifier_organization_id,mandate_ref,scope,granted_at,independence_declared,conflict_declared,seat_kind)
-    VALUES($1,$2,$3,$4,'synthetic-institution-independent',jsonb_build_object('evidenceItemId',$5::text),clock_timestamp()-interval '1 minute',true,false,'institution_independent'),
+    VALUES($1,$2,$3,$4,'synthetic-institution-independent',jsonb_build_object('evidenceItemId',$5::text,'evidenceVersionId',$9::text,'action','verify','purpose','claim_assurance'),clock_timestamp()-interval '1 minute',true,false,'institution_independent'),
           ($6,$2,$7,$8,'synthetic-vvb-seat',jsonb_build_object('evidenceItemId',$5::text),clock_timestamp()-interval '1 minute',true,false,'vvb_external')`,
     [this.institutionMandateId,this.tenantId,this.institutionIndependentUserId,this.organizationId,this.sourceEvidenceItemId,
-      this.vvbMandateId,this.vvbUserId,this.vvbOrganizationId]);
+      this.vvbMandateId,this.vvbUserId,this.vvbOrganizationId,this.sourceVersionId]);
+  this.expiredMandateId=randomUUID(); this.revokedMandateId=randomUUID();
+  for(const [mandateId,ref] of [[this.expiredMandateId,'synthetic-expired-mandate'],[this.revokedMandateId,'synthetic-revoked-mandate']]) {
+    await admin.query(`INSERT INTO symphony.evidence_verifier_mandates
+      (id,tenant_id,verifier_user_id,verifier_organization_id,mandate_ref,scope,granted_at,expires_at,independence_declared,conflict_declared,seat_kind)
+      VALUES($1,$2,$3,$4,$5,jsonb_build_object('evidenceItemId',$6::text,'evidenceVersionId',$7::text,'action','verify','purpose','claim_assurance'),
+        clock_timestamp()-interval '2 minutes',$8,true,false,'institution_independent')`,
+      [mandateId,this.tenantId,this.institutionIndependentUserId,this.organizationId,ref,this.sourceEvidenceItemId,this.sourceVersionId,
+        mandateId===this.expiredMandateId?new Date(Date.now()-60_000).toISOString():null]);
+  }
+  await admin.query(`INSERT INTO symphony.evidence_verifier_mandate_events(mandate_id,event_kind,reason,actor_user_id)
+    VALUES($1::uuid,'revoked','synthetic-revocation-fixture',$2::uuid)`,[this.revokedMandateId,this.actorUserId]);
   await admin.query(`INSERT INTO symphony.verification_assignments(id,evidence_item_id,assigned_to_user_id,evidence_version_id)
     VALUES($1,$2,$3,$4)`, [this.assignmentId, this.sourceEvidenceItemId, this.actorUserId, this.sourceVersionId]);
   await admin.query(`INSERT INTO symphony.verification_findings(id,assignment_id,evidence_version_id,assurance_class,result,scope,outcome)
@@ -165,6 +189,10 @@ Before({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 
     (id,evidence_item_id,version_number,supplier_user_id,origin,stage,payload)
     VALUES($1,$2,1,$3,'synthetic_fixture','submitted','{"kind":"foreign-source"}'::jsonb)`,
     [this.foreignSourceVersionId, this.foreignSourceEvidenceItemId, this.foreignActorId]);
+  await admin.query(`INSERT INTO symphony.evidence_verifier_mandates
+    (id,tenant_id,verifier_user_id,verifier_organization_id,mandate_ref,scope,granted_at,independence_declared,conflict_declared,seat_kind)
+    VALUES($1,$2,$3,$4,'synthetic-foreign-tenant-mandate',jsonb_build_object('evidenceItemId',$5::text,'evidenceVersionId',$6::text,'action','verify','purpose','claim_assurance'),clock_timestamp()-interval '1 minute',true,false,'institution_independent')`,
+    [this.foreignMandateId,this.foreignTenantId,this.foreignActorId,this.foreignOrganizationId,this.foreignSourceEvidenceItemId,this.foreignSourceVersionId]);
   this.app = buildApiServer({
     config: { dataMode: 'test', runtimeProfile: 'test', host: '127.0.0.1', port: 0, publicOrigin: 'http://v5-test.local' } as ApiRuntimeConfig,
     routes: {
@@ -178,12 +206,12 @@ Before({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 
       },
       verifyCsrf: async () => true,
       evidence: createEvidenceRoutes(new PostgresEvidenceProvenanceRepository(appPool), {
+        putObject: async (key,bytes) => { await new S3EvidenceObjectStore().putObject(key,bytes); this.acquiredObjectKeys?.push(key); },
         getObject: async (key) => {
           const bytes = this.syntheticObjectBytes?.get(key);
-          if (!bytes) throw new Error('Synthetic evidence object was not found.');
-          return bytes;
+          return bytes ?? new S3EvidenceObjectStore().getObject(key);
         },
-        deleteObject: async (key) => { this.syntheticObjectBytes?.delete(key); },
+        deleteObject: async (key) => { this.syntheticObjectBytes?.delete(key); await new S3EvidenceObjectStore().deleteObject(key); },
       }),
       assurancePolicy: createAssurancePolicyRoutes(new PostgresAssurancePolicyRepository(appPool)),
     },
@@ -191,7 +219,7 @@ Before({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 
   await this.app.ready();
 });
 
-After({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 or @AT-038 or @AT-039 or @AT-040)' }, async function (this: EvidenceWorld) {
+After({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 or @AT-038 or @AT-039 or @AT-040 or @AT-086 or @AT-087)' }, async function (this: EvidenceWorld) {
   await this.app?.close();
   if (this.admin && this.tenantId && this.foreignTenantId) {
     const tenants = [this.tenantId, this.foreignTenantId];
@@ -210,6 +238,13 @@ After({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 o
     await this.admin.query('ALTER TABLE symphony.evidence_retention_disposition_events DISABLE TRIGGER evidence_retention_disposition_events_append_only');
     await this.admin.query('ALTER TABLE symphony.evidence_retention_evaluations DISABLE TRIGGER evidence_retention_evaluations_append_only');
     await this.admin.query('ALTER TABLE symphony.evidence_retention_controls DISABLE TRIGGER evidence_retention_controls_append_only');
+    await this.admin.query('ALTER TABLE symphony.evidence_authority_evaluation_events DISABLE TRIGGER evidence_authority_evaluation_events_append_only');
+    await this.admin.query('DELETE FROM symphony.evidence_authority_evaluation_events WHERE tenant_id=ANY($1::uuid[])',[tenants]);
+    await this.admin.query('ALTER TABLE symphony.evidence_authority_evaluation_events ENABLE TRIGGER evidence_authority_evaluation_events_append_only');
+    await this.admin.query('DELETE FROM symphony.evidence_acquisition_events WHERE tenant_id=ANY($1::uuid[])', [tenants]);
+    await this.admin.query('DELETE FROM symphony.evidence_acquisition_finalizations WHERE tenant_id=ANY($1::uuid[])', [tenants]);
+    await this.admin.query('DELETE FROM symphony.evidence_acquisition_chunks WHERE tenant_id=ANY($1::uuid[])', [tenants]);
+    await this.admin.query('DELETE FROM symphony.evidence_acquisition_sessions WHERE tenant_id=ANY($1::uuid[])', [tenants]);
     await this.admin.query('DELETE FROM symphony.evidence_retention_disposition_events WHERE tenant_id=ANY($1::uuid[])', [tenants]);
     await this.admin.query('DELETE FROM symphony.evidence_retention_evaluations WHERE tenant_id=ANY($1::uuid[])', [tenants]);
     await this.admin.query('DELETE FROM symphony.evidence_retention_controls WHERE tenant_id=ANY($1::uuid[])', [tenants]);
@@ -247,6 +282,10 @@ After({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 o
     await this.admin.query('ALTER TABLE symphony.evidence_discrepancy_events ENABLE TRIGGER evidence_discrepancy_events_append_only');
     await this.admin.query('ALTER TABLE symphony.evidence_discrepancies ENABLE TRIGGER evidence_discrepancies_append_only');
     await this.admin.query('ALTER TABLE symphony.evidence_verifier_mandates DISABLE TRIGGER evidence_verifier_mandates_append_only');
+    await this.admin.query('ALTER TABLE symphony.evidence_verifier_mandate_events DISABLE TRIGGER evidence_verifier_mandate_events_append_only');
+    await this.admin.query(`DELETE FROM symphony.evidence_verifier_mandate_events event USING symphony.evidence_verifier_mandates mandate
+      WHERE event.mandate_id=mandate.id AND mandate.tenant_id=ANY($1::uuid[])`,[tenants]);
+    await this.admin.query('ALTER TABLE symphony.evidence_verifier_mandate_events ENABLE TRIGGER evidence_verifier_mandate_events_append_only');
     await this.admin.query('DELETE FROM symphony.evidence_verifier_mandates WHERE tenant_id=ANY($1::uuid[])', [tenants]);
     await this.admin.query('ALTER TABLE symphony.evidence_verifier_mandates ENABLE TRIGGER evidence_verifier_mandates_append_only');
     await this.admin.query('ALTER TABLE symphony.evidence_versions DISABLE TRIGGER evidence_versions_immutability');
@@ -261,7 +300,132 @@ After({ tags: '(@AT-017 or @AT-018 or @AT-020 or @AT-024 or @AT-036 or @AT-037 o
     await this.admin.query('DELETE FROM symphony.users WHERE tenant_id = ANY($1::uuid[])', [tenants]);
     await this.admin.query('DELETE FROM symphony.tenants WHERE id = ANY($1::uuid[])', [tenants]);
   }
+  for(const key of this.acquiredObjectKeys??[]) await new S3EvidenceObjectStore().deleteObject(key).catch(()=>undefined);
   await Promise.all([this.admin?.end(), this.appPool?.end()]);
+});
+
+defineStep('an authorised tenant actor and a synthetic evidence object with a declared SHA-256 digest', function (this: EvidenceWorld) {
+  assert.ok(this.app && this.tenantId && this.actorUserId && this.evidenceId, 'AT-086: isolated API/PostgreSQL fixture must be available.');
+  this.acquisitionBytes = new TextEncoder().encode('synthetic resumable evidence acquisition fixture');
+  this.acquisitionDigest = createHash('sha256').update(this.acquisitionBytes).digest('hex');
+});
+
+defineStep('the actor opens a resumable evidence acquisition session', async function (this: EvidenceWorld) {
+  assert.ok(this.app && this.evidenceId && this.actorUserId && this.acquisitionBytes && this.acquisitionDigest);
+  this.acquisitionResponse = await this.app.inject({
+    method: 'POST',
+    url: `/evidence/${this.evidenceId}/acquisitions`,
+    headers: { origin: 'http://v5-test.local', 'idempotency-key': `at086-${this.evidenceId}-source-v1` },
+    payload: {
+      evidenceType: 'source_record',
+      claimRef: `synthetic-claim-${this.evidenceId}`,
+      sourceChannel: 'offline_capture',
+      captureMethod: 'chunked_upload',
+      purpose: 'claim_support',
+      contentLength: this.acquisitionBytes.length,
+      sha256: this.acquisitionDigest,
+    },
+  });
+});
+
+defineStep('the API creates a tenant-bound upload session with a stable idempotency key and staging reference', function (this: EvidenceWorld) {
+  assert.equal(this.acquisitionResponse?.statusCode, 201,
+    'AT-086: upload session must be created for authorised tenant evidence acquisition.');
+  const body = this.acquisitionResponse?.json() as { uploadSession?: Record<string, unknown> };
+  assert.ok(body.uploadSession?.['id'] && body.uploadSession?.['stagingReference'], 'AT-086: response must include stable upload and staging identifiers.');
+  assert.equal(body.uploadSession?.['evidenceItemId'], this.evidenceId);
+  assert.equal(body.uploadSession?.['tenantId'], this.tenantId);
+  assert.equal(body.uploadSession?.['expectedSha256'], this.acquisitionDigest);
+  this.acquisitionSessionId=String(body.uploadSession?.['id']);
+});
+
+defineStep('retrying the same idempotency key returns the same session',async function(this:EvidenceWorld){
+  assert.ok(this.app&&this.evidenceId&&this.acquisitionBytes&&this.acquisitionDigest&&this.acquisitionSessionId);
+  const retry=await this.app.inject({method:'POST',url:`/evidence/${this.evidenceId}/acquisitions`,headers:{origin:'http://v5-test.local','idempotency-key':`at086-${this.evidenceId}-source-v1`},
+    payload:{evidenceType:'source_record',claimRef:`synthetic-claim-${this.evidenceId}`,sourceChannel:'offline_capture',captureMethod:'chunked_upload',purpose:'claim_support',contentLength:this.acquisitionBytes.length,sha256:this.acquisitionDigest}});
+  assert.equal(retry.statusCode,201); assert.equal((retry.json() as {uploadSession:{id:string}}).uploadSession.id,this.acquisitionSessionId);
+  const conflicting=await this.app.inject({method:'POST',url:`/evidence/${this.evidenceId}/acquisitions`,headers:{origin:'http://v5-test.local','idempotency-key':`at086-${this.evidenceId}-source-v1`},
+    payload:{evidenceType:'source_record',claimRef:`synthetic-claim-${this.evidenceId}`,sourceChannel:'offline_capture',captureMethod:'chunked_upload',purpose:'different_purpose',contentLength:this.acquisitionBytes.length,sha256:this.acquisitionDigest}});
+  assert.equal(conflicting.statusCode,409,'reusing an idempotency key with different content must be rejected');
+});
+
+defineStep('the actor uploads and finalizes the complete evidence object',async function(this:EvidenceWorld){
+  assert.ok(this.app&&this.acquisitionSessionId&&this.acquisitionBytes);
+  const bytes=Buffer.from(this.acquisitionBytes); const split=Math.floor(bytes.length/2); const first=bytes.subarray(0,split); const second=bytes.subarray(split);
+  const chunk=await this.app.inject({method:'PUT',url:`/evidence/acquisitions/${this.acquisitionSessionId}/chunks`,headers:{origin:'http://v5-test.local'},payload:{chunkNumber:0,chunkBase64:first.toString('base64')}});
+  assert.equal(chunk.statusCode,200); const retryChunk=await this.app.inject({method:'PUT',url:`/evidence/acquisitions/${this.acquisitionSessionId}/chunks`,headers:{origin:'http://v5-test.local'},payload:{chunkNumber:0,chunkBase64:first.toString('base64')}});
+  assert.equal(retryChunk.statusCode,200); assert.equal((retryChunk.json() as {replayed:boolean}).replayed,true);
+  const conflict=await this.app.inject({method:'PUT',url:`/evidence/acquisitions/${this.acquisitionSessionId}/chunks`,headers:{origin:'http://v5-test.local'},payload:{chunkNumber:0,chunkBase64:second.toString('base64')}});
+  assert.equal(conflict.statusCode,409); const resumed=await this.app.inject({method:'PUT',url:`/evidence/acquisitions/${this.acquisitionSessionId}/chunks`,headers:{origin:'http://v5-test.local'},payload:{chunkNumber:1,chunkBase64:second.toString('base64')}});
+  assert.equal(resumed.statusCode,200);
+  this.acquisitionFinalizationResponse=await this.app.inject({method:'POST',url:`/evidence/acquisitions/${this.acquisitionSessionId}/finalizations`,headers:{origin:'http://v5-test.local'}});
+});
+
+defineStep('the API verifies its digest and records one immutable evidence version with custody evidence',async function(this:EvidenceWorld){
+  assert.equal(this.acquisitionFinalizationResponse?.statusCode,201,'AT-086: complete verified upload must be finalized.');
+  const result=this.acquisitionFinalizationResponse?.json() as {evidenceVersionId?:string;sha256?:string;byteLength?:number;objectKey?:string};
+  assert.ok(result.evidenceVersionId); assert.equal(result.sha256,this.acquisitionDigest); assert.equal(result.byteLength,this.acquisitionBytes?.length);
+  assert.ok(this.admin); const persisted=await this.admin.query(`SELECT registry.content_sha256,registry.byte_length,check_row.result,custody.result AS custody_result
+    FROM symphony.evidence_object_registry registry JOIN symphony.evidence_integrity_checks check_row ON check_row.object_registry_id=registry.id
+    JOIN symphony.evidence_custody_events custody ON custody.integrity_check_id=check_row.id WHERE registry.evidence_version_id=$1::uuid`,[result.evidenceVersionId]);
+  assert.equal(persisted.rowCount,1); assert.equal(persisted.rows[0].content_sha256,this.acquisitionDigest); assert.equal(persisted.rows[0].result,'passed'); assert.equal(persisted.rows[0].custody_result,'passed');
+  assert.ok(result.objectKey); const stored=await new S3EvidenceObjectStore().getObject(result.objectKey!); assert.equal(createHash('sha256').update(stored).digest('hex'),this.acquisitionDigest);
+  await assert.rejects(this.admin.query(`UPDATE symphony.evidence_versions SET payload='{}'::jsonb WHERE id=$1::uuid`,[result.evidenceVersionId]),/append-only/);
+  const repeated=await this.app!.inject({method:'POST',url:`/evidence/acquisitions/${this.acquisitionSessionId}/finalizations`,headers:{origin:'http://v5-test.local'}});
+  assert.equal(repeated.statusCode,201); assert.equal((repeated.json() as {evidenceVersionId:string}).evidenceVersionId,result.evidenceVersionId);
+  const before=await this.admin.query('SELECT count(*)::int AS count FROM symphony.evidence_versions WHERE evidence_item_id=$1::uuid',[this.evidenceId]);
+  const wrongDigest='0'.repeat(64); const bad=await this.app!.inject({method:'POST',url:`/evidence/${this.evidenceId}/acquisitions`,headers:{origin:'http://v5-test.local','idempotency-key':`at086-${this.evidenceId}-bad-digest`},payload:{evidenceType:'source_record',claimRef:`synthetic-claim-${this.evidenceId}`,sourceChannel:'offline_capture',captureMethod:'chunked_upload',purpose:'claim_support',contentLength:this.acquisitionBytes!.length,sha256:wrongDigest}});
+  const badSession=(bad.json() as {uploadSession:{id:string}}).uploadSession.id;
+  await this.app!.inject({method:'PUT',url:`/evidence/acquisitions/${badSession}/chunks`,headers:{origin:'http://v5-test.local'},payload:{chunkNumber:0,chunkBase64:Buffer.from(this.acquisitionBytes!).toString('base64')}});
+  const rejected=await this.app!.inject({method:'POST',url:`/evidence/acquisitions/${badSession}/finalizations`,headers:{origin:'http://v5-test.local'}});
+  assert.equal(rejected.statusCode,422); const after=await this.admin.query('SELECT count(*)::int AS count FROM symphony.evidence_versions WHERE evidence_item_id=$1::uuid',[this.evidenceId]);
+  assert.equal(after.rows[0].count,before.rows[0].count,'digest mismatch must not create a partial evidence version');
+  const quarantine=await this.admin.query(`SELECT count(*)::int AS count FROM symphony.evidence_acquisition_events WHERE session_id=$1::uuid AND event_kind='quarantined'`,[badSession]);
+  assert.equal(quarantine.rows[0].count,1,'digest mismatch must leave a durable quarantine event');
+});
+
+defineStep('an actor with a mandate scoped to one evidence item and version', function (this: EvidenceWorld) {
+  assert.ok(this.app && this.evidenceId && this.sourceVersionId && this.institutionIndependentUserId && this.institutionMandateId);
+});
+
+defineStep('the actor evaluates a verification action for its declared assurance purpose', async function (this: EvidenceWorld) {
+  assert.ok(this.app && this.evidenceId && this.sourceVersionId && this.institutionMandateId);
+  this.authorityEvaluationResponse = await this.app.inject({
+    method: 'POST',
+    url: `/evidence/${this.sourceEvidenceItemId}/authority-evaluations`,
+    headers: { origin: 'http://v5-test.local', 'x-wp504-actor': 'institution-independent' },
+    payload: { evidenceVersionId: this.sourceVersionId, action: 'verify', purpose: 'claim_assurance', mandateId: this.institutionMandateId },
+  });
+});
+
+defineStep('only an active mandate matching tenant, item, version, action, purpose and validity authorizes it', async function (this: EvidenceWorld) {
+  assert.equal(this.authorityEvaluationResponse?.statusCode, 200, 'AT-087: an exact active mandate must authorize its scoped verification action.');
+  const result = this.authorityEvaluationResponse?.json() as { authorized?: boolean; evaluatedScope?: Record<string, unknown> };
+  assert.equal(result.authorized, true);
+  assert.equal(result.evaluatedScope?.['evidenceItemId'], this.sourceEvidenceItemId);
+  assert.equal(result.evaluatedScope?.['evidenceVersionId'], this.sourceVersionId);
+  assert.equal(result.evaluatedScope?.['action'], 'verify');
+  assert.equal(result.evaluatedScope?.['purpose'], 'claim_assurance');
+  assert.equal(result.assuranceRole,'institution_independent');
+  const audit=await this.admin!.query(`SELECT authorized,decision_reason,assurance_role FROM symphony.evidence_authority_evaluation_events WHERE tenant_id=$1::uuid AND evidence_item_id=$2::uuid ORDER BY evaluated_at,id`,[this.tenantId,this.sourceEvidenceItemId]);
+  assert.equal(audit.rowCount,1); assert.equal(audit.rows[0].authorized,true); assert.equal(audit.rows[0].decision_reason,'matched_active_mandate'); assert.equal(audit.rows[0].assurance_role,'institution_independent');
+});
+
+defineStep('a changed version, action or purpose is denied',async function(this:EvidenceWorld){
+  assert.ok(this.app&&this.sourceEvidenceItemId&&this.sourceVersionId&&this.institutionMandateId&&this.expiredMandateId&&this.revokedMandateId);
+  const alteredScopes:Array<{evidenceVersionId:string|undefined;action:string;purpose:string;mandateId?:string}>=[{evidenceVersionId:this.institutionIndependentVersionId,action:'verify',purpose:'claim_assurance'},
+    {evidenceVersionId:this.sourceVersionId,action:'delete',purpose:'claim_assurance'},
+    {evidenceVersionId:this.sourceVersionId,action:'verify',purpose:'unrelated_purpose'},
+    {evidenceVersionId:this.foreignSourceVersionId,action:'verify',purpose:'claim_assurance',mandateId:this.foreignMandateId},
+    {evidenceVersionId:this.sourceVersionId,action:'verify',purpose:'claim_assurance',mandateId:this.expiredMandateId},
+    {evidenceVersionId:this.sourceVersionId,action:'verify',purpose:'claim_assurance',mandateId:this.revokedMandateId}];
+  for(const altered of alteredScopes) {
+    assert.ok(altered.evidenceVersionId);
+    const denied=await this.app.inject({method:'POST',url:`/evidence/${this.sourceEvidenceItemId}/authority-evaluations`,headers:{origin:'http://v5-test.local','x-wp504-actor':'institution-independent'},payload:{...altered,mandateId:altered.mandateId??this.institutionMandateId}});
+    assert.equal(denied.statusCode,200); assert.equal((denied.json() as {authorized:boolean}).authorized,false);
+  }
+  const audit=await this.admin!.query(`SELECT count(*)::int AS total,count(*) FILTER(WHERE NOT authorized)::int AS denied FROM symphony.evidence_authority_evaluation_events WHERE tenant_id=$1::uuid AND evidence_item_id=$2::uuid`,[this.tenantId,this.sourceEvidenceItemId]);
+  assert.equal(audit.rows[0].total,7); assert.equal(audit.rows[0].denied,6);
 });
 
 defineStep('an evidence item whose retention period expires and another item under legal hold', async function (this: EvidenceWorld) {

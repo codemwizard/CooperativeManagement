@@ -29,6 +29,13 @@
   ],
   "composite_scenario_ids": [],
   "expected_scenarios": 10,
+  "controlled_reentry_overlays": [
+    {
+      "reentry_id": "R001",
+      "manifest_path": "tools/ci/re-entry-manifests/wp-v5-04-r001.json",
+      "scenario_ids": ["AT-086", "AT-087"]
+    }
+  ],
   "scenario_contracts": [
     {
       "scenario_id": "AT-016",

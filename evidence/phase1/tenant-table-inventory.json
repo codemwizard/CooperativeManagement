@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Root migrations 0001-0094; post-Phase-1 additions include WP-V5-01/02/03/04 and controlled WP-V5-01 R001 authority and account-binding overlays.",
+  "source": "Root migration inventory through 0095 plus WP-V5-04 R001 migrations 0096-0099; post-phase-1 additions retain exact migration provenance.",
   "tables": [
     {
       "table": "acceptance_policies",
@@ -533,11 +533,46 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
+      "table": "evidence_acquisition_chunks",
+      "classification": "tenant_scoped",
+      "scope_basis": "Chunk bytes and integrity metadata are tenant-scoped through the acquisition session.",
+      "rls_current": true,
+      "origin": "WP-V5-04 R001 migrations 0096-0099"
+    },
+    {
+      "table": "evidence_acquisition_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only quarantine events are tenant-scoped through the acquisition session.",
+      "rls_current": true,
+      "origin": "WP-V5-04 R001 migrations 0096-0099"
+    },
+    {
+      "table": "evidence_acquisition_finalizations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Finalization records bind an acquisition session to an immutable evidence version and registered object.",
+      "rls_current": true,
+      "origin": "WP-V5-04 R001 migrations 0096-0099"
+    },
+    {
+      "table": "evidence_acquisition_sessions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Acquisition sessions bind a tenant, evidence item, and actor; an insertion trigger verifies the evidence item tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-04 R001 migrations 0096-0099"
+    },
+    {
       "table": "evidence_attestations",
       "classification": "tenant_scoped",
       "scope_basis": "Signer attestations are append-only tenant evidence linked to exact versions and authority.",
       "rls_current": true,
       "origin": "WP-V5-04 migration 0088"
+    },
+    {
+      "table": "evidence_authority_evaluation_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only authority decisions are scoped to the tenant and actor and preserve exact evidence/action/purpose context.",
+      "rls_current": true,
+      "origin": "WP-V5-04 R001 migrations 0096-0099"
     },
     {
       "table": "evidence_custody_events",

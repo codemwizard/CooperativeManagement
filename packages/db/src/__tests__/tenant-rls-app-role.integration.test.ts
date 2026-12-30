@@ -17,7 +17,7 @@ type TablePolicy = {
   permitted_sql_operations?: string[];
   operation_specific_capabilities?: { name: string; grantee: string }[];
 };
-type Matrix = { tables: TablePolicy[]; planned_phase1_tables: TablePolicy[] };
+type Matrix = { tables: TablePolicy[]; planned_phase1_tables: TablePolicy[]; post_phase1_tables?: TablePolicy[] };
 type Inventory = {
   tables: { table: string }[];
   planned_phase1_tables: { table: string }[];
@@ -79,6 +79,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
   let matrix: Matrix;
   let inventory: Inventory;
   let manifest: PolicyManifest;
+  let wpV5R001PolicyOverlay: Pick<PolicyManifest, 'table_count' | 'required_tenant_scoped_count' | 'policy_entries'>;
 
   beforeAll(async () => {
     if (!adminUrl || !migrationUrl || !appUrl) {
@@ -87,15 +88,18 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
     if (process.env.DATA_MODE !== 'test' || !databaseName.endsWith('_test')) {
       throw new Error('WP1.5 gate requires DATA_MODE=test and an isolated *_test database.');
     }
-    const [matrixText, inventoryText, manifestText] = await Promise.all([
+    const [matrixText, inventoryText, manifestText, wpV5R001PolicyOverlayText] = await Promise.all([
       readFile(path.join(root, 'evidence/phase1/tenant-table-policy-matrix.json'), 'utf8'),
       readFile(path.join(root, 'evidence/phase1/tenant-table-inventory.json'), 'utf8'),
       readFile(path.join(root, 'evidence/phase1/wp1.5-tenant-policy-manifest.json'), 'utf8'),
+      readFile(path.join(root, 'evidence/phase1/wp-v5-04-r001-tenant-policy-overlay.json'), 'utf8'),
     ]);
     matrix = JSON.parse(matrixText) as Matrix;
     inventory = JSON.parse(inventoryText) as Inventory;
     manifest = JSON.parse(manifestText) as typeof manifest;
+    wpV5R001PolicyOverlay = JSON.parse(wpV5R001PolicyOverlayText) as typeof wpV5R001PolicyOverlay;
     expect(manifest.table_count).toBe(manifest.policy_entries.length);
+    expect(wpV5R001PolicyOverlay.table_count).toBe(wpV5R001PolicyOverlay.policy_entries.length);
 
     const appIdentity = await app.query<{ current_user: string; current_database: string; server_version_num: string }>(
       "SELECT current_user, current_database(), current_setting('server_version_num') AS server_version_num",
@@ -197,14 +201,21 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       });
     }
 
-    const policies = new Map([...matrix.tables, ...matrix.planned_phase1_tables].map((row) => [row.table, row]));
+    const policies = new Map([
+      ...matrix.tables,
+      ...matrix.planned_phase1_tables,
+      ...(matrix.post_phase1_tables ?? []),
+    ].map((row) => [row.table, row]));
     const tenantRows = [...policies.values()].filter((row) => row.classification === 'tenant_scoped');
-    expect(tenantRows).toHaveLength(manifest.required_tenant_scoped_count);
-    expect(manifest.table_count).toBe(tenantRows.length);
-    expect(manifest.required_tenant_scoped_count).toBe(tenantRows.length);
+    const policyEntries = [...manifest.policy_entries, ...wpV5R001PolicyOverlay.policy_entries];
+    const requiredTenantScopedCount = manifest.required_tenant_scoped_count
+      + wpV5R001PolicyOverlay.required_tenant_scoped_count;
+    expect(tenantRows).toHaveLength(requiredTenantScopedCount);
+    expect(manifest.table_count + wpV5R001PolicyOverlay.table_count).toBe(tenantRows.length);
+    expect(requiredTenantScopedCount).toBe(tenantRows.length);
     expect(tenantPolicyTableSetErrors(
       tenantRows.map((row) => row.table),
-      manifest.policy_entries.map((entry) => entry.table),
+      policyEntries.map((entry) => entry.table),
     )).toEqual([]);
     const catalog = new Map(actual.rows.map((row) => [row.table_name, row]));
     for (const row of tenantRows) {
@@ -229,7 +240,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
        WHERE n.nspname='symphony' ORDER BY c.relname, p.polname`,
     );
     const tenantTableNames = new Set(tenantRows.map((row) => row.table));
-    const manifestPolicyNames = new Set(manifest.policy_entries.flatMap((entry) => [
+    const manifestPolicyNames = new Set(policyEntries.flatMap((entry) => [
       `${entry.table}_tenant_admission`, `${entry.table}_tenant_scope`,
     ]));
     const allTenantTablePolicies = policyCatalog.rows.filter((row) => tenantTableNames.has(row.tablename));
@@ -247,7 +258,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
     try {
       await oracleClient.query('BEGIN');
       await oracleClient.query(`CREATE SCHEMA ${quoteIdentifier(oracleSchema)}`);
-      for (const entry of manifest.policy_entries) {
+      for (const entry of policyEntries) {
         const expectedPolicyName = `${entry.table}_tenant_scope`;
         const actualTablePolicies = actualTenantPolicies.filter((row) => row.tablename === entry.table);
         expect(actualTablePolicies.map((row) => row.policyname).sort(), `${entry.table} has only the admission and scope policies`)
@@ -298,7 +309,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       oracleClient.release();
     }
     expect(actualTenantPolicies.map((row) => row.tablename).sort()).toEqual(
-      manifest.policy_entries.map((entry) => entry.table).flatMap((table) => [table, table]).sort(),
+      policyEntries.map((entry) => entry.table).flatMap((table) => [table, table]).sort(),
     );
 
     const outboxSpec = manifest.outbox_policy;

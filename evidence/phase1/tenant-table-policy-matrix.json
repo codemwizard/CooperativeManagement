@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "source": "evidence/phase1/tenant-table-inventory.json checked against root migrations 0001-0049; migration 0048 adds explicit PFI cooperative read scope.",
+  "source": "Current tenant-policy baseline plus WP-V5-04 R001 migrations 0096-0099; WP1.5 frozen policy manifest is preserved and the R001 overlay is recorded separately.",
   "owner_decision": "D-03 strict tenant RLS and restricted role approved by explicit user direction 2026-11-07",
   "roles": {
     "application": "symphony_app (provisioned on local symphony_phase1_test; original 55-table WP1.5 matrix and ephemeral CI bootstrap/finalizer verified in CI run 43683206104 on candidate d7fbf5851b11b07b65bde36f062db7b21f487947; WP2.2 migration 0016 adds six physical tables and has separate candidate-bound app-role evidence)",
@@ -1422,5 +1422,97 @@
       "user_role_assignments",
       "users"
     ]
-  }
+  },
+  "post_phase1_tables": [
+    {
+      "table": "evidence_acquisition_chunks",
+      "classification": "tenant_scoped",
+      "scope_basis": "Chunk bytes and integrity metadata are tenant-scoped through the acquisition session.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; related session/evidence/actor scope is enforced by the declared same-tenant foreign keys or insertion guard.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only or immutable acquisition/authority history. Runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-04 R001 migrations 0096-0099; verified by real PostgreSQL restricted-app-role integration and full database gates on the R001 candidate."
+    },
+    {
+      "table": "evidence_acquisition_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only quarantine events are tenant-scoped through the acquisition session.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; related session/evidence/actor scope is enforced by the declared same-tenant foreign keys or insertion guard.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only or immutable acquisition/authority history. Runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-04 R001 migrations 0096-0099; verified by real PostgreSQL restricted-app-role integration and full database gates on the R001 candidate."
+    },
+    {
+      "table": "evidence_acquisition_finalizations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Finalization records bind an acquisition session to an immutable evidence version and registered object.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; related session/evidence/actor scope is enforced by the declared same-tenant foreign keys or insertion guard.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only or immutable acquisition/authority history. Runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-04 R001 migrations 0096-0099; verified by real PostgreSQL restricted-app-role integration and full database gates on the R001 candidate."
+    },
+    {
+      "table": "evidence_acquisition_sessions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Acquisition sessions bind a tenant, evidence item, and actor; an insertion trigger verifies the evidence item tenant.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; related session/evidence/actor scope is enforced by the declared same-tenant foreign keys or insertion guard.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only or immutable acquisition/authority history. Runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-04 R001 migrations 0096-0099; verified by real PostgreSQL restricted-app-role integration and full database gates on the R001 candidate."
+    },
+    {
+      "table": "evidence_authority_evaluation_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only authority decisions are scoped to the tenant and actor and preserve exact evidence/action/purpose context.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; related session/evidence/actor scope is enforced by the declared same-tenant foreign keys or insertion guard.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only or immutable acquisition/authority history. Runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-04 R001 migrations 0096-0099; verified by real PostgreSQL restricted-app-role integration and full database gates on the R001 candidate."
+    }
+  ]
 }

@@ -6,6 +6,8 @@
 **Hosted run merge SHA:** `2f485868b9721585a9d713dcf2a6dda7f661e703` (tree `3a17082d1fa745f13a96a215bdd68cd3c2431a28`, identical to `41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae`).  
 **Historical pre-fix candidate:** `daa7267340007850e494cd3ca0859bf69f8dfd6c` (local SeaweedFS objects retained as historical provenance only).
 
+**Current overlay lifecycle:** `IMPLEMENTING (R001)` under the owner-authorized controlled re-entry process. The original closeout decision, evidence manifest and independent review remain unchanged. R001 addresses AT-086/087 and CF-EG-01–06; its manifest and scope are recorded in `tools/ci/re-entry-manifests/wp-v5-04-r001.json` and `evidence/v5/wp-v5-04/re-entry/r001/`. All 11 executable WP-V5-04 scenarios and both R001 scenarios pass locally against isolated PostgreSQL and local SeaweedFS. The full isolated PostgreSQL database gate also passes after adding tenant/purge inventory coverage for the five R001 tables. Independent review and the R001 exit decision remain outstanding. The existing AT-016 exception is unchanged.
+
 The hosted `V5-WP-START` preflight and selected regression workflow passed on `2f485868b9721585a9d713dcf2a6dda7f661e703` (matching candidate `41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae`). The WP-V5-04 Cucumber execution passed all nine executable primary scenarios and all 55 steps. AT-016 remains explicitly unpassed and is recorded as an owner-approved exception assigned to WP-V5-07 under CF-EG-09; WP-V5-04 retains primary acceptance ownership and must reopen AT-016 after the provider-tenant exchange is delivered.
 
 ## Development exit disposition
