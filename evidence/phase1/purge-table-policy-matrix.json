@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Current migration inventory through WP-V5-04 R001 migrations 0096-0099; these new evidence acquisition and authority audit tables are preserved outside the Phase 1 purge delete allowlist.",
+  "source": "Current migration inventory through WP-V5-04 R001 migrations 0096-0099; these new evidence acquisition and authority audit tables are preserved outside the Phase 1 purge delete allowlist.; migration 0102 WP-V5-05 signing mandate tables; migration 0103 WP-V5-05 beneficial ownership tables; migration 0104 WP-V5-05 audio processing tables",
   "status": "WP4.1 read-only preflight passed; WP4.2 targets one deterministic synthetic tenant with auth-session history preserved by scoped revocation/unlink",
   "target": {
     "database": "symphony_phase1_test",
@@ -603,6 +603,11 @@
       "reason": "WP-V5-04 evidence, authority, assurance, custody, attestation, retention, and audit history is outside the approved Phase 1 purge execution plan; preserve it until a later purge work package defines and reviews exact dependency-ordered deletion semantics."
     },
     {
+      "table": "audio_processing_jobs",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 meeting audio source, processing provenance, transcript version and review records are outside the approved Phase 1 purge execution plan."
+    },
+    {
       "table": "auth_attempt_events",
       "disposition": "preserve_short_lived_authentication_security_history",
       "reason": "HMAC-keyed account/source attempt history is cross-tenant security control state with a fixed 15-minute retention window and remains outside the purge allowlist."
@@ -621,6 +626,31 @@
       "table": "authority_scope_versions",
       "disposition": "preserve_authority_scope_serialization_control_plane",
       "reason": "D-16 authority serialization rows are policy/concurrency metadata, not disposable business data. The table is read/updated only through the registered authority transaction path; purge does not delete scope rows or reset their versions."
+    },
+    {
+      "table": "company_beneficial_owner_access_events",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 beneficial-ownership source, visibility grant, and access audit records are outside the approved Phase 1 purge execution plan."
+    },
+    {
+      "table": "company_beneficial_owner_versions",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 beneficial-ownership source, visibility grant, and access audit records are outside the approved Phase 1 purge execution plan."
+    },
+    {
+      "table": "company_beneficial_owner_visibility_grants",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 beneficial-ownership source, visibility grant, and access audit records are outside the approved Phase 1 purge execution plan."
+    },
+    {
+      "table": "company_signing_mandate_events",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 company signing mandate and authorization records are append-only company authority history outside the approved Phase 1 purge execution plan."
+    },
+    {
+      "table": "company_signing_mandate_versions",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 company signing mandate and authorization records are append-only company authority history outside the approved Phase 1 purge execution plan."
     },
     {
       "table": "evidence_acquisition_chunks",
@@ -708,6 +738,26 @@
       "reason": "WP-V5-04 evidence, authority, assurance, custody, attestation, retention, and audit history is outside the approved Phase 1 purge execution plan; preserve it until a later purge work package defines and reviews exact dependency-ordered deletion semantics."
     },
     {
+      "table": "governance_candidate_decisions",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 meeting audio source, processing provenance, transcript version and review records are outside the approved Phase 1 purge execution plan."
+    },
+    {
+      "table": "governance_decision_events",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 governance approval events are append-only authority and decision history outside the approved Phase 1 purge execution plan."
+    },
+    {
+      "table": "governance_decisions",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 governance decision source records are outside the approved Phase 1 purge execution plan; preserve them until exact tenant-safe deletion semantics are reviewed."
+    },
+    {
+      "table": "governance_policy_versions",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 activated policy versions are append-only governance history outside the approved Phase 1 purge execution plan."
+    },
+    {
       "table": "identifier_index_rotation_audit",
       "disposition": "preserve_append_only_identifier_rotation_audit_outside_purge_allowlist",
       "reason": "Blind-index rotation completion evidence is an immutable security/privacy audit record and is retained outside test-data purge. Migration 0039 sets tenant_fk NULL on tenant deletion while preserving tenant_id as a non-identifying audit reference."
@@ -716,6 +766,11 @@
       "table": "land_threshold_policies",
       "disposition": "preserve_global_threshold_policy_catalogue",
       "reason": "The versioned threshold policy is shared configuration and must not be deleted with tenant test data."
+    },
+    {
+      "table": "meeting_audio_records",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 meeting audio source, processing provenance, transcript version and review records are outside the approved Phase 1 purge execution plan."
     },
     {
       "table": "member_contributions",
@@ -771,6 +826,16 @@
       "table": "transaction_evidence_lifecycle_audit",
       "disposition": "preserve_append_only_lifecycle_audit_outside_purge_allowlist",
       "reason": "WP3.4 retention and key-destruction outcomes are append-only privacy audit evidence; tenant_fk becomes NULL on tenant purge while the non-identifying tenant_id and detail code remain."
+    },
+    {
+      "table": "transcript_review_events",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 meeting audio source, processing provenance, transcript version and review records are outside the approved Phase 1 purge execution plan."
+    },
+    {
+      "table": "transcript_versions",
+      "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
+      "reason": "WP-V5-05 meeting audio source, processing provenance, transcript version and review records are outside the approved Phase 1 purge execution plan."
     }
   ],
   "audit_ledger": {

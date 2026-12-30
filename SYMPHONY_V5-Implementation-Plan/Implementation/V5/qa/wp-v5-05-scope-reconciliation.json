@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-05",
+  "baseline_commit": "c2143f5e97bd626f8242bb71f4a97313302634f3",
+  "baseline_tree": "8c914806c81ec30cde3416aeb28a92a9e412d55a",
+  "serial_predecessor": {
+    "work_package": "WP-V5-04",
+    "status": "ACCEPTED",
+    "candidate_commit": "4feeb9475bc3a1e97ad654c8d28de515d3087c33",
+    "implementation_commit": "ac2b9ae4588277e1c58986e49d5aefac72b7538b"
+  },
+  "primary_qa_card": "G01",
+  "primary_scenarios": [
+    "AT-045",
+    "AT-046",
+    "AT-067",
+    "AT-068",
+    "AT-069",
+    "AT-080",
+    "AT-044"
+  ],
+  "supporting_scenarios": [
+    { "scenario_id": "AT-038", "work_package": "WP-V5-04", "owning_qa_card": "E01" },
+    { "scenario_id": "AT-049", "work_package": "WP-V5-01", "owning_qa_card": "G01" },
+    { "scenario_id": "AT-050", "work_package": "WP-V5-01", "owning_qa_card": "B02" },
+    { "scenario_id": "AT-056", "work_package": "WP-V5-01", "owning_qa_card": "B01" },
+    { "scenario_id": "AT-058", "work_package": "WP-V5-01", "owning_qa_card": "B02" }
+  ],
+  "ownership_resolution": {
+    "wp_primary_qa_card": "G01",
+    "at_044_scenario_qa_card": "B02",
+    "at_044_primary_work_package": "WP-V5-05",
+    "decision": "Preserve AT-044 primary WP ownership and B02 scenario provenance; do not relabel the scenario to G01."
+  },
+  "expected_red": {
+    "scenario_id": "AT-080",
+    "boundary": "Real isolated PostgreSQL fixture plus the actual Fastify API server; the only expected failure is that versioned policy activation is not implemented yet.",
+    "signature": "AT-080: versioned policy activation behavior is not implemented"
+  },
+  "open_approval_gates": [
+    "provider selection",
+    "data residency",
+    "retention",
+    "accuracy corpus and threshold",
+    "pricing"
+  ],
+  "out_of_scope_claims": [
+    "No production audio accuracy claim or threshold is introduced by this gate.",
+    "No external audio provider is represented as selected or approved."
+  ]
+}

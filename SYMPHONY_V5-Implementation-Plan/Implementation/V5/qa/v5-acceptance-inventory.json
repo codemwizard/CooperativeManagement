@@ -1185,7 +1185,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b02_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-05-governance.steps.ts"
+      ],
       "tags": [
         "AT-044",
         "FR-GVC-001",
@@ -1193,8 +1195,8 @@
         "SEC-ACC-005"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-045",
@@ -1209,15 +1211,17 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-05-governance.steps.ts"
+      ],
       "tags": [
         "AT-045",
         "FR-GVC-002",
         "FR-GVC-003"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-046",
@@ -1233,7 +1237,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-05-governance.steps.ts"
+      ],
       "tags": [
         "AT-046",
         "FR-GVC-003",
@@ -1241,8 +1247,8 @@
         "SEC-ACC-008"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-047",
@@ -1790,7 +1796,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-05-governance.steps.ts"
+      ],
       "tags": [
         "AT-067",
         "FR-GOV-003",
@@ -1798,8 +1806,8 @@
         "NFR-I18N-001"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-068",
@@ -1817,7 +1825,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-05-governance.steps.ts"
+      ],
       "tags": [
         "AT-068",
         "FR-GOV-005",
@@ -1827,8 +1837,8 @@
         "FR-GOV-010"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-069",
@@ -1845,7 +1855,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-05-governance.steps.ts"
+      ],
       "tags": [
         "AT-069",
         "FR-GVC-001",
@@ -1854,8 +1866,8 @@
         "FR-GOV-001"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-070",
@@ -2121,14 +2133,16 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/g01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-05-governance.steps.ts"
+      ],
       "tags": [
         "AT-080",
         "FR-GOV-009"
       ],
       "runner_profile": "v5-wp-05",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-081",

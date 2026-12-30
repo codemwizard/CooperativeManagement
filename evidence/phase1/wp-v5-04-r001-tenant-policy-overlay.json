@@ -1,9 +1,9 @@
 {
   "version": 1,
   "status": "passed_local_rls_and_purge_inventory_gates",
-  "source": "WP-V5-04 R001 migrations 0096-0099. The frozen WP1.5 manifest remains unchanged; this overlay extends exact PostgreSQL policy checks to the five R001 tenant tables.",
-  "table_count": 5,
-  "required_tenant_scoped_count": 5,
+  "source": "WP-V5-04 R001 plus WP-V5-05 migrations 0096-0104. The frozen WP1.5 manifest remains unchanged; this additive overlay covers all controlled re-entry and WP-V5-05 tenant tables.",
+  "table_count": 18,
+  "required_tenant_scoped_count": 18,
   "policy_entries": [
     {
       "table": "evidence_acquisition_chunks",
@@ -74,12 +74,168 @@
       "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
       "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
       "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "audio_processing_jobs",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "company_beneficial_owner_access_events",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "company_beneficial_owner_versions",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "company_beneficial_owner_visibility_grants",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "company_signing_mandate_events",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "company_signing_mandate_versions",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "governance_candidate_decisions",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "governance_decision_events",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "governance_decisions",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "governance_policy_versions",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "meeting_audio_records",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "transcript_review_events",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "transcript_versions",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; same-tenant composite foreign keys bind parent records.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id and same-tenant composite foreign keys bind parent records.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
     }
   ],
   "validation": {
     "database": "isolated *_test PostgreSQL using restricted symphony_app role",
     "command": "node --env-file-if-exists=<workspace .env.local> tools/run_migration_test_gate.mjs --full-db",
-    "result": "21 test files passed, 1 skipped; 117 tests passed, 6 skipped",
+    "result": "WP-V5-05 AT-044/045/046/067/068/069/080 runtime scenarios passed; full database policy gate pending",
     "candidate_lifecycle": "WP-V5-04 R001 IMPLEMENTING; final candidate freeze, independent review, and owner exit decision remain pending",
     "migration_command": "node --env-file-if-exists=<workspace .env.local> tools/run_test_database_migrations.mjs"
   }

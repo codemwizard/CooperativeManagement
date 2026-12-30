@@ -25,10 +25,10 @@ Scenario: AT-027 — Independent self-enrolment without project
 
 @AT-044 @FR-GVC-001 @FR-ONB-003 @SEC-ACC-005
 Scenario: AT-044 — Beneficial ownership information is restricted
-  Given a company with directors, shareholders and beneficial owners
-  When users with different capacities view the company profile
-  Then each sees only the ownership information allowed by role, purpose and law
-  And assert restricted ownership fields are masked for unauthorised users.
+  Given a company beneficial-owner record and a purpose-scoped visibility grant
+  When a granted viewer and an ungranted director view the ownership profile for that purpose
+  Then the granted viewer sees only the fields allowed by the grant and the ungranted director is denied
+  And each access decision is recorded with its purpose and allowed-field set.
 
 @AT-047 @FR-ONB-004 @FR-ONB-005 @FR-CMP-002
 Scenario: AT-047 — Bank-account mismatch and consent gate

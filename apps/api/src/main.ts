@@ -35,6 +35,10 @@ import { createEvidenceRoutes } from './routes/evidence.js';
 import { S3EvidenceObjectStore } from './evidence-object-store.js';
 import { PostgresAssurancePolicyRepository } from './assurance-policy-repository.js';
 import { createAssurancePolicyRoutes } from './routes/assurance-policy.js';
+import { PostgresGovernanceRepository } from './governance-repository.js';
+import { createGovernanceRoutes } from './routes/governance.js';
+import { PostgresAudioWorkflowRepository } from './audio-workflow-repository.js';
+import { createAudioWorkflowRoutes } from './routes/audio-workflows.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -90,6 +94,12 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
         activities: createActivityRoutes(new PostgresActivityRecordRepository(pool)),
       evidence: createEvidenceRoutes(new PostgresEvidenceProvenanceRepository(pool), new S3EvidenceObjectStore()),
       assurancePolicy: createAssurancePolicyRoutes(new PostgresAssurancePolicyRepository(pool)),
+      governance: createGovernanceRoutes(new PostgresGovernanceRepository(pool)),
+      audioWorkflows: createAudioWorkflowRoutes(new PostgresAudioWorkflowRepository(pool,new S3EvidenceObjectStore(),{
+        providerKey:environment['AUDIO_PROVIDER_KEY']??'provider-unselected',model:environment['AUDIO_PROVIDER_MODEL']??'provider-unselected',version:environment['AUDIO_PROVIDER_VERSION']??'provider-unselected',
+        configurationState:environment['AUDIO_PROVIDER_APPROVED']==='true'?'provider_approved':'provider_unselected',
+        async process(){throw new Error('No approved audio provider adapter is configured.');},
+      })),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,

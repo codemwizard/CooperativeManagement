@@ -39,6 +39,13 @@
       "rls_current": false
     },
     {
+      "table": "audio_processing_jobs",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-scoped server-side processing jobs preserve provider/model/version configuration and lifecycle state.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0104"
+    },
+    {
       "table": "authentication_events",
       "classification": "tenant_scoped",
       "scope_basis": "Tenant derived through user_id; authentication audit.",
@@ -79,6 +86,41 @@
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id; immutable idempotency receipt data.",
       "rls_current": true
+    },
+    {
+      "table": "company_beneficial_owner_access_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only purpose-scoped owner profile access decisions retain the viewer and allowed fields.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0103"
+    },
+    {
+      "table": "company_beneficial_owner_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Versioned beneficial-owner source records bind owner identity and admitted source evidence to the company.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0103"
+    },
+    {
+      "table": "company_beneficial_owner_visibility_grants",
+      "classification": "tenant_scoped",
+      "scope_basis": "Versioned purpose-scoped grants limit beneficial-owner fields visible to named viewers.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0103"
+    },
+    {
+      "table": "company_signing_mandate_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only signing decision events bind the exact mandate version and actor within one tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0102"
+    },
+    {
+      "table": "company_signing_mandate_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only company signing mandates bind signer, scope, expiry, source evidence, and recorder within one tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0102"
     },
     {
       "table": "consent_records",
@@ -183,6 +225,34 @@
       "rls_current": false
     },
     {
+      "table": "governance_candidate_decisions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Candidate governance decisions bind to exact audio and transcript versions and remain proposals until separate approval.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0104"
+    },
+    {
+      "table": "governance_decision_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only approval/rejection events bound to the decision, actor, and authority version in one tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0101"
+    },
+    {
+      "table": "governance_decisions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Governance decision candidates are bound to one legal enterprise and recording actor in one tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0101"
+    },
+    {
+      "table": "governance_policy_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only activated policy versions bind the decision and activating authority to the tenant enterprise.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0101"
+    },
+    {
       "table": "identifier_index_rotation_audit",
       "classification": "tenant_scoped",
       "scope_basis": "Direct immutable tenant_id scopes append-only blind-index rotation completion evidence; tenant_fk is nulled on tenant deletion so the audit remains non-identifying and durable.",
@@ -211,6 +281,13 @@
       "classification": "control_plane_restricted",
       "scope_basis": "Global legal source catalogue; review/status changes must be privileged.",
       "rls_current": false
+    },
+    {
+      "table": "meeting_audio_records",
+      "classification": "tenant_scoped",
+      "scope_basis": "Immutable meeting audio source records bind original object digest, format, offline capture state, enterprise, and actor.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0104"
     },
     {
       "table": "meeting_rules",
@@ -379,6 +456,20 @@
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id retained as non-identifying audit scope; tenant_fk is nullable and released on tenant deletion.",
       "rls_current": true
+    },
+    {
+      "table": "transcript_review_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only human review events bind exact transcript versions to an authorized company reviewer.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0104"
+    },
+    {
+      "table": "transcript_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Immutable server-produced transcript and translation versions bind to exact audio job provenance.",
+      "rls_current": true,
+      "origin": "WP-V5-05 migration 0104"
     },
     {
       "table": "user_person_links",
