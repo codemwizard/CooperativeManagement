@@ -1,0 +1,37 @@
+# WP-V5-05 runtime implementation validation
+
+Status: candidate frozen at `120ac20e137d3ce065b9c472695e9d798230e7a8` (tree `f1adc298b7e938a8f9667a6bfb4fea44bd4d5513`); local runtime validation passed. Formal development exit remains pending exact-candidate independent review and hosted CI evidence.
+
+## Implemented runtime slices
+
+- AT-080: evidence-bound governance approval and versioned policy activation.
+- AT-045: company signing mandates with amount, scope, expiry and authorization outcome.
+- AT-069 and AT-046: company-specific authority and separation from cooperative authority.
+- AT-044: beneficial-owner access by purpose and field, with denied and allowed access audit events.
+- AT-067 and AT-068: original audio persistence, server-side queued processing, immutable transcript and translation versions, evidence-authorized exact-version review, and candidate decision creation without automatic policy activation.
+
+The audio test processor is explicitly synthetic. The production runtime records `provider_unselected` and fails processing safely until a provider adapter is approved and configured. This implementation does not claim provider selection, data residency, retention approval, accuracy, or pricing.
+
+## Verification performed
+
+- WP-V5-05 executable Cucumber selection against the local isolated PostgreSQL test database and SeaweedFS: **7 scenarios, 42 steps passed; 0 skipped**.
+- Focused audio Cucumber selection: **2 scenarios, 12 steps passed; 0 skipped**.
+- `npm run test:db:isolated`: **21 test files passed, 1 skipped; 117 tests passed, 6 skipped**. This includes actual restricted `symphony_app` tenant RLS and privilege checks for WP-V5-05 tables.
+- `npm run test:phase-routing`: **4 test files, 51 tests passed**.
+- `npm run typecheck --workspace @symphony/api`: **passed**.
+- `npm run verify:v5:reconciliation-bootstrap`: **passed**.
+- `npm run verify:v5:wp05-scope`: **passed**.
+- `npm run verify:v5:runner-wiring`: **passed**.
+- `npm run verify:v5:inventory`: **passed; 103 scenarios accounted for**.
+- `npm run verify:process-docs`: **passed**.
+- `npm run verify:ci-manifests`: **passed**.
+
+The accepted AT-080 test-only expected-red evidence remains pinned to its pre-implementation candidate and hosted snapshot. It records the required start gate and is not replaced by the later green runtime result.
+
+## Remaining process steps
+
+1. Independent Architecture and QA review of the runtime diff and recorded test evidence.
+2. Candidate freeze and owner exit decision under the WP-V5 phase governance process.
+3. Update the implementation status and exit evidence only after those records are complete.
+
+No GitHub push has been performed.

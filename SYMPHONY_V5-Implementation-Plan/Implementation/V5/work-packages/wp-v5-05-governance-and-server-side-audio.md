@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Current lifecycle:** CANDIDATE_FROZEN on `120ac20e137d3ce065b9c472695e9d798230e7a8`; local runtime checks pass. Formal development exit is pending an exact-candidate independent review and hosted CI evidence. This lifecycle note does not approve the draft BRD/PRS/SDD or separate provider, privacy, QA/UAT, pilot or release gates.
 - **Serial order:** 6 of 9
 - **Primary QA cards:** G01
 - **Dependencies:** WP-V5-01; WP-V5-04

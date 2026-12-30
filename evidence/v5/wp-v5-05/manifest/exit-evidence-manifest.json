@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-05",
+  "record_type": "candidate_exit_evidence_manifest",
+  "review_state": "CANDIDATE_FROZEN_PENDING_EXACT_CANDIDATE_REVIEW_AND_HOSTED_CI",
+  "candidate": {
+    "full_sha": "120ac20e137d3ce065b9c472695e9d798230e7a8",
+    "tree_sha": "f1adc298b7e938a8f9667a6bfb4fea44bd4d5513",
+    "branch": "feature/phase2/wp-v5-05-start-gate-remediation",
+    "worktree_clean_at_freeze": false,
+    "preserved_untracked_paths": [
+      "Prototype-Remediation-Directive-v1.1/",
+      "Prototype-V5-Stakeholder-Competitor-Reconciled/",
+      "Web-design/",
+      "evidence/v5/wp-v5-05/review/review-record.md",
+      "evidence/v5/wp-v5-05/runtime-validation.md"
+    ],
+    "commit_message": "feat(v5): implement WP-V5-05 governance and audio",
+    "local_only": true,
+    "pushed": false
+  },
+  "specification_baseline": {
+    "brd": "v2.0 DRAFT under owner implementation authorization",
+    "prs": "v2.0 DRAFT under owner implementation authorization",
+    "sdd": "v2.0 DRAFT under owner implementation authorization",
+    "process": "Implementation/PHASE_AND_WP_GOVERNANCE_AND_EXECUTION_MODEL.md; Implementation/V5/WP_EXIT_EVIDENCE_AND_CLOSEOUT_PROCESS.md"
+  },
+  "acceptance_scope": {
+    "primary_scenario_ids": ["AT-044", "AT-045", "AT-046", "AT-067", "AT-068", "AT-069", "AT-080"],
+    "passed_scenario_ids": ["AT-044", "AT-045", "AT-046", "AT-067", "AT-068", "AT-069", "AT-080"],
+    "passed_scenario_count": 7,
+    "step_count": 42,
+    "skipped_scenario_ids": [],
+    "failed_scenario_ids": [],
+    "unaccounted_scenario_ids": []
+  },
+  "supporting_scenario_accounting": [
+    {"scenario_id":"AT-038","owner":"WP-V5-04 / E01","disposition":"Covered by the accepted WP-V5-04 R001 predecessor evidence; not rerun as a WP-V5-05 primary scenario."},
+    {"scenario_id":"AT-049","owner":"WP-V5-01 / G01","disposition":"Covered by accepted WP-V5-01 evidence; retained as supporting coverage, not counted among the seven WP-V5-05 primary scenarios."},
+    {"scenario_id":"AT-050","owner":"WP-V5-01 / B02","disposition":"Covered by accepted WP-V5-01 evidence; retained as supporting coverage, not counted among the seven WP-V5-05 primary scenarios."},
+    {"scenario_id":"AT-056","owner":"WP-V5-01 / B01","disposition":"Covered by accepted WP-V5-01 evidence; retained as supporting coverage, not counted among the seven WP-V5-05 primary scenarios."},
+    {"scenario_id":"AT-058","owner":"WP-V5-01 / B02","disposition":"Covered by accepted WP-V5-01 evidence; retained as supporting coverage, not counted among the seven WP-V5-05 primary scenarios."}
+  ],
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "Windows local",
+    "data_mode": "test; isolated *_test PostgreSQL and synthetic fixtures",
+    "object_store": "local SeaweedFS S3-compatible development service",
+    "external_audio_provider_called": false,
+    "production_audio_provider_state": "provider_unselected"
+  },
+  "checks": [
+    {"id":"wp05-cucumber","command":"node --env-file-if-exists=.env.local tools/ci/v5-bdd-runner.mjs WP-V5-05","exit_code":0,"result":"PASS","summary":"7/7 primary scenarios passed; 42 steps passed; no skips or approved exceptions.","structured_artifact":"cucumber-report.json"},
+    {"id":"isolated-database","command":"npm run test:db:isolated","exit_code":0,"result":"PASS","summary":"21 test files passed, 1 skipped; 117 tests passed, 6 skipped, including restricted symphony_app tenant RLS and effective grants."},
+    {"id":"phase-routing","command":"npm run test:phase-routing","exit_code":0,"result":"PASS","summary":"4 test files; 51/51 tests passed."},
+    {"id":"api-typecheck","command":"npm run typecheck --workspace @symphony/api","exit_code":0,"result":"PASS"},
+    {"id":"v5-process-checks","command":"npm run verify:v5:reconciliation-bootstrap; npm run verify:v5:wp05-scope; npm run verify:v5:inventory; npm run verify:v5:runner-wiring; npm run verify:process-docs; npm run verify:ci-manifests","exit_code":0,"result":"PASS","summary":"Bootstrap hashes, seven-scenario scope, 103-scenario inventory, runner wiring, process docs and CI manifest checks passed."}
+  ],
+  "preimplementation_gate": {
+    "status": "EXPECTED_RED_ACCEPTED",
+    "scenario_ids": ["AT-080"],
+    "candidate_sha": "c2143f5e97bd626f8242bb71f4a97313302634f3",
+    "record": "tools/ci/gate-manifests/v5-wp-05.json",
+    "historical_evidence_preserved": true
+  },
+  "artifact_index": [
+    {
+      "name": "cucumber-report.json",
+      "local_path": "artifacts/v5/bdd/WP-V5-05/cucumber-report.json",
+      "bucket": "symphony-v5-candidate-evidence",
+      "object_key": "evidence/v5/wp-v5-05/exit/120ac20e137d3ce065b9c472695e9d798230e7a8/cucumber-report.json",
+      "bytes": 22542,
+      "sha256": "6df3c331da6eba403f148ca3e9f9aa34acc8e00cb61c0bece99a8470a85a540a",
+      "retrieved_and_hash_verified_locally": true
+    },
+    {
+      "name": "execution-accounting.json",
+      "local_path": "artifacts/v5/bdd/WP-V5-05/execution-accounting.json",
+      "result": "PASS; 7 scenarios; 0 exceptions; 0 unaccounted"
+    },
+    {
+      "name": "database-test-summary.json",
+      "local_path": "evidence/v5/wp-v5-05/manifest/database-test-summary.json",
+      "bucket": "symphony-v5-candidate-evidence",
+      "object_key": "evidence/v5/wp-v5-05/exit/120ac20e137d3ce065b9c472695e9d798230e7a8/database-test-summary.json",
+      "bytes": 414,
+      "sha256": "bba7e5d7cb29df689841aaf47caedf97727f507eebb1888b79391e497d807d2b",
+      "retrieved_and_hash_verified_locally": true,
+      "result": "PASS; 21 files passed, 1 skipped; 117 tests passed, 6 skipped"
+    }
+  ],
+  "hosted_ci": {
+    "status": "NOT_RUN",
+    "reason": "The candidate is local and has not been pushed; this agent is prohibited from pushing.",
+    "run_id": null,
+    "head_sha": null,
+    "durable_artifact_pointer": null
+  },
+  "independent_review": {
+    "existing_record": "evidence/v5/wp-v5-05/review/review-record.md",
+    "reviewer_recommendation": "Proceed to Candidate Freeze & Owner Exit Decision",
+    "reviewed_state": "uncommitted working tree",
+    "exact_candidate_sha_reviewed": null,
+    "status": "RE_REVIEW_REQUIRED_FOR_FROZEN_CANDIDATE"
+  },
+  "owner_exit_decision": {
+    "status": "PENDING",
+    "record_path": "evidence/v5/wp-v5-05/candidate/exit-decision.md",
+    "reason": "Formal acceptance requires exact-candidate independent review and the required candidate gate evidence."
+  },
+  "limitations": [
+    "The synthetic processor used in acceptance tests is not a production provider and makes no accuracy claim.",
+    "Provider selection, residency, retention, accuracy corpus/threshold and pricing remain separate open approval gates.",
+    "Local SeaweedFS evidence is not confirmed as reviewer-retrievable outside this development environment."
+  ],
+  "successor_handoff": {
+    "next_work_package": "WP-V5-06",
+    "status": "HELD_PENDING_WP-V5-05_ACCEPTED_EXIT_AND_WP-V5-06_START_GATE"
+  }
+}
