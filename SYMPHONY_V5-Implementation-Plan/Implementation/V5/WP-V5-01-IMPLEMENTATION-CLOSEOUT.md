@@ -3,7 +3,7 @@
 **Original WP-V5-01 exit:** **ACCEPTED** for candidate `cb8187c5fac267f69f7aa2fce35408f8ab3682dc`; its original review and owner exit records remain preserved.
 **Controlled re-entry R001:** **ACCEPTED** on frozen candidate `eafd797d4d54c1a816d0496d7d2bd00e4b28020a`, with the approved Option 1 process exception. Independent review and owner exit decision are recorded under `evidence/v5/wp-v5-01/re-entry/r001/`.
 **Latest hosted CI:** PASS, run `52664040276`, commit `a9317bfc8e25cc839101f791b4306c7565cbd6b5`; WP-V5-01 execution accounting reports 23/23 scenarios passed, including AT-084/085, and zero unaccounted scenarios. The R001 start gate remains skipped/not passed; it was not retroactively marked passed.
-**Current remediation handoff:** WP-V5-04 R001 is the next authorized re-entry, for AT-086/087 and task-by-task CF-EG-01–06 review. WP-V5-05 remains held pending WP-V5-04 exit and its own start gate.
+**Current serial handoff (updated 30 December 2026):** WP-V5-04 R001 is accepted on frozen candidate `ac2b9ae4588277e1c58986e49d5aefac72b7538b`; its independent review and Product Owner exit are recorded under `evidence/v5/wp-v5-04/re-entry/r001/`. WP-V5-05 may proceed to its own scope reconciliation and pre-implementation start gate. WP-V5-05 implementation remains held until that gate passes. This current-status addendum preserves the earlier handoff below as historical context.
 
 This closeout records development completion only. It does not approve the draft BRD/PRS/SDD, live provider configuration, QA/UAT, pilot or release. The original WP-V5-01 closeout material below is retained as the record of that earlier exit; R001 is a separate accepted overlay and does not rewrite it.
 
@@ -39,4 +39,4 @@ The production bank-verification provider remains deliberately unconfigured and 
 
 ## Original serial handoff record (historical)
 
-WP-V5-02 was the next package in the serial order when this original closeout snapshot was written. WP-V5-02 has since completed; the current remediation handoff is WP-V5-04 R001 as stated at the top. This historical handoff is retained for audit context and does not authorize reopening WP-V5-02.
+WP-V5-02 was the next package in the serial order when this original closeout snapshot was written. WP-V5-02 has since completed and WP-V5-04 R001 has since exited as recorded in the current serial handoff above. This historical handoff is retained for audit context and does not authorize reopening WP-V5-02.

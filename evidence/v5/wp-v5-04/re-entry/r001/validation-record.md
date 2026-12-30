@@ -1,6 +1,6 @@
 # WP-V5-04 R001 local regression record
 
-**Lifecycle:** R001 implementation in progress. This is local regression evidence for the current working candidate, not a frozen-candidate review or exit decision.
+**Lifecycle:** `ACCEPTED` on frozen candidate `ac2b9ae4588277e1c58986e49d5aefac72b7538b` (tree `5b4d537d69c8c12a72534b4324d5ce42ba787c48`). This record includes post-freeze regression results; independent review and owner exit are recorded separately in this R001 evidence bundle.
 
 ## Database migration and inventory remediation
 
@@ -19,6 +19,6 @@
 
 ## Process and inventory validators
 
-The following checks passed on the current working tree: reconciliation bootstrap, V5 inventory, WP-V5-04 scope, runner wiring, CI manifests, process docs and R001 manifest validation.
+The following checks passed on the frozen candidate: reconciliation bootstrap, V5 inventory, WP-V5-04 scope, runner wiring, CI manifests, process docs and R001 manifest validation. The independent Architecture/QA review and Product Owner exit decision are recorded in `review-record.md` and `exit-decision.md`.
 
-R001 remains `IMPLEMENTING`. Freeze the exact candidate and publish/retrieve review evidence before independent Architecture/QA review and the owner exit decision.
+WP-V5-04 R001 is `ACCEPTED` and exited. WP-V5-05 may proceed to its own scope reconciliation and pre-implementation start gate; implementation remains held until that gate passes.

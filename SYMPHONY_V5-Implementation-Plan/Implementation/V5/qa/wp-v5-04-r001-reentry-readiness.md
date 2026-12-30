@@ -1,6 +1,6 @@
-# WP-V5-04 R001 active implementation record
+# WP-V5-04 R001 accepted re-entry record
 
-**Lifecycle:** `IMPLEMENTING` under owner-authorized controlled re-entry. This record supersedes the pre-start readiness checklist formerly stored at this path.
+**Lifecycle:** `ACCEPTED` and exited under owner-authorized controlled re-entry R001 on frozen candidate `ac2b9ae4588277e1c58986e49d5aefac72b7538b`. This record supersedes the pre-start readiness checklist formerly stored at this path.
 
 **Preserved predecessor:** WP-V5-04 accepted closeout candidate `41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae`; the AT-016 exception remains under CF-EG-09. R001 layers remediation over that closeout and does not amend its signed evidence.
 
@@ -14,10 +14,10 @@
 - The five R001 tenant tables are now recorded in the active tenant and purge inventories. The frozen WP1.5 policy manifest remains unchanged; a separate R001 policy overlay and the expanded restricted-role integration check cover exact RLS expressions, policy roles and grants. Migration `0100_wp_v5_04_r001_tenant_policy_inventory_alignment.sql` applies the canonical admission policy names and includes the migration owner under forced RLS.
 - The full isolated PostgreSQL database gate passes: 21 test files passed, 1 skipped; 117 tests passed, 6 skipped. The full WP-V5-04 runner and focused R001 runner also pass against local PostgreSQL and SeaweedFS (11/11 WP04 scenarios; 2/2 R001 scenarios).
 - API typecheck passes. The API suite passes 22 files, with 80 tests passed and 1 skipped; the phase-routing suite passes 51 tests. V5 inventory, WP-V5-04 scope, runner wiring, CI manifests, process docs, bootstrap and R001 manifest validators pass.
-- R001 remains `IMPLEMENTING`. The current local acceptance result is not independent review, hosted CI, frozen-candidate approval or an owner exit decision.
+- Independent Architecture & QA review is recorded in `evidence/v5/wp-v5-04/re-entry/r001/review-record.md`. The Product Owner accepted R001 in `evidence/v5/wp-v5-04/re-entry/r001/exit-decision.md` on the frozen candidate above.
 
 ## Next gates
 
-The complete executable WP-V5-04 acceptance set, full isolated database gate and targeted tooling/API checks have passed locally. Run the remaining CI regression commands on the exact candidate, freeze it, publish and retrieve review evidence, obtain independent Architecture and QA review of that SHA, then record the owner exit decision. Keep WP-V5-05 held until R001 exits and WP-V5-05 passes its own scope reconciliation and start gate.
+WP-V5-04 R001 is exited. WP-V5-05 may now run its own scope reconciliation and pre-implementation start gate; keep WP-V5-05 implementation held until that gate passes. The AT-016 / CF-EG-09 exception remains unchanged.
 
 The current scope and task-by-task CF-EG-01–06 dispositions are in `evidence/v5/wp-v5-04/re-entry/r001/scope-reconciliation.json`; the executable contract is in `SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature`.

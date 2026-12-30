@@ -2,7 +2,7 @@
   "schema_version": 1,
   "work_package": "WP-V5-04",
   "reentry_id": "R001",
-  "status": "SCOPE_RECONCILED_FOR_TEST_ONLY_GATE",
+  "status": "ACCEPTED",
   "authorization_reference": "docs/agent-bootstrap/v5-reconciliation/OWNER-DISPOSITION-REQUEST.md",
   "prior_exit": {
     "candidate_sha": "41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae",
@@ -60,7 +60,7 @@
       ],
       "contract": "Represent assurance for a specific claim, exact evidence versions, intended use, assessment time and criteria version; keep item integrity separate from claim assurance; preserve reassessment history and limitations.",
       "interim_limit": "No universal score, factual-truth claim, creditworthiness inference, or unapproved threshold.",
-      "review": "Architecture and QA review required before R001 exit; detailed vocabulary and scenario adequacy remain reviewable."
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
     },
     {
       "id": "CF-EG-02",
@@ -74,7 +74,7 @@
       ],
       "contract": "Link exact claim propositions to immutable evidence versions with support, partial support, challenge, context, supersession, source and rationale; preserve derived lineage and contradictions.",
       "interim_limit": "Do not make source-of-record operational/financial calculations in WP-V5-04.",
-      "review": "Architecture and QA review required before R001 exit."
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
     },
     {
       "id": "CF-EG-03",
@@ -87,7 +87,7 @@
       ],
       "contract": "Record declared source capacity, common origin/dependency, relationships, conflicts, assessment basis and unknown/unassessed state; do not infer independence from separate accounts or documents.",
       "interim_limit": "Unknown dependency remains unknown; dependency is surfaced as a limitation and is not automatic invalidation.",
-      "review": "Architecture and QA review required before R001 exit; no professional independence certification is asserted."
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
     },
     {
       "id": "CF-EG-04",
@@ -99,7 +99,7 @@
       ],
       "contract": "Apply identified, versioned, scoped criteria for claim/use; distinguish mandatory conditions from contextual material and preserve the criteria used for each assessment.",
       "interim_limit": "Pending profiles remain configurable and explicitly unapproved; do not invent universal thresholds or replace institution-owned criteria.",
-      "review": "Architecture and QA review required before R001 exit; policy/legal approval remains with qualified authority."
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
     },
     {
       "id": "CF-EG-05",
@@ -111,7 +111,7 @@
       ],
       "contract": "Keep identity, affiliation, credential basis/status, competence scope, mandate, engagement scope, independence/conflict, method and exact-version finding distinct and append-only.",
       "interim_limit": "No credential or accreditation is considered verified solely because it is configured; no new global same-provider reuse ban.",
-      "review": "Architecture and QA review required before R001 exit; professional recognition decisions remain external/competent-authority owned."
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
     },
     {
       "id": "CF-EG-06",
@@ -124,7 +124,7 @@
       ],
       "contract": "Preserve competing claims and exact versions; distinguish challenge, correction, replacement, finding, partial resolution, unresolved state and residual uncertainty with actor, rationale and time.",
       "interim_limit": "Never select by recency or source seniority alone; domain financial/operational reconciliation remains WP-V5-06 owned.",
-      "review": "Architecture and QA review required before R001 exit."
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
     }
   ],
   "non_scope": [
@@ -142,7 +142,7 @@
     "Architecture reviewer independent of implementation",
     "QA reviewer independent of implementation"
   ],
-  "review_status": "Pending named cycle reviewers; no independent-review claim is made by the implementation author.",
+  "review_status": "COMPLETED",
   "validation_support": {
     "description": "R001 tenant-table inventory and restricted-role policy coverage for the five tables introduced by migrations 0096-0099; no additional acceptance scenario or primary requirement ownership is introduced.",
     "tables": [
@@ -159,5 +159,12 @@
       "evidence/phase1/purge-table-policy-matrix.json",
       "evidence/v5/wp-v5-04/re-entry/r001/validation-record.md"
     ]
+  },
+  "review_record_path": "evidence/v5/wp-v5-04/re-entry/r001/review-record.md",
+  "owner_exit": {
+    "status": "ACCEPTED",
+    "candidate_sha": "ac2b9ae4588277e1c58986e49d5aefac72b7538b",
+    "decision_path": "evidence/v5/wp-v5-04/re-entry/r001/exit-decision.md",
+    "prior_at016_exception": "preserved under CF-EG-09"
   }
 }

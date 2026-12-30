@@ -2,7 +2,7 @@
   "schema_version": 1,
   "reentry_id": "R001",
   "work_package": "WP-V5-04",
-  "status": "IMPLEMENTING",
+  "status": "ACCEPTED",
   "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-04-[a-z0-9]+(?:-[a-z0-9]+)*$",
   "authorization_reference": "evidence/v5/wp-v5-04/re-entry/r001/authorization.md",
   "base_sha": "1b26df4bea0b4aa7a6b40faa28bee95412054371",
@@ -94,5 +94,8 @@
   },
   "evidence_namespace": "evidence/v5/wp-v5-04/re-entry/r001",
   "artifact_namespace": "artifacts/v5/wp-v5-04/re-entry/r001",
-  "inventory_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json"
+  "inventory_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
+  "frozen_candidate_sha": "ac2b9ae4588277e1c58986e49d5aefac72b7538b",
+  "review_record_path": "evidence/v5/wp-v5-04/re-entry/r001/review-record.md",
+  "exit_decision_path": "evidence/v5/wp-v5-04/re-entry/r001/exit-decision.md"
 }
