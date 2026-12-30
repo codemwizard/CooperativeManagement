@@ -363,7 +363,8 @@ describe('V5 process acceptance inventory', () => {
     const sequenceReadme = readFileSync(path.join(implementation, 'V5/README.md'), 'utf8');
 
     expect(register).toContain('SYMPHONY_V5_Evidence_Governance_Institutional_Confidence_Carry_Forward_Assessment.md');
-    expect(register).toMatch(/assessment remains proposed until owner, architecture and QA review/i);
+    expect(register).toMatch(/WP-V5-04 R001 is `ACCEPTED` on frozen candidate/i);
+    expect(register).toMatch(/broader assessment remains proposed outside those recorded dispositions/i);
     expect(wp04).toContain('CF-EG-01 through CF-EG-06');
     expect(wp04).toContain('SYMPHONY_V5_Evidence_Governance_Institutional_Confidence_Carry_Forward_Assessment.md');
     expect(sequenceReadme).toContain('SYMPHONY_V5_Evidence_Governance_Institutional_Confidence_Carry_Forward_Assessment.md');
