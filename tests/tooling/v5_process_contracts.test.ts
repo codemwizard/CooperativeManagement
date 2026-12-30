@@ -176,6 +176,9 @@ describe('V5 process acceptance inventory', () => {
     expect(allWpScenarios).toHaveLength(21);
     expect(manifest.scenario_contracts.map((item: { scenario_id: string }) => item.scenario_id).sort())
       .toEqual(allWpScenarios.map((item: { scenario_id: string }) => item.scenario_id).sort());
+    expect(resolveV5ExecutionScenarioIds(manifest, { expectedRed: true })).toEqual(primaryIds);
+    expect(resolveV5ExecutionScenarioIds(manifest)).toHaveLength(23);
+    expect(resolveV5ExecutionScenarioIds(manifest)).toEqual(expect.arrayContaining(['AT-084', 'AT-085']));
     expect(selection.tag_expression).toContain('@AT-001');
     expect(selection.tag_expression).not.toContain('@AT-002');
     expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-01', { expectedRed: true, scenarioIds: ['AT-001'] }))

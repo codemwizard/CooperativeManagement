@@ -78,10 +78,13 @@ export function validateV5CucumberDryRunReport(report, expectedScenarios) {
 }
 
 export function resolveV5ExecutionScenarioIds(manifest, { expectedRed = false } = {}) {
-  const primaryIds = manifest.primary_scenario_ids ?? [];
+  const primaryIds = manifest.primary_scenario_ids
+    ?? manifest.scenario_contracts?.map((scenario) => scenario.scenario_id)
+    ?? [];
   if (expectedRed || manifest.implementation_status === 'NOT_STARTED') return primaryIds;
   const deferredIds = (manifest.owner_approved_exceptions ?? []).map((item) => item.scenario_id);
-  return primaryIds.filter((scenarioId) => !deferredIds.includes(scenarioId));
+  const overlayIds = (manifest.controlled_reentry_overlays ?? []).flatMap((overlay) => overlay.scenario_ids ?? []);
+  return [...new Set([...primaryIds, ...overlayIds])].filter((scenarioId) => !deferredIds.includes(scenarioId));
 }
 
 function sanitizeOutput(value, env) {

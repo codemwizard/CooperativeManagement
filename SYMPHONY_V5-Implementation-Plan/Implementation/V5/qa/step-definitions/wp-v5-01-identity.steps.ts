@@ -19,6 +19,20 @@ const ids = {
   observationTenant: '00000000-0000-4000-8000-000000000321',
 };
 
+function contributionScope(projectId: string, operations: string[]) {
+  return {
+    projectId,
+    activityClasses: ['livestock'],
+    recordTypes: ['livestock_count'],
+    operations,
+    locationIds: ['synthetic-site-001'],
+    agreementBases: ['synthetic-cooperative-agreement'],
+    effectiveFrom: '2026-01-01T00:00:00.000Z',
+    effectiveUntil: null,
+    restrictions: [],
+  };
+}
+
 interface AcceptanceContract {
   method: 'GET' | 'POST' | 'PATCH';
   path: string;
@@ -32,12 +46,12 @@ const contracts: Record<string, AcceptanceContract> = {
   'AT-002': { method: 'POST', path: '/memberships', status: 201, expectedFields: ['memberProfile.registrationStatus', 'memberProfile.legalEnterpriseId', 'onboarding.requiredCompanyDocuments'], expectedValues: { 'memberProfile.registrationStatus': 'unregistered', 'memberProfile.legalEnterpriseId': null, 'onboarding.requiredCompanyDocuments': [] } },
   'AT-003': { method: 'POST', path: '/enterprise-profiles', status: 201, expectedFields: ['personId', 'enterpriseId', 'legalForm', 'legalPerson', 'tenantId', 'workspaceTenantId', 'separateWorkspace'], expectedValues: { legalForm: 'business_name_sole_proprietor', legalPerson: false, separateWorkspace: true } },
   'AT-005': { method: 'POST', path: `/projects/${projectFixtureIds.firstProject}/assignments`, status: 201, expectedFields: ['membershipId', 'projectId', 'assignmentId', 'role', 'scope'], expectedValues: { projectOwnerKind: 'cooperative' } },
-  'AT-008': { method: 'POST', path: `/projects/${projectFixtureIds.firstProject}/assignments`, status: 200, expectedFields: ['projectId', 'ownerKind', 'assignments.0.assignmentId', 'assignments.0.role', 'assignments.0.scope.actions.0'], expectedValues: { ownerKind: 'cooperative', 'assignments.0.role': 'livestock_recorder', 'assignments.0.scope.actions.0': 'record_livestock' } },
+  'AT-008': { method: 'POST', path: `/projects/${projectFixtureIds.firstProject}/assignments`, status: 200, expectedFields: ['projectId', 'ownerKind', 'assignments.0.assignmentId', 'assignments.0.role', 'assignments.0.scope.operations.0'], expectedValues: { ownerKind: 'cooperative', 'assignments.0.role': 'livestock_recorder', 'assignments.0.scope.operations.0': 'record_livestock' } },
   'AT-014': { method: 'POST', path: `/memberships/${ids.person}/claims`, status: 201, expectedFields: ['claimId', 'assurance', 'provenance.submitterId', 'provenance.source', 'provenance.recordedAt', 'provenance.evidenceVersion', 'verifiedAt'], expectedValues: { assurance: 'self_attested', verifiedAt: null } },
   'AT-015': { method: 'POST', path: `/memberships/${ids.person}/claims/${ids.claim}/verifications`, status: 201, expectedFields: ['claimId', 'assurance', 'verifiedBy', 'independentVerification', 'originalAssertionPreserved'], expectedValues: { assurance: 'cooperative_internal_verified', independentVerification: false, originalAssertionPreserved: true } },
   'AT-021': { method: 'POST', path: '/onboarding/cases', status: 201, expectedFields: ['caseId', 'legalForm', 'competentRegistrar', 'authorisedRepresentatives', 'governanceProfile', 'membershipCreated'], expectedValues: { membershipCreated: false } },
   'AT-023': { method: 'POST', path: `/memberships/${ids.person}/claims/reviews`, status: 201, expectedFields: ['claimId', 'state', 'history', 'originalAssertionPreserved', 'disputeReason'], expectedValues: { state: 'pending_review', originalAssertionPreserved: true } },
-  'AT-025': { method: 'POST', path: `/projects/${projectFixtureIds.firstProject}/assignments`, status: 200, expectedFields: ['projectId', 'ownerKind', 'assignments.0.role', 'assignments.0.scope.actions.0'], expectedValues: { ownerKind: 'cooperative', 'assignments.0.role': 'field_contributor', 'assignments.0.scope.actions.0': 'record_activity' } },
+  'AT-025': { method: 'POST', path: `/projects/${projectFixtureIds.firstProject}/assignments`, status: 200, expectedFields: ['projectId', 'ownerKind', 'assignments.0.role', 'assignments.0.scope.operations.0'], expectedValues: { ownerKind: 'cooperative', 'assignments.0.role': 'field_contributor', 'assignments.0.scope.operations.0': 'record_activity' } },
   'AT-027': { method: 'POST', path: '/onboarding/cases', status: 201, expectedFields: ['caseId', 'projectCount', 'siteCount', 'assignmentCount'], expectedValues: { projectCount: 0, siteCount: 0, assignmentCount: 0 } },
   'AT-028': { method: 'POST', path: `/projects/${projectFixtureIds.independentEnterpriseProject}/projections`, status: 201, expectedFields: ['projectionId', 'recipientOrganizationId', 'workspace', 'profile', 'fields.ownershipClass', 'sourceAuthorization', 'sourceTenantLoginCreated', 'rawRecordBrowserCreated', 'crossTenantReferenceCreated'], expectedValues: { workspace: 'cooperative', 'fields.ownershipClass': 'independent_enterprise_project', sourceAuthorization: 'recorded', sourceTenantLoginCreated: false, rawRecordBrowserCreated: false, crossTenantReferenceCreated: false } },
   'AT-029': { method: 'POST', path: `/projects/${projectFixtureIds.independentEnterpriseProject}/assignments`, status: 403, expectedFields: ['code'], expectedValues: { code: 'NOT_AUTHORIZED' } },
@@ -160,16 +174,16 @@ Before(function (this: IdentityWorld, { pickle, gherkinDocument }) {
   const scenarioBodies: Record<string, Record<string, unknown>> = {
     'AT-001': {}, 'AT-002': {}, 'AT-057': {},
     'AT-003': { personId: ids.person, legalForm: 'business_name_sole_proprietor', registrar: 'PACRA', registrationEvidenceRef: 'SYN-PACRA-BN-2026-0042' },
-    'AT-005': { personId: ids.person, role: 'field_contributor', scope: { actions: ['record_activity'] } },
-    'AT-008': { personId: ids.person, role: 'field_contributor', scope: { actions: ['record_activity'] } },
+  'AT-005': { personId: ids.person, role: 'field_contributor', scope: contributionScope(projectFixtureIds.firstProject, ['record_activity']) },
+  'AT-008': { personId: ids.person, role: 'livestock_recorder', scope: contributionScope(projectFixtureIds.firstProject, ['record_livestock']) },
     'AT-014': { profileId: ids.profile, kind: 'livestock_count', value: 12, source: 'cooperative_field_app', evidenceRef: 'SYN-EVIDENCE-LIVESTOCK-014' },
     'AT-015': { profileId: ids.profile, method: 'field_visit', evidenceRef: 'SYN-CHECK-FIELD-015' },
     'AT-021': { legalForm: 'limited_company', registrar: 'PACRA', registrationEvidenceRef: 'SYN-PACRA-COMPANY-2026-0017', representatives: [{ personId: ids.person, authoritySource: 'synthetic_board_resolution_2026_01' }], requiredDocuments: ['certificate_of_incorporation', 'board_resolution'] },
     'AT-023': { profileId: ids.profile, claimId: ids.reviewClaim },
-    'AT-025': { personId: ids.person, role: 'field_contributor', scope: { actions: ['record_activity'] } },
+  'AT-025': { personId: ids.person, role: 'field_contributor', scope: contributionScope(projectFixtureIds.firstProject, ['record_activity']) },
     'AT-027': { legalForm: 'business_name_sole_proprietor', registrar: 'PACRA', requiredDocuments: ['business_name_certificate'] },
     'AT-028': { recipientTenantId: ids.observationTenant, recipientOrganizationId: '00000000-0000-4000-8000-000000000322', sourceAuthorizationEvidenceRef: 'SYN-PROJECT-OBSERVATION-CONSENT-028', selectedFields: ['ownershipClass'] },
-    'AT-029': { personId: ids.person, role: 'administrator', scope: { actions: ['write_source_records'] } },
+  'AT-029': { personId: ids.person, role: 'administrator', scope: contributionScope(projectFixtureIds.independentEnterpriseProject, ['write_source_records']) },
     'AT-047': { verificationEvidenceRef: 'SYN-BANK-VERIFY-MISMATCH-047', requestedScope: { recipient: 'synthetic_lender_047', product: 'seasonal_loan', purpose: 'credit_assessment' } },
     'AT-049': { authorityVocabulary: ['director', 'company_secretary', 'shareholder'], governanceProfile: { boardDecisionRule: 'majority', status: 'synthetic_pending_validation' }, evidenceRef: 'SYN-GOVERNANCE-RECORD-049' },
     'AT-050': { delegatorPersonId: ids.delegator, delegateePersonId: ids.delegatee, scope: { actions: ['update_profile'], resourceId: ids.enterprise }, effectiveFrom: '2026-01-01T00:00:00.000Z', effectiveUntil: '2027-01-01T00:00:00.000Z', authoritySource: 'synthetic_owner_instruction_050' },
@@ -209,18 +223,18 @@ defineStep(/(.+)/, async function (this: IdentityWorld, text: string) {
     if (this.scenarioId === 'AT-005' && this.response.statusCode === 201) {
       const assigned = this.response.json() as { assignmentId: string };
       const adminAttempt = await this.app.inject({ method: 'POST', url: this.contract.path,
-        payload: { ...this.payload['scenarioBody'], role: 'project_administrator', scope: { actions: ['administer_project'] } },
+        payload: { ...this.payload['scenarioBody'], role: 'project_administrator', scope: contributionScope(projectFixtureIds.firstProject, ['administer_project']) },
         headers: syntheticHeaders('member') });
       assert.equal(adminAttempt.statusCode, 403, 'AT-005: a project member cannot administer the cooperative-owned project.');
       const scopeAttempt = await this.app.inject({ method: 'PATCH',
         url: `/projects/${projectFixtureIds.firstProject}/assignments/${assigned.assignmentId}/scope`,
-        payload: { scope: { actions: ['administer_project'] }, reason: 'member attempts unauthorized scope change' }, headers: syntheticHeaders('member') });
+        payload: { scope: contributionScope(projectFixtureIds.firstProject, ['administer_project']), reason: 'member attempts unauthorized scope change' }, headers: syntheticHeaders('member') });
       assert.equal(scopeAttempt.statusCode, 403, 'AT-005: a project member cannot modify contribution scope.');
     }
     if (this.scenarioId === 'AT-008' && this.response.statusCode === 201) {
       const first = this.response.json() as { assignmentId: string };
       const secondResponse = await this.app.inject({ method: 'POST', url: `/projects/${projectFixtureIds.secondProject}/assignments`,
-        payload: { personId: ids.person, role: 'livestock_recorder', scope: { actions: ['record_livestock'] } },
+        payload: { personId: ids.person, role: 'livestock_recorder', scope: contributionScope(projectFixtureIds.secondProject, ['record_livestock']) },
         headers: syntheticHeaders() });
       assert.equal(secondResponse.statusCode, 201, 'AT-008: the second project must receive an independent assignment.');
       const second = secondResponse.json() as { assignmentId: string };
@@ -293,7 +307,7 @@ defineStep(/(.+)/, async function (this: IdentityWorld, text: string) {
     }
     if (this.scenarioId === 'AT-062' && this.response.statusCode === 200) {
       const attempt = await this.app.inject({ method: 'POST', url: `/projects/${projectFixtureIds.memberOwnedProject}/assignments`,
-        payload: { personId: ids.person, role: 'administrator', scope: { actions: ['administer_project'] } }, headers: syntheticHeaders() });
+        payload: { personId: ids.person, role: 'administrator', scope: contributionScope(projectFixtureIds.memberOwnedProject, ['administer_project']) }, headers: syntheticHeaders() });
       assert.equal(attempt.statusCode, 403, 'AT-062: a read-only cooperative projection cannot administer a member-owned project.');
       assert.equal((this.response.json() as { cooperativeOwnership: boolean }).cooperativeOwnership, false);
     }
