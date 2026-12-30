@@ -4,13 +4,19 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildV5AcceptanceInventory, validateV5AcceptanceInventory } from '../../tools/ci/v5-acceptance-inventory.mjs';
 import { validateV5EvidenceEntries } from '../../tools/ci/v5-evidence-policy.mjs';
-import { buildV5CucumberArgs, checkV5WorkPackageReadiness, resolveV5ExecutionScenarioIds, validateV5CucumberReport } from '../../tools/ci/v5-bdd-runner.mjs';
+import { buildV5CucumberArgs, checkV5WorkPackageReadiness, resolveV5ExecutionScenarioIds, validateV5CucumberDryRunReport, validateV5CucumberReport } from '../../tools/ci/v5-bdd-runner.mjs';
 import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpectedRedSnapshot, v5WpPostGateMode } from '../../tools/ci/v5-wp-start-gate.mjs';
 import { extractCanonicalDecisionEntries, validateDecisionHistory, validateDecisionTracker } from '../../tools/ci/v5-decision-tracker.mjs';
+import { validateV5ReentryManifest, v5ReentryEvidencePaths } from '../../tools/ci/v5-controlled-reentry.mjs';
+import { parseGitPorcelainPaths } from '../../tools/ci/git-status-paths.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 describe('V5 process acceptance inventory', () => {
+  it('parses NUL-delimited Git status paths with spaces without treating them as quoted text', () => {
+    expect(parseGitPorcelainPaths('?? Prototype-Remediation-Directive-v1.1/Prototype/docs/Business/COST BREAKDOWN.pdf\0 M tools/ci/runner.mjs\0'))
+      .toEqual(['Prototype-Remediation-Directive-v1.1/Prototype/docs/Business/COST BREAKDOWN.pdf', 'tools/ci/runner.mjs']);
+  });
   it('accounts for every scenario while exposing only explicitly mapped executable steps', () => {
     const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
     const validated = validateV5AcceptanceInventory(inventory, root);
@@ -19,10 +25,14 @@ describe('V5 process acceptance inventory', () => {
     expect(inventory.scenarios.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id).sort()).toEqual([
       'AT-001', 'AT-002', 'AT-003', 'AT-004', 'AT-005', 'AT-006', 'AT-007', 'AT-008', 'AT-009', 'AT-010', 'AT-011', 'AT-012', 'AT-014', 'AT-015', 'AT-017', 'AT-018', 'AT-020', 'AT-021', 'AT-023', 'AT-024',
       'AT-025', 'AT-026', 'AT-027', 'AT-028', 'AT-029', 'AT-030', 'AT-031', 'AT-032', 'AT-033', 'AT-034', 'AT-035', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040', 'AT-047', 'AT-049', 'AT-050', 'AT-056',
-      'AT-057', 'AT-058', 'AT-059', 'AT-062', 'AT-078', 'AT-081',
+      'AT-057', 'AT-058', 'AT-059', 'AT-062', 'AT-078', 'AT-081', 'AT-084', 'AT-085',
     ]);
-    const wp01 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-01');
+    const wp01Gate = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-01.json'), 'utf8'));
+    const wp01PrimaryIds = wp01Gate.scenario_contracts.map((item: { scenario_id: string }) => item.scenario_id);
+    const wp01 = inventory.scenarios.filter((scenario: { scenario_id: string }) => wp01PrimaryIds.includes(scenario.scenario_id));
     expect(wp01.every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')).toBe(true);
+    expect(inventory.scenarios.filter((scenario: { scenario_id: string }) => ['AT-084', 'AT-085'].includes(scenario.scenario_id))
+      .every((scenario: { implementation_state: string; test_readiness: string }) => scenario.implementation_state === 'IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')).toBe(true);
     const wp02 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-02');
     expect(wp02).toHaveLength(9);
     expect(wp02.filter((scenario: { test_readiness: string }) => scenario.test_readiness === 'EXECUTABLE')).toHaveLength(7);
@@ -118,6 +128,16 @@ describe('V5 process acceptance inventory', () => {
     expect(() => validateV5CucumberReport(failed, selected)).toThrow(/failed|not passed|did not pass/i);
   });
 
+  it('accepts mapped Cucumber dry-run steps only as wiring evidence, never behavior evidence', () => {
+    const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
+    const selected = inventory.scenarios.filter((scenario: { scenario_id: string }) => scenario.scenario_id === 'AT-001');
+    const report = [{ elements: [{ tags: [{ name: '@AT-001' }], steps: [{ result: { status: 'skipped' } }, { result: { status: 'skipped' } }] }] }];
+    expect(validateV5CucumberDryRunReport(report, selected)).toMatchObject({ scenario_count: 1, step_count: 2, skipped_steps: 2, behavior_executed: false });
+    const undefinedStep = structuredClone(report);
+    undefinedStep[0].elements[0].steps[1].result.status = 'undefined';
+    expect(() => validateV5CucumberDryRunReport(undefinedStep, selected)).toThrow(/undefined or invalid/);
+  });
+
   it('reconciles WP-V5-00 scenario ownership separately from its primary QA card and fails closed', () => {
     const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
     const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-00.json'), 'utf8'));
@@ -146,7 +166,9 @@ describe('V5 process acceptance inventory', () => {
   it('keeps WP-V5-01 full scope while selecting only AT-001 for the pre-change red candidate', () => {
     const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
     const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-01.json'), 'utf8'));
-    const allWpScenarios = inventory.scenarios.filter((item: { work_package: string }) => item.work_package === 'WP-V5-01');
+    expect(manifest.controlled_reentry_overlays).toEqual([{ manifest_path: 'tools/ci/re-entry-manifests/wp-v5-01-r001.json', scenario_ids: ['AT-084', 'AT-085'] }]);
+    const primaryIds = manifest.scenario_contracts.map((item: { scenario_id: string }) => item.scenario_id);
+    const allWpScenarios = inventory.scenarios.filter((item: { scenario_id: string }) => primaryIds.includes(item.scenario_id));
     const selection = buildV5CucumberArgs(inventory, 'WP-V5-01', 'artifacts/v5/wp-v5-01/cucumber-report.json', {
       expectedRed: true,
       scenarioIds: manifest.expected_red.scenario_ids,
@@ -154,6 +176,9 @@ describe('V5 process acceptance inventory', () => {
     expect(allWpScenarios).toHaveLength(21);
     expect(manifest.scenario_contracts.map((item: { scenario_id: string }) => item.scenario_id).sort())
       .toEqual(allWpScenarios.map((item: { scenario_id: string }) => item.scenario_id).sort());
+    expect(resolveV5ExecutionScenarioIds(manifest, { expectedRed: true })).toEqual(primaryIds);
+    expect(resolveV5ExecutionScenarioIds(manifest)).toHaveLength(23);
+    expect(resolveV5ExecutionScenarioIds(manifest)).toEqual(expect.arrayContaining(['AT-084', 'AT-085']));
     expect(selection.tag_expression).toContain('@AT-001');
     expect(selection.tag_expression).not.toContain('@AT-002');
     expect(checkV5WorkPackageReadiness(inventory, 'WP-V5-01', { expectedRed: true, scenarioIds: ['AT-001'] }))
@@ -236,6 +261,72 @@ describe('V5 process acceptance inventory', () => {
     const misownedSupport = structuredClone(manifest);
     misownedSupport.supporting_scenarios[0].work_package = 'WP-V5-00';
     expect(() => validateV5WpStartManifest(misownedSupport, { root, inventory })).toThrow(/supporting WP disagrees/);
+  });
+
+  it('layers a controlled re-entry over an immutable prior exit with a separate evidence namespace', () => {
+    const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
+    const source = inventory.scenarios.find((scenario: { scenario_id: string }) => scenario.scenario_id === 'AT-001');
+    const testOnlyInventory = { ...inventory, scenarios: [{ ...source, implementation_state: 'NOT_IMPLEMENTED' }] };
+    const manifest = {
+      schema_version: 1,
+      reentry_id: 'R001',
+      work_package: 'WP-V5-01',
+      status: 'READY_FOR_EXPECTED_RED',
+      branch_pattern: '^(?:feature|codex)/phase2/wp-v5-01-[a-z0-9]+(?:-[a-z0-9]+)*$',
+      authorization_reference: 'docs/agent-bootstrap/v5-reconciliation/OWNER-DISPOSITION-REQUEST.md',
+      base_sha: '1'.repeat(40),
+      prior_exit: { disposition: 'ACCEPTED', candidate_sha: '2'.repeat(40), decision_path: 'evidence/v5/wp-v5-01/candidate/exit-decision.md', approved_exception_ids: [] as string[] },
+      inventory_path: 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json',
+      scenario_ids: ['AT-001'],
+      expected_red: { mode: 'assertion_failure', scenario_ids: ['AT-001'], signature: 'AT-001: expected new re-entry behavior', test_only_runner: 'tools/ci/run_v5_expected_red.mjs' },
+      regression_commands: ['npm run verify:v5:wp01-scope', 'npm run test:phase-routing'],
+      durable_evidence: { provider: 'SeaweedFS', provider_status: 'DEVELOPMENT_LOCAL' },
+      candidate_paths: ['tools/ci/v5-controlled-reentry.mjs'],
+      preserved_untracked_paths: ['Prototype-Remediation-Directive-v1.1', 'Prototype-V5-Stakeholder-Competitor-Reconciled', 'Web-design'],
+      evidence_namespace: 'evidence/v5/wp-v5-01/re-entry/r001',
+      artifact_namespace: 'artifacts/v5/wp-v5-01/re-entry/r001',
+    };
+    expect(validateV5ReentryManifest(manifest, { root, inventory: testOnlyInventory })).toMatchObject({
+      work_package: 'WP-V5-01', reentry_id: 'R001', status: 'READY_FOR_EXPECTED_RED', scenario_ids: ['AT-001'],
+    });
+    const paths = v5ReentryEvidencePaths(manifest);
+    expect(paths.evidencePointer).toBe('evidence/v5/wp-v5-01/re-entry/r001/expected-red/evidence-pointer.json');
+    expect(paths.pointer).toBe('artifacts/v5/wp-v5-01/re-entry/r001/expected-red/evidence-pointer.json');
+    expect(paths.pointer).not.toContain('/wp-v5-01/expected-red/');
+    const priorAcceptedWithException = structuredClone(manifest);
+    priorAcceptedWithException.prior_exit = {
+      ...priorAcceptedWithException.prior_exit,
+      disposition: 'ACCEPTED_WITH_APPROVED_EXCEPTIONS',
+      approved_exception_ids: ['AT-016'],
+    };
+    expect(validateV5ReentryManifest(priorAcceptedWithException, { root, inventory: testOnlyInventory }).prior_exit_sha).toBe('2'.repeat(40));
+  });
+
+  it('rejects re-entry that changes primary WP ownership or points back into historical evidence', () => {
+    const inventory = JSON.parse(readFileSync(path.join(root, 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json'), 'utf8'));
+    const scenario = inventory.scenarios.find((item: { scenario_id: string }) => item.scenario_id === 'AT-001');
+    const testOnlyInventory = { ...inventory, scenarios: [{ ...scenario, implementation_state: 'NOT_IMPLEMENTED' }] };
+    const manifest = {
+      schema_version: 1, reentry_id: 'R001', work_package: 'WP-V5-01', status: 'READY_FOR_EXPECTED_RED',
+      branch_pattern: '^feature/phase2/wp-v5-01-remediation$',
+      authorization_reference: 'docs/agent-bootstrap/v5-reconciliation/OWNER-DISPOSITION-REQUEST.md',
+      base_sha: '1'.repeat(40),
+      prior_exit: { disposition: 'ACCEPTED', candidate_sha: '2'.repeat(40), decision_path: 'evidence/v5/wp-v5-01/candidate/exit-decision.md' },
+      inventory_path: 'SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json',
+      scenario_ids: ['AT-001'],
+      expected_red: { mode: 'assertion_failure', scenario_ids: ['AT-001'], signature: 'expected', test_only_runner: 'tools/ci/run_v5_expected_red.mjs' },
+      regression_commands: ['npm run verify:v5:wp01-scope'], durable_evidence: { provider: 'SeaweedFS', provider_status: 'DEVELOPMENT_LOCAL' },
+      candidate_paths: ['tools/ci/v5-controlled-reentry.mjs'], preserved_untracked_paths: [],
+      evidence_namespace: 'evidence/v5/wp-v5-01/expected-red', artifact_namespace: 'artifacts/v5/wp-v5-01/expected-red',
+    };
+    expect(() => validateV5ReentryManifest(manifest, { root, inventory: testOnlyInventory })).toThrow(/unique to its WP and Rnnn cycle/);
+    const reassigned = structuredClone(manifest);
+    reassigned.evidence_namespace = 'evidence/v5/wp-v5-01/re-entry/r001';
+    reassigned.artifact_namespace = 'artifacts/v5/wp-v5-01/re-entry/r001';
+    reassigned.scenario_ids = ['AT-078'];
+    reassigned.expected_red.scenario_ids = ['AT-078'];
+    const crossWpInventory = { ...inventory, scenarios: inventory.scenarios.filter((item: { scenario_id: string }) => item.scenario_id === 'AT-078') };
+    expect(() => validateV5ReentryManifest(reassigned, { root, inventory: crossWpInventory })).toThrow(/changed primary WP ownership/);
   });
 
   it('rejects edits and reordering in the canonical decision history chain', () => {

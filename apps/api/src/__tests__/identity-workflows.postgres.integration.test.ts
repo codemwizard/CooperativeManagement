@@ -22,11 +22,13 @@ describe.skipIf(!appUrl || !adminUrl)('WP-V5-01 identity workflows with PostgreS
 
   afterAll(async () => {
     await admin.query("SELECT set_config('app.tenant_id',$1,false)", [tenantId]);
+    await admin.query('DELETE FROM symphony.person_enterprise_authority_versions WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.person_enterprise_relationships WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.company_governance_profiles WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.identity_delegations WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.enterprise_profiles WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.member_profile_claims WHERE tenant_id=$1', [tenantId]);
+    await admin.query('DELETE FROM symphony.identity_member_account_bindings WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.member_operating_profiles WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.identity_onboarding_cases WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.bank_account_verification_assessments WHERE tenant_id=$1', [tenantId]);
@@ -34,8 +36,8 @@ describe.skipIf(!appUrl || !adminUrl)('WP-V5-01 identity workflows with PostgreS
     await admin.query('DELETE FROM symphony.user_person_links WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.organization_memberships WHERE tenant_id=$1', [tenantId]);
     await admin.query('DELETE FROM symphony.persons WHERE tenant_id=$1', [tenantId]);
-    await admin.query('DELETE FROM symphony.users WHERE tenant_id=$1', [tenantId]);
-    await admin.query('DELETE FROM symphony.organizations WHERE tenant_id=$1', [tenantId]);
+    // The exact authority evidence version and its supplier remain in the synthetic test DB;
+    // immutable evidence history prevents deleting those two evidence-owner rows here.
     if (businessWorkspace) await admin.query('DELETE FROM symphony.tenants WHERE id=$1', [businessWorkspace]);
     if (cooperativeWorkspace) await admin.query('DELETE FROM symphony.tenants WHERE id=$1', [cooperativeWorkspace]);
     // Append-only domain events intentionally retain this synthetic tenant as their audit owner.
@@ -57,6 +59,27 @@ describe.skipIf(!appUrl || !adminUrl)('WP-V5-01 identity workflows with PostgreS
       VALUES($1,$2,$3,'active',clock_timestamp(),'synthetic-identity-workflow')`, [tenantId,organizationId,personId]);
     await admin.query(`INSERT INTO symphony.member_operating_profiles(id,tenant_id,person_id,organization_id,identity_evidence_ref)
       VALUES($1,$2,$3,$4,'SYN-PROFILE-023')`, [memberProfileId,tenantId,personId,organizationId]);
+
+    const profileBinding = await repository.bindExistingMemberProfile({ tenantId, actorUserId: userId, memberProfileId });
+    const profileBindingRetry = await repository.bindExistingMemberProfile({ tenantId, actorUserId: userId, memberProfileId });
+    expect(profileBindingRetry).toMatchObject({ bindingId: profileBinding['bindingId'], idempotent: true, reusedExistingProfile: true });
+    const revokedProfileBinding = await repository.revokeMemberAccountBinding({ tenantId, actorUserId: userId,
+      bindingId: String(profileBinding['bindingId']) });
+    expect(revokedProfileBinding).toMatchObject({ active: false, historyRetained: true, bindingVersion: 2 });
+    const bindingHistory = await admin.query<{ binding_version: number; binding_state: string }>(
+      `SELECT binding_version,binding_state FROM symphony.identity_member_account_bindings WHERE tenant_id=$1 AND binding_id=$2 ORDER BY binding_version`,
+      [tenantId, profileBinding['bindingId']],
+    );
+    expect(bindingHistory.rows).toEqual([{ binding_version: 1, binding_state: 'active' }, { binding_version: 2, binding_state: 'revoked' }]);
+    const revokedLink = await admin.query<{ unlinked_at: Date | null }>(
+      'SELECT unlinked_at FROM symphony.user_person_links WHERE tenant_id=$1 AND user_id=$2 ORDER BY linked_at DESC LIMIT 1', [tenantId,userId],
+    );
+    expect(revokedLink.rows[0]?.unlinked_at).not.toBeNull();
+    await expect(repository.bindExistingMemberProfile({ tenantId, actorUserId: userId, memberProfileId })).rejects.toMatchObject({ code: 'NOT_AUTHORIZED' });
+    await expect(repository.registerEnterprise({ tenantId, actorUserId: userId, personId, legalForm: 'business_name_sole_proprietor',
+      registrar: 'PACRA', registrationEvidenceRef: 'SYN-REVOKED-BINDING-084' })).rejects.toMatchObject({ code: 'NOT_AUTHORIZED' });
+    await admin.query(`INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id)
+      VALUES($1,$2,$3,'synthetic-account-rebind-after-revocation',$2)`, [tenantId,userId,personId]);
 
     const enterprise = await repository.registerEnterprise({ tenantId, actorUserId: userId, personId,
       legalForm: 'business_name_sole_proprietor', registrar: 'PACRA', registrationEvidenceRef: 'SYN-BN-003' });
@@ -103,9 +126,42 @@ describe.skipIf(!appUrl || !adminUrl)('WP-V5-01 identity workflows with PostgreS
     const company = await repository.registerEnterprise({ tenantId, actorUserId: userId, personId,
       legalForm: 'limited_company', registrar: 'PACRA', registrationEvidenceRef: 'SYN-COMPANY-REG-049' });
     const companyId = String(company['enterpriseId']);
+    const ownerRelationship = await admin.query<{ id: string }>(
+      `SELECT id FROM symphony.person_enterprise_relationships WHERE tenant_id=$1 AND person_id=$2 AND enterprise_id=$3 AND authority='owner'`,
+      [tenantId, personId, companyId],
+    );
+    const ownerEvidenceItemId = randomUUID(); const ownerEvidenceVersionId = randomUUID();
+    await admin.query(`INSERT INTO symphony.evidence_items(id,organization_id,track,evidence_type) VALUES($1,$2,'C','company_registration')`, [ownerEvidenceItemId,organizationId]);
+    await admin.query(`INSERT INTO symphony.evidence_versions(id,evidence_item_id,version_number,supplier_user_id,origin,stage,payload,submission_status)
+      VALUES($1,$2,1,$3,'synthetic_source','accepted','{}'::jsonb,'pending')`, [ownerEvidenceVersionId,ownerEvidenceItemId,userId]);
+    await admin.query(`INSERT INTO symphony.evidence_admissions(evidence_version_id,admitted_by_user_id,admission_kind)
+      VALUES($1,$2,'claim_admission')`, [ownerEvidenceVersionId,userId]);
+    await repository.recordPersonEnterpriseAuthorityVersion({ tenantId, actorUserId: userId,
+      relationshipId: ownerRelationship.rows[0]!.id, authority: 'owner', effectiveFrom: '2026-01-01T00:00:00.000Z',
+      effectiveUntil: '2027-01-01T00:00:00.000Z', evidenceVersionId: ownerEvidenceVersionId,
+      authoritySource: 'SYN-COMPANY-REG-049' });
     const directorRelationship = await repository.linkPerson({ tenantId, actorUserId: userId, personId,
       enterpriseId: companyId, authority: 'director', authoritySource: 'SYN-COMPANY-APPOINTMENT-049' });
     expect(directorRelationship).toMatchObject({ authority: 'director', cooperativeOwnership: false });
+    const evidenceItemId = randomUUID(); const evidenceVersionId = randomUUID();
+    await admin.query(`INSERT INTO symphony.evidence_items(id,organization_id,track,evidence_type) VALUES($1,$2,'C','company_authority')`, [evidenceItemId,organizationId]);
+    await admin.query(`INSERT INTO symphony.evidence_versions(id,evidence_item_id,version_number,supplier_user_id,origin,stage,payload,submission_status)
+      VALUES($1,$2,1,$3,'synthetic_source','accepted','{}'::jsonb,'pending')`, [evidenceVersionId,evidenceItemId,userId]);
+    await admin.query(`INSERT INTO symphony.evidence_admissions(evidence_version_id,admitted_by_user_id,admission_kind)
+      VALUES($1,$2,'claim_admission')`, [evidenceVersionId,userId]);
+    const authorityVersion = await repository.recordPersonEnterpriseAuthorityVersion({ tenantId, actorUserId: userId,
+      relationshipId: String(directorRelationship['relationshipId']), authority: 'director',
+      effectiveFrom: '2026-01-01T00:00:00.000Z', effectiveUntil: '2027-01-01T00:00:00.000Z',
+      evidenceVersionId, authoritySource: 'SYN-COMPANY-APPOINTMENT-049' });
+    expect(authorityVersion).toMatchObject({ authorityVersion: 1, evidenceVersionId, versionState: 'active' });
+    expect(await repository.evaluatePersonEnterpriseAuthority({ tenantId, personId, enterpriseId: companyId,
+      authority: 'director', evaluatedAt: '2026-12-16T12:00:00.000Z' })).toMatchObject({
+      authorized: true, evidenceVersionId, reason: 'effective_supported_authority',
+    });
+    expect(await repository.evaluatePersonEnterpriseAuthority({ tenantId, personId, enterpriseId: companyId,
+      authority: 'director', evaluatedAt: '2027-01-01T00:00:00.000Z' })).toMatchObject({
+      authorized: false, reason: 'no_effective_authority',
+    });
     const governance = await repository.recordCompanyGovernance({ tenantId, actorUserId: userId, enterpriseId: companyId,
       authorityVocabulary: ['director', 'company_secretary', 'shareholder'],
       governanceProfile: { boardDecisionRule: 'majority', status: 'synthetic_pending_validation' },

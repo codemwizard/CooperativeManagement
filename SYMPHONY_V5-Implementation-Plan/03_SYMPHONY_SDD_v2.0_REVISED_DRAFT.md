@@ -959,3 +959,10 @@ Every PRS requirement has one primary implementation owner. A supporting WP is a
 ## v2.0 Audit-Remediation Revision Note
 
 This revision replaces generic onboarding, identity, provider-assignment and evidence command mappings with explicit persistence and command/event contracts; corrects the DOM-001–009 and FR-ID-001–019 design mappings; adds the missing transcript-review and evidence custody/integrity/hold/disposition commands; and aligns WP-V5-06 dependencies across §§16.1 and 22. Owner-reserved decisions and quantitative NFR approval gates remain open; this revision does not constitute approval or implementation evidence.
+## R001 post-exit identity remediation addendum
+
+R001 preserves `person_enterprise_relationships` as the canonical identity relationship and adds `person_enterprise_authority_versions` as its append-only, tenant-scoped authority history. Each authority version carries the role, effective interval, status, source and exact `evidence_versions.id`. Inserts reject an evidence version owned by another tenant. The API resolver selects the latest version per relationship and requires exactly one active, in-period relationship for the requested role, an admission record, and no open dispute. Conflicts, missing evidence, disputes and out-of-period authority return a denial reason.
+
+Member account/profile binding is a projection over an existing active `user_person_links` record and active membership profile. It does not provision identity or legal entities. Binding and revocation versions are recorded in `identity_member_account_bindings`; app-role grants are SELECT/INSERT only and RLS is forced to the transaction tenant. User-facing invite, recovery and identity-proof workflows remain outside this bounded R001 contract.
+
+R001 adds the effective-time resolver to company-governance and delegation authorization paths. The historical WP01 candidate and its 21-scenario start-gate contract remain preserved; R001 acceptance and evidence use separate `re-entry/r001` namespaces.

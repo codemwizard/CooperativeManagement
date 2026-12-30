@@ -30,4 +30,11 @@ Scenario: AT-057 — Member operating profile is not a registered sole proprieto
   Then it remains within the cooperative tenant, supports configured farmer operations and carries no registered legal-enterprise status or mandatory formalisation path
   And assert no separate enterprise tenant or PACRA number is fabricated.
 
+@AT-084 @FR-ID-012 @FR-ID-015 @FR-ONB-001 @SEC-ACC-001
+Scenario: AT-084 — Bind a member account to its existing member profile
+  Given an authenticated account and its existing member person/profile in one tenant
+  When the account binding is confirmed and the same request is retried
+  Then the account resolves to the existing profile without creating a second person, membership, profile, enterprise or tenant
+  And assert cross-tenant conflicts are rejected and unlinking revokes future access while retaining history.
+
 # Provenance: Symphony V5 v2.0 draft PRS/SDD and master traceability matrix; generated/revised 14 December 2026; DRAFT_PENDING_REVIEW; specification only, not test execution evidence.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Current migration inventory including WP-V5-04 migrations 0079-0089; all WP-V5-04 evidence and assurance records are explicitly preserved pending a reviewed purge disposition.",
+  "source": "Current migration inventory including WP-V5-04 through migration 0090 and controlled WP-V5-01 R001 migrations 0093-0095; evidence and assurance records remain under their reviewed purge dispositions.",
   "status": "WP4.1 read-only preflight passed; WP4.2 targets one deterministic synthetic tenant with auth-session history preserved by scoped revocation/unlink",
   "target": {
     "database": "symphony_phase1_test",
@@ -41,9 +41,11 @@
     "bank_account_verification_assessments",
     "company_governance_profiles",
     "identity_delegations",
+    "identity_member_account_bindings",
     "identity_onboarding_cases",
     "member_enrollment_receipts",
     "member_profile_claims",
+    "person_enterprise_authority_versions",
     "person_enterprise_relationships",
     "project_access_audit",
     "project_assignment_versions",
@@ -280,6 +282,11 @@
       "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },
     {
+      "table": "identity_member_account_bindings",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
       "table": "identity_onboarding_cases",
       "disposition": "delete_test_tenant_rows_only",
       "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
@@ -356,6 +363,11 @@
     },
     {
       "table": "person_enterprise_relationships",
+      "disposition": "delete_test_tenant_rows_only",
+      "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
+    },
+    {
+      "table": "person_enterprise_authority_versions",
       "disposition": "delete_test_tenant_rows_only",
       "predicate": "tenant_id::text = NULLIF(current_setting('app.tenant_id', true), '')"
     },

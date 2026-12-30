@@ -23,4 +23,11 @@ Scenario: AT-023 — Member profile claim lifecycle
   Then claims move through pending_review and internal verification states without overwriting the original assertion
   And assert disputed/rejected claims remain visible with reason and history.
 
+@AT-085 @FR-ID-010 @FR-ID-006 @SEC-ACC-002
+Scenario: AT-085 — Resolve person-enterprise authority for role and evaluation time
+  Given a person-enterprise authority relationship with an exact evidence version and effective period
+  When authority is evaluated for a requested role and time
+  Then only an undisputed, supported, unrevoked relationship effective at that time authorizes the action
+  And assert future, expired, revoked, disputed, unsupported and conflicting relationships fail closed without arbitrary selection.
+
 # Provenance: Symphony V5 v2.0 draft PRS/SDD and master traceability matrix; generated/revised 14 December 2026; DRAFT_PENDING_REVIEW; specification only, not test execution evidence.

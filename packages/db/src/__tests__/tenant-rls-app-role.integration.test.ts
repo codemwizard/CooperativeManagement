@@ -487,6 +487,9 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       public_execute: false,
       security_definer: false,
     });
+    const ownLinkRevocation = functions.rows.find((row) => row.signature === 'symphony.revoke_own_user_person_link(uuid)');
+    expect(ownLinkRevocation).toMatchObject({ app_execute: true, public_execute: false, security_definer: true,
+      function_settings: ['search_path=symphony, pg_temp'] });
     expect(functions.rows.filter((row) => row.app_execute).map((row) => row.signature).sort()).toEqual([
       'symphony.create_pending_member_membership(uuid, uuid, uuid, uuid, uuid)',
       'symphony.enqueue_command_outbox_message(uuid, uuid)',
@@ -496,6 +499,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       'symphony.provision_business_name_workspace(uuid, uuid)',
       'symphony.provision_cooperative_onboarding_tenant(uuid, uuid, uuid)',
       'symphony.record_project_observation(uuid, uuid, uuid, text, uuid, uuid, jsonb, jsonb)',
+      'symphony.revoke_own_user_person_link(uuid)',
     ].sort());
     expect(functions.rows.some((row) => row.public_execute)).toBe(false);
     const defaultPrivileges = await admin.query("SELECT 1 FROM pg_default_acl d JOIN pg_roles r ON r.oid=d.defaclrole WHERE r.rolname IN ('symphony_app','symphony_outbox_writer') LIMIT 1");

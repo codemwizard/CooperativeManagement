@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "reentry_id": "R001",
+  "work_package": "WP-V5-01",
+  "status": "ACCEPTED",
+  "frozen_candidate_sha": "eafd797d4d54c1a816d0496d7d2bd00e4b28020a",
+  "review_record_path": "evidence/v5/wp-v5-01/re-entry/r001/review-record.md",
+  "exit_decision_path": "evidence/v5/wp-v5-01/re-entry/r001/exit-decision.md",
+  "process_deviation_exception": {
+    "skipped_gate": "verify:v5:reentry-start",
+    "gate_passed": false,
+    "disposition": "APPROVED_OPTION_1_PROCESS_EXCEPTION",
+    "approved_by": "Product Owner",
+    "approved_date": "2026-12-29",
+    "rationale": "Test-only AT-084 expected-red evidence and all four manifest regression commands were independently verified on frozen candidate eafd797d4d54c1a816d0496d7d2bd00e4b28020a; skipped start gate is recorded as not passed."
+  },
+  "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-01-[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "authorization_reference": "docs/agent-bootstrap/v5-reconciliation/OWNER-DISPOSITION-REQUEST.md",
+  "base_sha": "e7b5bf420877985683ff3a04587420a220b07034",
+  "prior_exit": {
+    "candidate_sha": "cb8187c5fac267f69f7aa2fce35408f8ab3682dc",
+    "disposition": "ACCEPTED",
+    "approved_exception_ids": [],
+    "decision_path": "evidence/v5/wp-v5-01/candidate/exit-decision.md"
+  },
+  "scenario_ids": [
+    "AT-084",
+    "AT-085"
+  ],
+  "expected_red": {
+    "mode": "assertion_failure",
+    "scenario_ids": [
+      "AT-084"
+    ],
+    "signature": "AT-084: acceptance assertion: expected HTTP 201, received 404.",
+    "test_only_runner": "tools/ci/run_v5_expected_red.mjs",
+    "infrastructure_failure_is_red": false,
+    "unexpected_pass_is_red": false,
+    "accepted_evidence": {
+      "status": "EXPECTED_RED",
+      "base_sha": "e7b5bf420877985683ff3a04587420a220b07034",
+      "test_only_sha": "ddc0a0ffc9ee3d07c68c5358676f6962d6a7431f0359b301bd6cfa186f7cf65c",
+      "test_only_sha_kind": "working_tree_sha256",
+      "report_sha256": "976355a48371e4abfa8e5137a89761fb91c96b84fd951f4836a511e372285fff",
+      "pointer_object_key": "evidence/v5/wp-v5-01/re-entry/r001/expected-red/evidence-pointer.json",
+      "pointer_sha256": "17a9ffc4812746500d0fecd10c9e2655d6cb80bd610ecb36bccdd5ad7a5957da"
+    }
+  },
+  "regression_commands": [
+    "npm run verify:v5:inventory",
+    "npm run verify:v5:wp01-scope",
+    "npm run verify:v5:runner-wiring",
+    "npm run test:phase-routing"
+  ],
+  "candidate_paths": [
+    "SYMPHONY_V5-Implementation-Plan/02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-step-definition-map.json",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-01-r001-reentry-scope.md",
+    "tools/ci/re-entry-manifests/wp-v5-01-r001.json",
+    "tools/ci/run_v5_expected_red.mjs",
+    "tools/ci/git-status-paths.mjs",
+    "tests/tooling/v5_process_contracts.test.ts"
+  ],
+  "preserved_untracked_paths": [
+    "Prototype-Remediation-Directive-v1.1",
+    "Prototype-V5-Stakeholder-Competitor-Reconciled",
+    "Web-design"
+  ],
+  "durable_evidence": {
+    "required": true,
+    "provider": "SeaweedFS",
+    "provider_status": "DEVELOPMENT_LOCAL",
+    "upload": true,
+    "read_after_write_verification": true,
+    "sha256_verification": true,
+    "retention_class": "development"
+  },
+  "evidence_namespace": "evidence/v5/wp-v5-01/re-entry/r001",
+  "artifact_namespace": "artifacts/v5/wp-v5-01/re-entry/r001",
+  "inventory_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
+  "implementation_candidate_paths": [
+    "SYMPHONY_V5-Implementation-Plan/02_SYMPHONY_PRS_v2.0_REVISED_DRAFT.md",
+    "SYMPHONY_V5-Implementation-Plan/03_SYMPHONY_SDD_v2.0_REVISED_DRAFT.md",
+    "SYMPHONY_V5-Implementation-Plan/04_MASTER_TRACEABILITY_MATRIX_v2.0_REVISED_DRAFT.csv",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/TRACEABILITY_MATRIX.md",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b01_acceptance.feature",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/b03_acceptance.feature",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/fixtures/wp-v5-01-identity-repository.ts",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-step-definition-map.json",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-01-r001-reentry-scope.md",
+    "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-01-person-membership-and-legal-form-identity.md",
+    "apps/api/src/__tests__/identity-workflows.postgres.integration.test.ts",
+    "apps/api/src/identity-workflow-repository.ts",
+    "apps/api/src/routes/identity-workflows.ts",
+    "evidence/phase1/purge-table-policy-matrix.json",
+    "evidence/phase1/tenant-table-inventory.json",
+    "migrations/0093_wp_v5_01_effective_person_enterprise_authority.sql",
+    "migrations/0094_wp_v5_01_account_binding_revocation.sql",
+    "migrations/0095_wp_v5_01_restrict_authority_tenant_guard_execute.sql",
+    "packages/db/src/__tests__/tenant-rls-app-role.integration.test.ts",
+    "packages/domain/src/identity/__tests__/person-enterprise-authority.test.ts",
+    "packages/domain/src/identity/person-enterprise-authority.ts",
+    "packages/domain/src/index.ts",
+    "tests/tooling/v5_process_contracts.test.ts",
+    "tools/ci/gate-manifests/v5-wp-01.json",
+    "tools/ci/git-status-paths.mjs",
+    "tools/ci/re-entry-manifests/wp-v5-01-r001.json",
+    "tools/ci/run_v5_expected_red.mjs",
+    "tools/ci/v5-controlled-reentry.mjs",
+    "tools/ci/v5-wp-start-gate.mjs",
+    "tools/ci/verify_v5_runner_wiring.mjs"
+  ]
+}

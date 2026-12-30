@@ -67,6 +67,12 @@
     "AT-081": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
     ],
+    "AT-084": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+    ],
+    "AT-085": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts"
+    ],
     "AT-006": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
     ],
@@ -198,6 +204,8 @@
     "AT-037": "IMPLEMENTED",
     "AT-038": "IMPLEMENTED",
     "AT-039": "IMPLEMENTED",
-    "AT-040": "IMPLEMENTED"
+    "AT-040": "IMPLEMENTED",
+    "AT-084": "IMPLEMENTED",
+    "AT-085": "IMPLEMENTED"
   }
 }

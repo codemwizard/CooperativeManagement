@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Root migrations 0001-0068; post-Phase-1 additions include WP-V5-01 (0050-0061) and WP-V5-02 (0062-0068).",
+  "source": "Root migrations 0001-0094; post-Phase-1 additions include WP-V5-01/02/03/04 and controlled WP-V5-01 R001 authority and account-binding overlays.",
   "tables": [
     {
       "table": "acceptance_policies",
@@ -624,6 +624,13 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
+      "table": "identity_member_account_bindings",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id and composite account/person/profile/link references; account/profile binding history is tenant-local.",
+      "rls_current": true,
+      "origin": "WP-V5-01 R001 migration 0093"
+    },
+    {
       "table": "identity_onboarding_cases",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id; representative evidence and onboarding decisions are owned by the initiating tenant.",
@@ -706,6 +713,13 @@
       "scope_basis": "Tenant-bound offline command receipts and quarantined payload references.",
       "rls_current": true,
       "origin": "WP-V5-03 migration 0076"
+    },
+    {
+      "table": "person_enterprise_authority_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id, composite relationship/actor references and exact evidence-version tenant guard; authority versions are tenant-local.",
+      "rls_current": true,
+      "origin": "WP-V5-01 R001 migration 0093"
     },
     {
       "table": "person_enterprise_relationships",

@@ -33,7 +33,10 @@ const wp01RedSelection = buildV5CucumberArgs(inventory, 'WP-V5-01', 'artifacts/v
 assert.ok(wp01RedSelection.tag_expression.includes('@AT-001'), 'WP-V5-01 AT-001 must be selectable for the focused test-only red run.');
 assert.ok(!wp01RedSelection.tag_expression.includes('@AT-002'), 'WP-V5-01 test-only red run must not execute unrelated acceptance scenarios.');
 assert.ok(wp01RedSelection.step_definition_paths.includes('SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-01-identity.steps.ts'), 'WP-V5-01 must load its executable API contract steps.');
-assert.equal(inventory.scenarios.filter((scenario) => scenario.work_package === 'WP-V5-01').length, 21, 'WP-V5-01 green acceptance must retain its complete 21-scenario inventory.');
+const wp01PrimaryIds = wp01Manifest.scenario_contracts.map((contract) => contract.scenario_id);
+assert.equal(inventory.scenarios.filter((scenario) => wp01PrimaryIds.includes(scenario.scenario_id)).length, 21,
+  'WP-V5-01 original green acceptance must retain its complete 21-scenario selection outside controlled re-entry overlays.');
+assert.deepEqual(wp01Manifest.controlled_reentry_overlays.flatMap((overlay) => overlay.scenario_ids).sort(), ['AT-084', 'AT-085']);
 const wp02Manifest = JSON.parse(readFileSync('tools/ci/gate-manifests/v5-wp-02.json', 'utf8'));
 validateV5WpStartManifest(wp02Manifest, { root: process.cwd(), inventory });
 assert.equal(wp02Manifest.implementation_status, 'IMPLEMENTED', 'WP-V5-02 accepted development exit must be reflected in its manifest.');

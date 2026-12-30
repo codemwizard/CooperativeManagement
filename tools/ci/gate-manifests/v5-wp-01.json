@@ -325,5 +325,14 @@
   },
   "environment": "Local development runner; SeaweedFS development service; synthetic identity and registrar fixtures; no external provider calls",
   "timeout_seconds": 1800,
-  "expected_scenarios": 21
+  "expected_scenarios": 21,
+  "controlled_reentry_overlays": [
+    {
+      "manifest_path": "tools/ci/re-entry-manifests/wp-v5-01-r001.json",
+      "scenario_ids": [
+        "AT-084",
+        "AT-085"
+      ]
+    }
+  ]
 }
