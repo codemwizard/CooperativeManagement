@@ -1405,7 +1405,7 @@
       "update_with_check",
       "mismatch_fixture_and_test"
     ],
-    "tenant_scoped_table_count": 53,
+    "tenant_scoped_table_count": 66,
     "rule": "The executable candidate expressions are in the REM-WP1.5 manifest and migrations 0013-0017. The original 37 tenant policies were verified in the historical PostgreSQL 18.0 candidate; later additions require task-specific restricted-role evidence. scope_resolution prose alone does not qualify."
   },
   "authority_source_boundary": {

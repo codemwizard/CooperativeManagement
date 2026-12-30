@@ -313,8 +313,13 @@ export function validateTenantTableInventory(inventory, migrationTexts) {
     for (const match of source.matchAll(/ALTER\s+TABLE\s+(?:symphony\.)?([a-z_][a-z0-9_]*)\s+FORCE\s+ROW\s+LEVEL\s+SECURITY/gi)) forced.add(match[1].toLowerCase());
     // Resolve migrations that apply RLS through EXECUTE format over a declared
     // table array, so policy accounting includes those tables as well.
+    const v5PostPhase1Tables = new Set(entries
+      .filter((entry) => /^WP-V5-05 migration\b/.test(entry.origin ?? ''))
+      .map((entry) => entry.table));
     for (const match of source.matchAll(/FOREACH\s+[a-z_][a-z0-9_]*\s+IN\s+ARRAY\s+ARRAY\s*\[([\s\S]*?)\]\s+LOOP([\s\S]*?)END\s+LOOP/gi)) {
-      const loopTables = [...match[1].matchAll(/'([a-z_][a-z0-9_]*)'/gi)].map((entry) => entry[1].toLowerCase()).filter((table) => table.startsWith('evidence_'));
+      const loopTables = [...match[1].matchAll(/'([a-z_][a-z0-9_]*)'/gi)]
+        .map((entry) => entry[1].toLowerCase())
+        .filter((table) => table.startsWith('evidence_') || v5PostPhase1Tables.has(table));
       if (/ENABLE\s+ROW\s+LEVEL\s+SECURITY/i.test(match[2])) for (const table of loopTables) enabled.add(table);
       if (/FORCE\s+ROW\s+LEVEL\s+SECURITY/i.test(match[2])) for (const table of loopTables) forced.add(table);
     }
@@ -336,9 +341,15 @@ export function validateTenantTableInventory(inventory, migrationTexts) {
 
 export function validateTenantPolicyMatrix(matrix, inventory) {
   const errors = [];
-  const entries = [...(matrix?.tables ?? []), ...(matrix?.planned_phase1_tables ?? [])];
+  const entries = [...(matrix?.tables ?? []), ...(matrix?.planned_phase1_tables ?? []), ...(matrix?.post_phase1_tables ?? [])];
   const byName = new Map(entries.map((entry) => [entry.table, entry]));
-  const source = new Map([...(inventory?.tables ?? []), ...(inventory?.planned_phase1_tables ?? [])].map((entry) => [entry.table, entry]));
+  const matrixPostPhase1Names = new Set((matrix?.post_phase1_tables ?? []).map((entry) => entry.table));
+  const sourceEntries = [
+    ...(inventory?.tables ?? []),
+    ...(inventory?.planned_phase1_tables ?? []),
+    ...(inventory?.post_phase1_tables ?? []).filter((entry) => matrixPostPhase1Names.has(entry.table)),
+  ];
+  const source = new Map(sourceEntries.map((entry) => [entry.table, entry]));
   if (byName.size !== entries.length) errors.push('tenant policy matrix contains duplicate table names');
   if (byName.size !== source.size) errors.push('tenant policy matrix does not cover the complete migration inventory');
   for (const [name, sourceEntry] of source) {
