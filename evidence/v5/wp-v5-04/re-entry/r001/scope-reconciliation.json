@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-04",
+  "reentry_id": "R001",
+  "status": "ACCEPTED",
+  "authorization_reference": "docs/agent-bootstrap/v5-reconciliation/OWNER-DISPOSITION-REQUEST.md",
+  "prior_exit": {
+    "candidate_sha": "41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae",
+    "disposition": "ACCEPTED_WITH_APPROVED_EXCEPTIONS",
+    "preserved_exception": "AT-016 / CF-EG-09; provider-tenant exchange remains assigned to WP-V5-07"
+  },
+  "scenario_scope": [
+    {
+      "scenario_id": "AT-086",
+      "primary_requirements": [
+        "FR-EVD-001",
+        "FR-EVD-002"
+      ],
+      "supporting_requirements": [
+        "FR-ID-012",
+        "NFR-OFF-001",
+        "NFR-REL-001"
+      ],
+      "owner": "WP-V5-04 / E01",
+      "boundary": "Authenticated API, isolated PostgreSQL, and configured evidence object-store adapter; synthetic bytes only.",
+      "interim_limits": [
+        "No live user data",
+        "No external provider dependency",
+        "No acceptance/admission of partial or quarantined content"
+      ]
+    },
+    {
+      "scenario_id": "AT-087",
+      "primary_requirements": [
+        "FR-EVD-006"
+      ],
+      "supporting_requirements": [
+        "SEC-ACC-001",
+        "SEC-ACC-002",
+        "SEC-ACC-005"
+      ],
+      "owner": "WP-V5-04 / E01",
+      "boundary": "Authenticated API and PostgreSQL authority/mandate evaluation on exact tenant, evidence item/version, action, purpose, scope, validity, and revocation.",
+      "interim_limits": [
+        "No role-label-only authority",
+        "No promotion of observation or assisted capture to independent verification",
+        "No external provider-tenant workflow in this WP"
+      ]
+    }
+  ],
+  "carry_forward_dispositions": [
+    {
+      "id": "CF-EG-01",
+      "development_disposition": "ACCEPTED_FOR_BOUNDED_DEVELOPMENT_ELABORATION",
+      "requirements": [
+        "FR-EVD-002",
+        "FR-EVD-004",
+        "FR-EVD-006",
+        "FR-EVD-008"
+      ],
+      "contract": "Represent assurance for a specific claim, exact evidence versions, intended use, assessment time and criteria version; keep item integrity separate from claim assurance; preserve reassessment history and limitations.",
+      "interim_limit": "No universal score, factual-truth claim, creditworthiness inference, or unapproved threshold.",
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
+    },
+    {
+      "id": "CF-EG-02",
+      "development_disposition": "ACCEPTED_FOR_BOUNDED_DEVELOPMENT_ELABORATION",
+      "requirements": [
+        "FR-EVD-002",
+        "FR-EVD-003",
+        "FR-EVD-004",
+        "FR-EVD-006",
+        "FR-EVD-008"
+      ],
+      "contract": "Link exact claim propositions to immutable evidence versions with support, partial support, challenge, context, supersession, source and rationale; preserve derived lineage and contradictions.",
+      "interim_limit": "Do not make source-of-record operational/financial calculations in WP-V5-04.",
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
+    },
+    {
+      "id": "CF-EG-03",
+      "development_disposition": "ACCEPTED_FOR_BOUNDED_DEVELOPMENT_ELABORATION",
+      "requirements": [
+        "FR-EVD-002",
+        "FR-EVD-004",
+        "FR-EVD-006",
+        "FR-EVD-008"
+      ],
+      "contract": "Record declared source capacity, common origin/dependency, relationships, conflicts, assessment basis and unknown/unassessed state; do not infer independence from separate accounts or documents.",
+      "interim_limit": "Unknown dependency remains unknown; dependency is surfaced as a limitation and is not automatic invalidation.",
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
+    },
+    {
+      "id": "CF-EG-04",
+      "development_disposition": "ACCEPTED_FOR_BOUNDED_DEVELOPMENT_ELABORATION",
+      "requirements": [
+        "FR-EVD-004",
+        "FR-EVD-006",
+        "FR-EVD-008"
+      ],
+      "contract": "Apply identified, versioned, scoped criteria for claim/use; distinguish mandatory conditions from contextual material and preserve the criteria used for each assessment.",
+      "interim_limit": "Pending profiles remain configurable and explicitly unapproved; do not invent universal thresholds or replace institution-owned criteria.",
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
+    },
+    {
+      "id": "CF-EG-05",
+      "development_disposition": "ACCEPTED_FOR_BOUNDED_DEVELOPMENT_ELABORATION",
+      "requirements": [
+        "FR-EVD-004",
+        "FR-EVD-006",
+        "FR-EVD-008"
+      ],
+      "contract": "Keep identity, affiliation, credential basis/status, competence scope, mandate, engagement scope, independence/conflict, method and exact-version finding distinct and append-only.",
+      "interim_limit": "No credential or accreditation is considered verified solely because it is configured; no new global same-provider reuse ban.",
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
+    },
+    {
+      "id": "CF-EG-06",
+      "development_disposition": "ACCEPTED_FOR_BOUNDED_DEVELOPMENT_ELABORATION",
+      "requirements": [
+        "FR-EVD-003",
+        "FR-EVD-004",
+        "FR-EVD-006",
+        "FR-EVD-007"
+      ],
+      "contract": "Preserve competing claims and exact versions; distinguish challenge, correction, replacement, finding, partial resolution, unresolved state and residual uncertainty with actor, rationale and time.",
+      "interim_limit": "Never select by recency or source seniority alone; domain financial/operational reconciliation remains WP-V5-06 owned.",
+      "review": "Independent Architecture/QA review completed for the bounded R001 development disposition; underlying policy, legal and professional recognition decisions remain with their existing competent authorities."
+    }
+  ],
+  "non_scope": [
+    "AT-016 provider-tenant exchange, retained by WP-V5-07 under CF-EG-09",
+    "CF-EG-07 WP-V5-07 recipient package",
+    "CF-EG-08 WP-V5-08 platform assurance"
+  ],
+  "test_first": {
+    "expected_red_scenario": "AT-086",
+    "expected_failure": "The API does not create a tenant-bound resumable acquisition session for the authorized evidence object.",
+    "infrastructure_failures_count_as_red": false,
+    "product_code_change_before_start_gate": false
+  },
+  "review_roles": [
+    "Architecture reviewer independent of implementation",
+    "QA reviewer independent of implementation"
+  ],
+  "review_status": "COMPLETED",
+  "validation_support": {
+    "description": "R001 tenant-table inventory and restricted-role policy coverage for the five tables introduced by migrations 0096-0099; no additional acceptance scenario or primary requirement ownership is introduced.",
+    "tables": [
+      "evidence_acquisition_chunks",
+      "evidence_acquisition_events",
+      "evidence_acquisition_finalizations",
+      "evidence_acquisition_sessions",
+      "evidence_authority_evaluation_events"
+    ],
+    "evidence_paths": [
+      "evidence/phase1/tenant-table-inventory.json",
+      "evidence/phase1/tenant-table-policy-matrix.json",
+      "evidence/phase1/wp-v5-04-r001-tenant-policy-overlay.json",
+      "evidence/phase1/purge-table-policy-matrix.json",
+      "evidence/v5/wp-v5-04/re-entry/r001/validation-record.md"
+    ]
+  },
+  "review_record_path": "evidence/v5/wp-v5-04/re-entry/r001/review-record.md",
+  "owner_exit": {
+    "status": "ACCEPTED",
+    "candidate_sha": "ac2b9ae4588277e1c58986e49d5aefac72b7538b",
+    "decision_path": "evidence/v5/wp-v5-04/re-entry/r001/exit-decision.md",
+    "prior_at016_exception": "preserved under CF-EG-09"
+  }
+}

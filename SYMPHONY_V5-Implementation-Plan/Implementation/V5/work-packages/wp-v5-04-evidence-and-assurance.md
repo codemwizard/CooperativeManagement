@@ -13,6 +13,7 @@ Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLA
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
 - **Implementation status:** DEVELOPMENT EXIT ACCEPTED WITH APPROVED EXCEPTION. Candidate `41cc14a5f46016df9cae3e360dfdb4bb7a9ca7ae` (tree `3a17082d1fa745f13a96a215bdd68cd3c2431a28`) has nine passing primary scenarios (55/55 steps) in hosted run `51294068653`, whose merge commit has the same tree. AT-016 remains unimplemented and unexecuted under the owner-approved CF-EG-09 exception; its separate-provider-tenant exchange is assigned to WP-V5-07, and WP-V5-04 retains primary acceptance ownership.
+- **Current lifecycle overlay:** `ACCEPTED (R001)` on frozen candidate `ac2b9ae4588277e1c58986e49d5aefac72b7538b`, under the owner authorization in `docs/agent-bootstrap/v5-reconciliation/OWNER-DISPOSITION-REQUEST.md`. The original accepted exit remains preserved. R001 scope is AT-086/087 and CF-EG-01–06; see `evidence/v5/wp-v5-04/re-entry/r001/` and `tools/ci/re-entry-manifests/wp-v5-04-r001.json`. The test-only expected-red and R001 start gate passed. All 11 executable WP-V5-04 Cucumber scenarios pass against isolated PostgreSQL and SeaweedFS; the full database gate includes R001 tenant policy and purge inventory checks. AT-016 remains the separate CF-EG-09 exception. Independent review and owner exit are recorded.
 - **Serial order:** 5 of 9
 - **Primary QA cards:** E01
 - **Dependencies:** WP-V5-00; WP-V5-01

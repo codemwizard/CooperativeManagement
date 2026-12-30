@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "status": "passed_local_rls_and_purge_inventory_gates",
+  "source": "WP-V5-04 R001 migrations 0096-0099. The frozen WP1.5 manifest remains unchanged; this overlay extends exact PostgreSQL policy checks to the five R001 tenant tables.",
+  "table_count": 5,
+  "required_tenant_scoped_count": 5,
+  "policy_entries": [
+    {
+      "table": "evidence_acquisition_chunks",
+      "parent_tables": [
+        "tenants",
+        "evidence_acquisition_sessions"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; declared foreign keys and the acquisition-session insert guard reject missing or cross-tenant parent references.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id; declared same-tenant constraints and the session guard prevent cross-tenant acquisition references.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "evidence_acquisition_events",
+      "parent_tables": [
+        "tenants",
+        "evidence_acquisition_sessions",
+        "users"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; declared foreign keys and the acquisition-session insert guard reject missing or cross-tenant parent references.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id; declared same-tenant constraints and the session guard prevent cross-tenant acquisition references.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "evidence_acquisition_finalizations",
+      "parent_tables": [
+        "tenants",
+        "evidence_acquisition_sessions",
+        "evidence_versions",
+        "evidence_object_registry"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; declared foreign keys and the acquisition-session insert guard reject missing or cross-tenant parent references.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id; declared same-tenant constraints and the session guard prevent cross-tenant acquisition references.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "evidence_acquisition_sessions",
+      "parent_tables": [
+        "tenants",
+        "evidence_items",
+        "organizations",
+        "users"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; declared foreign keys and the acquisition-session insert guard reject missing or cross-tenant parent references.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id; declared same-tenant constraints and the session guard prevent cross-tenant acquisition references.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "evidence_authority_evaluation_events",
+      "parent_tables": [
+        "tenants",
+        "users"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "A missing or empty app.tenant_id makes the direct tenant predicate false; declared foreign keys and the acquisition-session insert guard reject missing or cross-tenant parent references.",
+      "cross_tenant_parent_behavior": "Rows must match transaction-local app.tenant_id; declared same-tenant constraints and the session guard prevent cross-tenant acquisition references.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    }
+  ],
+  "validation": {
+    "database": "isolated *_test PostgreSQL using restricted symphony_app role",
+    "command": "node --env-file-if-exists=<workspace .env.local> tools/run_migration_test_gate.mjs --full-db",
+    "result": "21 test files passed, 1 skipped; 117 tests passed, 6 skipped",
+    "candidate_lifecycle": "WP-V5-04 R001 IMPLEMENTING; final candidate freeze, independent review, and owner exit decision remain pending",
+    "migration_command": "node --env-file-if-exists=<workspace .env.local> tools/run_test_database_migrations.mjs"
+  }
+}

@@ -63,3 +63,11 @@ The WP-V5-00 and WP-V5-01 predecessor exits are accepted per the serial sequence
 ## Gate and acceptance accounting
 
 The manifest selects exactly the ten WP-V5-04 inventory-owned scenarios. Expected-red selected only AT-017 before implementation; that historical gate evidence is retained. The six supporting scenarios remain separately owned. Hosted CI run `51294068653` records 9/9 executable primary scenarios and 55/55 steps passed; AT-016 remains unpassed and is separately accounted as deferred to WP-V5-07 under CF-EG-09. Development exit is accepted with this approved exception; see the [signed exit decision](../../../../evidence/v5/wp-v5-04/candidate/exit-decision.md).
+
+## Controlled re-entry R001 overlay
+
+The owner-authorized R001 overlay is tracked in `tools/ci/re-entry-manifests/wp-v5-04-r001.json` and in the WP04 gate manifest's `controlled_reentry_overlays`. It adds AT-086 and AT-087 without changing the historical ten-scenario exit scope or AT-016 exception. The detailed scope and CF-EG-01–06 treatment are in `evidence/v5/wp-v5-04/re-entry/r001/scope-reconciliation.json`.
+
+AT-086 owns resumable, idempotent, tenant-bound evidence acquisition, quarantine of digest-mismatched content, server digest verification, immutable evidence-version creation, append-only custody records and exact claim/version linkage. AT-087 owns action/purpose authorization against exact tenant/evidence/item/version scope, effective validity/revocation, audit results and assurance-role distinctions. Both are implemented in frozen R001 candidate `ac2b9ae4588277e1c58986e49d5aefac72b7538b`. All 11 executable WP-V5-04 Cucumber scenarios, including AT-086/087, and the full isolated PostgreSQL database gate passed; AT-016 remains the separately approved CF-EG-09 exception. Independent review and the Product Owner exit decision are recorded in the R001 evidence namespace.
+
+For CF-EG-01–06, the R001 scope record accepts bounded technical elaboration for pilot MVP/UAT behavior and records each contract and interim restriction. The independent Architecture/QA review and owner exit are complete. No score, universal threshold, legal sufficiency, professional qualification, factual-truth claim or release approval is inferred. AT-016 remains outside the R001 scope and remains assigned to WP-V5-07 under CF-EG-09.
