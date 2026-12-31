@@ -2,7 +2,7 @@
   "schema_version": 1,
   "work_package": "WP-V5-05",
   "record_type": "candidate_exit_evidence_manifest",
-  "review_state": "CANDIDATE_FROZEN_PENDING_EXACT_CANDIDATE_REVIEW",
+  "review_state": "ACCEPTED",
   "candidate": {
     "full_sha": "3c49c409985bef4a0f6e22b3f1e2853a50adf979",
     "tree_sha": "406a55393346697ee3052f965efbfd3f037275ed",
@@ -173,15 +173,22 @@
   ],
   "independent_review": {
     "existing_record": "evidence/v5/wp-v5-05/review/review-record.md",
-    "reviewer_recommendation": "Proceed to Candidate Freeze & Owner Exit Decision",
-    "reviewed_state": "uncommitted working tree",
-    "exact_candidate_sha_reviewed": null,
-    "status": "RE_REVIEW_REQUIRED_FOR_FROZEN_CANDIDATE"
+    "reviewer_recommendation": "Recommend Approval — Proceed to Owner Exit Decision (ACCEPTED)",
+    "reviewed_state": "frozen feature candidate; evidence-binding commit contains documentation/evidence changes only",
+    "exact_candidate_sha_reviewed": "3c49c409985bef4a0f6e22b3f1e2853a50adf979",
+    "candidate_tree_sha_reviewed": "406a55393346697ee3052f965efbfd3f037275ed",
+    "evidence_binding_commit_sha": "81be0ecf55440fbc7afa1c1ef19e84de37f31b5a",
+    "review_date": "2026-12-31",
+    "status": "ACCEPTED"
   },
   "owner_exit_decision": {
-    "status": "PENDING",
+    "status": "ACCEPTED",
+    "decision": "ACCEPTED",
+    "decision_date": "2026-12-31",
+    "authority": "Product Owner; explicit approval in the current conversation",
+    "accepted_candidate_sha": "3c49c409985bef4a0f6e22b3f1e2853a50adf979",
     "record_path": "evidence/v5/wp-v5-05/candidate/exit-decision.md",
-    "reason": "Formal acceptance requires exact-candidate independent review and the required candidate gate evidence."
+    "reason": "Hosted candidate evidence and the exact-candidate independent review support development exit acceptance."
   },
   "limitations": [
     "The synthetic processor used in acceptance tests is not a production provider and makes no accuracy claim.",
@@ -190,6 +197,8 @@
   ],
   "successor_handoff": {
     "next_work_package": "WP-V5-06",
-    "status": "HELD_PENDING_WP-V5-05_ACCEPTED_EXIT_AND_WP-V5-06_START_GATE"
+    "status": "CLEARED_FOR_WP-V5-06_SCOPE_RECONCILIATION_AND_OWN_START_GATE",
+    "implementation_authorized": false,
+    "start_gate_passed": false
   }
 }

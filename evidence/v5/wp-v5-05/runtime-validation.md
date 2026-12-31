@@ -1,6 +1,6 @@
 # WP-V5-05 runtime implementation validation
 
-Status: feature candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979` (tree `406a55393346697ee3052f965efbfd3f037275ed`) passed hosted CI run `52878360961`. WP-V5-START selected the implementation path, verified the accepted expected-red pointer, and all seven WP-V5-05 primary scenarios passed. Exact-candidate independent review and the Product Owner exit decision remain pending.
+Status: **DEVELOPMENT EXIT ACCEPTED** by the Product Owner on 2026-12-31 for feature candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979` (tree `406a55393346697ee3052f965efbfd3f037275ed`). Hosted CI run `52878360961` passed; WP-V5-START selected the implementation path, verified the accepted expected-red pointer, and all seven WP-V5-05 primary scenarios passed. The exact-candidate independent review recommends approval; the owner decision is in `candidate/exit-decision.md`.
 
 ## Implemented runtime slices
 
@@ -28,11 +28,9 @@ The audio test processor is explicitly synthetic. The production runtime records
 
 The accepted AT-080 test-only expected-red evidence remains pinned to its pre-implementation candidate and hosted snapshot. It records the required start gate and is not replaced by the later green runtime result.
 
-## Remaining process steps
+## Successor handoff
 
-1. Independent Architecture and QA review of candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979` and the bound hosted CI evidence.
-2. Product Owner exit decision against that exact candidate after independent review.
-3. Update the implementation status and exit evidence to the recorded decision, then release WP-V5-06 to its own start gate.
+WP-V5-06 is cleared to begin its own scope reconciliation and pre-implementation `V5-WP-START` process. Its start-gate manifest and accepted expected-red evidence do not yet exist, and the nine inventory-owned WP-V5-06 scenarios currently have no executable step bindings. These are explicit prerequisites to reconcile and implement before WP-V5-06 can pass its start gate. No WP-V5-06 implementation is authorized by the WP-V5-05 exit decision.
 
 The owner-pushed feature candidate and hosted CI evidence are recorded below; no push was performed by this agent.
 

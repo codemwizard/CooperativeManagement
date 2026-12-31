@@ -12,7 +12,7 @@ const primary = ['AT-044', 'AT-045', 'AT-046', 'AT-067', 'AT-068', 'AT-069', 'AT
 const supporting = ['AT-038', 'AT-049', 'AT-050', 'AT-056', 'AT-058'];
 assert.equal(manifest.work_package, 'WP-V5-05');
 assert.equal(manifest.status, 'EXPECTED_RED_ACCEPTED');
-assert.equal(manifest.implementation_status, 'IN_PROGRESS');
+assert.equal(manifest.implementation_status, 'IMPLEMENTED');
 assert.equal(manifest.primary_qa_card, 'G01');
 assert.deepEqual(selected.map((item) => item.scenario_id).sort(), primary.slice().sort());
 assert.deepEqual(manifest.supporting_scenarios.map((item) => item.scenario_id).sort(), supporting.slice().sort());

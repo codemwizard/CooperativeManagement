@@ -1,6 +1,6 @@
 # WP-V5-05 implementation closeout status
 
-**Lifecycle:** hosted CI passed on feature candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979` in run `52878360961`. Exact-candidate independent review and the Product Owner exit decision remain pending.
+**Lifecycle:** `DEVELOPMENT EXIT ACCEPTED` by Product Owner on 2026-12-31 for feature candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979` after hosted CI pass and exact-candidate independent review.
 
 **Candidate:** `3c49c409985bef4a0f6e22b3f1e2853a50adf979`
 **Tree:** `406a55393346697ee3052f965efbfd3f037275ed`
@@ -16,9 +16,9 @@
 
 ## Formal exit status
 
-The existing independent review recommends candidate freeze, but its record identifies the reviewed state as an uncommitted working tree and does not name this candidate SHA. That review record is preserved unchanged. An independent reviewer must inspect this exact candidate and update the review through their own process.
+The Product Owner accepted development exit in [the exit decision](../../../evidence/v5/wp-v5-05/candidate/exit-decision.md), based on the exact-candidate [independent review](../../../evidence/v5/wp-v5-05/review/review-record.md). Hosted run `52878360961` passed the WP-V5-05 implementation path: the start gate verified the accepted expected-red pointer, all seven primary scenarios passed (42/42 steps), and Phase 0 plus all 15 Phase 1 regression commands passed. The feature candidate is `3c49c409985bef4a0f6e22b3f1e2853a50adf979`; CI artifact metadata records workflow head `c67e94001005fb4973aff17b96c4de900331ee9c`. Both identifiers and artifact hashes are preserved in the [exit evidence manifest](../../../evidence/v5/wp-v5-05/manifest/exit-evidence-manifest.json). The accepted AT-080 test-only expected-red remains historical start-gate evidence and is not replaced by the green implementation run.
 
-Hosted run `52878360961` passed the WP-V5-05 implementation path: the start gate verified the accepted expected-red pointer, all seven primary scenarios passed (42/42 steps), and Phase 0 plus all 15 Phase 1 regression commands passed. Earlier failures and fixes are retained in the runtime validation record. The local candidate is `3c49c409985bef4a0f6e22b3f1e2853a50adf979`; CI artifact metadata records workflow head `c67e94001005fb4973aff17b96c4de900331ee9c`, both recorded in the exit evidence manifest for independent verification. Exact-candidate independent review and the owner exit decision remain pending; WP-V5-06 remains held. The passing implementation run does not change the accepted AT-080 pre-implementation expected-red evidence.
+WP-V5-06 is cleared to perform scope reconciliation and its own pre-implementation start gate. Its gate has not passed, and implementation is not authorized by this closeout.
 
 Persistent UAT/QA and staging evidence-store setup is tracked separately in the [UAT/QA-to-Staging Readiness Register](UAT_QA_TO_STAGING_READINESS_REGISTER.md). No staging bucket is provisioned by the CI remediation.
 
