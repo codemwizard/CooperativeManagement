@@ -1,6 +1,6 @@
 import type { FastifyPluginAsync, FastifyReply } from 'fastify';
 import { z } from 'zod';
-import { InventoryGenealogyConflict, InventoryGenealogyNotFound, type PostgresInventoryGenealogyRepository } from '../inventory-genealogy-repository.js';
+import { InventoryGenealogyConflict, InventoryGenealogyForbidden, InventoryGenealogyNotFound, type PostgresInventoryGenealogyRepository } from '../inventory-genealogy-repository.js';
 
 const uuid = z.string().uuid();
 const reference = z.string().trim().min(1).max(300);
@@ -8,6 +8,7 @@ const quantity = z.string().regex(/^\d+(\.\d{1,3})?$/);
 const occurredAt = z.string().datetime({ offset: true });
 function failure(reply: FastifyReply, error: unknown) {
   if (error instanceof InventoryGenealogyNotFound) return reply.status(404).send({ code: 'NOT_FOUND' });
+  if (error instanceof InventoryGenealogyForbidden) return reply.status(403).send({ code: 'NOT_AUTHORIZED' });
   if (error instanceof InventoryGenealogyConflict) return reply.status(409).send({ code: 'CONFLICT' });
   return reply.status(500).send({ code: 'INTERNAL_ERROR' });
 }
@@ -84,7 +85,7 @@ export function createInventoryGenealogyRoutes(repository: PostgresInventoryGene
       if (!actor) return reply.status(401).send({ code: 'UNAUTHENTICATED' });
       const params = z.object({ lotId: uuid }).safeParse(request.params);
       if (!params.success) return reply.status(400).send({ code: 'INVALID_REQUEST' });
-      try { return reply.status(200).send(await repository.genealogy({ tenantId: actor.tenantId, lotId: params.data.lotId })); }
+      try { return reply.status(200).send(await repository.genealogy({ tenantId: actor.tenantId, actorUserId: actor.userId, lotId: params.data.lotId })); }
       catch (error) { return failure(reply, error); }
     });
   };

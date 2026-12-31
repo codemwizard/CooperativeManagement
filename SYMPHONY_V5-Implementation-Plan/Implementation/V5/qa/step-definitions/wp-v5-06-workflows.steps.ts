@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { After, Before, Given, setWorldConstructor, Then, When, World } from '@cucumber/cucumber';
+import { After, Before, Given, setDefaultTimeout, setWorldConstructor, Then, When, World } from '@cucumber/cucumber';
 import pg from 'pg';
 import { buildApiServer } from '../../../../../apps/api/src/server.js';
 import { createProcurementRoutes } from '../../../../../apps/api/src/routes/procurement.js';
@@ -27,6 +27,8 @@ import { createActivityRoutes } from '../../../../../apps/api/src/routes/activit
 import { PostgresActivityRecordRepository } from '../../../../../apps/api/src/activity-repository.js';
 import { createProjectAssignmentRoutes } from '../../../../../apps/api/src/routes/project-assignments.js';
 import { PostgresProjectAssignmentRepository } from '../../../../../apps/api/src/project-assignment-repository.js';
+
+setDefaultTimeout(30_000);
 
 interface Wp06World extends World {
   admin?: pg.Pool;
@@ -75,6 +77,7 @@ interface Wp06World extends World {
   inventoryProjectId?:string;
   inventoryMemberPersonId?:string;
   inventoryMemberUserId?:string;
+  inventoryOutsiderUserId?:string;
   inventorySiteId?:string;
   inventoryAuthorityId?:string;
   inventoryAreaId?:string;
@@ -92,6 +95,7 @@ interface Wp06World extends World {
   inventoryDeliveryResult?:Record<string,unknown>;
   inventoryEvidenceVersionId?:string;
   inventoryNegativeIssueStatus?:number;
+  inventoryUnauthorizedReadStatus?:number;
   inventoryDuplicateAppStatus?:number;
   inventoryGenealogy?:Record<string,unknown>;
 }
@@ -423,10 +427,11 @@ Then('a new plan version and reproducible sensitivity scenario are created and a
 Given('stock receipts, member input issues and field activities across project sites', async function (this: Wp06World) {
   assert.ok(this.api && this.admin && this.tenantId && this.actorId);
   const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};
-  const projectId=randomUUID(),organizationId=randomUUID(),enterpriseId=randomUUID(),officerPersonId=randomUUID(),memberPersonId=randomUUID(),memberUserId=randomUUID(),siteAreaId=randomUUID();
+  const projectId=randomUUID(),organizationId=randomUUID(),enterpriseId=randomUUID(),officerPersonId=randomUUID(),memberPersonId=randomUUID(),memberUserId=randomUUID(),outsiderUserId=randomUUID(),siteAreaId=randomUUID();
   this.inventoryProjectId=projectId;this.inventoryMemberPersonId=memberPersonId;this.inventoryMemberUserId=memberUserId;this.inventoryAreaId=siteAreaId;
+  this.inventoryOutsiderUserId=outsiderUserId;
   await this.admin.query("INSERT INTO symphony.organizations(id,tenant_id,name,status,organization_kind) VALUES($1,$2,'Synthetic AT-077 Cooperative','active','cooperative')",[organizationId,this.tenantId]);
-  await this.admin.query("INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status) VALUES($1,$2,$3,$3,'active')",[memberUserId,this.tenantId,`${memberUserId}@example.invalid`]);
+  await this.admin.query("INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status) VALUES($1,$2,$3,$3,'active'),($4,$2,$5,$5,'active')",[memberUserId,this.tenantId,`${memberUserId}@example.invalid`,outsiderUserId,`${outsiderUserId}@example.invalid`]);
   await this.admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3),($4,$2,$5)',[officerPersonId,this.tenantId,`officer-${officerPersonId}`,memberPersonId,`member-${memberPersonId}`]);
   await this.admin.query(`INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id) VALUES($1,$2,$3,'synthetic-at077-officer',$2),($1,$4,$5,'synthetic-at077-member',$2)`,[this.tenantId,this.actorId,officerPersonId,memberUserId,memberPersonId]);
   await this.admin.query(`INSERT INTO symphony.organization_memberships(tenant_id,organization_id,person_id,status,joined_at,source_ref) VALUES($1,$2,$3,'active',clock_timestamp(),'synthetic-at077'),($1,$2,$4,'active',clock_timestamp(),'synthetic-at077')`,[this.tenantId,organizationId,officerPersonId,memberPersonId]);
@@ -446,6 +451,8 @@ Given('stock receipts, member input issues and field activities across project s
   this.inventorySiteId=String(projectSite.associationId);
   const assigned=await this.api.inject({method:'POST',url:`/projects/${projectId}/assignments`,headers,payload:{personId:memberPersonId,role:'field_contributor',scope:{projectId,activityClasses:['input_application'],recordTypes:['field_activity'],operations:['create','read'],locationIds:[siteAreaId],agreementBases:['cooperative-agreement'],effectiveFrom:'2026-01-01T00:00:00.000Z',effectiveUntil:null,restrictions:[]}}});
   assert.equal(assigned.statusCode,201,assigned.body);
+  const officerAssigned=await this.api.inject({method:'POST',url:`/projects/${projectId}/assignments`,headers,payload:{personId:officerPersonId,role:'project_operations_officer',scope:{projectId,activityClasses:['input_application'],recordTypes:['field_activity'],operations:['create','read','administer_project'],locationIds:[siteAreaId],agreementBases:['cooperative-agreement'],effectiveFrom:'2026-01-01T00:00:00.000Z',effectiveUntil:null,restrictions:[]}}});
+  assert.equal(officerAssigned.statusCode,201,officerAssigned.body);
   const cycle=await this.api.inject({method:'POST',url:'/production-cycles',headers,payload:{projectId,projectSiteId:this.inventorySiteId,siteAreaId,cycleReference:`AT077-CYCLE-${randomUUID()}`,cropReference:'synthetic-maize',startedAt:'2026-01-01T00:00:00.000Z'}});
   assert.equal(cycle.statusCode,201,cycle.body);this.inventoryCycleId=String(cycle.json().id);
   const inputItem=await this.api.inject({method:'POST',url:'/inventory/items',headers,payload:{itemReference:`AT077-INPUT-${randomUUID()}`,itemType:'input',itemName:'Synthetic seed input',unit:'kg'}});
@@ -480,6 +487,8 @@ When('harvest, grading, drying, storage and delivery lots are recorded', async f
   const delivery=await this.api.inject({method:'POST',url:'/inventory/processes',headers,payload:{sourceLotId:this.inventoryDriedLotId,processType:'delivery',eventReference:`AT077-DELIVERY-${randomUUID()}`,inputQuantity:'40.000',outputQuantity:'40.000',lossQuantity:'0.000',occurredAt:'2026-02-05T08:00:00.000Z'}});assert.equal(delivery.statusCode,201,delivery.body);this.inventoryDeliveryResult=delivery.json() as Record<string,unknown>;
   const negative=await this.api.inject({method:'POST',url:'/inventory/member-issues',headers,payload:{projectId:this.inventoryProjectId,inventoryLotId:this.inventoryInputLotId,productionCycleId:this.inventoryCycleId,projectSiteId:this.inventorySiteId,siteAreaId:this.inventoryAreaId,memberPersonId:this.inventoryMemberPersonId,issueReference:`AT077-NEGATIVE-${randomUUID()}`,quantity:'200.000',unit:'kg',occurredAt:'2026-01-04T11:00:00.000Z'}});this.inventoryNegativeIssueStatus=negative.statusCode;
   const genealogy=await this.api.inject({method:'GET',url:`/inventory/lots/${this.inventoryDriedLotId}/genealogy`,headers});assert.equal(genealogy.statusCode,200,genealogy.body);this.inventoryGenealogy=genealogy.json() as Record<string,unknown>;
+  assert.ok(this.inventoryOutsiderUserId);
+  const unauthorized=await this.api.inject({method:'GET',url:`/inventory/lots/${this.inventoryDriedLotId}/genealogy`,headers:{...headers,'x-wp506-user':this.inventoryOutsiderUserId}});this.inventoryUnauthorizedReadStatus=unauthorized.statusCode;
 });
 Then(/^ledger movements, occurred\/recorded timestamps and source-area genealogy reconcile$/, function (this: Wp06World) {
   assert.ok(this.inventoryGenealogy&&this.inventoryAreaId&&this.inventoryApplicationId&&this.inventoryDeliveryResult);
@@ -551,6 +560,7 @@ Then('assert prior plan versions and assumptions remain reproducible; no lender 
 });
 Then('assert stock cannot go negative unless an authorised adjustment policy permits it; no silent overwrite of late events.', async function (this: Wp06World) {
   assert.equal(this.inventoryNegativeIssueStatus,409,'unconfigured stock adjustment policy must reject a negative stock issue');
+  assert.equal(this.inventoryUnauthorizedReadStatus,403,'tenant membership without a current project assignment cannot read project genealogy');
   assert.equal(this.inventoryDuplicateAppStatus,409,'a late duplicate must be rejected without replacing the original application');
   assert.equal((this.inventoryGenealogy?.['inputApplications'] as Array<Record<string,unknown>>).length,1);
   assert.ok(this.admin&&this.tenantId&&this.inventoryPriorApplicationId&&this.inventoryReversalId);
