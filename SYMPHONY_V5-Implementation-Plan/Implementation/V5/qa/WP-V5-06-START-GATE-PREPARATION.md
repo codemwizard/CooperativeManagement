@@ -8,7 +8,7 @@
 - WP-V5-06 card: `work-packages/wp-v5-06-operations-finance-and-commercial-workflows.md`.
 - Primary QA cards: O01, F01 and P01.
 - The card lists `AT-048`, `AT-047`, `AT-072`, `AT-073`, `AT-053`, `AT-013`, `AT-033`, `AT-076`, `AT-074`, `AT-051`, `AT-077`, `AT-052`, `AT-009`, `AT-012`, and the WP-V5-06 finance slice of composite `AT-061`.
-- The acceptance inventory assigns nine primary scenarios to WP-V5-06: `AT-013`, `AT-048`, `AT-051`, `AT-052`, `AT-053`, `AT-072`, `AT-073`, `AT-076`, `AT-077`. All nine have executable step bindings. AT-013/051/052/053 are locally implemented and verified; AT-048/072/073/076/077 remain `NOT_IMPLEMENTED`.
+- The acceptance inventory assigns nine primary scenarios to WP-V5-06: `AT-013`, `AT-048`, `AT-051`, `AT-052`, `AT-053`, `AT-072`, `AT-073`, `AT-076`, `AT-077`. All nine have executable step bindings. AT-013/048/051/052/053/072 are locally implemented and verified; AT-073/076/077 remain `NOT_IMPLEMENTED`.
 - `tools/ci/gate-manifests/v5-wp-06.json` does not exist.
 - Current Stage 0 record: [WP-V5-06-STAGE0-BASELINE.md](../../../../docs/agent-bootstrap/v5-reconciliation/WP-V5-06-STAGE0-BASELINE.md).
 - Scope reconciliation: `wp-v5-06-scope-reconciliation.json`. It preserves all nine inventory owners, accounts for the five supporting references and the AT-061 composite, and defers AT-089/090 outside pilot acceptance.

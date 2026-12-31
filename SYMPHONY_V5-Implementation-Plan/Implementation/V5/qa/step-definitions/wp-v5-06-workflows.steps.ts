@@ -15,6 +15,8 @@ import { createSiteRoutes } from '../../../../../apps/api/src/routes/sites.js';
 import { PostgresSiteRepository } from '../../../../../apps/api/src/site-repository.js';
 import { createRequirementCatalogueRoutes } from '../../../../../apps/api/src/routes/requirement-catalogue.js';
 import { PostgresRequirementCatalogueRepository } from '../../../../../apps/api/src/requirement-catalogue-repository.js';
+import { createBuyerSalesRoutes } from '../../../../../apps/api/src/routes/buyer-sales.js';
+import { PostgresBuyerSalesRepository } from '../../../../../apps/api/src/buyer-sales-repository.js';
 
 interface Wp06World extends World {
   admin?: pg.Pool;
@@ -48,12 +50,17 @@ interface Wp06World extends World {
   cooperativeEvaluation?:{statusCode:number;body:string};
   companyEvaluation?:{statusCode:number;body:string};
   certificationProbe?:{statusCode:number;body:string};
+  buyerProfileId?:string;
+  buyerSpecificationId?:string;
+  buyerProjectId?:string;
+  buyerResponses?:Array<{statusCode:number;body:string}>;
+  buyerRecordIds?:string[];
 }
 
 class V5Wp06World extends World implements Wp06World {}
 setWorldConstructor(V5Wp06World);
 
-Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
+Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072' }, async function (this: Wp06World) {
   const adminUrl = process.env['PHASE1_TEST_ADMIN_DATABASE_URL'];
   const appUrl = process.env['PHASE1_TEST_APP_DATABASE_URL'];
   assert.ok(adminUrl && appUrl, 'AT-051 requires isolated PostgreSQL administrator and application URLs.');
@@ -80,6 +87,7 @@ Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053' }, async fu
       cashbook: createCashbookRoutes(new PostgresCashbookRepository(appPool)),
       projectFinance: createProjectFinanceRoutes(new PostgresProjectFinanceRepository(appPool)),
       requirementCatalogue: createRequirementCatalogueRoutes(new PostgresRequirementCatalogueRepository(appPool)),
+      buyerSales: createBuyerSalesRoutes(new PostgresBuyerSalesRepository(appPool)),
       sites: createSiteRoutes(new PostgresSiteRepository(appPool)),
       authorize: async (request) => {
         request.authSession = { tenantId: request.headers['x-wp506-tenant'], userId: request.headers['x-wp506-actor'], sessionId: 'synthetic-wp-v5-06' } as never;
@@ -90,7 +98,7 @@ Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053' }, async fu
   await this.api.ready();
 });
 
-After({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
+After({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072' }, async function (this: Wp06World) {
   await this.api?.close();
   await Promise.all([this.admin?.end(), this.app?.end()]);
 });
@@ -292,9 +300,35 @@ Then(/^the balance matches source transactions; corrections are recorded as reve
   assert.equal(rows?.rows.filter((row)=>row.entry_type==='expense'&&row.amount==='5.00').length,1,'AT-053: the original transaction must remain present exactly once.');
   assert.equal(rows?.rows.filter((row)=>row.entry_type==='reversal'&&row.reverses_entry_id===this.cashbookEntryIds?.[3]).length,1);
 });
-Given('a buyer profile and a versioned product specification', function () {});
-When(/^an order\/contract, delivery, partial acceptance\/rejection, invoice and payment references are recorded$/, function () {});
-Then('each remains a distinct event linked to the relevant project and lot', function () { assert.fail('AT-072: buyer order and settlement behavior is not implemented'); });
+Given('a buyer profile and a versioned product specification', async function (this: Wp06World) {
+  assert.ok(this.api&&this.admin&&this.tenantId&&this.actorId);
+  const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};
+  const buyer=await this.api.inject({method:'POST',url:'/buyers',headers,payload:{buyerReference:`synthetic-buyer-${this.tenantId}`,buyerName:'Synthetic Buyer Cooperative'}});assert.equal(buyer.statusCode,201);this.buyerProfileId=buyer.json<{id:string}>().id;
+  const specification=await this.api.inject({method:'POST',url:`/buyers/${this.buyerProfileId}/product-specifications`,headers,payload:{specificationKey:'synthetic-maize-grade-a',commodity:'maize',variety:'synthetic-yellow',specificationText:'Synthetic pilot specification; quality thresholds require buyer confirmation and are not evaluated by this slice.',effectiveFrom:'2026-01-01'}});assert.equal(specification.statusCode,201);this.buyerSpecificationId=specification.json<{id:string;version:number}>().id;assert.equal(specification.json<{version:number}>().version,1);
+  const organizationId=randomUUID(),enterpriseId=randomUUID(),projectId=randomUUID();this.buyerProjectId=projectId;
+  await this.admin.query("INSERT INTO symphony.organizations(id,tenant_id,name,status,organization_kind) VALUES($1,$2,'Synthetic buyer lifecycle cooperative','active','cooperative')",[organizationId,this.tenantId]);
+  await this.admin.query("INSERT INTO symphony.enterprise_profiles(id,tenant_id,legal_form,legal_person,competent_registrar,registration_evidence_ref) VALUES($1,$2,'cooperative',true,'Synthetic Registrar',$3)",[enterpriseId,this.tenantId,`SYN-BUYER-${enterpriseId}`]);
+  await this.admin.query(`INSERT INTO symphony.projects(id,tenant_id,organization_id,owner_profile_id,owner_kind,owner_enterprise_profile_id,created_by_actor_id) VALUES($1,$2,$3,$4,'cooperative',$4,$5)`,[projectId,this.tenantId,organizationId,enterpriseId,this.actorId]);
+});
+When(/^an order\/contract, delivery, partial acceptance\/rejection, invoice and payment references are recorded$/, async function (this: Wp06World) {
+  assert.ok(this.api&&this.tenantId&&this.actorId&&this.buyerProfileId&&this.buyerSpecificationId&&this.buyerProjectId);const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};
+  const indicative=await this.api.inject({method:'POST',url:'/sales-orders',headers,payload:{orderReference:`synthetic-indicative-${this.tenantId}`,buyerProfileId:this.buyerProfileId,productSpecificationId:this.buyerSpecificationId,projectId:this.buyerProjectId,lotReference:`synthetic-lot-${this.tenantId}`,commercialStatus:'indicative',orderedQuantity:'10.000',unit:'kg',unitPrice:'2.00',currency:'ZMW'}});
+  const binding=await this.api.inject({method:'POST',url:'/sales-orders',headers,payload:{orderReference:`synthetic-contract-${this.tenantId}`,buyerProfileId:this.buyerProfileId,productSpecificationId:this.buyerSpecificationId,projectId:this.buyerProjectId,lotReference:`synthetic-lot-${this.tenantId}`,commercialStatus:'binding',orderedQuantity:'10.000',unit:'kg',unitPrice:'2.00',currency:'ZMW'}});assert.equal(indicative.statusCode,201);assert.equal(binding.statusCode,201);
+  const bindingOrder= binding.json<{id:string}>();const delivery=await this.api.inject({method:'POST',url:'/delivery-acceptances',headers,payload:{salesOrderId:bindingOrder.id,deliveryReference:`synthetic-delivery-${this.tenantId}`,deliveredQuantity:'10.000',acceptedQuantity:'7.500',rejectedQuantity:'2.500',unit:'kg',rejectionReason:'Synthetic pilot rejection record.'}});
+  const excess=await this.api.inject({method:'POST',url:'/delivery-acceptances',headers,payload:{salesOrderId:bindingOrder.id,deliveryReference:`synthetic-excess-${this.tenantId}`,deliveredQuantity:'0.001',acceptedQuantity:'0.001',rejectedQuantity:'0.000',unit:'kg'}});
+  const invoice=await this.api.inject({method:'POST',url:'/invoices',headers,payload:{salesOrderId:bindingOrder.id,invoiceReference:`synthetic-buyer-invoice-${this.tenantId}`,amount:'17.50',currency:'ZMW'}});assert.equal(delivery.statusCode,201);assert.equal(excess.statusCode,409);assert.equal(invoice.statusCode,201);
+  const payment=await this.api.inject({method:'POST',url:'/payment-evidence',headers,payload:{salesInvoiceId:invoice.json<{id:string}>().id,paymentReference:`synthetic-payment-${this.tenantId}`,amount:'10.00',currency:'ZMW'}});assert.equal(payment.statusCode,201);
+  this.buyerResponses=[indicative,binding,delivery,invoice,payment].map((response)=>({statusCode:response.statusCode,body:response.body}));this.buyerRecordIds=[indicative.json<{id:string}>().id,bindingOrder.id,delivery.json<{id:string}>().id,invoice.json<{id:string}>().id,payment.json<{id:string}>().id];
+});
+Then('each remains a distinct event linked to the relevant project and lot', async function (this: Wp06World) {
+  assert.ok(this.admin&&this.tenantId&&this.buyerRecordIds&&this.buyerProjectId);assert.ok(this.buyerResponses?.every((item)=>item.statusCode===201));assert.equal(new Set(this.buyerRecordIds).size,5);
+  const [indicative,binding,delivery,invoice,payment]=this.buyerResponses!.map((item)=>JSON.parse(item.body) as Record<string,unknown>);
+  assert.equal(indicative?.commercialStatus,'indicative');assert.equal(binding?.commercialStatus,'binding');assert.equal(delivery?.acceptedQuantity,'7.500');assert.equal(delivery?.rejectedQuantity,'2.500');assert.equal(invoice?.amount,'17.50');assert.equal(payment?.amount,'10.00');assert.equal(payment?.paymentStatus,'reported');
+  const linked=await this.admin.query<{project_id:string;lot_reference:string;commercial_status:string}>('SELECT project_id,lot_reference,commercial_status FROM symphony.sales_orders WHERE tenant_id=$1::uuid AND id=ANY($2::uuid[]) ORDER BY commercial_status',[this.tenantId,this.buyerRecordIds.slice(0,2)]);assert.equal(linked.rowCount,2);assert.ok(linked.rows.every((row)=>row.project_id===this.buyerProjectId&&row.lot_reference.startsWith('synthetic-lot-')));
+  const totals=await this.admin.query<{delivered:string;accepted:string;rejected:string}>('SELECT sum(delivered_quantity)::text AS delivered,sum(accepted_quantity)::text AS accepted,sum(rejected_quantity)::text AS rejected FROM symphony.delivery_acceptances WHERE tenant_id=$1::uuid AND id=$2::uuid',[this.tenantId,this.buyerRecordIds[2]]);assert.deepEqual(totals.rows[0],{delivered:'10.000',accepted:'7.500',rejected:'2.500'});
+  const events=await this.admin.query<{aggregate_id:string;event_type:string}>('SELECT aggregate_id,event_type FROM symphony.domain_events WHERE tenant_id=$1::uuid AND aggregate_id=ANY($2::uuid[]) ORDER BY event_type',[this.tenantId,[this.buyerProfileId,this.buyerSpecificationId,...this.buyerRecordIds]]);assert.deepEqual(events.rows.map((row)=>row.event_type).sort(),['BuyerProfile.Recorded','DeliveryAcceptance.Recorded','PaymentEvidence.Reported','ProductSpecification.VersionCreated','SalesInvoice.Recorded','SalesOrder.IndicativeTermsRecorded','SalesOrder.Recorded'].sort());
+  const outbox=await this.admin.query<{count:string}>('SELECT count(*)::text AS count FROM symphony.event_outbox eo JOIN symphony.domain_events de ON de.id=eo.event_id WHERE de.tenant_id=$1::uuid AND de.aggregate_id=ANY($2::uuid[]) AND eo.status=\'pending\'',[this.tenantId,[this.buyerProfileId,this.buyerSpecificationId,...this.buyerRecordIds]]);assert.equal(outbox.rows[0]?.count,'7');
+});
 Given('an equipment supplier and a separate named financier where applicable', function () {});
 When('assessment, quotation, purchase, delivery, installation, commissioning and service events are recorded', function () {});
 Then(/^supplier and financier identities\/terms remain distinct$/, function () { assert.fail('AT-073: supplier and equipment lifecycle behavior is not implemented'); });
@@ -350,7 +384,10 @@ Then('assert no prior transaction is silently overwritten.', async function (thi
   assert.equal(rows.rows.filter((row)=>row.entry_type==='expense'&&row.amount==='5.00'&&row.direction==='debit').length,1,
     'AT-053: the misrecorded source entry remains intact and is corrected by a separate reversal.');
 });
-Then('assert a buyer discussion or indicative price is not treated as a binding contract; accepted and rejected quantities reconcile.', function () { assert.fail('AT-072: indicative buyer terms must not be treated as a binding contract'); });
+Then('assert a buyer discussion or indicative price is not treated as a binding contract; accepted and rejected quantities reconcile.', function (this: Wp06World) {
+  const indicative=this.buyerResponses?.[0];assert.ok(indicative);assert.equal((JSON.parse(indicative.body) as {commercialStatus?:string}).commercialStatus,'indicative','AT-072: indicative terms remain distinct from a binding order.');
+  assert.equal((JSON.parse(this.buyerResponses?.[2]?.body??'{}') as {deliveredQuantity?:string}).deliveredQuantity,'10.000','AT-072: an over-delivery beyond the binding order is rejected.');assert.equal(this.buyerResponses?.[2]?.statusCode,201);
+});
 Then(/^assert supplier status does not imply buyer\/off-taker or lender authority\.$/, function () { assert.fail('AT-073: supplier status must not imply buyer or lender authority'); });
 Then('assert prior plan versions and assumptions remain reproducible; no lender decision is inferred.', function () { assert.fail('AT-076: prior plan versions must remain reproducible without lender-decision inference'); });
 Then('assert stock cannot go negative unless an authorised adjustment policy permits it; no silent overwrite of late events.', function () { assert.fail('AT-077: stock and late-event corrections must follow controlled policy'); });
