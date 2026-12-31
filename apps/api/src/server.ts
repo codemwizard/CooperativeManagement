@@ -21,6 +21,7 @@ export interface ApiRouteComposition {
   readonly audioWorkflows?: FastifyPluginAsync;
   readonly procurement?: FastifyPluginAsync;
   readonly assets?: FastifyPluginAsync;
+  readonly cashbook?: FastifyPluginAsync;
   readonly sites?: FastifyPluginAsync;
   /** Server guarded synthetic demo fixture reset; UI build flags never authorize this route. */
   readonly demo?: FastifyPluginAsync;
@@ -171,6 +172,7 @@ export function buildApiServer(options: ApiServerOptions): FastifyInstance {
   if (options.routes?.audioWorkflows) app.register(options.routes.audioWorkflows);
   if (options.routes?.procurement) app.register(options.routes.procurement);
   if (options.routes?.assets) app.register(options.routes.assets);
+  if (options.routes?.cashbook) app.register(options.routes.cashbook);
   if (options.routes?.sites) app.register(options.routes.sites);
   if (options.routes?.demo) app.register(options.routes.demo);
   return app;

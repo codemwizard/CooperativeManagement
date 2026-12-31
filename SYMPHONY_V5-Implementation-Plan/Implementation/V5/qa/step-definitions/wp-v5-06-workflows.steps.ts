@@ -7,6 +7,8 @@ import { createProcurementRoutes } from '../../../../../apps/api/src/routes/proc
 import { PostgresProcurementRepository } from '../../../../../apps/api/src/procurement-repository.js';
 import { createAssetRoutes } from '../../../../../apps/api/src/routes/assets.js';
 import { PostgresAssetRepository } from '../../../../../apps/api/src/asset-repository.js';
+import { createCashbookRoutes } from '../../../../../apps/api/src/routes/cashbook.js';
+import { PostgresCashbookRepository } from '../../../../../apps/api/src/cashbook-repository.js';
 
 interface Wp06World extends World {
   admin?: pg.Pool;
@@ -20,12 +22,19 @@ interface Wp06World extends World {
   assetResponse?: { statusCode: number; body: string };
   commissionResponse?: { statusCode: number; body: string };
   missingEvidenceResponse?: { statusCode: number; body: string };
+  cashbookAccountIds?: string[];
+  cashbookEntryIds?: string[];
+  cashbookTransferResponse?: {statusCode:number;body:string};
+  cashbookReversalResponse?: {statusCode:number;body:string};
+  cashbookDuplicateReversalResponse?: {statusCode:number;body:string};
+  cashbookAdjustmentResponse?: {statusCode:number;body:string};
+  cashbookReconciliationResponse?: {statusCode:number;body:string};
 }
 
 class V5Wp06World extends World implements Wp06World {}
 setWorldConstructor(V5Wp06World);
 
-Before({ tags: '@AT-051 or @AT-052' }, async function (this: Wp06World) {
+Before({ tags: '@AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
   const adminUrl = process.env['PHASE1_TEST_ADMIN_DATABASE_URL'];
   const appUrl = process.env['PHASE1_TEST_APP_DATABASE_URL'];
   assert.ok(adminUrl && appUrl, 'AT-051 requires isolated PostgreSQL administrator and application URLs.');
@@ -49,6 +58,7 @@ Before({ tags: '@AT-051 or @AT-052' }, async function (this: Wp06World) {
       verifyCsrf: async () => true,
       procurement: createProcurementRoutes(new PostgresProcurementRepository(appPool)),
       assets: createAssetRoutes(new PostgresAssetRepository(appPool)),
+      cashbook: createCashbookRoutes(new PostgresCashbookRepository(appPool)),
       authorize: async (request) => {
         request.authSession = { tenantId: request.headers['x-wp506-tenant'], userId: request.headers['x-wp506-actor'], sessionId: 'synthetic-wp-v5-06' } as never;
         return undefined;
@@ -58,7 +68,7 @@ Before({ tags: '@AT-051 or @AT-052' }, async function (this: Wp06World) {
   await this.api.ready();
 });
 
-After({ tags: '@AT-051 or @AT-052' }, async function (this: Wp06World) {
+After({ tags: '@AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
   await this.api?.close();
   await Promise.all([this.admin?.end(), this.app?.end()]);
 });
@@ -132,9 +142,50 @@ Then('legal owner, custodian, project allocation, location and commissioning evi
   assert.match(asset.projectReference??'',/^project-/); assert.match(asset.locationReference??'',/^farm-/);
   assert.match(commissioned.evidenceReference??'',/^synthetic-commissioning-evidence-/);
 });
-Given('opening balance, income, expense and transfer records', function () {});
-When('reconciliation runs', function () {});
-Then(/^the balance matches source transactions; corrections are recorded as reversals\/adjustments$/, function () { assert.fail('AT-053: cashbook reconciliation behavior is not implemented'); });
+Given('opening balance, income, expense and transfer records', async function (this: Wp06World) {
+  assert.ok(this.api&&this.tenantId&&this.actorId);
+  const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};
+  const createAccount=async(accountReference:string)=>{const response=await this.api!.inject({method:'POST',url:'/finance/cashbook/accounts',headers,payload:{accountReference,currency:'ZMW'}});assert.equal(response.statusCode,201);return response.json<{id:string}>().id;};
+  const primary=await createAccount(`synthetic-cashbook-primary-${this.tenantId}`);const secondary=await createAccount(`synthetic-cashbook-secondary-${this.tenantId}`);this.cashbookAccountIds=[primary,secondary];
+  const now=new Date().toISOString();const entry=async(entryType:'opening'|'income'|'expense',direction:'credit'|'debit',amount:string,sourceReference:string)=>{
+    const response=await this.api!.inject({method:'POST',url:'/finance/cashbook/entries',headers,payload:{accountId:primary,entryType,direction,amount,currency:'ZMW',sourceReference,occurredAt:now}});
+    assert.equal(response.statusCode,201);return response.json<{id:string}>().id;
+  };
+  const opening=await entry('opening','credit','100.00',`synthetic-opening-${this.tenantId}`);
+  const income=await entry('income','credit','50.00',`synthetic-income-${this.tenantId}`);
+  const expense=await entry('expense','debit','20.00',`synthetic-expense-${this.tenantId}`);
+  const correctionTarget=await entry('expense','debit','5.00',`synthetic-misrecorded-expense-${this.tenantId}`);
+  this.cashbookEntryIds=[opening,income,expense,correctionTarget];
+});
+When('reconciliation runs', async function (this: Wp06World) {
+  assert.ok(this.api&&this.tenantId&&this.actorId&&this.cashbookAccountIds&&this.cashbookEntryIds);
+  const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};const now=new Date().toISOString();
+  const transfer=await this.api.inject({method:'POST',url:'/finance/cashbook/transfers',headers,payload:{fromAccountId:this.cashbookAccountIds[0],toAccountId:this.cashbookAccountIds[1],amount:'10.00',currency:'ZMW',sourceReference:`synthetic-transfer-${this.tenantId}`,occurredAt:now}});
+  this.cashbookTransferResponse={statusCode:transfer.statusCode,body:transfer.body};
+  const reversal=await this.api.inject({method:'POST',url:`/finance/cashbook/entries/${this.cashbookEntryIds[3]}/reverse`,headers,payload:{sourceReference:`synthetic-reversal-${this.tenantId}`,occurredAt:now}});
+  this.cashbookReversalResponse={statusCode:reversal.statusCode,body:reversal.body};
+  const duplicateReversal=await this.api.inject({method:'POST',url:`/finance/cashbook/entries/${this.cashbookEntryIds[3]}/reverse`,headers,payload:{sourceReference:`synthetic-duplicate-reversal-${this.tenantId}`,occurredAt:now}});
+  this.cashbookDuplicateReversalResponse={statusCode:duplicateReversal.statusCode,body:duplicateReversal.body};
+  const adjustment=await this.api.inject({method:'POST',url:'/finance/cashbook/entries',headers,payload:{accountId:this.cashbookAccountIds[0],entryType:'adjustment',direction:'debit',amount:'4.00',currency:'ZMW',sourceReference:`synthetic-adjustment-${this.tenantId}`,occurredAt:now}});
+  this.cashbookAdjustmentResponse={statusCode:adjustment.statusCode,body:adjustment.body};
+  const reconciliation=await this.api.inject({method:'POST',url:'/finance/reconciliation',headers,payload:{accountId:this.cashbookAccountIds[0],statementClosingBalance:'116.00'}});
+  this.cashbookReconciliationResponse={statusCode:reconciliation.statusCode,body:reconciliation.body};
+});
+Then(/^the balance matches source transactions; corrections are recorded as reversals\/adjustments$/, async function (this: Wp06World) {
+  assert.equal(this.cashbookTransferResponse?.statusCode,201);assert.equal(this.cashbookReversalResponse?.statusCode,201);
+  assert.equal(this.cashbookDuplicateReversalResponse?.statusCode,409,'AT-053: a source entry can only be reversed once.');
+  assert.equal(this.cashbookAdjustmentResponse?.statusCode,201);assert.equal(this.cashbookReconciliationResponse?.statusCode,201);
+  const reconciliation=JSON.parse(this.cashbookReconciliationResponse?.body??'{}') as {matched?:boolean;calculatedClosingBalance?:string;difference?:string};
+  assert.equal(reconciliation.matched,true);assert.equal(reconciliation.calculatedClosingBalance,'116.00');assert.equal(reconciliation.difference,'0.00');
+  const reversal=JSON.parse(this.cashbookReversalResponse?.body??'{}') as {reversesEntryId?:string;amount?:string;direction?:string};
+  assert.equal(reversal.reversesEntryId,this.cashbookEntryIds?.[3]);assert.equal(reversal.amount,'5.00');assert.equal(reversal.direction,'credit');
+  const rows=await this.admin?.query<{entry_type:string;amount:string;direction:string;reverses_entry_id:string|null}>(
+    `SELECT entry_type,amount::text,direction,reverses_entry_id FROM symphony.cashbook_entries WHERE tenant_id=$1::uuid AND id=ANY($2::uuid[]) ORDER BY entry_type`,
+    [this.tenantId,[...(this.cashbookEntryIds??[]),JSON.parse(this.cashbookReversalResponse?.body??'{}').id]],
+  );
+  assert.equal(rows?.rows.filter((row)=>row.entry_type==='expense'&&row.amount==='5.00').length,1,'AT-053: the original transaction must remain present exactly once.');
+  assert.equal(rows?.rows.filter((row)=>row.entry_type==='reversal'&&row.reverses_entry_id===this.cashbookEntryIds?.[3]).length,1);
+});
 Given('a buyer profile and a versioned product specification', function () {});
 When(/^an order\/contract, delivery, partial acceptance\/rejection, invoice and payment references are recorded$/, function () {});
 Then('each remains a distinct event linked to the relevant project and lot', function () { assert.fail('AT-072: buyer order and settlement behavior is not implemented'); });
@@ -175,7 +226,16 @@ Then('assert order quantity, received quantity and invoice amount do not silentl
 Then('assert commissioning cannot be completed without required evidence.', function (this: Wp06World) { assert.equal(this.missingEvidenceResponse?.statusCode,400); });
 Then('assert a complete checklist is not labelled legally compliant without the required authority.', function () { assert.fail('AT-048: compliance must not be inferred without required authority'); });
 Then('assert funding source does not change project owner.', function () { assert.fail('AT-013: funding source must not change project owner'); });
-Then('assert no prior transaction is silently overwritten.', function () { assert.fail('AT-053: prior cashbook transactions must not be overwritten'); });
+Then('assert no prior transaction is silently overwritten.', async function (this: Wp06World) {
+  assert.ok(this.admin&&this.tenantId&&this.cashbookEntryIds);
+  const rows=await this.admin.query<{id:string;entry_type:string;amount:string;direction:string}>(
+    `SELECT id,entry_type,amount::text,direction FROM symphony.cashbook_entries WHERE tenant_id=$1::uuid AND id=ANY($2::uuid[]) ORDER BY id`,
+    [this.tenantId,this.cashbookEntryIds],
+  );
+  assert.equal(rows.rowCount,4,'AT-053: every original source transaction must remain present after correction.');
+  assert.equal(rows.rows.filter((row)=>row.entry_type==='expense'&&row.amount==='5.00'&&row.direction==='debit').length,1,
+    'AT-053: the misrecorded source entry remains intact and is corrected by a separate reversal.');
+});
 Then('assert a buyer discussion or indicative price is not treated as a binding contract; accepted and rejected quantities reconcile.', function () { assert.fail('AT-072: indicative buyer terms must not be treated as a binding contract'); });
 Then(/^assert supplier status does not imply buyer\/off-taker or lender authority\.$/, function () { assert.fail('AT-073: supplier status must not imply buyer or lender authority'); });
 Then('assert prior plan versions and assumptions remain reproducible; no lender decision is inferred.', function () { assert.fail('AT-076: prior plan versions must remain reproducible without lender-decision inference'); });

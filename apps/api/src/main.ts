@@ -43,6 +43,8 @@ import { createProcurementRoutes } from './routes/procurement.js';
 import { PostgresProcurementRepository } from './procurement-repository.js';
 import { createAssetRoutes } from './routes/assets.js';
 import { PostgresAssetRepository } from './asset-repository.js';
+import { createCashbookRoutes } from './routes/cashbook.js';
+import { PostgresCashbookRepository } from './cashbook-repository.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -106,6 +108,7 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       })),
       procurement: createProcurementRoutes(new PostgresProcurementRepository(pool)),
       assets: createAssetRoutes(new PostgresAssetRepository(pool)),
+      cashbook: createCashbookRoutes(new PostgresCashbookRepository(pool)),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,
