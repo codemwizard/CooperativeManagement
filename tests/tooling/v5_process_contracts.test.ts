@@ -49,6 +49,7 @@ describe('V5 process acceptance inventory', () => {
     expect(laterWps.every((scenario: { scenario_id: string; work_package: string; implementation_state: string; test_readiness: string }) =>
       (scenario.work_package === 'WP-V5-04' && ['AT-017', 'AT-018', 'AT-020', 'AT-024', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040', 'AT-086', 'AT-087'].includes(scenario.scenario_id))
         || (scenario.work_package === 'WP-V5-05' && ['AT-044', 'AT-045', 'AT-046', 'AT-067', 'AT-068', 'AT-069', 'AT-080'].includes(scenario.scenario_id) && scenario.implementation_state === 'IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')
+        || (scenario.work_package === 'WP-V5-06' && ['AT-013', 'AT-048', 'AT-051', 'AT-052', 'AT-053', 'AT-072', 'AT-073', 'AT-076', 'AT-077'].includes(scenario.scenario_id) && scenario.implementation_state === 'NOT_IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')
         || (scenario.implementation_state === 'NOT_IMPLEMENTED' && (scenario.work_package === 'WP-V5-04' || scenario.test_readiness === 'NOT_EXECUTABLE')))).toBe(true);
     const wp03 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-03');
     expect(wp03).toHaveLength(8);

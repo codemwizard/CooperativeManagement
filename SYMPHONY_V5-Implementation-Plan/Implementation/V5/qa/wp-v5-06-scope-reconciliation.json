@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "work_package": "WP-V5-06",
+  "status": "RECONCILED_FOR_TEST_FIRST_START",
+  "wp_exit_status": "NOT_STARTED",
+  "serial_order": 7,
+  "serial_predecessor": {
+    "work_package": "WP-V5-05",
+    "status": "DEVELOPMENT_EXIT_ACCEPTED",
+    "candidate_commit": "3c49c409985bef4a0f6e22b3f1e2853a50adf979",
+    "candidate_tree": "406a55393346697ee3052f965efbfd3f037275ed",
+    "exit_decision": "evidence/v5/wp-v5-05/candidate/exit-decision.md",
+    "independent_review": "evidence/v5/wp-v5-05/review/review-record.md",
+    "hosted_run_id": "52878360961"
+  },
+  "baseline_commit": "cb709ffad199e61291509f733cf5f80e807c02bf",
+  "baseline_tree": "ab2ff91da130574ec14f126656499007d9da0c1f",
+  "primary_qa_cards": ["O01", "F01", "P01"],
+  "primary_scenario_ids": ["AT-013", "AT-048", "AT-051", "AT-052", "AT-053", "AT-072", "AT-073", "AT-076", "AT-077"],
+  "supporting_scenarios": [
+    { "scenario_id": "AT-047", "work_package": "WP-V5-01", "owning_qa_card": "B02", "primary_requirement_id": "FR-ONB-004", "disposition": "Predecessor-owned support; retain existing ownership." },
+    { "scenario_id": "AT-009", "work_package": "WP-V5-03", "owning_qa_card": "C06", "primary_requirement_id": "FR-ACT-001", "disposition": "Predecessor-owned support; retain existing ownership." },
+    { "scenario_id": "AT-012", "work_package": "WP-V5-03", "owning_qa_card": "C06", "primary_requirement_id": "FR-ACT-002", "disposition": "Predecessor-owned support; retain existing ownership." },
+    { "scenario_id": "AT-033", "work_package": "WP-V5-03", "owning_qa_card": "C06", "primary_requirement_id": "FR-ACT-003", "disposition": "Predecessor-owned support; retain existing ownership." },
+    { "scenario_id": "AT-074", "work_package": "WP-V5-07", "owning_qa_card": "X01", "primary_requirement_id": "FR-EXT-006", "disposition": "Successor-owned institutional workflow; no WP06 ownership transfer." }
+  ],
+  "composite_scenarios": [
+    {
+      "scenario_id": "AT-061",
+      "primary_work_package": "WP-V5-02",
+      "primary_qa_card": "C02",
+      "wp_v5_06_slice": "Project-specific finance/funding behavior is covered by WP06 AT-013; AT-061 remains integrated composite acceptance and is not selected as a WP06 primary scenario.",
+      "parent_pass_rule": "The parent remains pending until every owned slice is implemented and integrated."
+    }
+  ],
+  "carry_forward_disposition": {
+    "AT-077": { "status": "IN_SCOPE", "owner": "WP-V5-06", "qa_card": "O01", "constraint": "Link canonical issue, inventory lot/item, production cycle, plot and exact evidence versions; reconcile quantity and area; preserve append-only correction history." },
+    "AT-089": { "status": "DEFERRED_OUT_OF_PILOT_SCOPE", "owner": "WP-V5-06", "qa_card": "P01", "constraint": "Not in active inventory; no credit score, creditworthiness inference, certification, or approval prediction. Reconsider only after recorded scope approval." },
+    "AT-090": { "status": "DEFERRED_OUT_OF_PILOT_SCOPE", "owner": "WP-V5-06", "qa_card": "F01", "constraint": "Not in active inventory; extracted buyer criteria remain draft until authorized human confirmation. Reconsider only after recorded scope approval." }
+  },
+  "ownership_resolution": {
+    "wp_primary_qa_cards": ["O01", "F01", "P01"],
+    "primary_inventory_scenario_count": 9,
+    "card_references_accounted": 15,
+    "decision": "Keep nine inventory-owned scenarios as the WP06 gate set; account for five other-WP references as supporting and AT-061 as a composite. Do not transfer scenario ownership to satisfy the gate."
+  },
+  "expected_red": {
+    "scenario_id": "AT-051",
+    "boundary": "Actual Fastify API and isolated PostgreSQL; prove one declared procurement behavior is absent before product implementation.",
+    "signature": "AT-051: purchase order and goods receipt lifecycle behavior is not implemented"
+  },
+  "implementation_limits": [
+    "No live buyer, supplier, lender, or provider commitments are implied.",
+    "Use synthetic fixtures and explicit source/version provenance.",
+    "Do not infer creditworthiness or financing approval.",
+    "Do not apply external migrations 0091/0092 without migration-chain and schema review."
+  ]
+}

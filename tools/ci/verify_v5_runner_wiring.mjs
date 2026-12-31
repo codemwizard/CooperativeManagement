@@ -67,7 +67,15 @@ assert.deepEqual(laterScenarios.filter((scenario) => scenario.work_package === '
   .map((scenario) => scenario.scenario_id).sort(), ['AT-044','AT-045','AT-046','AT-067','AT-068','AT-069','AT-080'].sort(), 'WP-V5-05 implementation status must reflect seven verified runtime slices.');
 assert.ok(laterScenarios.filter((scenario) => scenario.work_package === 'WP-V5-05' && scenario.scenario_id === 'AT-080')
   .every((scenario) => scenario.test_readiness === 'EXECUTABLE' && scenario.implementation_state === 'IMPLEMENTED'), 'WP-V5-05 AT-080 runtime behavior must remain executable.');
+const wp06Manifest = JSON.parse(readFileSync('tools/ci/gate-manifests/v5-wp-06.json', 'utf8'));
+validateV5WpStartManifest(wp06Manifest, { root: process.cwd(), inventory });
+assert.equal(wp06Manifest.implementation_status, 'NOT_STARTED', 'WP-V5-06 product implementation must remain held before its start gate passes.');
+assert.deepEqual(wp06Manifest.expected_red.scenario_ids, ['AT-051'], 'WP-V5-06 expected-red must select the declared AT-051 behavior contract.');
+assert.ok(laterScenarios.filter((scenario) => scenario.work_package === 'WP-V5-06')
+  .every((scenario) => scenario.test_readiness === 'EXECUTABLE' && scenario.implementation_state === 'NOT_IMPLEMENTED'),
+  'WP-V5-06 gate preparation may bind all nine scenarios while product implementation remains unstarted.');
 assert.ok(laterScenarios.filter((scenario) => scenario.work_package !== 'WP-V5-04' && !(scenario.work_package === 'WP-V5-05' && ['AT-044','AT-045','AT-046','AT-067','AT-068','AT-069','AT-080'].includes(scenario.scenario_id)))
   .filter((scenario) => !(scenario.work_package === 'WP-V5-05' && ['AT-045','AT-046','AT-069'].includes(scenario.scenario_id)))
+  .filter((scenario) => scenario.work_package !== 'WP-V5-06')
   .every((scenario) => scenario.test_readiness === 'NOT_EXECUTABLE'), 'Later WP scenarios remain unbound outside the verified WP-V5-05 runtime slices.');
-console.log('PASS V5 Cucumber configuration, WP-V5-00/01/02/03 wiring, WP-V5-02/03 primary/composite scope, nine original WP-V5-04 executable scenarios, two implemented R001 overlays, AT-016 deferred to WP-V5-07, and seven WP-V5-05 runtime slices.');
+console.log('PASS V5 Cucumber configuration, WP-V5-00 through WP-V5-06 wiring, WP-V5-02/03 primary/composite scope, WP-V5-04 R001 overlays, AT-016 deferred to WP-V5-07, and WP-V5-05/06 runtime and pre-start bindings.');
