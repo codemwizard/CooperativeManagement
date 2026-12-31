@@ -14,11 +14,12 @@
 - **AT-051:** tenant-scoped purchase orders and lines, discrepant goods receipts and lines, supplier invoices, separate record identities, append-only domain events, and transactional outbox messages. The AT-051 scenario passed against the actual Fastify API and isolated PostgreSQL test database.
 - **AT-052:** tenant-scoped asset register and append-only commissioning lifecycle events. Owner, custodian, project, location and commissioning evidence remain separate. Commissioning without evidence is rejected. The AT-052 scenario passed against the actual API and isolated PostgreSQL test database.
 - **AT-053:** tenant-scoped cashbook accounts, source entries, balanced transfer pairs, append-only reversal and adjustment records, and reconciliation snapshots computed from the ledger using decimal minor units. Duplicate reversals are rejected, and transfer legs cannot be individually reversed. The AT-053 scenario passed against the actual API and isolated PostgreSQL test database.
-- Migrations `0105_wp_v5_06_procurement_lifecycle.sql` through `0114_wp_v5_06_business_plan_sensitivity.sql` were applied to the isolated `_test` database. Actor, funding, budget, actual, cashbook, sales and business-plan project references are constrained to matching tenant/project keys.
+- **AT-077:** tenant-scoped production cycles, typed input/produce items, append-only receipt and member-issue movements, input applications bound to the exact input issue, plot, activity revision and evidence version, and harvest lots linked to their applications. Grading and drying create child lots with explicit mass-balance losses; storage and delivery append ledger movements. Application quantity is bounded by the issue and remaining member stock, treated area is bounded by the plot, and late events retain separate occurred/recorded timestamps. A duplicate late event is rejected; corrections use an append-only reversal event and a replacement application. The focused AT-077 scenario and all nine WP-V5-06 primary scenarios passed against the actual Fastify API and isolated PostgreSQL test database using synthetic fixtures.
+- Migrations `0105_wp_v5_06_procurement_lifecycle.sql` through `0119_wp_v5_06_input_application_activity_scope_guard.sql` were applied to the isolated `_test` database. Actor, funding, budget, actual, cashbook, sales, business-plan, inventory and input-application relationships are constrained by tenant/project scope; input applications retain exact evidence-version and activity-revision references, with append-only reversals for correction.
 
 ## Remaining WP scope
 
-AT-077 remains `NOT_IMPLEMENTED`. AT-089/090 remain deferred outside pilot acceptance. No WP exit or closeout decision is claimed.
+All nine current primary scenarios are implemented and locally executable. AT-089/090 remain deferred outside pilot acceptance. No WP exit or closeout decision is claimed.
 
 ## Evidence limitation
 

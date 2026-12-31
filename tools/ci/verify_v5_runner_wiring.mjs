@@ -73,8 +73,8 @@ assert.equal(wp06Manifest.implementation_status, 'IN_PROGRESS', 'WP-V5-06 implem
 assert.deepEqual(wp06Manifest.expected_red.scenario_ids, ['AT-051'], 'WP-V5-06 expected-red must select the declared AT-051 behavior contract.');
 assert.ok(laterScenarios.filter((scenario) => scenario.work_package === 'WP-V5-06')
   .every((scenario) => scenario.test_readiness === 'EXECUTABLE'
-    && scenario.implementation_state === (['AT-013','AT-048','AT-051','AT-052','AT-053','AT-072','AT-073','AT-076'].includes(scenario.scenario_id) ? 'IMPLEMENTED' : 'NOT_IMPLEMENTED')),
-  'WP-V5-06 must report AT-013/AT-048/AT-051/AT-052/AT-053/AT-072/AT-073/AT-076 as implemented and preserve AT-077 as open.');
+    && scenario.implementation_state === 'IMPLEMENTED'),
+  'WP-V5-06 primary scenarios AT-013/AT-048/AT-051/AT-052/AT-053/AT-072/AT-073/AT-076/AT-077 must be implemented and executable.');
 assert.ok(laterScenarios.filter((scenario) => scenario.work_package !== 'WP-V5-04' && !(scenario.work_package === 'WP-V5-05' && ['AT-044','AT-045','AT-046','AT-067','AT-068','AT-069','AT-080'].includes(scenario.scenario_id)))
   .filter((scenario) => !(scenario.work_package === 'WP-V5-05' && ['AT-045','AT-046','AT-069'].includes(scenario.scenario_id)))
   .filter((scenario) => scenario.work_package !== 'WP-V5-06')

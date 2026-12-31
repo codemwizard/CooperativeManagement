@@ -55,6 +55,8 @@ import { createEquipmentLifecycleRoutes } from './routes/equipment-lifecycle.js'
 import { PostgresEquipmentLifecycleRepository } from './equipment-lifecycle-repository.js';
 import { createBusinessPlanRoutes } from './routes/business-plans.js';
 import { PostgresBusinessPlanRepository } from './business-plan-repository.js';
+import { createInventoryGenealogyRoutes } from './routes/inventory-genealogy.js';
+import { PostgresInventoryGenealogyRepository } from './inventory-genealogy-repository.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -124,6 +126,7 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
       buyerSales: createBuyerSalesRoutes(new PostgresBuyerSalesRepository(pool)),
       equipmentLifecycle: createEquipmentLifecycleRoutes(new PostgresEquipmentLifecycleRepository(pool)),
       businessPlans: createBusinessPlanRoutes(new PostgresBusinessPlanRepository(pool)),
+      inventoryGenealogy: createInventoryGenealogyRoutes(new PostgresInventoryGenealogyRepository(pool)),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,

@@ -21,6 +21,12 @@ import { createEquipmentLifecycleRoutes } from '../../../../../apps/api/src/rout
 import { PostgresEquipmentLifecycleRepository } from '../../../../../apps/api/src/equipment-lifecycle-repository.js';
 import { createBusinessPlanRoutes } from '../../../../../apps/api/src/routes/business-plans.js';
 import { PostgresBusinessPlanRepository } from '../../../../../apps/api/src/business-plan-repository.js';
+import { createInventoryGenealogyRoutes } from '../../../../../apps/api/src/routes/inventory-genealogy.js';
+import { PostgresInventoryGenealogyRepository } from '../../../../../apps/api/src/inventory-genealogy-repository.js';
+import { createActivityRoutes } from '../../../../../apps/api/src/routes/activities.js';
+import { PostgresActivityRecordRepository } from '../../../../../apps/api/src/activity-repository.js';
+import { createProjectAssignmentRoutes } from '../../../../../apps/api/src/routes/project-assignments.js';
+import { PostgresProjectAssignmentRepository } from '../../../../../apps/api/src/project-assignment-repository.js';
 
 interface Wp06World extends World {
   admin?: pg.Pool;
@@ -66,12 +72,34 @@ interface Wp06World extends World {
   planScenarioResponses?:Array<{statusCode:number;body:string}>;
   planVarianceResponse?:{statusCode:number;body:string};
   planActualId?:string;
+  inventoryProjectId?:string;
+  inventoryMemberPersonId?:string;
+  inventoryMemberUserId?:string;
+  inventorySiteId?:string;
+  inventoryAuthorityId?:string;
+  inventoryAreaId?:string;
+  inventoryCycleId?:string;
+  inventoryInputItemId?:string;
+  inventoryProduceItemId?:string;
+  inventoryInputLotId?:string;
+  inventoryIssueId?:string;
+  inventoryApplicationId?:string;
+  inventoryPriorApplicationId?:string;
+  inventoryReversalId?:string;
+  inventoryHarvestLotId?:string;
+  inventoryGradedLotId?:string;
+  inventoryDriedLotId?:string;
+  inventoryDeliveryResult?:Record<string,unknown>;
+  inventoryEvidenceVersionId?:string;
+  inventoryNegativeIssueStatus?:number;
+  inventoryDuplicateAppStatus?:number;
+  inventoryGenealogy?:Record<string,unknown>;
 }
 
 class V5Wp06World extends World implements Wp06World {}
 setWorldConstructor(V5Wp06World);
 
-Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 or @AT-073 or @AT-076' }, async function (this: Wp06World) {
+Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 or @AT-073 or @AT-076 or @AT-077' }, async function (this: Wp06World) {
   const adminUrl = process.env['PHASE1_TEST_ADMIN_DATABASE_URL'];
   const appUrl = process.env['PHASE1_TEST_APP_DATABASE_URL'];
   assert.ok(adminUrl && appUrl, 'AT-051 requires isolated PostgreSQL administrator and application URLs.');
@@ -102,8 +130,11 @@ Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 o
       equipmentLifecycle: createEquipmentLifecycleRoutes(new PostgresEquipmentLifecycleRepository(appPool)),
       businessPlans: createBusinessPlanRoutes(new PostgresBusinessPlanRepository(appPool)),
       sites: createSiteRoutes(new PostgresSiteRepository(appPool)),
+      projectAssignments: createProjectAssignmentRoutes(new PostgresProjectAssignmentRepository(appPool)),
+      activities: createActivityRoutes(new PostgresActivityRecordRepository(appPool)),
+      inventoryGenealogy: createInventoryGenealogyRoutes(new PostgresInventoryGenealogyRepository(appPool)),
       authorize: async (request) => {
-        request.authSession = { tenantId: request.headers['x-wp506-tenant'], userId: request.headers['x-wp506-actor'], sessionId: 'synthetic-wp-v5-06' } as never;
+        request.authSession = { tenantId: request.headers['x-wp506-tenant'], userId: request.headers['x-wp506-user'] ?? request.headers['x-wp506-actor'], sessionId: 'synthetic-wp-v5-06' } as never;
         return undefined;
       },
     },
@@ -111,7 +142,7 @@ Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 o
   await this.api.ready();
 });
 
-After({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 or @AT-073 or @AT-076' }, async function (this: Wp06World) {
+After({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 or @AT-073 or @AT-076 or @AT-077' }, async function (this: Wp06World) {
   await this.api?.close();
   await Promise.all([this.admin?.end(), this.app?.end()]);
 });
@@ -389,9 +420,78 @@ Then('a new plan version and reproducible sensitivity scenario are created and a
   const history=await this.admin.query<{version:number;assumption_key:string;numeric_value:string}>('SELECT v.version,a.assumption_key,a.numeric_value::text FROM symphony.business_plan_versions v JOIN symphony.business_plan_assumptions a ON a.business_plan_version_id=v.id AND a.tenant_id=v.tenant_id WHERE v.tenant_id=$1::uuid AND v.id=ANY($2::uuid[]) ORDER BY v.version,a.assumption_key',[this.tenantId,this.planVersionIds]);assert.equal(history.rowCount,10);assert.ok(history.rows.some((row)=>row.version===1&&row.assumption_key==='yield'&&row.numeric_value==='1000.0000'));assert.ok(history.rows.some((row)=>row.version===2&&row.assumption_key==='yield'&&row.numeric_value==='1200.0000'));
   const sources=await this.admin.query<{project_financial_actual_id:string}>('SELECT project_financial_actual_id FROM symphony.plan_variance_sources pvs JOIN symphony.plan_variances pv ON pv.id=pvs.plan_variance_id AND pv.tenant_id=pvs.tenant_id WHERE pv.tenant_id=$1::uuid AND pv.business_plan_version_id=$2::uuid',[this.tenantId,this.planVersionIds[1]]);assert.deepEqual(sources.rows.map((row)=>row.project_financial_actual_id),[this.planActualId]);
 });
-Given('stock receipts, member input issues and field activities across project sites', function () {});
-When('harvest, grading, drying, storage and delivery lots are recorded', function () {});
-Then(/^ledger movements, occurred\/recorded timestamps and source-area genealogy reconcile$/, function () { assert.fail('AT-077: input-to-harvest genealogy behavior is not implemented'); });
+Given('stock receipts, member input issues and field activities across project sites', async function (this: Wp06World) {
+  assert.ok(this.api && this.admin && this.tenantId && this.actorId);
+  const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};
+  const projectId=randomUUID(),organizationId=randomUUID(),enterpriseId=randomUUID(),officerPersonId=randomUUID(),memberPersonId=randomUUID(),memberUserId=randomUUID(),siteAreaId=randomUUID();
+  this.inventoryProjectId=projectId;this.inventoryMemberPersonId=memberPersonId;this.inventoryMemberUserId=memberUserId;this.inventoryAreaId=siteAreaId;
+  await this.admin.query("INSERT INTO symphony.organizations(id,tenant_id,name,status,organization_kind) VALUES($1,$2,'Synthetic AT-077 Cooperative','active','cooperative')",[organizationId,this.tenantId]);
+  await this.admin.query("INSERT INTO symphony.users(id,tenant_id,email,email_normalized,status) VALUES($1,$2,$3,$3,'active')",[memberUserId,this.tenantId,`${memberUserId}@example.invalid`]);
+  await this.admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3),($4,$2,$5)',[officerPersonId,this.tenantId,`officer-${officerPersonId}`,memberPersonId,`member-${memberPersonId}`]);
+  await this.admin.query(`INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id) VALUES($1,$2,$3,'synthetic-at077-officer',$2),($1,$4,$5,'synthetic-at077-member',$2)`,[this.tenantId,this.actorId,officerPersonId,memberUserId,memberPersonId]);
+  await this.admin.query(`INSERT INTO symphony.organization_memberships(tenant_id,organization_id,person_id,status,joined_at,source_ref) VALUES($1,$2,$3,'active',clock_timestamp(),'synthetic-at077'),($1,$2,$4,'active',clock_timestamp(),'synthetic-at077')`,[this.tenantId,organizationId,officerPersonId,memberPersonId]);
+  const chair=await this.admin.query<{id:string}>("SELECT id FROM symphony.position_catalog WHERE code='chairperson' AND active LIMIT 1");
+  await this.admin.query("INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,source_ref) VALUES($1,$2,$3,transaction_timestamp(),'synthetic-at077')",[organizationId,officerPersonId,chair.rows[0]!.id]);
+  await this.admin.query("INSERT INTO symphony.enterprise_profiles(id,tenant_id,legal_form,legal_person,competent_registrar,registration_evidence_ref) VALUES($1,$2,'cooperative',true,'competent_cooperative_registrar','SYN-AT077')",[enterpriseId,this.tenantId]);
+  this.inventoryEvidenceVersionId=randomUUID();const evidenceItemId=randomUUID();
+  await this.admin.query("INSERT INTO symphony.evidence_items(id,organization_id,track,evidence_type) VALUES($1,$2,'R','field_activity')",[evidenceItemId,organizationId]);
+  await this.admin.query("INSERT INTO symphony.evidence_versions(id,evidence_item_id,version_number,supplier_user_id,origin,stage,payload) VALUES($1,$2,1,$3,'member_recorded','submitted',$4::jsonb)",[this.inventoryEvidenceVersionId,evidenceItemId,this.actorId,JSON.stringify({synthetic:true,scenario:'AT-077'})]);
+  await this.admin.query("INSERT INTO symphony.projects(id,tenant_id,organization_id,owner_profile_id,owner_kind,owner_enterprise_profile_id,created_by_actor_id) VALUES($1,$2,$3,$4,'cooperative',$4,$5)",[projectId,this.tenantId,organizationId,enterpriseId,this.actorId]);
+  const siteRepo=new PostgresSiteRepository(this.app!);
+  const site=await siteRepo.create({tenantId:this.tenantId,actorUserId:this.actorId,creatorProfileId:officerPersonId,description:'Synthetic AT-077 production site',geometry:{type:'Polygon',coordinates:[[[28,-15],[28.002,-15],[28.002,-15.002],[28,-15.002],[28,-15]]]},areaHectares:0.1,use:'agriculture',source:'synthetic_at077',effectiveFrom:'2026-01-01',areas:[{areaId:siteAreaId,name:'AT-077 plot',areaHectares:0.1,use:'crop_production'}],authorities:[{holderId:officerPersonId,grantor:'Synthetic holder',coveredArea:siteAreaId,evidenceType:'synthetic_test',evidenceRef:'SYN-AT077-AUTH',validationStatus:'pending_review'}]});
+  this.inventorySiteId=String(site.siteId);this.inventoryAuthorityId=String((site.authorities as Array<Record<string,unknown>>)[0]!.authorityId);
+  await siteRepo.attestAuthority({tenantId:this.tenantId,actorUserId:this.actorId,authorityId:this.inventoryAuthorityId,decision:'holder_confirmed',reason:'Synthetic AT-077 setup'});
+  const siteId=this.inventorySiteId;
+  const projectSite=await siteRepo.linkProjectSite({tenantId:this.tenantId,actorUserId:this.actorId,projectId,siteId,authorityId:this.inventoryAuthorityId,siteUseRole:'activity_hub'});
+  this.inventorySiteId=String(projectSite.associationId);
+  const assigned=await this.api.inject({method:'POST',url:`/projects/${projectId}/assignments`,headers,payload:{personId:memberPersonId,role:'field_contributor',scope:{projectId,activityClasses:['input_application'],recordTypes:['field_activity'],operations:['create','read'],locationIds:[siteAreaId],agreementBases:['cooperative-agreement'],effectiveFrom:'2026-01-01T00:00:00.000Z',effectiveUntil:null,restrictions:[]}}});
+  assert.equal(assigned.statusCode,201,assigned.body);
+  const cycle=await this.api.inject({method:'POST',url:'/production-cycles',headers,payload:{projectId,projectSiteId:this.inventorySiteId,siteAreaId,cycleReference:`AT077-CYCLE-${randomUUID()}`,cropReference:'synthetic-maize',startedAt:'2026-01-01T00:00:00.000Z'}});
+  assert.equal(cycle.statusCode,201,cycle.body);this.inventoryCycleId=String(cycle.json().id);
+  const inputItem=await this.api.inject({method:'POST',url:'/inventory/items',headers,payload:{itemReference:`AT077-INPUT-${randomUUID()}`,itemType:'input',itemName:'Synthetic seed input',unit:'kg'}});
+  const produceItem=await this.api.inject({method:'POST',url:'/inventory/items',headers,payload:{itemReference:`AT077-PRODUCE-${randomUUID()}`,itemType:'produce',itemName:'Synthetic maize',unit:'kg'}});
+  assert.equal(inputItem.statusCode,201,inputItem.body);assert.equal(produceItem.statusCode,201,produceItem.body);this.inventoryInputItemId=String(inputItem.json().id);this.inventoryProduceItemId=String(produceItem.json().id);
+  const receipt=await this.api.inject({method:'POST',url:'/inventory/receipts',headers,payload:{projectId,itemId:this.inventoryInputItemId,lotReference:`AT077-LOT-${randomUUID()}`,sourceReference:`SYN-RECEIPT-${randomUUID()}`,quantity:'100.000',unit:'kg',occurredAt:'2026-01-03T10:00:00.000Z'}});
+  assert.equal(receipt.statusCode,201,receipt.body);this.inventoryInputLotId=String(receipt.json().id);
+  const issue=await this.api.inject({method:'POST',url:'/inventory/member-issues',headers,payload:{projectId,inventoryLotId:this.inventoryInputLotId,productionCycleId:this.inventoryCycleId,projectSiteId:this.inventorySiteId,siteAreaId,memberPersonId,issueReference:`AT077-ISSUE-${randomUUID()}`,quantity:'20.000',unit:'kg',occurredAt:'2026-01-04T10:00:00.000Z'}});
+  assert.equal(issue.statusCode,201,issue.body);this.inventoryIssueId=String(issue.json().id);
+});
+When('harvest, grading, drying, storage and delivery lots are recorded', async function (this: Wp06World) {
+  assert.ok(this.api&&this.inventoryProjectId&&this.inventorySiteId&&this.inventoryAreaId&&this.inventoryCycleId&&this.inventoryMemberUserId&&this.inventoryMemberPersonId&&this.inventoryIssueId&&this.inventoryProduceItemId&&this.inventoryInputLotId&&this.inventoryEvidenceVersionId);
+  const lateOccurredAt='2026-01-05T08:00:00.000Z';
+  const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId,'x-wp506-user':this.inventoryMemberUserId};
+  const activity=await this.api.inject({method:'POST',url:'/activities',headers,payload:{projectId:this.inventoryProjectId,activityClass:'input_application',recordType:'field_activity',agreementBasis:'cooperative-agreement',locationId:this.inventoryAreaId,occurredAt:lateOccurredAt,quantity:'10.000',unit:'kg',evidenceRef:'SYN-AT077-FIELD-NOTE'}});
+  assert.equal(activity.statusCode,201,activity.body);
+  const application=await this.api.inject({method:'POST',url:'/inventory/input-applications',headers,payload:{inputIssueId:this.inventoryIssueId,fieldActivityId:activity.json().activityId,fieldActivityRevision:1,applicationReference:`AT077-APP-${randomUUID()}`,quantity:'10.000',unit:'kg',evidenceReference:'SYN-AT077-FIELD-NOTE',evidenceVersionId:this.inventoryEvidenceVersionId,treatedArea:'0.050',treatedAreaUnit:'hectares',occurredAt:lateOccurredAt}});
+  assert.equal(application.statusCode,201,application.body);this.inventoryApplicationId=String(application.json().id);
+  const duplicate=await this.api.inject({method:'POST',url:'/inventory/input-applications',headers,payload:{inputIssueId:this.inventoryIssueId,fieldActivityId:activity.json().activityId,fieldActivityRevision:1,applicationReference:application.json().applicationReference,quantity:'10.000',unit:'kg',evidenceReference:'SYN-AT077-FIELD-NOTE',evidenceVersionId:this.inventoryEvidenceVersionId,treatedArea:'0.050',treatedAreaUnit:'hectares',occurredAt:'2026-01-06T08:00:00.000Z'}});this.inventoryDuplicateAppStatus=duplicate.statusCode;
+  this.inventoryPriorApplicationId=this.inventoryApplicationId;
+  const reversal=await this.api.inject({method:'POST',url:`/inventory/input-applications/${this.inventoryApplicationId}/reversals`,headers,payload:{reason:'Synthetic late-event correction; preserve original application',occurredAt:'2026-01-06T07:00:00.000Z'}});
+  assert.equal(reversal.statusCode,201,reversal.body);this.inventoryReversalId=String(reversal.json().id);
+  const corrected=await this.api.inject({method:'POST',url:'/inventory/input-applications',headers,payload:{inputIssueId:this.inventoryIssueId,fieldActivityId:activity.json().activityId,fieldActivityRevision:1,applicationReference:`AT077-APP-CORRECTED-${randomUUID()}`,quantity:'10.000',unit:'kg',evidenceReference:'SYN-AT077-FIELD-NOTE',evidenceVersionId:this.inventoryEvidenceVersionId,treatedArea:'0.050',treatedAreaUnit:'hectares',occurredAt:'2026-01-06T08:00:00.000Z'}});
+  assert.equal(corrected.statusCode,201,corrected.body);this.inventoryApplicationId=String(corrected.json().id);
+  const harvest=await this.api.inject({method:'POST',url:'/inventory/harvest-lots',headers,payload:{productionCycleId:this.inventoryCycleId,produceItemId:this.inventoryProduceItemId,lotReference:`AT077-HARVEST-${randomUUID()}`,sourceReference:'SYN-AT077-HARVEST-RECORD',quantity:'50.000',unit:'kg',occurredAt:'2026-02-01T08:00:00.000Z',inputApplicationIds:[this.inventoryApplicationId]}});
+  assert.equal(harvest.statusCode,201,harvest.body);this.inventoryHarvestLotId=String(harvest.json().id);
+  const grade=await this.api.inject({method:'POST',url:'/inventory/processes',headers,payload:{sourceLotId:this.inventoryHarvestLotId,processType:'grading',eventReference:`AT077-GRADE-${randomUUID()}`,outputLotReference:`AT077-GRADED-${randomUUID()}`,inputQuantity:'50.000',outputQuantity:'45.000',lossQuantity:'5.000',occurredAt:'2026-02-02T08:00:00.000Z'}});
+  assert.equal(grade.statusCode,201,grade.body);this.inventoryGradedLotId=String(grade.json().outputLotId);
+  const dry=await this.api.inject({method:'POST',url:'/inventory/processes',headers,payload:{sourceLotId:this.inventoryGradedLotId,processType:'drying',eventReference:`AT077-DRY-${randomUUID()}`,outputLotReference:`AT077-DRIED-${randomUUID()}`,inputQuantity:'45.000',outputQuantity:'40.000',lossQuantity:'5.000',occurredAt:'2026-02-03T08:00:00.000Z'}});
+  assert.equal(dry.statusCode,201,dry.body);this.inventoryDriedLotId=String(dry.json().outputLotId);
+  const storage=await this.api.inject({method:'POST',url:'/inventory/processes',headers,payload:{sourceLotId:this.inventoryDriedLotId,processType:'storage',eventReference:`AT077-STORE-${randomUUID()}`,inputQuantity:'40.000',outputQuantity:'40.000',lossQuantity:'0.000',occurredAt:'2026-02-04T08:00:00.000Z'}});assert.equal(storage.statusCode,201,storage.body);
+  const delivery=await this.api.inject({method:'POST',url:'/inventory/processes',headers,payload:{sourceLotId:this.inventoryDriedLotId,processType:'delivery',eventReference:`AT077-DELIVERY-${randomUUID()}`,inputQuantity:'40.000',outputQuantity:'40.000',lossQuantity:'0.000',occurredAt:'2026-02-05T08:00:00.000Z'}});assert.equal(delivery.statusCode,201,delivery.body);this.inventoryDeliveryResult=delivery.json() as Record<string,unknown>;
+  const negative=await this.api.inject({method:'POST',url:'/inventory/member-issues',headers,payload:{projectId:this.inventoryProjectId,inventoryLotId:this.inventoryInputLotId,productionCycleId:this.inventoryCycleId,projectSiteId:this.inventorySiteId,siteAreaId:this.inventoryAreaId,memberPersonId:this.inventoryMemberPersonId,issueReference:`AT077-NEGATIVE-${randomUUID()}`,quantity:'200.000',unit:'kg',occurredAt:'2026-01-04T11:00:00.000Z'}});this.inventoryNegativeIssueStatus=negative.statusCode;
+  const genealogy=await this.api.inject({method:'GET',url:`/inventory/lots/${this.inventoryDriedLotId}/genealogy`,headers});assert.equal(genealogy.statusCode,200,genealogy.body);this.inventoryGenealogy=genealogy.json() as Record<string,unknown>;
+});
+Then(/^ledger movements, occurred\/recorded timestamps and source-area genealogy reconcile$/, function (this: Wp06World) {
+  assert.ok(this.inventoryGenealogy&&this.inventoryAreaId&&this.inventoryApplicationId&&this.inventoryDeliveryResult);
+  const lot=this.inventoryGenealogy['lot'] as Record<string,unknown>;const ancestors=this.inventoryGenealogy['ancestors'] as Array<Record<string,unknown>>;const applications=this.inventoryGenealogy['inputApplications'] as Array<Record<string,unknown>>;const ledger=this.inventoryGenealogy['ledger'] as Array<Record<string,unknown>>;
+  assert.equal(lot['site_area_id'],this.inventoryAreaId);assert.equal(lot['lot_type'],'dried');assert.ok(ancestors.some((entry)=>entry['lot_type']==='harvest'));
+  assert.equal(applications.length,1);assert.equal(applications[0]?.['id'],this.inventoryApplicationId);assert.equal(applications[0]?.['field_activity_id']!==undefined,true);
+  assert.equal(applications[0]?.['evidence_version_id'],this.inventoryEvidenceVersionId);assert.equal(applications[0]?.['field_activity_revision'],1);assert.equal(applications[0]?.['treated_area'],'0.050000');
+  assert.equal(ledger.length,3);assert.ok(ledger.every((entry)=>entry['recorded_at']));
+  const balances=this.inventoryGenealogy['balances'] as Array<Record<string,unknown>>;assert.equal(balances.length,1);assert.equal(balances[0]?.['location_kind'],'delivered');assert.equal(balances[0]?.['quantity'],'40.000');
+  assert.ok(new Date(String(applications[0]?.['recorded_at'])).getTime()>new Date(String(applications[0]?.['occurred_at'])).getTime());
+  assert.equal(this.inventoryDeliveryResult['outputLotId'],lot['id']);
+});
 
 Then('assert order quantity, received quantity and invoice amount do not silently collapse.', async function (this: Wp06World) {
   assert.equal(this.response?.statusCode, 201, 'AT-051: purchase order and goods receipt lifecycle behavior is not implemented');
@@ -449,4 +549,11 @@ Then(/^assert supplier status does not imply buyer\/off-taker or lender authorit
 Then('assert prior plan versions and assumptions remain reproducible; no lender decision is inferred.', function (this: Wp06World) {
   const output=JSON.stringify([...(this.planScenarioResponses??[]).map((response)=>JSON.parse(response.body)),JSON.parse(this.planVarianceResponse?.body??'{}')]);assert.doesNotMatch(output,/"(?:lenderDecision|creditScore|approvalPrediction)"\s*:/i,'AT-076: business-plan scenarios do not infer lending outcomes.');assert.doesNotMatch(output,/"(?:approved|rejected)"\s*:/i,'AT-076: forecast outputs do not become lender decisions.');
 });
-Then('assert stock cannot go negative unless an authorised adjustment policy permits it; no silent overwrite of late events.', function () { assert.fail('AT-077: stock and late-event corrections must follow controlled policy'); });
+Then('assert stock cannot go negative unless an authorised adjustment policy permits it; no silent overwrite of late events.', async function (this: Wp06World) {
+  assert.equal(this.inventoryNegativeIssueStatus,409,'unconfigured stock adjustment policy must reject a negative stock issue');
+  assert.equal(this.inventoryDuplicateAppStatus,409,'a late duplicate must be rejected without replacing the original application');
+  assert.equal((this.inventoryGenealogy?.['inputApplications'] as Array<Record<string,unknown>>).length,1);
+  assert.ok(this.admin&&this.tenantId&&this.inventoryPriorApplicationId&&this.inventoryReversalId);
+  const correction=await this.admin.query<{originals:number;reversals:number}>('SELECT (SELECT count(*)::int FROM symphony.input_applications WHERE tenant_id=$1::uuid AND id=$2::uuid) AS originals,(SELECT count(*)::int FROM symphony.input_application_reversals WHERE tenant_id=$1::uuid AND id=$3::uuid AND input_application_id=$2::uuid) AS reversals',[this.tenantId,this.inventoryPriorApplicationId,this.inventoryReversalId]);
+  assert.deepEqual(correction.rows[0],{originals:1,reversals:1});
+});
