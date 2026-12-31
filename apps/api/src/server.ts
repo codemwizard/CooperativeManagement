@@ -25,6 +25,7 @@ export interface ApiRouteComposition {
   readonly projectFinance?: FastifyPluginAsync;
   readonly requirementCatalogue?: FastifyPluginAsync;
   readonly buyerSales?: FastifyPluginAsync;
+  readonly equipmentLifecycle?: FastifyPluginAsync;
   readonly sites?: FastifyPluginAsync;
   /** Server guarded synthetic demo fixture reset; UI build flags never authorize this route. */
   readonly demo?: FastifyPluginAsync;
@@ -179,6 +180,7 @@ export function buildApiServer(options: ApiServerOptions): FastifyInstance {
   if (options.routes?.projectFinance) app.register(options.routes.projectFinance);
   if (options.routes?.requirementCatalogue) app.register(options.routes.requirementCatalogue);
   if (options.routes?.buyerSales) app.register(options.routes.buyerSales);
+  if (options.routes?.equipmentLifecycle) app.register(options.routes.equipmentLifecycle);
   if (options.routes?.sites) app.register(options.routes.sites);
   if (options.routes?.demo) app.register(options.routes.demo);
   return app;
