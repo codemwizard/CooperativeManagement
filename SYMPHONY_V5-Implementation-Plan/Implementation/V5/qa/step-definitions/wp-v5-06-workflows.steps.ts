@@ -9,6 +9,10 @@ import { createAssetRoutes } from '../../../../../apps/api/src/routes/assets.js'
 import { PostgresAssetRepository } from '../../../../../apps/api/src/asset-repository.js';
 import { createCashbookRoutes } from '../../../../../apps/api/src/routes/cashbook.js';
 import { PostgresCashbookRepository } from '../../../../../apps/api/src/cashbook-repository.js';
+import { createProjectFinanceRoutes } from '../../../../../apps/api/src/routes/project-finance.js';
+import { PostgresProjectFinanceRepository } from '../../../../../apps/api/src/project-finance-repository.js';
+import { createSiteRoutes } from '../../../../../apps/api/src/routes/sites.js';
+import { PostgresSiteRepository } from '../../../../../apps/api/src/site-repository.js';
 
 interface Wp06World extends World {
   admin?: pg.Pool;
@@ -29,12 +33,21 @@ interface Wp06World extends World {
   cashbookDuplicateReversalResponse?: {statusCode:number;body:string};
   cashbookAdjustmentResponse?: {statusCode:number;body:string};
   cashbookReconciliationResponse?: {statusCode:number;body:string};
+  organizationId?:string;
+  personId?:string;
+  enterpriseId?:string;
+  projectIds?:string[];
+  fundingResponses?:Array<{statusCode:number;body:string}>;
+  budgetResponses?:Array<{statusCode:number;body:string}>;
+  obligationResponses?:Array<{statusCode:number;body:string}>;
+  actualResponses?:Array<{statusCode:number;body:string}>;
+  sharedSiteId?:string;
 }
 
 class V5Wp06World extends World implements Wp06World {}
 setWorldConstructor(V5Wp06World);
 
-Before({ tags: '@AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
+Before({ tags: '@AT-013 or @AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
   const adminUrl = process.env['PHASE1_TEST_ADMIN_DATABASE_URL'];
   const appUrl = process.env['PHASE1_TEST_APP_DATABASE_URL'];
   assert.ok(adminUrl && appUrl, 'AT-051 requires isolated PostgreSQL administrator and application URLs.');
@@ -59,6 +72,8 @@ Before({ tags: '@AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06Worl
       procurement: createProcurementRoutes(new PostgresProcurementRepository(appPool)),
       assets: createAssetRoutes(new PostgresAssetRepository(appPool)),
       cashbook: createCashbookRoutes(new PostgresCashbookRepository(appPool)),
+      projectFinance: createProjectFinanceRoutes(new PostgresProjectFinanceRepository(appPool)),
+      sites: createSiteRoutes(new PostgresSiteRepository(appPool)),
       authorize: async (request) => {
         request.authSession = { tenantId: request.headers['x-wp506-tenant'], userId: request.headers['x-wp506-actor'], sessionId: 'synthetic-wp-v5-06' } as never;
         return undefined;
@@ -68,7 +83,7 @@ Before({ tags: '@AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06Worl
   await this.api.ready();
 });
 
-After({ tags: '@AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
+After({ tags: '@AT-013 or @AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
   await this.api?.close();
   await Promise.all([this.admin?.end(), this.app?.end()]);
 });
@@ -115,9 +130,59 @@ Then('each record is separate and linked through the procurement lifecycle', fun
   assert.equal(this.invoiceResponse?.statusCode, 201);
 });
 
-Given('one cooperative and two separately funded projects using some of the same sites', function () {});
-When('budgets, facilities and costs are recorded', function () {});
-Then('each project retains its own funding, obligations and actuals', function () { assert.fail('AT-013: project funding isolation behavior is not implemented'); });
+Given('one cooperative and two separately funded projects using some of the same sites', async function (this: Wp06World) {
+  assert.ok(this.admin&&this.tenantId&&this.actorId&&this.app);
+  const organizationId=randomUUID(),personId=randomUUID(),enterpriseId=randomUUID();this.organizationId=organizationId;this.personId=personId;this.enterpriseId=enterpriseId;
+  await this.admin.query("INSERT INTO symphony.organizations(id,tenant_id,name,status,organization_kind) VALUES($1,$2,'Synthetic WP06 Cooperative','active','cooperative')",[organizationId,this.tenantId]);
+  await this.admin.query('INSERT INTO symphony.persons(id,tenant_id,pseudonym_id) VALUES($1,$2,$3)',[personId,this.tenantId,`wp506-${personId}`]);
+  await this.admin.query("INSERT INTO symphony.user_person_links(tenant_id,user_id,person_id,source_ref,linked_by_user_id) VALUES($1,$2,$3,'synthetic-wp506-finance-officer',$2)",[this.tenantId,this.actorId,personId]);
+  await this.admin.query("INSERT INTO symphony.enterprise_profiles(id,tenant_id,legal_form,legal_person,competent_registrar,registration_evidence_ref) VALUES($1,$2,'cooperative',true,'Synthetic Registrar',$3)",[enterpriseId,this.tenantId,`SYN-COOP-${enterpriseId}`]);
+  const chair=await this.admin.query<{id:string}>("SELECT id FROM symphony.position_catalog WHERE code='chairperson' AND active LIMIT 1");
+  assert.ok(chair.rows[0]?.id,'AT-013 finance fixture requires the canonical active chairperson role.');
+  await this.admin.query("INSERT INTO symphony.appointments(organization_id,person_id,position_id,started_at,source_ref) VALUES($1,$2,$3,now(),'SYN-WP06-FINANCE-CHAIR')",[organizationId,personId,chair.rows[0].id]);
+  const projectIds=[randomUUID(),randomUUID()];this.projectIds=projectIds;
+  for(const id of projectIds)await this.admin.query(`INSERT INTO symphony.projects(id,tenant_id,organization_id,owner_profile_id,owner_kind,owner_enterprise_profile_id,created_by_actor_id)
+    VALUES($1,$2,$3,$4,'cooperative',$4,$5)`,[id,this.tenantId,organizationId,enterpriseId,this.actorId]);
+  await this.app.query("SELECT set_config('app.tenant_id',$1,false)",[this.tenantId]);
+  const areaId=randomUUID();const geometry={type:'Polygon',coordinates:[[[28,-15],[28.004,-15],[28.004,-15.004],[28,-15.004],[28,-15]]]};
+  const siteRepo=new PostgresSiteRepository(this.app);
+  const site=await siteRepo.create({tenantId:this.tenantId,actorUserId:this.actorId,creatorProfileId:personId,description:'Synthetic shared finance site',geometry,areaHectares:1,use:'agriculture',source:'synthetic_boundary_survey',effectiveFrom:'2026-01-01',
+    areas:[{areaId,name:'Synthetic shared field',areaHectares:1,use:'crop_production',source:'synthetic_boundary_survey',effectiveFrom:'2026-01-01'}],
+    authorities:[{holderId:personId,grantor:'Synthetic grantor',coveredArea:areaId,evidenceType:'synthetic_lease',evidenceRef:`SYN-AT013-${areaId}`,validationStatus:'pending_review',effectiveFrom:'2026-01-01',permittedUse:'crop_production',conditions:[]}]});
+  this.sharedSiteId=String(site.siteId);const authorityId=String((site.authorities as Array<Record<string,unknown>>)[0]!.authorityId);
+  for(const projectId of projectIds)await siteRepo.linkProjectSite({tenantId:this.tenantId,actorUserId:this.actorId,projectId,siteId:this.sharedSiteId,authorityId,siteUseRole:'core'});
+});
+When('budgets, facilities and costs are recorded', async function (this: Wp06World) {
+  assert.ok(this.api&&this.tenantId&&this.actorId&&this.projectIds);
+  const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};const now=new Date().toISOString();
+  const funding=[] as Array<{statusCode:number;body:string}>;const budgets=[] as Array<{statusCode:number;body:string}>;const obligations=[] as Array<{statusCode:number;body:string}>;const actuals=[] as Array<{statusCode:number;body:string}>;
+  for(const [index,projectId] of this.projectIds.entries()){
+    const source=index===0?'synthetic-project-a-grant':'synthetic-project-b-facility';
+    const fund=await this.api.inject({method:'POST',url:`/projects/${projectId}/funding`,headers,payload:{fundingSource:source,amount:index===0?1000:2000,currency:'ZMW'}});funding.push({statusCode:fund.statusCode,body:fund.body});
+    const fundingArrangement=JSON.parse(fund.body) as {fundingArrangementId?:string};
+    const budget=await this.api.inject({method:'POST',url:`/projects/${projectId}/budgets`,headers,payload:{budgetPeriod:'2026-pilot',currency:'ZMW',lines:[{categoryCode:'field-inputs',description:'Synthetic seasonal field inputs',amount:index===0?'800.00':'1600.00'},{categoryCode:'logistics',description:'Synthetic local logistics',amount:index===0?'200.00':'400.00'}]}});budgets.push({statusCode:budget.statusCode,body:budget.body});
+    const budgetBody=JSON.parse(budget.body) as {lines?:Array<{id:string}>};
+    const obligation=await this.api.inject({method:'POST',url:`/projects/${projectId}/obligations`,headers,payload:{fundingArrangementId:fundingArrangement.fundingArrangementId,obligationReference:`synthetic-obligation-${index}-${this.tenantId}`,obligationType:'facility-repayment',amount:index===0?'500.00':'1000.00',currency:'ZMW',dueOn:'2026-12-31'}});obligations.push({statusCode:obligation.statusCode,body:obligation.body});
+    const account=await this.api.inject({method:'POST',url:'/finance/cashbook/accounts',headers,payload:{accountReference:`synthetic-project-${index}-${this.tenantId}`,currency:'ZMW'}});
+    const accountBody=JSON.parse(account.body) as {id?:string};
+    const actual=await this.api.inject({method:'POST',url:`/projects/${projectId}/actuals`,headers,payload:{budgetLineId:budgetBody.lines?.[0]?.id,cashbookAccountId:accountBody.id,actualReference:`synthetic-project-actual-${index}-${this.tenantId}`,amount:index===0?'125.00':'375.00',currency:'ZMW',occurredAt:now}});actuals.push({statusCode:actual.statusCode,body:actual.body});
+  }
+  this.fundingResponses=funding;this.budgetResponses=budgets;this.obligationResponses=obligations;this.actualResponses=actuals;
+});
+Then('each project retains its own funding, obligations and actuals', async function (this: Wp06World) {
+  assert.ok(this.admin&&this.tenantId&&this.projectIds&&this.enterpriseId);
+  for(const rows of [this.fundingResponses,this.budgetResponses,this.obligationResponses,this.actualResponses])assert.ok(rows?.every((row)=>row.statusCode===201),'AT-013: both projects must accept their own funding, budget, obligation and cost actual records.');
+  const funding=await this.admin.query<{project_id:string;funding_source:string}>('SELECT project_id,funding_source FROM symphony.project_funding_arrangements WHERE tenant_id=$1::uuid AND project_id=ANY($2::uuid[]) ORDER BY project_id',[this.tenantId,this.projectIds]);
+  assert.equal(funding.rowCount,2);assert.equal(new Set(funding.rows.map((row)=>row.funding_source)).size,2);
+  const obligations=await this.admin.query<{project_id:string;obligation_reference:string}>('SELECT project_id,obligation_reference FROM symphony.project_financial_obligations WHERE tenant_id=$1::uuid AND project_id=ANY($2::uuid[]) ORDER BY project_id',[this.tenantId,this.projectIds]);
+  assert.equal(obligations.rowCount,2);assert.deepEqual(new Set(obligations.rows.map((row)=>row.project_id)),new Set(this.projectIds));
+  const actuals=await this.admin.query<{project_id:string;amount:string;cashbook_project_id:string}>('SELECT a.project_id,a.amount::text,e.project_id AS cashbook_project_id FROM symphony.project_financial_actuals a JOIN symphony.cashbook_entries e ON e.id=a.cashbook_entry_id AND e.tenant_id=a.tenant_id WHERE a.tenant_id=$1::uuid AND a.project_id=ANY($2::uuid[]) ORDER BY a.project_id',[this.tenantId,this.projectIds]);
+  assert.equal(actuals.rowCount,2);assert.ok(actuals.rows.every((row)=>row.project_id===row.cashbook_project_id));assert.deepEqual(new Set(actuals.rows.map((row)=>row.amount)),new Set(['125.00','375.00']));
+  const budgets=await this.admin.query<{project_id:string;version:number;total_amount:string;line_count:number}>('SELECT b.project_id,b.version,b.total_amount::text,count(l.id)::int AS line_count FROM symphony.project_budgets b JOIN symphony.project_budget_lines l ON l.budget_id=b.id AND l.tenant_id=b.tenant_id WHERE b.tenant_id=$1::uuid AND b.project_id=ANY($2::uuid[]) GROUP BY b.project_id,b.version,b.total_amount ORDER BY b.project_id',[this.tenantId,this.projectIds]);
+  assert.equal(budgets.rowCount,2);assert.ok(budgets.rows.every((row)=>row.version===1&&row.line_count===2));assert.deepEqual(new Set(budgets.rows.map((row)=>row.total_amount)),new Set(['1000.00','2000.00']));
+  const sites=await this.admin.query<{project_id:string}>('SELECT project_id FROM symphony.project_sites WHERE tenant_id=$1::uuid AND project_id=ANY($2::uuid[]) AND site_id=$3::uuid',[this.tenantId,this.projectIds,this.sharedSiteId]);
+  assert.equal(sites.rowCount,2,'AT-013: both projects must retain the same shared site association.');
+});
 Given('requirements from statutory, lender, buyer and sponsor sources', function () {});
 When('applicability is evaluated for different legal forms', function () {});
 Then('source, authority, effective date, category and status remain distinct', function () { assert.fail('AT-048: requirement source and applicability behavior is not implemented'); });
@@ -225,7 +290,11 @@ Then('assert order quantity, received quantity and invoice amount do not silentl
 });
 Then('assert commissioning cannot be completed without required evidence.', function (this: Wp06World) { assert.equal(this.missingEvidenceResponse?.statusCode,400); });
 Then('assert a complete checklist is not labelled legally compliant without the required authority.', function () { assert.fail('AT-048: compliance must not be inferred without required authority'); });
-Then('assert funding source does not change project owner.', function () { assert.fail('AT-013: funding source must not change project owner'); });
+Then('assert funding source does not change project owner.', async function (this: Wp06World) {
+  assert.ok(this.admin&&this.tenantId&&this.projectIds&&this.enterpriseId);
+  const owners=await this.admin.query<{id:string;owner_profile_id:string;owner_kind:string;owner_enterprise_profile_id:string|null}>('SELECT id,owner_profile_id,owner_kind,owner_enterprise_profile_id FROM symphony.projects WHERE tenant_id=$1::uuid AND id=ANY($2::uuid[]) ORDER BY id',[this.tenantId,this.projectIds]);
+  assert.equal(owners.rowCount,2);assert.ok(owners.rows.every((row)=>row.owner_kind==='cooperative'&&row.owner_profile_id===this.enterpriseId&&row.owner_enterprise_profile_id===this.enterpriseId));
+});
 Then('assert no prior transaction is silently overwritten.', async function (this: Wp06World) {
   assert.ok(this.admin&&this.tenantId&&this.cashbookEntryIds);
   const rows=await this.admin.query<{id:string;entry_type:string;amount:string;direction:string}>(

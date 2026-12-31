@@ -8,7 +8,7 @@
 - WP-V5-06 card: `work-packages/wp-v5-06-operations-finance-and-commercial-workflows.md`.
 - Primary QA cards: O01, F01 and P01.
 - The card lists `AT-048`, `AT-047`, `AT-072`, `AT-073`, `AT-053`, `AT-013`, `AT-033`, `AT-076`, `AT-074`, `AT-051`, `AT-077`, `AT-052`, `AT-009`, `AT-012`, and the WP-V5-06 finance slice of composite `AT-061`.
-- The acceptance inventory currently assigns nine primary scenarios to WP-V5-06: `AT-013`, `AT-048`, `AT-051`, `AT-052`, `AT-053`, `AT-072`, `AT-073`, `AT-076`, `AT-077`. All nine are `NOT_IMPLEMENTED` / `NOT_EXECUTABLE`, with no step-definition paths.
+- The acceptance inventory assigns nine primary scenarios to WP-V5-06: `AT-013`, `AT-048`, `AT-051`, `AT-052`, `AT-053`, `AT-072`, `AT-073`, `AT-076`, `AT-077`. All nine have executable step bindings. AT-013/051/052/053 are locally implemented and verified; AT-048/072/073/076/077 remain `NOT_IMPLEMENTED`.
 - `tools/ci/gate-manifests/v5-wp-06.json` does not exist.
 - Current Stage 0 record: [WP-V5-06-STAGE0-BASELINE.md](../../../../docs/agent-bootstrap/v5-reconciliation/WP-V5-06-STAGE0-BASELINE.md).
 - Scope reconciliation: `wp-v5-06-scope-reconciliation.json`. It preserves all nine inventory owners, accounts for the five supporting references and the AT-061 composite, and defers AT-089/090 outside pilot acceptance.
@@ -29,7 +29,7 @@
 
 The former scope mismatch is resolved in the scope reconciliation and WP card; the gate must keep those ownership assertions under validation. All nine scenarios now have Cucumber bindings and passed a dry-run (9 scenarios / 38 steps skipped; no behavior executed). The WP06 expected-red test ran against the actual API server and isolated PostgreSQL; it produced exactly the declared AT-051 HTTP 404 behavior failure. The evidence finalizer could not upload the report: local SeaweedFS returned S3 HTTP 500 because its data directory has 1.63 GiB free, below the 2.88 GiB low-disk recovery threshold. The local result is retained under ignored `artifacts/v5/wp-v5-06/expected-red/` for diagnosis only; it is not accepted durable evidence. Do not lower the storage threshold or classify this upload failure as an expected-red pass.
 
-The Product Owner has waived this configuration issue as an implementation-entry blocker. Implementation may proceed under the explicit limits in `evidence/v5/wp-v5-06/process-exception.md`. AT-051, AT-052 and AT-053 now pass locally, which invalidates the test-only expected-red baseline; do not rerun it as an expected-red gate. The original local result remains diagnostic only. Obtain durable candidate-bound green evidence after the store is writable, then retrieve and hash-verify the pointer before closeout. The start gate itself remains not passed.
+The Product Owner has waived this configuration issue as an implementation-entry blocker. Implementation may proceed under the explicit limits in `evidence/v5/wp-v5-06/process-exception.md`. AT-013, AT-051, AT-052 and AT-053 now pass locally, which invalidates the test-only expected-red baseline; do not rerun it as an expected-red gate. The original local result remains diagnostic only. Obtain durable candidate-bound green evidence after the store is writable, then retrieve and hash-verify the pointer before closeout. The start gate itself remains not passed.
 
 ## Migration review note
 
