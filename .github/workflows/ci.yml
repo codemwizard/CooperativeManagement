@@ -526,6 +526,8 @@ jobs:
             echo 'Isolated SeaweedFS candidate bucket did not become reachable within 60 seconds.'
             exit 1
           fi
+      - name: Seed verified accepted expected-red evidence
+        run: node tools/ci/seed_v5_hosted_expected_red.mjs "$V5_WP_ID"
       - name: Start isolated PostgreSQL 18/PostGIS test database
         run: |
           npm run db:test:start

@@ -18,7 +18,7 @@
 
 The existing independent review recommends candidate freeze, but its record identifies the reviewed state as an uncommitted working tree and does not name this candidate SHA. That review record is preserved unchanged. An independent reviewer must inspect this exact candidate and update the review through their own process.
 
-Hosted CI did run on test-only candidate `b3e4a26cff3ad5bec4a3d02abbdf73b6a0a88f2f` against base `dc6a81202e4141dc090d2f5296248583c71548be`. Five of seven WP-V5-05 scenarios passed; AT-067 and AT-068 failed because the `v5-wp-start` job lacked an S3-compatible evidence store. The CI workflow remediation is recorded in [runtime validation](../../../evidence/v5/wp-v5-05/runtime-validation.md); the exact-candidate hosted rerun is still pending. The owner exit decision remains pending, and WP-V5-06 remains held. This record does not change the accepted AT-080 pre-implementation expected-red evidence.
+Hosted CI first failed AT-067/AT-068 on candidate `b3e4a26cff3ad5bec4a3d02abbdf73b6a0a88f2f` because the job lacked an S3-compatible store. The follow-up at `CI-Results/wp-v5-05-CI-Fail-3` reached SeaweedFS but failed to retrieve the accepted expected-red pointer from the fresh bucket. The workflow now seeds the manifest-verified snapshot and performs read-after-write checks before start-gate evaluation. A hosted rerun on the updated candidate is still pending. The owner exit decision remains pending, and WP-V5-06 remains held. This record does not change the accepted AT-080 pre-implementation expected-red evidence.
 
 Persistent UAT/QA and staging evidence-store setup is tracked separately in the [UAT/QA-to-Staging Readiness Register](UAT_QA_TO_STAGING_READINESS_REGISTER.md). No staging bucket is provisioned by the CI remediation.
 

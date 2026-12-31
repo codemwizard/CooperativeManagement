@@ -12,9 +12,11 @@ assert.equal(v5WpStartJob?.env?.V5_EVIDENCE_S3_BUCKET, v5WpStartJob?.services?.s
 assert.equal(v5WpStartJob?.env?.V5_EVIDENCE_S3_ACCESS_KEY_ID, v5WpStartJob?.services?.seaweedfs?.env?.AWS_ACCESS_KEY_ID, 'The V5 test client must use the isolated CI service credentials.');
 assert.equal(v5WpStartJob?.env?.V5_EVIDENCE_S3_SECRET_ACCESS_KEY, v5WpStartJob?.services?.seaweedfs?.env?.AWS_SECRET_ACCESS_KEY, 'The V5 test client must use the isolated CI service credentials.');
 const v5EvidenceCheckIndex = v5WpStartJob?.steps?.findIndex((step) => step.name === 'Wait for isolated V5 evidence store') ?? -1;
+const v5ExpectedRedSeedIndex = v5WpStartJob?.steps?.findIndex((step) => step.name === 'Seed verified accepted expected-red evidence') ?? -1;
 const v5StartGateIndex = v5WpStartJob?.steps?.findIndex((step) => step.name === 'Validate WP scope and start-gate readiness') ?? -1;
-assert.ok(v5EvidenceCheckIndex >= 0 && v5EvidenceCheckIndex < v5StartGateIndex, 'V5 evidence-store readiness must be checked before WP preflight and runtime acceptance.');
+assert.ok(v5EvidenceCheckIndex >= 0 && v5EvidenceCheckIndex < v5ExpectedRedSeedIndex && v5ExpectedRedSeedIndex < v5StartGateIndex, 'V5 evidence-store readiness and accepted expected-red seeding must precede WP preflight and runtime acceptance.');
 assert.match(v5WpStartJob?.steps?.[v5EvidenceCheckIndex]?.run ?? '', /v5-s3-evidence-store\.mjs check/, 'The V5 evidence-store readiness step must exercise the configured S3 bucket.');
+assert.match(v5WpStartJob?.steps?.[v5ExpectedRedSeedIndex]?.run ?? '', /seed_v5_hosted_expected_red\.mjs/, 'The verified accepted expected-red snapshot must be seeded into the isolated CI evidence store.');
 assert.match(workflow, /^  phase-routing:\r?$/m, 'CI must classify the source branch before phase-specific jobs.');
 assert.match(workflow, /'feature\/\*\*'/, 'Feature branches must start CI.');
 assert.match(workflow, /'phase\*\/\*\*'/, 'Numbered phase branches must start CI.');

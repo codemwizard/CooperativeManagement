@@ -9,6 +9,7 @@ import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpe
 import { extractCanonicalDecisionEntries, validateDecisionHistory, validateDecisionTracker } from '../../tools/ci/v5-decision-tracker.mjs';
 import { validateV5ReentryManifest, v5ReentryEvidencePaths } from '../../tools/ci/v5-controlled-reentry.mjs';
 import { parseGitPorcelainPaths } from '../../tools/ci/git-status-paths.mjs';
+import { buildV5HostedExpectedRedSeedPlan } from '../../tools/ci/seed_v5_hosted_expected_red.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -162,6 +163,21 @@ describe('V5 process acceptance inventory', () => {
     const tampered = structuredClone(manifest);
     tampered.expected_red.accepted_evidence.pointer_sha256 = '0'.repeat(64);
     expect(() => verifyV5HostedExpectedRedSnapshot(tampered, { root })).toThrow(/pointer does not match/i);
+  });
+
+  it('plans only hash-verified WP-V5-05 expected-red objects for seeding into the isolated CI bucket', () => {
+    const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-05.json'), 'utf8'));
+    const snapshotPath = path.join(root, manifest.durable_evidence.hosted_ci_snapshot);
+    const pointer = JSON.parse(readFileSync(path.join(snapshotPath, 'evidence-pointer.json'), 'utf8'));
+    const plan = buildV5HostedExpectedRedSeedPlan(manifest, { root });
+
+    expect(plan).toHaveLength(4);
+    expect(plan.map((item: { objectKey: string }) => item.objectKey)).toEqual([
+      ...pointer.objects.map((item: { object_key: string }) => item.object_key),
+      manifest.expected_red.accepted_evidence.pointer_object_key,
+    ]);
+    expect(plan.every((item: { bucket: string }) => item.bucket === 'symphony-v5-candidate-evidence')).toBe(true);
+    expect(plan.at(-1)?.sha256).toBe(manifest.expected_red.accepted_evidence.pointer_sha256);
   });
 
   it('keeps WP-V5-01 full scope while selecting only AT-001 for the pre-change red candidate', () => {
