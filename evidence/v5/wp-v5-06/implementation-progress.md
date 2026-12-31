@@ -7,14 +7,15 @@
 ## Implemented locally
 
 - **AT-013:** two cooperative-owned projects retain a shared site association while funding arrangements, versioned budgets, linked obligations and cashbook-backed cost actuals remain project-specific. The AT-013 scenario passed against the actual Fastify API and isolated PostgreSQL test database.
+- **AT-048:** versioned, tenant-scoped requirement catalogue entries preserve statutory, lender, buyer and sponsor source/authority metadata, effective dates, categories and status. Applicability evaluations retain distinct outcomes by legal form and explicitly remain pending legal validation; no legal certification route or compliance claim is exposed. The AT-048 scenario passed against the actual Fastify API and isolated PostgreSQL test database using synthetic pilot data only.
 - **AT-051:** tenant-scoped purchase orders and lines, discrepant goods receipts and lines, supplier invoices, separate record identities, append-only domain events, and transactional outbox messages. The AT-051 scenario passed against the actual Fastify API and isolated PostgreSQL test database.
 - **AT-052:** tenant-scoped asset register and append-only commissioning lifecycle events. Owner, custodian, project, location and commissioning evidence remain separate. Commissioning without evidence is rejected. The AT-052 scenario passed against the actual API and isolated PostgreSQL test database.
 - **AT-053:** tenant-scoped cashbook accounts, source entries, balanced transfer pairs, append-only reversal and adjustment records, and reconciliation snapshots computed from the ledger using decimal minor units. Duplicate reversals are rejected, and transfer legs cannot be individually reversed. The AT-053 scenario passed against the actual API and isolated PostgreSQL test database.
-- Migrations `0105_wp_v5_06_procurement_lifecycle.sql` through `0110_wp_v5_06_project_finance.sql` were applied to the isolated `_test` database. Actor, funding, budget, actual and cashbook project references are constrained to matching tenant/project keys.
+- Migrations `0105_wp_v5_06_procurement_lifecycle.sql` through `0111_wp_v5_06_requirement_catalogue.sql` were applied to the isolated `_test` database. Actor, funding, budget, actual and cashbook project references are constrained to matching tenant/project keys.
 
 ## Remaining WP scope
 
-AT-048, AT-072, AT-073, AT-076 and AT-077 remain `NOT_IMPLEMENTED`. AT-089/090 remain deferred outside pilot acceptance. No WP exit or closeout decision is claimed.
+AT-072, AT-073, AT-076 and AT-077 remain `NOT_IMPLEMENTED`. AT-089/090 remain deferred outside pilot acceptance. No WP exit or closeout decision is claimed.
 
 ## Evidence limitation
 

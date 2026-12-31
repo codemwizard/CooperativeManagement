@@ -13,6 +13,8 @@ import { createProjectFinanceRoutes } from '../../../../../apps/api/src/routes/p
 import { PostgresProjectFinanceRepository } from '../../../../../apps/api/src/project-finance-repository.js';
 import { createSiteRoutes } from '../../../../../apps/api/src/routes/sites.js';
 import { PostgresSiteRepository } from '../../../../../apps/api/src/site-repository.js';
+import { createRequirementCatalogueRoutes } from '../../../../../apps/api/src/routes/requirement-catalogue.js';
+import { PostgresRequirementCatalogueRepository } from '../../../../../apps/api/src/requirement-catalogue-repository.js';
 
 interface Wp06World extends World {
   admin?: pg.Pool;
@@ -42,12 +44,16 @@ interface Wp06World extends World {
   obligationResponses?:Array<{statusCode:number;body:string}>;
   actualResponses?:Array<{statusCode:number;body:string}>;
   sharedSiteId?:string;
+  requirementEntries?:Array<Record<string,unknown>>;
+  cooperativeEvaluation?:{statusCode:number;body:string};
+  companyEvaluation?:{statusCode:number;body:string};
+  certificationProbe?:{statusCode:number;body:string};
 }
 
 class V5Wp06World extends World implements Wp06World {}
 setWorldConstructor(V5Wp06World);
 
-Before({ tags: '@AT-013 or @AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
+Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
   const adminUrl = process.env['PHASE1_TEST_ADMIN_DATABASE_URL'];
   const appUrl = process.env['PHASE1_TEST_APP_DATABASE_URL'];
   assert.ok(adminUrl && appUrl, 'AT-051 requires isolated PostgreSQL administrator and application URLs.');
@@ -73,6 +79,7 @@ Before({ tags: '@AT-013 or @AT-051 or @AT-052 or @AT-053' }, async function (thi
       assets: createAssetRoutes(new PostgresAssetRepository(appPool)),
       cashbook: createCashbookRoutes(new PostgresCashbookRepository(appPool)),
       projectFinance: createProjectFinanceRoutes(new PostgresProjectFinanceRepository(appPool)),
+      requirementCatalogue: createRequirementCatalogueRoutes(new PostgresRequirementCatalogueRepository(appPool)),
       sites: createSiteRoutes(new PostgresSiteRepository(appPool)),
       authorize: async (request) => {
         request.authSession = { tenantId: request.headers['x-wp506-tenant'], userId: request.headers['x-wp506-actor'], sessionId: 'synthetic-wp-v5-06' } as never;
@@ -83,7 +90,7 @@ Before({ tags: '@AT-013 or @AT-051 or @AT-052 or @AT-053' }, async function (thi
   await this.api.ready();
 });
 
-After({ tags: '@AT-013 or @AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
+After({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053' }, async function (this: Wp06World) {
   await this.api?.close();
   await Promise.all([this.admin?.end(), this.app?.end()]);
 });
@@ -183,9 +190,43 @@ Then('each project retains its own funding, obligations and actuals', async func
   const sites=await this.admin.query<{project_id:string}>('SELECT project_id FROM symphony.project_sites WHERE tenant_id=$1::uuid AND project_id=ANY($2::uuid[]) AND site_id=$3::uuid',[this.tenantId,this.projectIds,this.sharedSiteId]);
   assert.equal(sites.rowCount,2,'AT-013: both projects must retain the same shared site association.');
 });
-Given('requirements from statutory, lender, buyer and sponsor sources', function () {});
-When('applicability is evaluated for different legal forms', function () {});
-Then('source, authority, effective date, category and status remain distinct', function () { assert.fail('AT-048: requirement source and applicability behavior is not implemented'); });
+Given('requirements from statutory, lender, buyer and sponsor sources', async function (this: Wp06World) {
+  assert.ok(this.api&&this.tenantId&&this.actorId);const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};
+  const sources=[
+    {sourceType:'statutory',sourceName:'Synthetic statutory source',sourceReference:`SYN-STAT-048-${this.tenantId}`,authorityName:'Synthetic statutory authority',category:'registration',applicabilityCooperative:'applicable',applicabilityCompany:'review_required'},
+    {sourceType:'lender',sourceName:'Synthetic finance partner',sourceReference:`SYN-LENDER-048-${this.tenantId}`,authorityName:'Synthetic finance partner',category:'financing',applicabilityCooperative:'applicable',applicabilityCompany:'applicable'},
+    {sourceType:'buyer',sourceName:'Synthetic buyer specification',sourceReference:`SYN-BUYER-048-${this.tenantId}`,authorityName:'Synthetic buyer',category:'product_quality',applicabilityCooperative:'review_required',applicabilityCompany:'not_applicable'},
+    {sourceType:'sponsor',sourceName:'Synthetic sponsor terms',sourceReference:`SYN-SPONSOR-048-${this.tenantId}`,authorityName:'Synthetic sponsor',category:'programme',applicabilityCooperative:'not_applicable',applicabilityCompany:'applicable'},
+  ] as const;
+  this.requirementEntries=[];
+  for(const [index,source] of sources.entries()){
+    const response=await this.api.inject({method:'POST',url:'/requirement-catalogue/entries',headers,payload:{requirementKey:`synthetic-at048-${index}-${this.tenantId}`,sourceType:source.sourceType,sourceName:source.sourceName,sourceReference:source.sourceReference,authorityName:source.authorityName,effectiveFrom:'2026-01-01',effectiveUntil:'2026-12-31',category:source.category,description:`Synthetic pilot catalogue entry ${index+1}; not a statement of law or external policy.`,recordStatus:'active',rules:[
+      {legalForm:'cooperative',applicability:source.applicabilityCooperative,rationale:'Synthetic pilot rule for the AT-048 acceptance fixture.'},
+      {legalForm:'limited_company',applicability:source.applicabilityCompany,rationale:'Synthetic pilot rule for the AT-048 acceptance fixture.'},
+    ]}});
+    assert.equal(response.statusCode,201);this.requirementEntries.push(response.json<Record<string,unknown>>());
+  }
+});
+When('applicability is evaluated for different legal forms', async function (this: Wp06World) {
+  assert.ok(this.api&&this.tenantId&&this.actorId);const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};
+  const cooperative=await this.api.inject({method:'POST',url:'/compliance/applicability/evaluations',headers,payload:{legalForm:'cooperative',asOfDate:'2026-06-01'}});
+  const company=await this.api.inject({method:'POST',url:'/compliance/applicability/evaluations',headers,payload:{legalForm:'limited_company',asOfDate:'2026-06-01'}});
+  this.cooperativeEvaluation={statusCode:cooperative.statusCode,body:cooperative.body};this.companyEvaluation={statusCode:company.statusCode,body:company.body};
+  const certification=await this.api.inject({method:'POST',url:'/compliance/certify',headers,payload:{legalForm:'cooperative'}});
+  this.certificationProbe={statusCode:certification.statusCode,body:certification.body};
+});
+Then('source, authority, effective date, category and status remain distinct', function (this: Wp06World) {
+  assert.equal(this.cooperativeEvaluation?.statusCode,201);assert.equal(this.companyEvaluation?.statusCode,201);assert.equal(this.certificationProbe?.statusCode,404);
+  const cooperative=JSON.parse(this.cooperativeEvaluation?.body??'{}') as {evaluationStatus?:string;results?:Array<Record<string,unknown>>;legalComplianceStatus?:string};
+  const company=JSON.parse(this.companyEvaluation?.body??'{}') as {evaluationStatus?:string;results?:Array<Record<string,unknown>>;legalComplianceStatus?:string};
+  assert.equal(cooperative.evaluationStatus,'evaluated');assert.equal(company.evaluationStatus,'evaluated');assert.equal(cooperative.legalComplianceStatus,undefined);assert.equal(company.legalComplianceStatus,undefined);
+  assert.equal(cooperative.results?.length,4);assert.equal(company.results?.length,4);
+  assert.deepEqual(new Set(cooperative.results?.map((item)=>item.sourceType)),new Set(['statutory','lender','buyer','sponsor']));
+  assert.ok(cooperative.results?.every((item)=>item.legalValidationStatus==='needs_legal_validation'&&item.recordStatus==='active'&&String(item.effectiveFrom).slice(0,10)==='2026-01-01'&&String(item.effectiveUntil).slice(0,10)==='2026-12-31'),JSON.stringify(cooperative.results));
+  assert.equal(new Set(cooperative.results?.map((item)=>item.authorityName)).size,4);assert.equal(new Set(cooperative.results?.map((item)=>item.category)).size,4);
+  assert.notDeepEqual(cooperative.results?.map((item)=>item.applicability),company.results?.map((item)=>item.applicability));
+  const output=JSON.stringify([cooperative,company]);assert.doesNotMatch(output,/"(?:compliant|legallyCompliant)"\s*:\s*true/i,'AT-048: applicability evaluation must not certify legal compliance.');
+});
 Given('an asset acquired for a project and placed at a member farm', async function (this: Wp06World) {
   assert.ok(this.api && this.tenantId && this.actorId);
   const response=await this.api.inject({method:'POST',url:'/assets',headers:{origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId},payload:{assetReference:`synthetic-asset-${this.tenantId}`,assetClass:'solar-pump',legalOwnerReference:'cooperative',custodianReference:`member-${this.actorId}`,projectReference:`project-${this.tenantId}`,locationReference:`farm-${this.tenantId}`}});
@@ -289,7 +330,11 @@ Then('assert order quantity, received quantity and invoice amount do not silentl
   assert.equal(outboxRows?.rows[0]?.count, '3', 'AT-051: each lifecycle event must be queued in the same transaction.');
 });
 Then('assert commissioning cannot be completed without required evidence.', function (this: Wp06World) { assert.equal(this.missingEvidenceResponse?.statusCode,400); });
-Then('assert a complete checklist is not labelled legally compliant without the required authority.', function () { assert.fail('AT-048: compliance must not be inferred without required authority'); });
+Then('assert a complete checklist is not labelled legally compliant without the required authority.', function (this: Wp06World) {
+  assert.equal(this.certificationProbe?.statusCode,404,'AT-048: legal certification requires a separately authorized service and authority.');
+  const responses=[this.cooperativeEvaluation?.body??'{}',this.companyEvaluation?.body??'{}',this.certificationProbe?.body??'{}'];
+  assert.doesNotMatch(responses.join('\n'),/"(?:compliant|legallyCompliant|legalComplianceStatus)"\s*:\s*true/i,'AT-048: no evaluation or certification response may assert legal compliance.');
+});
 Then('assert funding source does not change project owner.', async function (this: Wp06World) {
   assert.ok(this.admin&&this.tenantId&&this.projectIds&&this.enterpriseId);
   const owners=await this.admin.query<{id:string;owner_profile_id:string;owner_kind:string;owner_enterprise_profile_id:string|null}>('SELECT id,owner_profile_id,owner_kind,owner_enterprise_profile_id FROM symphony.projects WHERE tenant_id=$1::uuid AND id=ANY($2::uuid[]) ORDER BY id',[this.tenantId,this.projectIds]);
