@@ -39,6 +39,10 @@ import { PostgresGovernanceRepository } from './governance-repository.js';
 import { createGovernanceRoutes } from './routes/governance.js';
 import { PostgresAudioWorkflowRepository } from './audio-workflow-repository.js';
 import { createAudioWorkflowRoutes } from './routes/audio-workflows.js';
+import { createProcurementRoutes } from './routes/procurement.js';
+import { PostgresProcurementRepository } from './procurement-repository.js';
+import { createAssetRoutes } from './routes/assets.js';
+import { PostgresAssetRepository } from './asset-repository.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -100,6 +104,8 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
         configurationState:environment['AUDIO_PROVIDER_APPROVED']==='true'?'provider_approved':'provider_unselected',
         async process(){throw new Error('No approved audio provider adapter is configured.');},
       })),
+      procurement: createProcurementRoutes(new PostgresProcurementRepository(pool)),
+      assets: createAssetRoutes(new PostgresAssetRepository(pool)),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,

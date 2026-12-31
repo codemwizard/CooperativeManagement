@@ -1,6 +1,6 @@
 # WP-V5-06 pre-implementation start-gate preparation
 
-**Status:** Scope ownership reconciled for test-first gate preparation. `V5-WP-START` has not passed for WP-V5-06; product implementation remains held.
+**Status:** Scope ownership reconciled. The Product Owner authorized an implementation-entry process exception for the local SeaweedFS configuration blocker. WP-V5-06 implementation is in progress; `V5-WP-START` remains not passed. See `evidence/v5/wp-v5-06/process-exception.md`.
 
 ## Current baseline
 
@@ -29,10 +29,10 @@
 
 The former scope mismatch is resolved in the scope reconciliation and WP card; the gate must keep those ownership assertions under validation. All nine scenarios now have Cucumber bindings and passed a dry-run (9 scenarios / 38 steps skipped; no behavior executed). The WP06 expected-red test ran against the actual API server and isolated PostgreSQL; it produced exactly the declared AT-051 HTTP 404 behavior failure. The evidence finalizer could not upload the report: local SeaweedFS returned S3 HTTP 500 because its data directory has 1.63 GiB free, below the 2.88 GiB low-disk recovery threshold. The local result is retained under ignored `artifacts/v5/wp-v5-06/expected-red/` for diagnosis only; it is not accepted durable evidence. Do not lower the storage threshold or classify this upload failure as an expected-red pass.
 
-The start-gate blocker is now specifically durable evidence availability. Resume expected-red finalization after the configured SeaweedFS store has sufficient writable capacity or an authorized durable store is configured, then retrieve and hash-verify the pointer before attempting the start gate.
+The Product Owner has waived this configuration issue as an implementation-entry blocker. Implementation may proceed under the explicit limits in `evidence/v5/wp-v5-06/process-exception.md`. AT-051 and AT-052 now pass locally, which invalidates the test-only expected-red baseline; do not rerun it as an expected-red gate. The original local result remains diagnostic only. Obtain durable candidate-bound green evidence after the store is writable, then retrieve and hash-verify the pointer before closeout. The start gate itself remains not passed.
 
 ## Migration review note
 
 The external slice names migrations `0091` and `0092`, but the active migration chain already contains `0093`–`0104`, including accepted WP-V5-01, WP-V5-04 and WP-V5-05 work. Do not import those external migration files or renumber them. Review their schema ideas against the active domain tables, migration ordering, tenant keys, RLS, correction policy, test replay and AT-077 contract; any WP06 migration must use the next valid active sequence after that review.
 
-These are preparation tasks, not a denial of WP-V5-06 scope. This document records no passing start gate and no implementation authorization.
+These are preparation tasks, not a denial of WP-V5-06 scope. The Product Owner authorized implementation entry under the documented process exception; this document records no passing start gate.

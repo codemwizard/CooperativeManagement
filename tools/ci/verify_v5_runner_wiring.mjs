@@ -69,11 +69,12 @@ assert.ok(laterScenarios.filter((scenario) => scenario.work_package === 'WP-V5-0
   .every((scenario) => scenario.test_readiness === 'EXECUTABLE' && scenario.implementation_state === 'IMPLEMENTED'), 'WP-V5-05 AT-080 runtime behavior must remain executable.');
 const wp06Manifest = JSON.parse(readFileSync('tools/ci/gate-manifests/v5-wp-06.json', 'utf8'));
 validateV5WpStartManifest(wp06Manifest, { root: process.cwd(), inventory });
-assert.equal(wp06Manifest.implementation_status, 'NOT_STARTED', 'WP-V5-06 product implementation must remain held before its start gate passes.');
+assert.equal(wp06Manifest.implementation_status, 'IN_PROGRESS', 'WP-V5-06 implementation proceeds only under the recorded owner process exception while its start gate remains not passed.');
 assert.deepEqual(wp06Manifest.expected_red.scenario_ids, ['AT-051'], 'WP-V5-06 expected-red must select the declared AT-051 behavior contract.');
 assert.ok(laterScenarios.filter((scenario) => scenario.work_package === 'WP-V5-06')
-  .every((scenario) => scenario.test_readiness === 'EXECUTABLE' && scenario.implementation_state === 'NOT_IMPLEMENTED'),
-  'WP-V5-06 gate preparation may bind all nine scenarios while product implementation remains unstarted.');
+  .every((scenario) => scenario.test_readiness === 'EXECUTABLE'
+    && scenario.implementation_state === (['AT-051','AT-052'].includes(scenario.scenario_id) ? 'IMPLEMENTED' : 'NOT_IMPLEMENTED')),
+  'WP-V5-06 must report AT-051/AT-052 as implemented and preserve the remaining seven primary scenarios as open.');
 assert.ok(laterScenarios.filter((scenario) => scenario.work_package !== 'WP-V5-04' && !(scenario.work_package === 'WP-V5-05' && ['AT-044','AT-045','AT-046','AT-067','AT-068','AT-069','AT-080'].includes(scenario.scenario_id)))
   .filter((scenario) => !(scenario.work_package === 'WP-V5-05' && ['AT-045','AT-046','AT-069'].includes(scenario.scenario_id)))
   .filter((scenario) => scenario.work_package !== 'WP-V5-06')

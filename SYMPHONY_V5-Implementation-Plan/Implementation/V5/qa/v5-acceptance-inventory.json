@@ -1388,7 +1388,7 @@
         "FR-OPS-002"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
+      "implementation_state": "IMPLEMENTED",
       "test_readiness": "EXECUTABLE"
     },
     {
@@ -1413,7 +1413,7 @@
         "FR-OPS-006"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
+      "implementation_state": "IMPLEMENTED",
       "test_readiness": "EXECUTABLE"
     },
     {

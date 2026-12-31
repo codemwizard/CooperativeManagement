@@ -5,7 +5,8 @@
   "phase": 2,
   "work_package": "WP-V5-06",
   "status": "READY_FOR_EXPECTED_RED",
-  "implementation_status": "NOT_STARTED",
+  "implementation_status": "IN_PROGRESS",
+  "implementation_entry_exception": "evidence/v5/wp-v5-06/process-exception.md",
   "source": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-06-operations-finance-and-commercial-workflows.md",
   "work_package_card_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-06-operations-finance-and-commercial-workflows.md",
   "scope_reconciliation_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-06-scope-reconciliation.json",
@@ -55,6 +56,8 @@
   "expected_red": {
     "mode": "assertion_failure",
     "signature": "AT-051: purchase order and goods receipt lifecycle behavior is not implemented",
+    "baseline_status": "LOCALLY_OBSERVED_NOT_DURABLE",
+    "invalidated_by_implementation": true,
     "scenario_ids": ["AT-051"],
     "test_only_runner": "tools/ci/run_v5_expected_red.mjs",
     "infrastructure_failure_is_red": false,
