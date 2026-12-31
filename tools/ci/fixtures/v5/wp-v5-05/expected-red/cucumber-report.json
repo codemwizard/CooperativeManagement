@@ -1,0 +1,102 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "symphony-v5-g01-—-governance,-company-authority-and-server-side-audio-workflow;at-080-—-approved-governance-decision-activates-versioned-policy",
+        "keyword": "Scenario",
+        "line": 49,
+        "name": "AT-080 — Approved governance decision activates versioned policy",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 790034999
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 378399
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 50,
+            "name": "a candidate decision extracted from approved meeting material",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-05-governance.steps.ts:57"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 58927599
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 51,
+            "name": "an authorised governance body approves a versioned policy with scope, effective date and precedence",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-05-governance.steps.ts:61"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 41347300
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 52,
+            "name": "assert candidate or unapproved AI-extracted text cannot activate policy or change permissions.",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-05-governance.steps.ts:85"
+            }
+          },
+          {
+            "result": {
+              "status": "failed",
+              "duration": 14011199,
+              "error_message": "AssertionError [ERR_ASSERTION]: AT-080: versioned policy activation behavior is not implemented\n\n404 !== 201\n\n    + expected - actual\n\n    -404\n    +201\n\n    at V5GovernanceWorld.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-05-governance.steps.ts:82:10)"
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 53,
+            "name": "the policy becomes active and prior versions remain auditable",
+            "match": {
+              "location": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-05-governance.steps.ts:81"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 985039300
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AT-080",
+            "line": 48
+          },
+          {
+            "name": "@FR-GOV-009",
+            "line": 48
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "symphony-v5-g01-—-governance,-company-authority-and-server-side-audio-workflow",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Symphony V5 G01 — Governance, company authority and server-side audio workflow",
+    "tags": [],
+    "uri": "SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\features\\g01_acceptance.feature"
+  }
+]

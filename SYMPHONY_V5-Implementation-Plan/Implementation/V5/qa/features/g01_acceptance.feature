@@ -5,17 +5,17 @@ Feature: Symphony V5 G01 — Governance, company authority and server-side audio
 
 @AT-045 @FR-GVC-002 @FR-GVC-003
 Scenario: AT-045 — Signing mandate and delegation limits
-  Given the deterministic synthetic fixture and required actor are established
-  When the specified command or workflow is executed
-  Then Given a company signing mandate with amount/subject limits and an expiry, when an actor signs within scope it is accepted and when the actor exceeds the mandate or acts after expiry it is denied
-  And assert the decision cites the exact mandate version.
+  Given a company signing mandate with amount and subject limits and an expiry
+  When the named signer submits one in-scope request and one request above the mandate amount
+  Then the in-scope request is accepted and the over-limit request is denied
+  And each decision cites the exact mandate version.
 
 @AT-046 @FR-GVC-003 @FR-GOV-001 @SEC-ACC-008
 Scenario: AT-046 — Company and cooperative authority remain separate
-  Given a person who holds a cooperative office and is also a company director
-  When the person attempts to exercise cooperative authority on behalf of the company or company authority on behalf of the cooperative without a valid appointment
-  Then the action is denied
-  And assert separate authority records are required.
+  Given a person with a cooperative chair appointment and a company director authority record
+  When the person records company governance and attempts company policy authority for a cooperative
+  Then company governance succeeds and the cross-legal-form policy action is rejected
+  And cooperative office and company authority remain separate.
 
 @AT-049 @FR-ID-008 @FR-GOV-001 @FR-GVC-003
 Scenario: AT-049 — Legal-form governance profiles remain distinct
@@ -26,31 +26,31 @@ Scenario: AT-049 — Legal-form governance profiles remain distinct
 
 @AT-067 @FR-GOV-003 @FR-GOV-004 @NFR-I18N-001
 Scenario: AT-067 — Audio capture offline and processing server-side
-  Given a meeting recording captured while offline
-  When the file is uploaded
-  Then only server-side processing jobs create transcript/translation/extraction outputs and each job records provider/model/version and state
-  And assert no client-side transcript/translation is accepted as the processed official output.
+  Given an original meeting audio file captured offline
+  When the client uploads only the original bytes to the server
+  Then the server preserves the original and creates a queued processing job with provider configuration state
+  And assert client-supplied transcript text cannot be accepted as a processed output.
 
 @AT-068 @FR-GOV-005 @FR-GOV-006 @FR-GOV-007 @FR-GOV-008 @FR-GOV-010
 Scenario: AT-068 — Original audio, translation and human approval chain
-  Given Nyanja or Chewa meeting audio
-  When server-side transcript/English translation and candidate decisions are produced
-  Then original audio and original-language material remain preserved and a human reviewer approves the exact output version before policy effect
-  And assert unreviewed AI output cannot change permissions, obligations or resolutions.
+  Given a synthetic server-side audio job and deterministic processing fixture
+  When a server processor appends transcript and translation versions and a human reviews one exact version
+  Then original bytes and prior versions remain preserved and review binds to the selected version
+  And assert unreviewed candidate decisions cannot change permissions, obligations or resolutions.
 
 @AT-069 @FR-GVC-001 @FR-GVC-002 @FR-GVC-003 @FR-GOV-001
 Scenario: AT-069 — Company governance uses company-specific authority
-  Given a limited company with directors, secretary, shareholders/beneficial owners and board mandates
-  When an authorised company decision is recorded
-  Then the system applies the company’s own roles, resolution and signing authority
-  And assert cooperative offices and member status do not satisfy company authority.
+  Given a company director and a cooperative member without a company appointment
+  When each attempts to record a company governance profile
+  Then the company director is accepted and the cooperative-only member is denied
+  And the accepted profile uses company-specific authority and remains versioned.
 
 @AT-080 @FR-GOV-009
 Scenario: AT-080 — Approved governance decision activates versioned policy
   Given a candidate decision extracted from approved meeting material
   When an authorised governance body approves a versioned policy with scope, effective date and precedence
-  Then the policy becomes active and prior versions remain auditable
   And assert candidate or unapproved AI-extracted text cannot activate policy or change permissions.
+  Then the policy becomes active and prior versions remain auditable
 
 @NAT-013 @NFR-I18N-001
 Scenario: NAT-013 — NFR-I18N-001

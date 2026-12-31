@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "source": "Current tenant-policy baseline plus WP-V5-04 R001 migrations 0096-0099; WP1.5 frozen policy manifest is preserved and the R001 overlay is recorded separately.",
+  "source": "Current tenant-policy baseline plus WP-V5-04 R001 migrations 0096-0099; WP1.5 frozen policy manifest is preserved and the R001 overlay is recorded separately.; WP-V5-05 migration 0101 governance tables; WP-V5-05 migration 0102 signing mandate tables; WP-V5-05 migration 0103 beneficial-owner tables; WP-V5-05 migration 0104 audio processing tables",
   "owner_decision": "D-03 strict tenant RLS and restricted role approved by explicit user direction 2026-11-07",
   "roles": {
     "application": "symphony_app (provisioned on local symphony_phase1_test; original 55-table WP1.5 matrix and ephemeral CI bootstrap/finalizer verified in CI run 43683206104 on candidate d7fbf5851b11b07b65bde36f062db7b21f487947; WP2.2 migration 0016 adds six physical tables and has separate candidate-bound app-role evidence)",
@@ -1405,7 +1405,7 @@
       "update_with_check",
       "mismatch_fixture_and_test"
     ],
-    "tenant_scoped_table_count": 53,
+    "tenant_scoped_table_count": 66,
     "rule": "The executable candidate expressions are in the REM-WP1.5 manifest and migrations 0013-0017. The original 37 tenant policies were verified in the historical PostgreSQL 18.0 candidate; later additions require task-specific restricted-role evidence. scope_resolution prose alone does not qualify."
   },
   "authority_source_boundary": {
@@ -1424,6 +1424,115 @@
     ]
   },
   "post_phase1_tables": [
+    {
+      "table": "audio_processing_jobs",
+      "classification": "tenant_scoped",
+      "scope_basis": "Tenant-scoped server-side processing jobs preserve provider/model/version configuration and lifecycle state.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; enterprise, actor, audio, job, and transcript references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT",
+        "UPDATE(status,started_at,completed_at,failure_code)"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Audio originals and transcript versions are immutable; processing job lifecycle can only update its declared state columns; tenant scope is enforced by RLS and explicit predicates.",
+      "status": "WP-V5-05 migration 0104; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "company_beneficial_owner_access_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only purpose-scoped owner profile access decisions retain the viewer and allowed fields.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; company, viewer, owner, actor, and evidence references remain tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Owner identity and visibility audit records are tenant scoped; access events and source profiles are append-only; no broad app-role UPDATE or DELETE grant.",
+      "status": "WP-V5-05 migration 0103; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "company_beneficial_owner_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Versioned beneficial-owner source records bind owner identity and admitted source evidence to the company.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; company, viewer, owner, actor, and evidence references remain tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Owner identity and visibility audit records are tenant scoped; access events and source profiles are append-only; no broad app-role UPDATE or DELETE grant.",
+      "status": "WP-V5-05 migration 0103; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "company_beneficial_owner_visibility_grants",
+      "classification": "tenant_scoped",
+      "scope_basis": "Versioned purpose-scoped grants limit beneficial-owner fields visible to named viewers.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; company, viewer, owner, actor, and evidence references remain tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Owner identity and visibility audit records are tenant scoped; access events and source profiles are append-only; no broad app-role UPDATE or DELETE grant.",
+      "status": "WP-V5-05 migration 0103; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "company_signing_mandate_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only signing decision events bind the exact mandate version and actor within one tenant.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; enterprise, signer, recorder, mandate, and authority references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only signing mandate and authorization history; runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-05 migration 0102; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "company_signing_mandate_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only company signing mandates bind signer, scope, expiry, source evidence, and recorder within one tenant.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; enterprise, signer, recorder, mandate, and authority references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only signing mandate and authorization history; runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-05 migration 0102; verify in WP-V5-05 full database and app-role gates."
+    },
     {
       "table": "evidence_acquisition_chunks",
       "classification": "tenant_scoped",
@@ -1513,6 +1622,132 @@
       "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
       "access_policy": "Append-only or immutable acquisition/authority history. Runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
       "status": "WP-V5-04 R001 migrations 0096-0099; verified by real PostgreSQL restricted-app-role integration and full database gates on the R001 candidate."
+    },
+    {
+      "table": "governance_candidate_decisions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Candidate governance decisions bind to exact audio and transcript versions and remain proposals until separate approval.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; enterprise, actor, audio, job, and transcript references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Audio originals and transcript versions are immutable; processing job lifecycle can only update its declared state columns; tenant scope is enforced by RLS and explicit predicates.",
+      "status": "WP-V5-05 migration 0104; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "governance_decision_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only approval/rejection events bind decisions, actors, and authority versions within the tenant.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; decision, actor, enterprise, and authority references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only governance records; runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-05 migration 0101; verify in the WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "governance_decisions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Governance decision candidates bind a legal enterprise and recording actor within the tenant.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; decision, actor, enterprise, and authority references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only governance records; runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-05 migration 0101; verify in the WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "governance_policy_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Activated policy versions bind the decision and company authority within the tenant.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; decision, actor, enterprise, and authority references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Append-only governance records; runtime reads and inserts are limited to the authenticated tenant; no UPDATE, DELETE, TRUNCATE, REFERENCES, or TRIGGER grant.",
+      "status": "WP-V5-05 migration 0101; verify in the WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "meeting_audio_records",
+      "classification": "tenant_scoped",
+      "scope_basis": "Immutable meeting audio source records bind original object digest, format, offline capture state, enterprise, and actor.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; enterprise, actor, audio, job, and transcript references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Audio originals and transcript versions are immutable; processing job lifecycle can only update its declared state columns; tenant scope is enforced by RLS and explicit predicates.",
+      "status": "WP-V5-05 migration 0104; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "transcript_review_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Append-only human review events bind exact transcript versions to an authorized company reviewer.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; enterprise, actor, audio, job, and transcript references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Audio originals and transcript versions are immutable; processing job lifecycle can only update its declared state columns; tenant scope is enforced by RLS and explicit predicates.",
+      "status": "WP-V5-05 migration 0104; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "transcript_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Immutable server-produced transcript and translation versions bind to exact audio job provenance.",
+      "scope_resolution": "Direct tenant_id is restricted by transaction-local app.tenant_id; enterprise, actor, audio, job, and transcript references are tenant-bound.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Audio originals and transcript versions are immutable; processing job lifecycle can only update its declared state columns; tenant scope is enforced by RLS and explicit predicates.",
+      "status": "WP-V5-05 migration 0104; verify in WP-V5-05 full database and app-role gates."
     }
   ]
 }

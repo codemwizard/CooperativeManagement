@@ -237,12 +237,18 @@ describe.skipIf(!enabled)('WP5.3 Fastify and PostgreSQL integration',()=>{
       if(adminActorScopePolicyInstalled)await isolatedAdmin?.query('DROP POLICY IF EXISTS wp16_test_admin_actor_scope_bootstrap ON symphony.authority_scope_versions').catch(()=>undefined);
       if(adminOutboxPolicyInstalled)await isolatedAdmin?.query('DROP POLICY IF EXISTS wp16_test_admin_outbox_inspection ON symphony.event_outbox').catch(()=>undefined);
       await isolatedAdmin?.end().catch(()=>undefined);
-      const activeConnections=await admin.query<{count:number}>(
-        'SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname=$1 AND pid<>pg_backend_pid()',
-        [isolatedDatabase],
-      );
-      if(activeConnections.rows[0]?.count!==0){
-        cleanupError=`WP5.3 integration cleanup found ${activeConnections.rows[0]?.count ?? 'unknown'} open database connection(s); refusing to terminate clients during test teardown.`;
+      let activeConnectionCount:number|undefined;
+      for(let attempt=0;attempt<50;attempt++){
+        const activeConnections=await admin.query<{count:number}>(
+          'SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname=$1 AND pid<>pg_backend_pid()',
+          [isolatedDatabase],
+        );
+        activeConnectionCount=activeConnections.rows[0]?.count;
+        if(activeConnectionCount===0)break;
+        await new Promise((resolvePromise)=>setTimeout(resolvePromise,100));
+      }
+      if(activeConnectionCount!==0){
+        cleanupError=`WP5.3 integration cleanup found ${activeConnectionCount ?? 'unknown'} open database connection(s) after waiting for graceful pool shutdown; refusing to terminate clients during test teardown.`;
       } else {
         await admin.query(`DROP DATABASE IF EXISTS "${isolatedDatabase.replaceAll('"','""')}"`).catch(()=>{
           cleanupError='WP5.3 integration cleanup could not drop its isolated test database.';

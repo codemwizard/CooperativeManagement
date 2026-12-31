@@ -472,6 +472,15 @@ jobs:
     needs: phase-routing
     if: startsWith(needs.phase-routing.outputs.phase_gate, 'v5-wp-')
     runs-on: ubuntu-latest
+    services:
+      seaweedfs:
+        image: chrislusf/seaweedfs:4.59_full
+        env:
+          AWS_ACCESS_KEY_ID: v5-ci-test-access-key
+          AWS_SECRET_ACCESS_KEY: v5-ci-test-secret-key
+          S3_BUCKET: symphony-v5-candidate-evidence
+        ports:
+          - 8333:8333
     env:
       V5_PHASE_GATE: ${{ needs.phase-routing.outputs.phase_gate }}
       V5_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -479,6 +488,11 @@ jobs:
       DATA_MODE: test
       NODE_ENV: test
       SYNTHETIC_ONLY: 'true'
+      V5_EVIDENCE_S3_ENDPOINT: http://127.0.0.1:8333
+      V5_EVIDENCE_S3_BUCKET: symphony-v5-candidate-evidence
+      V5_EVIDENCE_S3_REGION: us-east-1
+      V5_EVIDENCE_S3_ACCESS_KEY_ID: v5-ci-test-access-key
+      V5_EVIDENCE_S3_SECRET_ACCESS_KEY: v5-ci-test-secret-key
       PHASE1_TEST_ADMIN_DATABASE_URL: postgresql://symphony:symphony_dev@localhost:5433/symphony_test
       MIGRATION_TEST_DATABASE_URL: postgresql://symphony_migrator:migrator_dev@localhost:5433/symphony_test
     steps:
@@ -495,6 +509,31 @@ jobs:
           test "$(command -v npm)" = "$NPM_BIN"
           npm --version
       - run: npm ci
+      - name: Select the classifier-routed work package
+        run: |
+          wp_suffix="${V5_PHASE_GATE##*-}"
+          test "$V5_PHASE_GATE" = "v5-wp-$wp_suffix"
+          echo "V5_WP_ID=WP-V5-$wp_suffix" >> "$GITHUB_ENV"
+          mkdir -p artifacts/v5
+      - name: Wait for isolated V5 evidence store
+        run: |
+          ready=false
+          check_log="$RUNNER_TEMP/v5-evidence-store-check.log"
+          for attempt in {1..60}; do
+            if node tools/ci/v5-s3-evidence-store.mjs check >"$check_log" 2>&1; then
+              cat "$check_log"
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            cat "$check_log"
+            echo 'Isolated SeaweedFS candidate bucket did not become reachable within 60 seconds.'
+            exit 1
+          fi
+      - name: Seed verified accepted expected-red evidence
+        run: node tools/ci/seed_v5_hosted_expected_red.mjs "$V5_WP_ID"
       - name: Start isolated PostgreSQL 18/PostGIS test database
         run: |
           npm run db:test:start
@@ -512,12 +551,6 @@ jobs:
         run: node tools/bootstrap_wp1_5_database.mjs
       - name: Apply candidate migrations to the isolated test database
         run: npm run db:migrate:test
-      - name: Select the classifier-routed work package
-        run: |
-          wp_suffix="${V5_PHASE_GATE##*-}"
-          test "$V5_PHASE_GATE" = "v5-wp-$wp_suffix"
-          echo "V5_WP_ID=WP-V5-$wp_suffix" >> "$GITHUB_ENV"
-          mkdir -p artifacts/v5
       - name: Validate WP scope and start-gate readiness
         id: v5-wp-start
         run: npm run verify:v5:wp-start -- "$V5_WP_ID" 2>&1 | tee artifacts/v5/wp-start.raw.log

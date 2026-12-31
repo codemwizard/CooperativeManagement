@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-05",
+  "status": "EXPECTED_RED",
+  "reason": "the selected behavior assertion failed with the declared signature",
+  "base_sha": "c2143f5e97bd626f8242bb71f4a97313302634f3",
+  "test_only_sha": "3f6a1ba2044aa6593975e1022feb63818614fec5482064f5bb7f17abf901655c",
+  "test_only_sha_kind": "working_tree_sha256",
+  "command": "node tools/ci/run_v5_expected_red.mjs WP-V5-05",
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "win32",
+    "arch": "x64",
+    "endpoint": "http://127.0.0.1:8333",
+    "evidence_bucket": "symphony-v5-candidate-evidence"
+  },
+  "expected_signature": "AT-080: versioned policy activation behavior is not implemented",
+  "scenario_ids": [
+    "AT-080"
+  ],
+  "report_path": "artifacts/v5/bdd/WP-V5-05/cucumber-report.json",
+  "report_sha256": "c0a625d7cf5177887032e7931240762446ee410f57b376ebc666a1ddcfb48dec",
+  "scenarios": [
+    {
+      "scenario_id": "AT-080",
+      "steps": [
+        {
+          "keyword": "Before",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "Given ",
+          "name": "a candidate decision extracted from approved meeting material",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "When ",
+          "name": "an authorised governance body approves a versioned policy with scope, effective date and precedence",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "And ",
+          "name": "assert candidate or unapproved AI-extracted text cannot activate policy or change permissions.",
+          "status": "passed",
+          "error_message": ""
+        },
+        {
+          "keyword": "Then ",
+          "name": "the policy becomes active and prior versions remain auditable",
+          "status": "failed",
+          "error_message": "AssertionError [ERR_ASSERTION]: AT-080: versioned policy activation behavior is not implemented\n\n404 !== 201\n\n    + expected - actual\n\n    -404\n    +201\n\n    at V5GovernanceWorld.<anonymous> (c:\\Workspace\\GitHub\\Prototype\\SYMPHONY_V5-Implementation-Plan\\Implementation\\V5\\qa\\step-definitions\\wp-v5-05-governance.steps.ts:82:10)"
+        },
+        {
+          "keyword": "After",
+          "status": "passed",
+          "error_message": ""
+        }
+      ]
+    }
+  ]
+}

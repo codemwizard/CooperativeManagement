@@ -719,7 +719,15 @@ describe('REM-WP0.3 migrated table inventory', () => {
     expect(purgePolicy.delete_tables.map((entry: { table: string }) => entry.table)).not.toContain(purgePolicy.audit_ledger.table);
     expect(validateTenantTableInventory(inventory, migrations)).toEqual([]);
     expect(inventory.tables.length).toBeGreaterThan(40);
-    expect(inventory.tables.filter((table: { rls_current: boolean }) => table.rls_current).map((table: { table: string }) => table.table).sort()).toEqual(['acting_officer_appointment_endings', 'acting_officer_appointments', 'command_receipts', 'cooperative_transaction_evidence', 'domain_events', 'identifier_index_rotation_audit', 'institutional_cooperative_read_scopes', 'reconciliation_inbox', 'reconciliation_inbox_access_audit', 'reconciliation_takeover_assignments', 'tenants', 'transaction_evidence_lifecycle_audit', 'verification_finding_attributions']);
+    expect(inventory.tables.filter((table: { rls_current: boolean }) => table.rls_current).map((table: { table: string }) => table.table).sort()).toEqual([
+      'acting_officer_appointment_endings', 'acting_officer_appointments', 'audio_processing_jobs', 'command_receipts',
+      'company_beneficial_owner_access_events', 'company_beneficial_owner_versions', 'company_beneficial_owner_visibility_grants',
+      'company_signing_mandate_events', 'company_signing_mandate_versions', 'cooperative_transaction_evidence', 'domain_events',
+      'governance_candidate_decisions', 'governance_decision_events', 'governance_decisions', 'governance_policy_versions',
+      'identifier_index_rotation_audit', 'institutional_cooperative_read_scopes', 'meeting_audio_records', 'reconciliation_inbox',
+      'reconciliation_inbox_access_audit', 'reconciliation_takeover_assignments', 'tenants', 'transaction_evidence_lifecycle_audit',
+      'transcript_review_events', 'transcript_versions', 'verification_finding_attributions',
+    ]);
     expect(inventory.post_phase1_tables.filter((table: { origin: string }) => table.origin.startsWith('WP-V5-03')).map((table: { table: string }) => table.table).sort()).toEqual(['activities', 'activity_locations', 'activity_participants', 'activity_revisions', 'member_contributions', 'offline_activity_commands', 'shared_allocation_lines', 'shared_allocation_versions', 'shared_allocations']);
   });
 
@@ -727,7 +735,12 @@ describe('REM-WP0.3 migrated table inventory', () => {
     const inventory = readJson('evidence/phase1/tenant-table-inventory.json');
     const matrix = readJson('evidence/phase1/tenant-table-policy-matrix.json');
     expect(validateTenantPolicyMatrix(matrix, inventory)).toEqual([]);
-    expect(matrix.tables).toHaveLength(inventory.tables.length);
+    const matrixTableNames = new Set([
+      ...matrix.tables.map((table: { table: string }) => table.table),
+      ...matrix.planned_phase1_tables.map((table: { table: string }) => table.table),
+      ...matrix.post_phase1_tables.map((table: { table: string }) => table.table),
+    ]);
+    expect([...inventory.tables, ...inventory.planned_phase1_tables].every((table: { table: string }) => matrixTableNames.has(table.table))).toBe(true);
     expect(matrix.roles.application).toContain('provisioned on local');
     expect(matrix.policy_specification.tenant_scoped_table_count).toBe(
       [...inventory.tables, ...inventory.planned_phase1_tables]

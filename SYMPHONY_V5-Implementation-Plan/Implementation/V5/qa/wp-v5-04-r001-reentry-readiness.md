@@ -18,6 +18,8 @@
 
 ## Next gates
 
-WP-V5-04 R001 is exited. WP-V5-05 may now run its own scope reconciliation and pre-implementation start gate; keep WP-V5-05 implementation held until that gate passes. The AT-016 / CF-EG-09 exception remains unchanged.
+**Historical handoff at WP-V5-04 R001 exit:** WP-V5-05 was next and held pending its own start gate. That gate and WP-V5-05 implementation have since completed; Product Owner accepted its development exit on 2026-12-31 for candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979` after independent review and hosted CI run `52878360961`.
+
+**Current successor handoff:** WP-V5-06 is next and cleared for scope reconciliation and its own pre-implementation start gate. See [WP-V5-06 start-gate preparation](WP-V5-06-START-GATE-PREPARATION.md). WP-V5-06 implementation remains held until that gate passes. The AT-016 / CF-EG-09 exception remains unchanged.
 
 The current scope and task-by-task CF-EG-01–06 dispositions are in `evidence/v5/wp-v5-04/re-entry/r001/scope-reconciliation.json`; the executable contract is in `SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/e01_acceptance.feature`.

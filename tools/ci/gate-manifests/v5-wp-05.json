@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "gate_id": "v5-wp-05",
+  "phase": 2,
+  "work_package": "WP-V5-05",
+  "status": "EXPECTED_RED_ACCEPTED",
+  "implementation_status": "IMPLEMENTED",
+  "source": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-05-governance-and-server-side-audio.md",
+  "work_package_card_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-05-governance-and-server-side-audio.md",
+  "scope_reconciliation_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-05-scope-reconciliation.json",
+  "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-05-[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "primary_qa_card": "G01",
+  "primary_qa_cards": ["G01"],
+  "inventory_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
+  "primary_scenario_ids": ["AT-044", "AT-045", "AT-046", "AT-067", "AT-068", "AT-069", "AT-080"],
+  "composite_scenario_ids": [],
+  "expected_scenarios": 7,
+  "scenario_contracts": [
+    { "scenario_id": "AT-044", "primary_requirement_id": "FR-GVC-001", "covered_requirement_ids": ["FR-GVC-001", "FR-ONB-003", "SEC-ACC-005"], "owning_qa_card": "B02", "expected_outcome": "behavior_assertion_failure", "boundary": "Company beneficial-ownership visibility remains owned by WP-V5-05 and retains its B02 scenario provenance." },
+    { "scenario_id": "AT-045", "primary_requirement_id": "FR-GVC-002", "covered_requirement_ids": ["FR-GVC-002", "FR-GVC-003"], "owning_qa_card": "G01", "expected_outcome": "behavior_assertion_failure", "boundary": "Versioned company signing mandate scope, expiry and exact mandate reference." },
+    { "scenario_id": "AT-046", "primary_requirement_id": "FR-GVC-003", "covered_requirement_ids": ["FR-GVC-003", "FR-GOV-001", "SEC-ACC-008"], "owning_qa_card": "G01", "expected_outcome": "behavior_assertion_failure", "boundary": "Company and cooperative authority remain separate at the real API and PostgreSQL boundaries." },
+    { "scenario_id": "AT-067", "primary_requirement_id": "FR-GOV-003", "covered_requirement_ids": ["FR-GOV-003", "FR-GOV-004", "NFR-I18N-001"], "owning_qa_card": "G01", "expected_outcome": "behavior_assertion_failure", "boundary": "Offline audio upload creates only server-side processing jobs; provider/model/version are recorded without asserting an unapproved provider." },
+    { "scenario_id": "AT-068", "primary_requirement_id": "FR-GOV-005", "covered_requirement_ids": ["FR-GOV-005", "FR-GOV-006", "FR-GOV-007", "FR-GOV-008", "FR-GOV-010"], "owning_qa_card": "G01", "expected_outcome": "behavior_assertion_failure", "boundary": "Preserved original audio, transcript/translation version history and exact-version human review before policy effect." },
+    { "scenario_id": "AT-069", "primary_requirement_id": "FR-GVC-001", "covered_requirement_ids": ["FR-GVC-001", "FR-GVC-002", "FR-GVC-003", "FR-GOV-001"], "owning_qa_card": "G01", "expected_outcome": "behavior_assertion_failure", "boundary": "Company-specific roles, resolutions and mandates govern company decisions." },
+    { "scenario_id": "AT-080", "primary_requirement_id": "FR-GOV-009", "covered_requirement_ids": ["FR-GOV-009"], "owning_qa_card": "G01", "expected_outcome": "behavior_assertion_failure", "boundary": "Authorized approval activates a versioned policy while candidate or unapproved extracted text cannot change permissions." }
+  ],
+  "supporting_scenarios": [
+    { "scenario_id": "AT-038", "work_package": "WP-V5-04", "owning_qa_card": "E01", "primary_requirement_id": "FR-EVD-005" },
+    { "scenario_id": "AT-049", "work_package": "WP-V5-01", "owning_qa_card": "G01", "primary_requirement_id": "FR-ID-008" },
+    { "scenario_id": "AT-050", "work_package": "WP-V5-01", "owning_qa_card": "B02", "primary_requirement_id": "FR-ID-007" },
+    { "scenario_id": "AT-056", "work_package": "WP-V5-01", "owning_qa_card": "B01", "primary_requirement_id": "FR-ID-001" },
+    { "scenario_id": "AT-058", "work_package": "WP-V5-01", "owning_qa_card": "B02", "primary_requirement_id": "FR-ID-009" }
+  ],
+  "test_boundary": {
+    "kind": "api_postgres",
+    "scenario_id": "AT-080",
+    "api_implementation": "apps/api/src/server.ts#buildApiServer",
+    "database": "isolated PostgreSQL test database with admin and application roles",
+    "product_behavior_changed": false,
+    "assertion": "authorized versioned-policy activation is currently unavailable before WP-V5-05 product implementation"
+  },
+  "non_bdd_checks": [
+    "npm run verify:v5:wp05-scope",
+    "npm run verify:v5:wp-step-definitions",
+    "npm run verify:v5:inventory",
+    "npm run verify:v5:runner-wiring",
+    "npm run verify:ci-manifests",
+    "npm run verify:process-docs",
+    "npm run typecheck:v4"
+  ],
+  "expected_red": {
+    "mode": "assertion_failure",
+    "signature": "AT-080: versioned policy activation behavior is not implemented",
+    "scenario_ids": ["AT-080"],
+    "test_only_runner": "tools/ci/run_v5_expected_red.mjs",
+    "infrastructure_failure_is_red": false,
+    "unexpected_pass_is_red": false,
+    "accepted_evidence": {
+      "status": "EXPECTED_RED",
+      "base_sha": "c2143f5e97bd626f8242bb71f4a97313302634f3",
+      "test_only_sha": "3f6a1ba2044aa6593975e1022feb63818614fec5482064f5bb7f17abf901655c",
+      "test_only_sha_kind": "working_tree_sha256",
+      "report_sha256": "c0a625d7cf5177887032e7931240762446ee410f57b376ebc666a1ddcfb48dec",
+      "pointer_object_key": "evidence/v5/wp-v5-05/expected-red/evidence-pointer.json",
+      "pointer_sha256": "980cf842ce309ca016752d68395b51c1076dea2d8592816eafca6f43e022b864"
+    }
+  },
+  "durable_evidence": {
+    "required": true,
+    "provider": "SeaweedFS",
+    "provider_status": "DEVELOPMENT_LOCAL",
+    "upload": true,
+    "read_after_write_verification": true,
+    "reviewer_retrieval": false,
+    "sha256_verification": true,
+    "retention_class": "development",
+    "hosted_ci_snapshot": "tools/ci/fixtures/v5/wp-v5-05/expected-red"
+  },
+  "evidence_paths": {
+    "raw": "artifacts/v5/wp-v5-05/expected-red.raw.log",
+    "structured": "artifacts/v5/wp-v5-05/expected-red.json",
+    "manifest": "artifacts/v5/wp-v5-05/evidence-manifest.json"
+  },
+  "environment": "Synthetic governance records and actors only; isolated PostgreSQL; no live provider or personal data.",
+  "timeout_seconds": 1800
+}

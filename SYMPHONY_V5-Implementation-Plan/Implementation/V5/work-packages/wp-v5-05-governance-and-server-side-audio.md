@@ -12,7 +12,7 @@
 Apply the [V5 process and CI remediation plan](../PROCESS_AND_CI_REMEDIATION_PLAN.md) for TDD, gate routing, candidate evidence and independent review. The plan is still pending owner adoption.
 
 - **Specification baseline:** BRD/PRS/SDD v2.0 DRAFT
-- **Implementation status:** NOT_STARTED (target V5 capability; verify before execution)
+- **Current lifecycle:** Development exit `ACCEPTED` by the Product Owner on 2026-12-31 for candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979`, following exact-candidate independent review and hosted CI run `52878360961` (start gate and expected-red pointer verified; 7/7 primary scenarios passed; Phase 0/Phase 1 regression passed). CI metadata records workflow head `c67e94001005fb4973aff17b96c4de900331ee9c`, separately bound in the exit manifest. This lifecycle note does not approve the draft BRD/PRS/SDD or separate provider, privacy, QA/UAT, pilot or release gates. WP-V5-06 is cleared to begin its own scope reconciliation and start gate only. See [runtime validation](../../../../evidence/v5/wp-v5-05/runtime-validation.md) and the [UAT/QA-to-Staging Readiness Register](../UAT_QA_TO_STAGING_READINESS_REGISTER.md).
 - **Serial order:** 6 of 9
 - **Primary QA cards:** G01
 - **Dependencies:** WP-V5-01; WP-V5-04

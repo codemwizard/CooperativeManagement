@@ -9,6 +9,7 @@ import { assessV5WpStartReadiness, validateV5WpStartManifest, verifyV5HostedExpe
 import { extractCanonicalDecisionEntries, validateDecisionHistory, validateDecisionTracker } from '../../tools/ci/v5-decision-tracker.mjs';
 import { validateV5ReentryManifest, v5ReentryEvidencePaths } from '../../tools/ci/v5-controlled-reentry.mjs';
 import { parseGitPorcelainPaths } from '../../tools/ci/git-status-paths.mjs';
+import { buildV5HostedExpectedRedSeedPlan } from '../../tools/ci/seed_v5_hosted_expected_red.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -24,8 +25,8 @@ describe('V5 process acceptance inventory', () => {
     expect(validated.scenario_count).toBe(inventory.scenarios.length);
     expect(inventory.scenarios.filter((scenario: { implementation_state: string }) => scenario.implementation_state === 'IMPLEMENTED').map((scenario: { scenario_id: string }) => scenario.scenario_id).sort()).toEqual([
       'AT-001', 'AT-002', 'AT-003', 'AT-004', 'AT-005', 'AT-006', 'AT-007', 'AT-008', 'AT-009', 'AT-010', 'AT-011', 'AT-012', 'AT-014', 'AT-015', 'AT-017', 'AT-018', 'AT-020', 'AT-021', 'AT-023', 'AT-024',
-      'AT-025', 'AT-026', 'AT-027', 'AT-028', 'AT-029', 'AT-030', 'AT-031', 'AT-032', 'AT-033', 'AT-034', 'AT-035', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040', 'AT-047', 'AT-049', 'AT-050', 'AT-056',
-      'AT-057', 'AT-058', 'AT-059', 'AT-062', 'AT-078', 'AT-081', 'AT-084', 'AT-085', 'AT-086', 'AT-087',
+      'AT-025', 'AT-026', 'AT-027', 'AT-028', 'AT-029', 'AT-030', 'AT-031', 'AT-032', 'AT-033', 'AT-034', 'AT-035', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040', 'AT-044', 'AT-045', 'AT-046', 'AT-047', 'AT-049', 'AT-050', 'AT-056',
+      'AT-057', 'AT-058', 'AT-059', 'AT-062', 'AT-067', 'AT-068', 'AT-069', 'AT-078', 'AT-080', 'AT-081', 'AT-084', 'AT-085', 'AT-086', 'AT-087',
     ]);
     const wp01Gate = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-01.json'), 'utf8'));
     const wp01PrimaryIds = wp01Gate.scenario_contracts.map((item: { scenario_id: string }) => item.scenario_id);
@@ -47,6 +48,7 @@ describe('V5 process acceptance inventory', () => {
     expect(laterWps).toHaveLength(62);
     expect(laterWps.every((scenario: { scenario_id: string; work_package: string; implementation_state: string; test_readiness: string }) =>
       (scenario.work_package === 'WP-V5-04' && ['AT-017', 'AT-018', 'AT-020', 'AT-024', 'AT-036', 'AT-037', 'AT-038', 'AT-039', 'AT-040', 'AT-086', 'AT-087'].includes(scenario.scenario_id))
+        || (scenario.work_package === 'WP-V5-05' && ['AT-044', 'AT-045', 'AT-046', 'AT-067', 'AT-068', 'AT-069', 'AT-080'].includes(scenario.scenario_id) && scenario.implementation_state === 'IMPLEMENTED' && scenario.test_readiness === 'EXECUTABLE')
         || (scenario.implementation_state === 'NOT_IMPLEMENTED' && (scenario.work_package === 'WP-V5-04' || scenario.test_readiness === 'NOT_EXECUTABLE')))).toBe(true);
     const wp03 = inventory.scenarios.filter((scenario: { work_package: string }) => scenario.work_package === 'WP-V5-03');
     expect(wp03).toHaveLength(8);
@@ -161,6 +163,21 @@ describe('V5 process acceptance inventory', () => {
     const tampered = structuredClone(manifest);
     tampered.expected_red.accepted_evidence.pointer_sha256 = '0'.repeat(64);
     expect(() => verifyV5HostedExpectedRedSnapshot(tampered, { root })).toThrow(/pointer does not match/i);
+  });
+
+  it('plans only hash-verified WP-V5-05 expected-red objects for seeding into the isolated CI bucket', () => {
+    const manifest = JSON.parse(readFileSync(path.join(root, 'tools/ci/gate-manifests/v5-wp-05.json'), 'utf8'));
+    const snapshotPath = path.join(root, manifest.durable_evidence.hosted_ci_snapshot);
+    const pointer = JSON.parse(readFileSync(path.join(snapshotPath, 'evidence-pointer.json'), 'utf8'));
+    const plan = buildV5HostedExpectedRedSeedPlan(manifest, { root });
+
+    expect(plan).toHaveLength(4);
+    expect(plan.map((item: { objectKey: string }) => item.objectKey)).toEqual([
+      ...pointer.objects.map((item: { object_key: string }) => item.object_key),
+      manifest.expected_red.accepted_evidence.pointer_object_key,
+    ]);
+    expect(plan.every((item: { bucket: string }) => item.bucket === 'symphony-v5-candidate-evidence')).toBe(true);
+    expect(plan.at(-1)?.sha256).toBe(manifest.expected_red.accepted_evidence.pointer_sha256);
   });
 
   it('keeps WP-V5-01 full scope while selecting only AT-001 for the pre-change red candidate', () => {

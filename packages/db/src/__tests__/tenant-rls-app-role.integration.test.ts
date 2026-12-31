@@ -391,6 +391,10 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
         ORDER BY table_name,column_name,privilege_type`,
     );
     expect(columnGrants.rows).toEqual([
+      { table_name: 'audio_processing_jobs', column_name: 'completed_at', privilege_type: 'UPDATE', grantee: 'symphony_app' },
+      { table_name: 'audio_processing_jobs', column_name: 'failure_code', privilege_type: 'UPDATE', grantee: 'symphony_app' },
+      { table_name: 'audio_processing_jobs', column_name: 'started_at', privilege_type: 'UPDATE', grantee: 'symphony_app' },
+      { table_name: 'audio_processing_jobs', column_name: 'status', privilege_type: 'UPDATE', grantee: 'symphony_app' },
       { table_name: 'authority_scope_versions', column_name: 'scope_id', privilege_type: 'INSERT', grantee: 'symphony_app' },
       { table_name: 'authority_scope_versions', column_name: 'scope_type', privilege_type: 'INSERT', grantee: 'symphony_app' },
       { table_name: 'authority_scope_versions', column_name: 'tenant_id', privilege_type: 'INSERT', grantee: 'symphony_app' },

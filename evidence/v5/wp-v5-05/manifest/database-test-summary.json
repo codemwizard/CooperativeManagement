@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V5-05",
+  "candidate_sha": "120ac20e137d3ce065b9c472695e9d798230e7a8",
+  "command": "npm run test:db:isolated",
+  "status": "PASS",
+  "database_boundary": "isolated *_test PostgreSQL; restricted symphony_app tenant RLS and grant checks",
+  "test_files_passed": 21,
+  "test_files_skipped": 1,
+  "tests_passed": 117,
+  "tests_skipped": 6,
+  "secrets_included": false
+}
