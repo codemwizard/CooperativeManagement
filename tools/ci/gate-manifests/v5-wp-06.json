@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "gate_id": "v5-wp-06",
+  "phase": 2,
+  "work_package": "WP-V5-06",
+  "status": "READY_FOR_EXPECTED_RED",
+  "implementation_status": "IN_PROGRESS",
+  "implementation_entry_exception": "evidence/v5/wp-v5-06/process-exception.md",
+  "source": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-06-operations-finance-and-commercial-workflows.md",
+  "work_package_card_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/work-packages/wp-v5-06-operations-finance-and-commercial-workflows.md",
+  "scope_reconciliation_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/wp-v5-06-scope-reconciliation.json",
+  "branch_pattern": "^(?:feature|codex)/phase2/wp-v5-06-[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "primary_qa_card": "O01",
+  "primary_qa_cards": ["O01", "F01", "P01"],
+  "inventory_path": "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/v5-acceptance-inventory.json",
+  "primary_scenario_ids": ["AT-013", "AT-048", "AT-051", "AT-052", "AT-053", "AT-072", "AT-073", "AT-076", "AT-077"],
+  "composite_scenario_ids": [],
+  "expected_scenarios": 9,
+  "scenario_contracts": [
+    { "scenario_id": "AT-013", "primary_requirement_id": "FR-PRJ-005", "covered_requirement_ids": ["FR-PRJ-005", "FR-FIN-003", "FR-EXT-007"], "owning_qa_card": "F01", "expected_outcome": "behavior_assertion_failure", "boundary": "Project-specific funding and financial records remain bound to their project and do not transfer project ownership." },
+    { "scenario_id": "AT-048", "primary_requirement_id": "FR-CMP-001", "covered_requirement_ids": ["FR-CMP-001", "FR-CMP-002", "FR-CMP-003", "FR-CMP-004", "FR-CMP-005", "FR-CMP-006", "FR-CMP-007"], "owning_qa_card": "P01", "expected_outcome": "behavior_assertion_failure", "boundary": "Versioned requirement source, authority, effective dates, applicability and status; no unsupported legal-compliance claim." },
+    { "scenario_id": "AT-051", "primary_requirement_id": "FR-OPS-001", "covered_requirement_ids": ["FR-OPS-001", "FR-OPS-002"], "owning_qa_card": "O01", "expected_outcome": "behavior_assertion_failure", "boundary": "Actual Fastify API and isolated PostgreSQL; purchase order, goods receipt discrepancy and supplier invoice remain distinct linked records." },
+    { "scenario_id": "AT-052", "primary_requirement_id": "FR-OPS-005", "covered_requirement_ids": ["FR-OPS-005", "FR-OPS-006"], "owning_qa_card": "O01", "expected_outcome": "behavior_assertion_failure", "boundary": "Asset owner, custodian, project allocation, location and commissioning evidence persist as separate facts." },
+    { "scenario_id": "AT-053", "primary_requirement_id": "FR-FIN-001", "covered_requirement_ids": ["FR-FIN-001", "FR-FIN-003"], "owning_qa_card": "F01", "expected_outcome": "behavior_assertion_failure", "boundary": "Cashbook reconciliation uses source transactions and append-only corrections; no prior transaction overwrite." },
+    { "scenario_id": "AT-072", "primary_requirement_id": "FR-EXT-001", "covered_requirement_ids": ["FR-EXT-001", "FR-EXT-002", "FR-FIN-002"], "owning_qa_card": "F01", "expected_outcome": "behavior_assertion_failure", "boundary": "Buyer order, delivery, acceptance/rejection, invoice and payment remain distinct; indicative discussion is not a binding contract." },
+    { "scenario_id": "AT-073", "primary_requirement_id": "FR-EXT-003", "covered_requirement_ids": ["FR-EXT-003", "FR-EXT-004", "FR-OPS-006"], "owning_qa_card": "O01", "expected_outcome": "behavior_assertion_failure", "boundary": "Supplier assessment and equipment lifecycle keep supplier and financier roles/terms distinct." },
+    { "scenario_id": "AT-076", "primary_requirement_id": "FR-FIN-004", "covered_requirement_ids": ["FR-FIN-004", "FR-FIN-005", "FR-FIN-006", "FR-FIN-007"], "owning_qa_card": "F01", "expected_outcome": "behavior_assertion_failure", "boundary": "Versioned business plans and reproducible sensitivities preserve prior assumptions and do not infer lender decisions." },
+    { "scenario_id": "AT-077", "primary_requirement_id": "FR-OPS-003", "covered_requirement_ids": ["FR-OPS-003", "FR-OPS-004", "FR-OPS-008", "FR-OPS-009"], "owning_qa_card": "O01", "expected_outcome": "behavior_assertion_failure", "boundary": "Canonical inventory/input issue/production cycle/plot/harvest genealogy with tenant scope, exact evidence versions, quantity-area reconciliation and append-only correction." }
+  ],
+  "supporting_scenarios": [
+    { "scenario_id": "AT-047", "work_package": "WP-V5-01", "owning_qa_card": "B02", "primary_requirement_id": "FR-ONB-004" },
+    { "scenario_id": "AT-009", "work_package": "WP-V5-03", "owning_qa_card": "C06", "primary_requirement_id": "FR-ACT-001" },
+    { "scenario_id": "AT-012", "work_package": "WP-V5-03", "owning_qa_card": "C06", "primary_requirement_id": "FR-ACT-002" },
+    { "scenario_id": "AT-033", "work_package": "WP-V5-03", "owning_qa_card": "C06", "primary_requirement_id": "FR-ACT-003" },
+    { "scenario_id": "AT-074", "work_package": "WP-V5-07", "owning_qa_card": "X01", "primary_requirement_id": "FR-EXT-006" },
+    { "scenario_id": "AT-061", "work_package": "WP-V5-02", "owning_qa_card": "C02", "primary_requirement_id": "FR-PRJ-004", "composite_slice": "WP-V5-06 finance/funding slice; parent acceptance remains integrated and pending." }
+  ],
+  "test_boundary": {
+    "kind": "api_postgres",
+    "scenario_id": "AT-051",
+    "api_implementation": "apps/api/src/server.ts#buildApiServer",
+    "database": "isolated PostgreSQL test database with administrator and application roles",
+    "product_behavior_changed": false,
+    "assertion": "AT-051 purchase-order creation is unavailable before WP-V5-06 implementation; only the declared HTTP behavior assertion may fail."
+  },
+  "non_bdd_checks": [
+    "npm run verify:v5:wp06-scope",
+    "npm run verify:v5:wp-step-definitions",
+    "npm run verify:v5:inventory",
+    "npm run verify:v5:runner-wiring",
+    "npm run verify:ci-manifests",
+    "npm run verify:process-docs",
+    "npm run typecheck:v4"
+  ],
+  "expected_red": {
+    "mode": "assertion_failure",
+    "signature": "AT-051: purchase order and goods receipt lifecycle behavior is not implemented",
+    "baseline_status": "LOCALLY_OBSERVED_NOT_DURABLE",
+    "invalidated_by_implementation": true,
+    "scenario_ids": ["AT-051"],
+    "test_only_runner": "tools/ci/run_v5_expected_red.mjs",
+    "infrastructure_failure_is_red": false,
+    "unexpected_pass_is_red": false
+  },
+  "durable_evidence": {
+    "required": true,
+    "provider": "SeaweedFS",
+    "provider_status": "DEVELOPMENT_LOCAL",
+    "upload": true,
+    "read_after_write_verification": true,
+    "reviewer_retrieval": true,
+    "sha256_verification": true,
+    "retention_class": "development"
+  },
+  "evidence_paths": {
+    "raw": "artifacts/v5/wp-v5-06/expected-red.raw.log",
+    "structured": "artifacts/v5/wp-v5-06/expected-red.json",
+    "manifest": "artifacts/v5/wp-v5-06/evidence-manifest.json"
+  },
+  "environment": "Synthetic supplier, order and actor fixtures only; isolated PostgreSQL test database; no live buyer, supplier or financing commitment.",
+  "timeout_seconds": 1800
+}

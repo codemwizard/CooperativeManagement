@@ -19,6 +19,15 @@ export interface ApiRouteComposition {
   readonly assurancePolicy?: FastifyPluginAsync;
   readonly governance?: FastifyPluginAsync;
   readonly audioWorkflows?: FastifyPluginAsync;
+  readonly procurement?: FastifyPluginAsync;
+  readonly assets?: FastifyPluginAsync;
+  readonly cashbook?: FastifyPluginAsync;
+  readonly projectFinance?: FastifyPluginAsync;
+  readonly requirementCatalogue?: FastifyPluginAsync;
+  readonly buyerSales?: FastifyPluginAsync;
+  readonly equipmentLifecycle?: FastifyPluginAsync;
+  readonly businessPlans?: FastifyPluginAsync;
+  readonly inventoryGenealogy?: FastifyPluginAsync;
   readonly sites?: FastifyPluginAsync;
   /** Server guarded synthetic demo fixture reset; UI build flags never authorize this route. */
   readonly demo?: FastifyPluginAsync;
@@ -167,6 +176,15 @@ export function buildApiServer(options: ApiServerOptions): FastifyInstance {
   if (options.routes?.assurancePolicy) app.register(options.routes.assurancePolicy);
   if (options.routes?.governance) app.register(options.routes.governance);
   if (options.routes?.audioWorkflows) app.register(options.routes.audioWorkflows);
+  if (options.routes?.procurement) app.register(options.routes.procurement);
+  if (options.routes?.assets) app.register(options.routes.assets);
+  if (options.routes?.cashbook) app.register(options.routes.cashbook);
+  if (options.routes?.projectFinance) app.register(options.routes.projectFinance);
+  if (options.routes?.requirementCatalogue) app.register(options.routes.requirementCatalogue);
+  if (options.routes?.buyerSales) app.register(options.routes.buyerSales);
+  if (options.routes?.equipmentLifecycle) app.register(options.routes.equipmentLifecycle);
+  if (options.routes?.businessPlans) app.register(options.routes.businessPlans);
+  if (options.routes?.inventoryGenealogy) app.register(options.routes.inventoryGenealogy);
   if (options.routes?.sites) app.register(options.routes.sites);
   if (options.routes?.demo) app.register(options.routes.demo);
   return app;

@@ -596,6 +596,20 @@
       "origin": "WP-V5-03 migration 0075"
     },
     {
+      "table": "asset_lifecycle_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0106"
+    },
+    {
+      "table": "assets",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0106"
+    },
+    {
       "table": "assurance_policy_evaluations",
       "classification": "tenant_scoped",
       "scope_basis": "Append-only assurance rule evaluations are retained with their tenant and policy version.",
@@ -610,6 +624,48 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
+      "table": "business_plan_assumptions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0114"
+    },
+    {
+      "table": "business_plan_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0114"
+    },
+    {
+      "table": "buyer_profiles",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0112"
+    },
+    {
+      "table": "cashbook_accounts",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0109"
+    },
+    {
+      "table": "cashbook_entries",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0109"
+    },
+    {
+      "table": "cashbook_reconciliations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0109"
+    },
+    {
       "table": "company_governance_profiles",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id and composite enterprise/tenant reference; versioned governance evidence belongs to one legal enterprise tenant.",
@@ -617,11 +673,60 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
+      "table": "delivery_acceptances",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0112"
+    },
+    {
       "table": "enterprise_profiles",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id; enterprise identity and workspace pointer are scoped to the registering tenant.",
       "rls_current": true,
       "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "equipment_assessments",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0113"
+    },
+    {
+      "table": "equipment_financiers",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0113"
+    },
+    {
+      "table": "equipment_lifecycle_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0113"
+    },
+    {
+      "table": "equipment_purchases",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0113"
+    },
+    {
+      "table": "equipment_quotations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0113"
+    },
+    {
+      "table": "equipment_suppliers",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0113"
     },
     {
       "table": "evidence_acquisition_chunks",
@@ -743,6 +848,20 @@
       "origin": "WP-V5-04 migrations 0081-0084"
     },
     {
+      "table": "goods_receipt_lines",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0105"
+    },
+    {
+      "table": "goods_receipts",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0105"
+    },
+    {
       "table": "identity_delegations",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id and composite person/supersession references; authority grants and revocations are tenant-local.",
@@ -762,6 +881,62 @@
       "scope_basis": "Direct tenant_id; representative evidence and onboarding decisions are owned by the initiating tenant.",
       "rls_current": true,
       "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "input_application_reversals",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0118"
+    },
+    {
+      "table": "input_applications",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0115"
+    },
+    {
+      "table": "inventory_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0115"
+    },
+    {
+      "table": "inventory_items",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0115"
+    },
+    {
+      "table": "inventory_ledger_entries",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0115"
+    },
+    {
+      "table": "inventory_lot_input_applications",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0115"
+    },
+    {
+      "table": "inventory_lots",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0115"
+    },
+    {
+      "table": "inventory_process_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0115"
     },
     {
       "table": "land_eligibility_assessment_components",
@@ -820,6 +995,13 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
+      "table": "member_input_issues",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0115"
+    },
+    {
       "table": "member_operating_profiles",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id and composite person/organization references; profile belongs to one cooperative tenant.",
@@ -841,6 +1023,13 @@
       "origin": "WP-V5-03 migration 0076"
     },
     {
+      "table": "payment_evidence",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0112"
+    },
+    {
       "table": "person_enterprise_authority_versions",
       "classification": "tenant_scoped",
       "scope_basis": "Direct tenant_id, composite relationship/actor references and exact evidence-version tenant guard; authority versions are tenant-local.",
@@ -853,6 +1042,34 @@
       "scope_basis": "Direct tenant_id and composite person/enterprise/profile references; authority relationships are tenant-local.",
       "rls_current": true,
       "origin": "WP-V5-01 migrations 0050-0061"
+    },
+    {
+      "table": "plan_variance_sources",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0114"
+    },
+    {
+      "table": "plan_variances",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0114"
+    },
+    {
+      "table": "product_specifications",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0112"
+    },
+    {
+      "table": "production_cycles",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0115"
     },
     {
       "table": "project_access_audit",
@@ -874,6 +1091,34 @@
       "scope_basis": "Versioned project assurance policy profiles are owned by the project tenant.",
       "rls_current": true,
       "origin": "WP-V5-04 migration 0085"
+    },
+    {
+      "table": "project_budget_lines",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0110"
+    },
+    {
+      "table": "project_budgets",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0110"
+    },
+    {
+      "table": "project_financial_actuals",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0110"
+    },
+    {
+      "table": "project_financial_obligations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0110"
     },
     {
       "table": "project_funding_arrangements",
@@ -932,6 +1177,62 @@
       "origin": "WP-V5-01 migrations 0050-0061"
     },
     {
+      "table": "purchase_order_lines",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0105"
+    },
+    {
+      "table": "purchase_orders",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0105"
+    },
+    {
+      "table": "requirement_applicability_evaluations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0111"
+    },
+    {
+      "table": "requirement_applicability_rules",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0111"
+    },
+    {
+      "table": "requirement_catalogue_entries",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0111"
+    },
+    {
+      "table": "sales_invoices",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0112"
+    },
+    {
+      "table": "sales_orders",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0112"
+    },
+    {
+      "table": "sensitivity_scenario_runs",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0114"
+    },
+    {
       "table": "shared_allocation_lines",
       "classification": "tenant_scoped",
       "scope_basis": "Tenant-owned allocation line amounts linked to a version and participant.",
@@ -986,6 +1287,13 @@
       "scope_basis": "Tenant-owned site geometry and provenance",
       "rls_current": true,
       "origin": "WP-V5-02 migrations 0062-0068"
+    },
+    {
+      "table": "supplier_invoices",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "rls_current": true,
+      "origin": "WP-V5-06 migration 0105"
     }
   ]
 }

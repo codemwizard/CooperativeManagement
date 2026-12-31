@@ -85,7 +85,33 @@
     "AT-011": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
     ],
-    "AT-013": [],
+    "AT-013": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+    ],
+    "AT-048": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+    ],
+    "AT-051": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+    ],
+    "AT-052": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+    ],
+    "AT-053": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+    ],
+    "AT-072": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+    ],
+    "AT-073": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+    ],
+    "AT-076": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+    ],
+    "AT-077": [
+      "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+    ],
     "AT-030": [
       "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-02-geography.steps.ts"
     ],
@@ -206,7 +232,15 @@
     "AT-007": "IMPLEMENTED",
     "AT-010": "IMPLEMENTED",
     "AT-011": "IMPLEMENTED",
-    "AT-013": "NOT_IMPLEMENTED",
+    "AT-013": "IMPLEMENTED",
+    "AT-048": "IMPLEMENTED",
+    "AT-051": "IMPLEMENTED",
+    "AT-052": "IMPLEMENTED",
+    "AT-053": "IMPLEMENTED",
+    "AT-072": "IMPLEMENTED",
+    "AT-073": "IMPLEMENTED",
+    "AT-076": "IMPLEMENTED",
+    "AT-077": "IMPLEMENTED",
     "AT-030": "IMPLEMENTED",
     "AT-031": "IMPLEMENTED",
     "AT-059": "IMPLEMENTED",

@@ -80,6 +80,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
   let inventory: Inventory;
   let manifest: PolicyManifest;
   let wpV5R001PolicyOverlay: Pick<PolicyManifest, 'table_count' | 'required_tenant_scoped_count' | 'policy_entries'>;
+  let wpV506PolicyOverlay: Pick<PolicyManifest, 'table_count' | 'required_tenant_scoped_count' | 'policy_entries'>;
 
   beforeAll(async () => {
     if (!adminUrl || !migrationUrl || !appUrl) {
@@ -88,18 +89,21 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
     if (process.env.DATA_MODE !== 'test' || !databaseName.endsWith('_test')) {
       throw new Error('WP1.5 gate requires DATA_MODE=test and an isolated *_test database.');
     }
-    const [matrixText, inventoryText, manifestText, wpV5R001PolicyOverlayText] = await Promise.all([
+    const [matrixText, inventoryText, manifestText, wpV5R001PolicyOverlayText, wpV506PolicyOverlayText] = await Promise.all([
       readFile(path.join(root, 'evidence/phase1/tenant-table-policy-matrix.json'), 'utf8'),
       readFile(path.join(root, 'evidence/phase1/tenant-table-inventory.json'), 'utf8'),
       readFile(path.join(root, 'evidence/phase1/wp1.5-tenant-policy-manifest.json'), 'utf8'),
       readFile(path.join(root, 'evidence/phase1/wp-v5-04-r001-tenant-policy-overlay.json'), 'utf8'),
+      readFile(path.join(root, 'evidence/phase1/wp-v5-06-tenant-policy-overlay.json'), 'utf8'),
     ]);
     matrix = JSON.parse(matrixText) as Matrix;
     inventory = JSON.parse(inventoryText) as Inventory;
     manifest = JSON.parse(manifestText) as typeof manifest;
     wpV5R001PolicyOverlay = JSON.parse(wpV5R001PolicyOverlayText) as typeof wpV5R001PolicyOverlay;
+    wpV506PolicyOverlay = JSON.parse(wpV506PolicyOverlayText) as typeof wpV506PolicyOverlay;
     expect(manifest.table_count).toBe(manifest.policy_entries.length);
     expect(wpV5R001PolicyOverlay.table_count).toBe(wpV5R001PolicyOverlay.policy_entries.length);
+    expect(wpV506PolicyOverlay.table_count).toBe(wpV506PolicyOverlay.policy_entries.length);
 
     const appIdentity = await app.query<{ current_user: string; current_database: string; server_version_num: string }>(
       "SELECT current_user, current_database(), current_setting('server_version_num') AS server_version_num",
@@ -207,11 +211,11 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       ...(matrix.post_phase1_tables ?? []),
     ].map((row) => [row.table, row]));
     const tenantRows = [...policies.values()].filter((row) => row.classification === 'tenant_scoped');
-    const policyEntries = [...manifest.policy_entries, ...wpV5R001PolicyOverlay.policy_entries];
+    const policyEntries = [...manifest.policy_entries, ...wpV5R001PolicyOverlay.policy_entries, ...wpV506PolicyOverlay.policy_entries];
     const requiredTenantScopedCount = manifest.required_tenant_scoped_count
-      + wpV5R001PolicyOverlay.required_tenant_scoped_count;
+      + wpV5R001PolicyOverlay.required_tenant_scoped_count + wpV506PolicyOverlay.required_tenant_scoped_count;
     expect(tenantRows).toHaveLength(requiredTenantScopedCount);
-    expect(manifest.table_count + wpV5R001PolicyOverlay.table_count).toBe(tenantRows.length);
+    expect(manifest.table_count + wpV5R001PolicyOverlay.table_count + wpV506PolicyOverlay.table_count).toBe(tenantRows.length);
     expect(requiredTenantScopedCount).toBe(tenantRows.length);
     expect(tenantPolicyTableSetErrors(
       tenantRows.map((row) => row.table),
@@ -515,6 +519,7 @@ describe('WP1.5 actual restricted-role tenant isolation', () => {
       'symphony.provision_cooperative_onboarding_tenant(uuid, uuid, uuid)',
       'symphony.record_project_observation(uuid, uuid, uuid, text, uuid, uuid, jsonb, jsonb)',
       'symphony.revoke_own_user_person_link(uuid)',
+      'symphony.validate_input_application_capture()',
     ].sort());
     expect(functions.rows.some((row) => row.public_execute)).toBe(false);
     const defaultPrivileges = await admin.query("SELECT 1 FROM pg_default_acl d JOIN pg_roles r ON r.oid=d.defaclrole WHERE r.rolname IN ('symphony_app','symphony_outbox_writer') LIMIT 1");

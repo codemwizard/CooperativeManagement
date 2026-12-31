@@ -28,9 +28,17 @@ Compliance catalogue/obligations/actions, procurement, inventory, assets, produc
 
 ## 4. Acceptance coverage
 
-`AT-048`, `AT-047`, `AT-072`, `AT-073`, `AT-053`, `AT-013`, `AT-033`, `AT-076`, `AT-074`, `AT-051`, `AT-077`, `AT-052`, `AT-009`, `AT-012`, `AT-061` (funding/finance slice)
+**Primary inventory scenarios:** `AT-013`, `AT-048`, `AT-051`, `AT-052`, `AT-053`, `AT-072`, `AT-073`, `AT-076`, `AT-077`.
+
+**Supporting scenarios owned elsewhere:** `AT-047` (WP-V5-01/B02), `AT-009`, `AT-012`, and `AT-033` (WP-V5-03/C06), and `AT-074` (WP-V5-07/X01). WP-V5-06 does not take primary ownership of these scenarios.
+
+**Cross-WP composite:** `AT-061` remains WP-V5-02/C02 primary. WP-V5-06's funding/finance contribution is a downstream slice; it is not a separate WP-V5-06 inventory scenario and the parent cannot pass until all slices are integrated.
+
+**Carry-forward scope:** `AT-077` is in this WP's primary scope. The two deferred stakeholder comparison carry-forwards are outside the current pilot acceptance set and remain absent from the active inventory; either can enter acceptance only after a recorded scope decision.
 
 ## 5. Design contracts and implementation constraints
+
+The deferred stakeholder comparison carry-forwards are AT-089 (reusable requirement-to-evidence mapping) and AT-090 (buyer instruction and production/quality comparison). They are not current WP-V5-06 pilot acceptance scenarios. Preserve their existing routing and do not add them to the start-gate manifest without a recorded scope disposition.
 
 | PRS ID | SDD design location | Owning component | Persistence | Commands/events | API contract | Acceptance |
 | --- | --- | --- | --- | --- | --- | --- |

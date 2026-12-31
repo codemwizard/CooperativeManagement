@@ -314,7 +314,7 @@ export function validateTenantTableInventory(inventory, migrationTexts) {
     // Resolve migrations that apply RLS through EXECUTE format over a declared
     // table array, so policy accounting includes those tables as well.
     const v5PostPhase1Tables = new Set(entries
-      .filter((entry) => /^WP-V5-05 migration\b/.test(entry.origin ?? ''))
+      .filter((entry) => /^WP-V5-0[5-6] migration\b/.test(entry.origin ?? ''))
       .map((entry) => entry.table));
     for (const match of source.matchAll(/FOREACH\s+[a-z_][a-z0-9_]*\s+IN\s+ARRAY\s+ARRAY\s*\[([\s\S]*?)\]\s+LOOP([\s\S]*?)END\s+LOOP/gi)) {
       const loopTables = [...match[1].matchAll(/'([a-z_][a-z0-9_]*)'/gi)]

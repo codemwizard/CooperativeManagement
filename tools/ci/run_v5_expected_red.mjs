@@ -41,6 +41,8 @@ if (suppliedManifestPath) {
 }
 assert.equal(manifest.status, 'READY_FOR_EXPECTED_RED', `${wpId} manifest is not ready for expected-red execution.`);
 assert.ok(manifest.expected_red.test_only_runner, 'Manifest does not name a test-only expected-red runner.');
+assert.notEqual(manifest.expected_red.invalidated_by_implementation, true,
+  `${wpId} expected-red baseline was invalidated by implementation and must not be rerun as an expected-red gate.`);
 await verifyDevelopmentEvidenceStore();
 
 function candidateIdentity(reentryManifest) {

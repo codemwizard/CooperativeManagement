@@ -1,0 +1,537 @@
+{
+  "version": 1,
+  "status": "migration-derived WP-V5-06 policy overlay; awaiting isolated PostgreSQL effective-policy verification",
+  "source": "WP-V5-06 migrations 0105-0115 and 0118. Additive to the frozen WP1.5 policy manifest and WP-V5-04 R001/WP-V5-05 overlay.",
+  "table_count": 44,
+  "required_tenant_scoped_count": 44,
+  "policy_entries": [
+    {
+      "table": "asset_lifecycle_events",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "assets",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "business_plan_assumptions",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "business_plan_versions",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "buyer_profiles",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "cashbook_accounts",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "cashbook_entries",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "cashbook_reconciliations",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "delivery_acceptances",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "equipment_assessments",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "equipment_financiers",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "equipment_lifecycle_events",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "equipment_purchases",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "equipment_quotations",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "equipment_suppliers",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "goods_receipt_lines",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "goods_receipts",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "input_application_reversals",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "input_applications",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "inventory_events",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "inventory_items",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "inventory_ledger_entries",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "inventory_lot_input_applications",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "inventory_lots",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "inventory_process_events",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "member_input_issues",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "payment_evidence",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "plan_variance_sources",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "plan_variances",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "product_specifications",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "production_cycles",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "project_budget_lines",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "project_budgets",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "project_financial_actuals",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "project_financial_obligations",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "purchase_order_lines",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "purchase_orders",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "requirement_applicability_evaluations",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "requirement_applicability_rules",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "requirement_catalogue_entries",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "sales_invoices",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "sales_orders",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "sensitivity_scenario_runs",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    },
+    {
+      "table": "supplier_invoices",
+      "parent_tables": [
+        "tenants"
+      ],
+      "tenant_resolution_sql": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "missing_parent_behavior": "Missing or empty tenant context denies the row; tenant foreign keys reject missing tenant references.",
+      "cross_tenant_parent_behavior": "The direct tenant predicate scopes reads and writes; composite tenant foreign keys constrain linked project, actor and parent references where declared.",
+      "insert_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_using": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')",
+      "update_with_check": "tenant_id::text=NULLIF(current_setting('app.tenant_id',true),'')"
+    }
+  ]
+}

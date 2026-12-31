@@ -39,6 +39,24 @@ import { PostgresGovernanceRepository } from './governance-repository.js';
 import { createGovernanceRoutes } from './routes/governance.js';
 import { PostgresAudioWorkflowRepository } from './audio-workflow-repository.js';
 import { createAudioWorkflowRoutes } from './routes/audio-workflows.js';
+import { createProcurementRoutes } from './routes/procurement.js';
+import { PostgresProcurementRepository } from './procurement-repository.js';
+import { createAssetRoutes } from './routes/assets.js';
+import { PostgresAssetRepository } from './asset-repository.js';
+import { createCashbookRoutes } from './routes/cashbook.js';
+import { PostgresCashbookRepository } from './cashbook-repository.js';
+import { createProjectFinanceRoutes } from './routes/project-finance.js';
+import { PostgresProjectFinanceRepository } from './project-finance-repository.js';
+import { createRequirementCatalogueRoutes } from './routes/requirement-catalogue.js';
+import { PostgresRequirementCatalogueRepository } from './requirement-catalogue-repository.js';
+import { createBuyerSalesRoutes } from './routes/buyer-sales.js';
+import { PostgresBuyerSalesRepository } from './buyer-sales-repository.js';
+import { createEquipmentLifecycleRoutes } from './routes/equipment-lifecycle.js';
+import { PostgresEquipmentLifecycleRepository } from './equipment-lifecycle-repository.js';
+import { createBusinessPlanRoutes } from './routes/business-plans.js';
+import { PostgresBusinessPlanRepository } from './business-plan-repository.js';
+import { createInventoryGenealogyRoutes } from './routes/inventory-genealogy.js';
+import { PostgresInventoryGenealogyRepository } from './inventory-genealogy-repository.js';
 
 /** The runtime profile is checked before Fastify opens the listener. */
 export async function startApi(environment: NodeJS.ProcessEnv = process.env): Promise<void> {
@@ -100,6 +118,15 @@ export async function startApi(environment: NodeJS.ProcessEnv = process.env): Pr
         configurationState:environment['AUDIO_PROVIDER_APPROVED']==='true'?'provider_approved':'provider_unselected',
         async process(){throw new Error('No approved audio provider adapter is configured.');},
       })),
+      procurement: createProcurementRoutes(new PostgresProcurementRepository(pool)),
+      assets: createAssetRoutes(new PostgresAssetRepository(pool)),
+      cashbook: createCashbookRoutes(new PostgresCashbookRepository(pool)),
+      projectFinance: createProjectFinanceRoutes(new PostgresProjectFinanceRepository(pool)),
+      requirementCatalogue: createRequirementCatalogueRoutes(new PostgresRequirementCatalogueRepository(pool)),
+      buyerSales: createBuyerSalesRoutes(new PostgresBuyerSalesRepository(pool)),
+      equipmentLifecycle: createEquipmentLifecycleRoutes(new PostgresEquipmentLifecycleRepository(pool)),
+      businessPlans: createBusinessPlanRoutes(new PostgresBusinessPlanRepository(pool)),
+      inventoryGenealogy: createInventoryGenealogyRoutes(new PostgresInventoryGenealogyRepository(pool)),
       commandsEnabled: commandApiEnabled,
       workspace: createWorkspaceContextRoutes(workspaceContext, verifiedFindings),
       privacy: privacyRoutes,

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "source": "Current tenant-policy baseline plus WP-V5-04 R001 migrations 0096-0099; WP1.5 frozen policy manifest is preserved and the R001 overlay is recorded separately.; WP-V5-05 migration 0101 governance tables; WP-V5-05 migration 0102 signing mandate tables; WP-V5-05 migration 0103 beneficial-owner tables; WP-V5-05 migration 0104 audio processing tables",
+  "source": "Current tenant-policy baseline plus WP-V5-04 R001 migrations 0096-0099; WP1.5 frozen policy manifest is preserved and the R001 overlay is recorded separately.; WP-V5-05 migration 0101 governance tables; WP-V5-05 migration 0102 signing mandate tables; WP-V5-05 migration 0103 beneficial-owner tables; WP-V5-05 migration 0104 audio processing tables; WP-V5-06 migrations 0105-0115 and 0118 tenant-scoped operational tables; WP-V5-06 migrations 0105-0115 and 0118 tenant-scoped operational tables; WP-V5-06 migrations 0105-0115 and 0118 tenant-scoped operational tables",
   "owner_decision": "D-03 strict tenant RLS and restricted role approved by explicit user direction 2026-11-07",
   "roles": {
     "application": "symphony_app (provisioned on local symphony_phase1_test; original 55-table WP1.5 matrix and ephemeral CI bootstrap/finalizer verified in CI run 43683206104 on candidate d7fbf5851b11b07b65bde36f062db7b21f487947; WP2.2 migration 0016 adds six physical tables and has separate candidate-bound app-role evidence)",
@@ -1425,6 +1425,42 @@
   },
   "post_phase1_tables": [
     {
+      "table": "asset_lifecycle_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0106; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "assets",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0106; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
       "table": "audio_processing_jobs",
       "classification": "tenant_scoped",
       "scope_basis": "Tenant-scoped server-side processing jobs preserve provider/model/version configuration and lifecycle state.",
@@ -1442,6 +1478,114 @@
       "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
       "access_policy": "Audio originals and transcript versions are immutable; processing job lifecycle can only update its declared state columns; tenant scope is enforced by RLS and explicit predicates.",
       "status": "WP-V5-05 migration 0104; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "business_plan_assumptions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0114; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "business_plan_versions",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0114; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "buyer_profiles",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0112; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "cashbook_accounts",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0109; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "cashbook_entries",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0109; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "cashbook_reconciliations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0109; verify in WP-V5-06 full database and app-role gates."
     },
     {
       "table": "company_beneficial_owner_access_events",
@@ -1534,6 +1678,132 @@
       "status": "WP-V5-05 migration 0102; verify in WP-V5-05 full database and app-role gates."
     },
     {
+      "table": "delivery_acceptances",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0112; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "equipment_assessments",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0113; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "equipment_financiers",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0113; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "equipment_lifecycle_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0113; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "equipment_purchases",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0113; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "equipment_quotations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0113; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "equipment_suppliers",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0113; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
       "table": "evidence_acquisition_chunks",
       "classification": "tenant_scoped",
       "scope_basis": "Chunk bytes and integrity metadata are tenant-scoped through the acquisition session.",
@@ -1624,6 +1894,42 @@
       "status": "WP-V5-04 R001 migrations 0096-0099; verified by real PostgreSQL restricted-app-role integration and full database gates on the R001 candidate."
     },
     {
+      "table": "goods_receipt_lines",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0105; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "goods_receipts",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0105; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
       "table": "governance_candidate_decisions",
       "classification": "tenant_scoped",
       "scope_basis": "Candidate governance decisions bind to exact audio and transcript versions and remain proposals until separate approval.",
@@ -1696,6 +2002,150 @@
       "status": "WP-V5-05 migration 0101; verify in the WP-V5-05 full database and app-role gates."
     },
     {
+      "table": "input_application_reversals",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0118; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "input_applications",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0115; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "inventory_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0115; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "inventory_items",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0115; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "inventory_ledger_entries",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0115; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "inventory_lot_input_applications",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0115; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "inventory_lots",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0115; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "inventory_process_events",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0115; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
       "table": "meeting_audio_records",
       "classification": "tenant_scoped",
       "scope_basis": "Immutable meeting audio source records bind original object digest, format, offline capture state, enterprise, and actor.",
@@ -1712,6 +2162,348 @@
       "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
       "access_policy": "Audio originals and transcript versions are immutable; processing job lifecycle can only update its declared state columns; tenant scope is enforced by RLS and explicit predicates.",
       "status": "WP-V5-05 migration 0104; verify in WP-V5-05 full database and app-role gates."
+    },
+    {
+      "table": "member_input_issues",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0115; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "payment_evidence",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0112; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "plan_variance_sources",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0114; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "plan_variances",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0114; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "product_specifications",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0112; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "production_cycles",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0115; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "project_budget_lines",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0110; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "project_budgets",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0110; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "project_financial_actuals",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0110; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "project_financial_obligations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0110; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "purchase_order_lines",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0105; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "purchase_orders",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0105; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "requirement_applicability_evaluations",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0111; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "requirement_applicability_rules",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0111; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "requirement_catalogue_entries",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0111; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "sales_invoices",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0112; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "sales_orders",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0112; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "sensitivity_scenario_runs",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0114; verify in WP-V5-06 full database and app-role gates."
+    },
+    {
+      "table": "supplier_invoices",
+      "classification": "tenant_scoped",
+      "scope_basis": "Direct tenant_id; composite tenant-scoped foreign keys bind linked records to the same tenant.",
+      "scope_resolution": "Restrictive row-level policy requires tenant_id to equal transaction-local app.tenant_id; migration forces RLS.",
+      "ordinary_runtime_role": "symphony_app",
+      "permitted_sql_operations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "delete_grant": false,
+      "required_rls": "ENABLE+FORCE",
+      "current_rls_enabled_and_forced": true,
+      "explicit_tenant_predicate": true,
+      "tenant_context": "SET LOCAL app.tenant_id only from authenticated server context; never accept client-provided setting.",
+      "access_policy": "Runtime SELECT and INSERT only; UPDATE, DELETE, TRUNCATE, REFERENCES, and TRIGGER are revoked from symphony_app and PUBLIC. Append-only history is enforced by migration triggers where specified.",
+      "status": "WP-V5-06 migration 0105; verify in WP-V5-06 full database and app-role gates."
     },
     {
       "table": "transcript_review_events",

@@ -366,7 +366,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+      ],
       "tags": [
         "AT-013",
         "FR-PRJ-005",
@@ -374,8 +376,8 @@
         "FR-EXT-007"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-014",
@@ -1295,7 +1297,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/p01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+      ],
       "tags": [
         "AT-048",
         "FR-CMP-001",
@@ -1307,8 +1311,8 @@
         "FR-CMP-007"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-049",
@@ -1375,15 +1379,17 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/o01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+      ],
       "tags": [
         "AT-051",
         "FR-OPS-001",
         "FR-OPS-002"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-052",
@@ -1398,15 +1404,17 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/o01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+      ],
       "tags": [
         "AT-052",
         "FR-OPS-005",
         "FR-OPS-006"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-053",
@@ -1421,15 +1429,17 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+      ],
       "tags": [
         "AT-053",
         "FR-FIN-001",
         "FR-FIN-003"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-054",
@@ -1927,7 +1937,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+      ],
       "tags": [
         "AT-072",
         "FR-EXT-001",
@@ -1935,8 +1947,8 @@
         "FR-FIN-002"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-073",
@@ -1952,7 +1964,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/o01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+      ],
       "tags": [
         "AT-073",
         "FR-EXT-003",
@@ -1960,8 +1974,8 @@
         "FR-OPS-006"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-074",
@@ -2030,7 +2044,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/f01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+      ],
       "tags": [
         "AT-076",
         "FR-FIN-004",
@@ -2039,8 +2055,8 @@
         "FR-FIN-007"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-077",
@@ -2057,7 +2073,9 @@
       "feature_paths": [
         "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/features/o01_acceptance.feature"
       ],
-      "step_definition_paths": [],
+      "step_definition_paths": [
+        "SYMPHONY_V5-Implementation-Plan/Implementation/V5/qa/step-definitions/wp-v5-06-workflows.steps.ts"
+      ],
       "tags": [
         "AT-077",
         "FR-OPS-003",
@@ -2066,8 +2084,8 @@
         "FR-OPS-009"
       ],
       "runner_profile": "v5-wp-06",
-      "implementation_state": "NOT_IMPLEMENTED",
-      "test_readiness": "NOT_EXECUTABLE"
+      "implementation_state": "IMPLEMENTED",
+      "test_readiness": "EXECUTABLE"
     },
     {
       "scenario_id": "AT-078",
