@@ -19,6 +19,8 @@ import { createBuyerSalesRoutes } from '../../../../../apps/api/src/routes/buyer
 import { PostgresBuyerSalesRepository } from '../../../../../apps/api/src/buyer-sales-repository.js';
 import { createEquipmentLifecycleRoutes } from '../../../../../apps/api/src/routes/equipment-lifecycle.js';
 import { PostgresEquipmentLifecycleRepository } from '../../../../../apps/api/src/equipment-lifecycle-repository.js';
+import { createBusinessPlanRoutes } from '../../../../../apps/api/src/routes/business-plans.js';
+import { PostgresBusinessPlanRepository } from '../../../../../apps/api/src/business-plan-repository.js';
 
 interface Wp06World extends World {
   admin?: pg.Pool;
@@ -59,12 +61,17 @@ interface Wp06World extends World {
   buyerRecordIds?:string[];
   equipmentResponses?:Array<{statusCode:number;body:string}>;
   equipmentIds?:string[];
+  planProjectId?:string;
+  planVersionIds?:string[];
+  planScenarioResponses?:Array<{statusCode:number;body:string}>;
+  planVarianceResponse?:{statusCode:number;body:string};
+  planActualId?:string;
 }
 
 class V5Wp06World extends World implements Wp06World {}
 setWorldConstructor(V5Wp06World);
 
-Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 or @AT-073' }, async function (this: Wp06World) {
+Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 or @AT-073 or @AT-076' }, async function (this: Wp06World) {
   const adminUrl = process.env['PHASE1_TEST_ADMIN_DATABASE_URL'];
   const appUrl = process.env['PHASE1_TEST_APP_DATABASE_URL'];
   assert.ok(adminUrl && appUrl, 'AT-051 requires isolated PostgreSQL administrator and application URLs.');
@@ -93,6 +100,7 @@ Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 o
       requirementCatalogue: createRequirementCatalogueRoutes(new PostgresRequirementCatalogueRepository(appPool)),
       buyerSales: createBuyerSalesRoutes(new PostgresBuyerSalesRepository(appPool)),
       equipmentLifecycle: createEquipmentLifecycleRoutes(new PostgresEquipmentLifecycleRepository(appPool)),
+      businessPlans: createBusinessPlanRoutes(new PostgresBusinessPlanRepository(appPool)),
       sites: createSiteRoutes(new PostgresSiteRepository(appPool)),
       authorize: async (request) => {
         request.authSession = { tenantId: request.headers['x-wp506-tenant'], userId: request.headers['x-wp506-actor'], sessionId: 'synthetic-wp-v5-06' } as never;
@@ -103,7 +111,7 @@ Before({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 o
   await this.api.ready();
 });
 
-After({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 or @AT-073' }, async function (this: Wp06World) {
+After({ tags: '@AT-013 or @AT-048 or @AT-051 or @AT-052 or @AT-053 or @AT-072 or @AT-073 or @AT-076' }, async function (this: Wp06World) {
   await this.api?.close();
   await Promise.all([this.admin?.end(), this.app?.end()]);
 });
@@ -355,9 +363,32 @@ Then(/^supplier and financier identities\/terms remain distinct$/, async functio
   const refs=await this.admin.query<{count:string}>('SELECT count(*)::text AS count FROM symphony.buyer_profiles WHERE tenant_id=$1::uuid AND buyer_reference=$2',[this.tenantId,supplier?.reference]);assert.equal(refs.rows[0]?.count,'0','AT-073: supplier registration does not create buyer/off-taker authority.');
   const events=await this.admin.query<{event_type:string}>('SELECT event_type FROM symphony.domain_events WHERE tenant_id=$1::uuid AND aggregate_id=ANY($2::uuid[])',[this.tenantId,this.equipmentIds]);assert.equal(events.rowCount,9);assert.deepEqual(new Set(events.rows.map((row)=>row.event_type)),new Set(['SupplierProfile.Recorded','FinancierProfile.Recorded','SupplierAssessment.Recorded','SupplierQuotation.Recorded','EquipmentPurchase.Recorded','Equipment.DeliveredRecorded','Equipment.InstalledRecorded','Equipment.CommissionedRecorded','Equipment.ServiceRecorded']));
 });
-Given('a baseline business plan linked to project actuals and versioned assumptions', function () {});
-When('yield, price, cost, timing or loss assumptions change', function () {});
-Then('a new plan version and reproducible sensitivity scenario are created and actual-versus-plan variance is traceable', function () { assert.fail('AT-076: business plan versioning and sensitivity behavior is not implemented'); });
+Given('a baseline business plan linked to project actuals and versioned assumptions', async function (this: Wp06World) {
+  assert.ok(this.api&&this.admin&&this.tenantId&&this.actorId);const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};
+  const organizationId=randomUUID(),enterpriseId=randomUUID(),projectId=randomUUID();this.planProjectId=projectId;
+  await this.admin.query("INSERT INTO symphony.organizations(id,tenant_id,name,status,organization_kind) VALUES($1,$2,'Synthetic business-plan cooperative','active','cooperative')",[organizationId,this.tenantId]);
+  await this.admin.query("INSERT INTO symphony.enterprise_profiles(id,tenant_id,legal_form,legal_person,competent_registrar,registration_evidence_ref) VALUES($1,$2,'cooperative',true,'Synthetic Registrar',$3)",[enterpriseId,this.tenantId,`SYN-PLAN-${enterpriseId}`]);
+  await this.admin.query(`INSERT INTO symphony.projects(id,tenant_id,organization_id,owner_profile_id,owner_kind,owner_enterprise_profile_id,created_by_actor_id) VALUES($1,$2,$3,$4,'cooperative',$4,$5)`,[projectId,this.tenantId,organizationId,enterpriseId,this.actorId]);
+  const account=await this.api.inject({method:'POST',url:'/finance/cashbook/accounts',headers,payload:{accountReference:`synthetic-plan-account-${this.tenantId}`,currency:'ZMW'}});assert.equal(account.statusCode,201);
+  const actual=await this.api.inject({method:'POST',url:`/projects/${projectId}/actuals`,headers,payload:{cashbookAccountId:account.json<{id:string}>().id,actualReference:`synthetic-plan-actual-${this.tenantId}`,amount:'400.00',currency:'ZMW',occurredAt:new Date().toISOString()}});assert.equal(actual.statusCode,201);this.planActualId=actual.json<{id:string}>().id;
+  const assumptions=[{assumptionKey:'yield',numericValue:'1000.000',unit:'kg',sourceReference:'SYN-PLAN-YIELD-BASE'},{assumptionKey:'price',numericValue:'2.00',unit:'ZMW/kg',sourceReference:'SYN-PLAN-PRICE-BASE'},{assumptionKey:'cost',numericValue:'300.00',unit:'ZMW',sourceReference:'SYN-PLAN-COST-BASE'},{assumptionKey:'timing',numericValue:'120',unit:'days',sourceReference:'SYN-PLAN-TIMING-BASE'},{assumptionKey:'loss',numericValue:'10.00',unit:'percent',sourceReference:'SYN-PLAN-LOSS-BASE'}];
+  const plan=await this.api.inject({method:'POST',url:'/business-plans/versions',headers,payload:{projectId,planKey:'synthetic-maize-2026',planPeriod:'2026-season',currency:'ZMW',assumptions}});assert.equal(plan.statusCode,201);this.planVersionIds=[plan.json<{id:string}>().id];
+});
+When('yield, price, cost, timing or loss assumptions change', async function (this: Wp06World) {
+  assert.ok(this.api&&this.tenantId&&this.actorId&&this.planProjectId&&this.planVersionIds);const headers={origin:'http://localhost','x-wp506-tenant':this.tenantId,'x-wp506-actor':this.actorId};const previous=this.planVersionIds[0]!;
+  const assumptions=[{assumptionKey:'yield',numericValue:'1200.000',unit:'kg',sourceReference:'SYN-PLAN-YIELD-REV1'},{assumptionKey:'price',numericValue:'2.25',unit:'ZMW/kg',sourceReference:'SYN-PLAN-PRICE-REV1'},{assumptionKey:'cost',numericValue:'350.00',unit:'ZMW',sourceReference:'SYN-PLAN-COST-REV1'},{assumptionKey:'timing',numericValue:'105',unit:'days',sourceReference:'SYN-PLAN-TIMING-REV1'},{assumptionKey:'loss',numericValue:'8.00',unit:'percent',sourceReference:'SYN-PLAN-LOSS-REV1'}];
+  const next=await this.api.inject({method:'POST',url:'/business-plans/versions',headers,payload:{projectId:this.planProjectId,planKey:'synthetic-maize-2026',planPeriod:'2026-season',currency:'ZMW',basedOnVersionId:previous,assumptions}});assert.equal(next.statusCode,201);const nextVersion=next.json<{id:string;version:number}>();assert.equal(nextVersion.version,2);this.planVersionIds.push(nextVersion.id);
+  const overrides=[{assumptionKey:'yield',numericValue:'1300.000'},{assumptionKey:'price',numericValue:'2.50'},{assumptionKey:'cost',numericValue:'400.00'},{assumptionKey:'timing',numericValue:'110'},{assumptionKey:'loss',numericValue:'5.00'}];
+  const first=await this.api.inject({method:'POST',url:'/scenarios/sensitivity-runs',headers,payload:{businessPlanVersionId:nextVersion.id,scenarioReference:`synthetic-sensitivity-a-${this.tenantId}`,overrides}});const second=await this.api.inject({method:'POST',url:'/scenarios/sensitivity-runs',headers,payload:{businessPlanVersionId:nextVersion.id,scenarioReference:`synthetic-sensitivity-b-${this.tenantId}`,overrides}});this.planScenarioResponses=[first,second].map((response)=>({statusCode:response.statusCode,body:response.body}));
+  const variance=await this.api.inject({method:'POST',url:'/plan-variances',headers,payload:{businessPlanVersionId:nextVersion.id}});this.planVarianceResponse={statusCode:variance.statusCode,body:variance.body};
+});
+Then('a new plan version and reproducible sensitivity scenario are created and actual-versus-plan variance is traceable', async function (this: Wp06World) {
+  assert.ok(this.admin&&this.tenantId&&this.planVersionIds&&this.planProjectId&&this.planActualId);assert.ok(this.planScenarioResponses?.every((response)=>response.statusCode===201));assert.equal(this.planVarianceResponse?.statusCode,201);
+  const first=JSON.parse(this.planScenarioResponses![0]!.body) as {result?:Record<string,unknown>;effectiveAssumptions?:Record<string,{numericValue?:string}>};const second=JSON.parse(this.planScenarioResponses![1]!.body) as {result?:Record<string,unknown>};assert.deepEqual(first.result,second.result,'AT-076: identical versioned assumptions and overrides must reproduce the same result.');assert.equal(first.result?.grossRevenue,'3087.50');assert.equal(first.result?.netRevenue,'2687.50');assert.equal(first.effectiveAssumptions?.timing?.numericValue,'110');
+  const variance=JSON.parse(this.planVarianceResponse?.body??'{}') as {businessPlanVersionId?:string;projectId?:string;plannedCost?:string;actualCost?:string;varianceAmount?:string;sourceActualIds?:string[]};assert.equal(variance.businessPlanVersionId,this.planVersionIds[1]);assert.equal(variance.projectId,this.planProjectId);assert.equal(variance.plannedCost,'350.00');assert.equal(variance.actualCost,'400.00');assert.equal(variance.varianceAmount,'50.00');assert.deepEqual(variance.sourceActualIds,[this.planActualId]);
+  const history=await this.admin.query<{version:number;assumption_key:string;numeric_value:string}>('SELECT v.version,a.assumption_key,a.numeric_value::text FROM symphony.business_plan_versions v JOIN symphony.business_plan_assumptions a ON a.business_plan_version_id=v.id AND a.tenant_id=v.tenant_id WHERE v.tenant_id=$1::uuid AND v.id=ANY($2::uuid[]) ORDER BY v.version,a.assumption_key',[this.tenantId,this.planVersionIds]);assert.equal(history.rowCount,10);assert.ok(history.rows.some((row)=>row.version===1&&row.assumption_key==='yield'&&row.numeric_value==='1000.0000'));assert.ok(history.rows.some((row)=>row.version===2&&row.assumption_key==='yield'&&row.numeric_value==='1200.0000'));
+  const sources=await this.admin.query<{project_financial_actual_id:string}>('SELECT project_financial_actual_id FROM symphony.plan_variance_sources pvs JOIN symphony.plan_variances pv ON pv.id=pvs.plan_variance_id AND pv.tenant_id=pvs.tenant_id WHERE pv.tenant_id=$1::uuid AND pv.business_plan_version_id=$2::uuid',[this.tenantId,this.planVersionIds[1]]);assert.deepEqual(sources.rows.map((row)=>row.project_financial_actual_id),[this.planActualId]);
+});
 Given('stock receipts, member input issues and field activities across project sites', function () {});
 When('harvest, grading, drying, storage and delivery lots are recorded', function () {});
 Then(/^ledger movements, occurred\/recorded timestamps and source-area genealogy reconcile$/, function () { assert.fail('AT-077: input-to-harvest genealogy behavior is not implemented'); });
@@ -415,5 +446,7 @@ Then(/^assert supplier status does not imply buyer\/off-taker or lender authorit
   assert.ok(this.equipmentResponses?.length===9);const supplier=JSON.parse(this.equipmentResponses[0]!.body) as Record<string,unknown>;assert.equal(supplier.buyerAuthority,undefined);assert.equal(supplier.lenderAuthority,undefined);assert.equal(supplier.financierId,undefined);
   const financier=JSON.parse(this.equipmentResponses[1]!.body) as Record<string,unknown>;assert.equal(financier.buyerAuthority,undefined);assert.equal(financier.supplierId,undefined);
 });
-Then('assert prior plan versions and assumptions remain reproducible; no lender decision is inferred.', function () { assert.fail('AT-076: prior plan versions must remain reproducible without lender-decision inference'); });
+Then('assert prior plan versions and assumptions remain reproducible; no lender decision is inferred.', function (this: Wp06World) {
+  const output=JSON.stringify([...(this.planScenarioResponses??[]).map((response)=>JSON.parse(response.body)),JSON.parse(this.planVarianceResponse?.body??'{}')]);assert.doesNotMatch(output,/"(?:lenderDecision|creditScore|approvalPrediction)"\s*:/i,'AT-076: business-plan scenarios do not infer lending outcomes.');assert.doesNotMatch(output,/"(?:approved|rejected)"\s*:/i,'AT-076: forecast outputs do not become lender decisions.');
+});
 Then('assert stock cannot go negative unless an authorised adjustment policy permits it; no silent overwrite of late events.', function () { assert.fail('AT-077: stock and late-event corrections must follow controlled policy'); });
