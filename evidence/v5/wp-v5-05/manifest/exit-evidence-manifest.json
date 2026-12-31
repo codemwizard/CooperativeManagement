@@ -2,22 +2,28 @@
   "schema_version": 1,
   "work_package": "WP-V5-05",
   "record_type": "candidate_exit_evidence_manifest",
-  "review_state": "CANDIDATE_FROZEN_PENDING_EXACT_CANDIDATE_REVIEW_AND_HOSTED_CI",
+  "review_state": "CANDIDATE_FROZEN_PENDING_EXACT_CANDIDATE_REVIEW",
   "candidate": {
-    "full_sha": "120ac20e137d3ce065b9c472695e9d798230e7a8",
-    "tree_sha": "f1adc298b7e938a8f9667a6bfb4fea44bd4d5513",
+    "full_sha": "3c49c409985bef4a0f6e22b3f1e2853a50adf979",
+    "tree_sha": "406a55393346697ee3052f965efbfd3f037275ed",
     "branch": "feature/phase2/wp-v5-05-start-gate-remediation",
     "worktree_clean_at_freeze": false,
     "preserved_untracked_paths": [
       "Prototype-Remediation-Directive-v1.1/",
-      "Prototype-V5-Stakeholder-Competitor-Reconciled/",
-      "Web-design/",
-      "evidence/v5/wp-v5-05/review/review-record.md",
-      "evidence/v5/wp-v5-05/runtime-validation.md"
+      "Prototype-V5-Stakeholder-Competitor-Reconciled/"
     ],
-    "commit_message": "feat(v5): implement WP-V5-05 governance and audio",
-    "local_only": true,
-    "pushed": false
+    "commit_message": "fix(ci): select WP before evidence seeding",
+    "local_only": false,
+    "pushed": true,
+    "supersedes_local_candidate_sha": "120ac20e137d3ce065b9c472695e9d798230e7a8",
+    "remediation_commit_chain_oldest_first": [
+      "614f734ca0ec0232d658737b334719557f7aebf1",
+      "beeae7238e61d6260c2a3c273fa583e062d0c534",
+      "4742bc16d6770e24702257c205443d1528ad9800",
+      "4d175e885ae55f7c5f8f00c49b83942f8ebc209c",
+      "42d475513a7b7efc14af277bdbc9ee683483fdd9",
+      "3c49c409985bef4a0f6e22b3f1e2853a50adf979"
+    ]
   },
   "specification_baseline": {
     "brd": "v2.0 DRAFT under owner implementation authorization",
@@ -89,13 +95,82 @@
       "result": "PASS; 21 files passed, 1 skipped; 117 tests passed, 6 skipped"
     }
   ],
+  "local_checks_candidate_sha": "120ac20e137d3ce065b9c472695e9d798230e7a8",
   "hosted_ci": {
-    "status": "NOT_RUN",
-    "reason": "The candidate is local and has not been pushed; this agent is prohibited from pushing.",
-    "run_id": null,
-    "head_sha": null,
-    "durable_artifact_pointer": null
+    "status": "PASS",
+    "run_id": "52878360961",
+    "head_sha": "c67e94001005fb4973aff17b96c4de900331ee9c",
+    "tested_candidate_sha": "3c49c409985bef4a0f6e22b3f1e2853a50adf979",
+    "head_sha_binding_note": "The owner-provided GitHub feature-branch SHA is 3c49c409985bef4a0f6e22b3f1e2853a50adf979. CI artifact directory names and phase0-ci-evidence.json record c67e94001005fb4973aff17b96c4de900331ee9c as the workflow run head. Both identifiers are retained for independent verification of the run-to-candidate relationship.",
+    "artifact_root": "CI-Results/wp-v5-05_CI-Pass",
+    "v5_wp_start": "PASS: implementation path; accepted expected-red pointer retrieved and verified",
+    "bdd": {
+      "status": "PASS",
+      "passed_scenario_ids": ["AT-044", "AT-045", "AT-046", "AT-067", "AT-068", "AT-069", "AT-080"],
+      "passed_scenario_count": 7,
+      "passed_step_count": 42,
+      "skipped_scenarios": 0
+    },
+    "phase0": "PASS",
+    "phase1_regression": "PASS: all 15 ordered commands",
+    "expected_red_pointer": {
+      "object_key": "evidence/v5/wp-v5-05/expected-red/evidence-pointer.json",
+      "sha256": "980cf842ce309ca016752d68395b51c1076dea2d8592816eafca6f43e022b864",
+      "retrieved_and_verified": true
+    },
+    "github_run_url": "https://github.com/codemwizard/CooperativeManagement/actions/runs/52878360961",
+    "durable_artifact_pointer": "GitHub Actions artifact v5-wp-start-preflight-c67e94001005fb4973aff17b96c4de900331ee9c; local evidence mirror: CI-Results/wp-v5-05_CI-Pass/v5-wp-start-preflight-c67e94001005fb4973aff17b96c4de900331ee9c/wp-v5-05/expected-red/evidence-pointer.remote.json"
   },
+  "hosted_artifact_index": [
+    {
+      "name": "wp-start.raw.log",
+      "path": "CI-Results/wp-v5-05_CI-Pass/v5-wp-start-preflight-c67e94001005fb4973aff17b96c4de900331ee9c/wp-start.raw.log",
+      "bytes": 4005,
+      "sha256": "adb033daa9a3dffc4eb880e3ea8bebf609e35a8dc246331d2cf3a61f4be8b8de"
+    },
+    {
+      "name": "evidence-pointer.remote.json",
+      "path": "CI-Results/wp-v5-05_CI-Pass/v5-wp-start-preflight-c67e94001005fb4973aff17b96c4de900331ee9c/wp-v5-05/expected-red/evidence-pointer.remote.json",
+      "bytes": 1104,
+      "sha256": "980cf842ce309ca016752d68395b51c1076dea2d8592816eafca6f43e022b864"
+    },
+    {
+      "name": "cucumber-report.json",
+      "path": "CI-Results/wp-v5-05_CI-Pass/v5-wp-start-preflight-c67e94001005fb4973aff17b96c4de900331ee9c/bdd/WP-V5-05/cucumber-report.json",
+      "bytes": 22370,
+      "sha256": "372b83b899d28d36d1d3a03f8e2fc68ab99cc0a9a25b9230b8ae78eafa521753"
+    },
+    {
+      "name": "execution-accounting.json",
+      "path": "CI-Results/wp-v5-05_CI-Pass/v5-wp-start-preflight-c67e94001005fb4973aff17b96c4de900331ee9c/bdd/WP-V5-05/execution-accounting.json",
+      "bytes": 300,
+      "sha256": "62b6fdc94045330850727a8488db684235138d388455b6cc535fe3fce0a6e919"
+    },
+    {
+      "name": "phase0-ci-evidence.json",
+      "path": "CI-Results/wp-v5-05_CI-Pass/phase0-evidence-c67e94001005fb4973aff17b96c4de900331ee9c/phase0-ci-evidence.json",
+      "bytes": 390,
+      "sha256": "01f5ce7ff1f96b895a739d71e4c92cb4028ec9767e6c7c6547552c9c7fa49457"
+    },
+    {
+      "name": "phase1-api.json",
+      "path": "CI-Results/wp-v5-05_CI-Pass/phase1-regression-c67e94001005fb4973aff17b96c4de900331ee9c/phase1-api.json",
+      "bytes": 612,
+      "sha256": "e4f7efe8683ba3ee23a4a0e7532b5df851d2514b128e6aea598f87c9acbb376f"
+    },
+    {
+      "name": "phase1-typecheck.json",
+      "path": "CI-Results/wp-v5-05_CI-Pass/phase1-regression-c67e94001005fb4973aff17b96c4de900331ee9c/phase1-typecheck.json",
+      "bytes": 622,
+      "sha256": "295d8587bfc7555fc2fd0e848049bc3958b1d1dc901aa0151481a00bf83c4b81"
+    },
+    {
+      "name": "phase1-e2e.json",
+      "path": "CI-Results/wp-v5-05_CI-Pass/phase1-regression-c67e94001005fb4973aff17b96c4de900331ee9c/phase1-e2e.json",
+      "bytes": 612,
+      "sha256": "34a059cbfa3472899531f7a662f3b69053d611a67f45ddde02a5a197b6e39366"
+    }
+  ],
   "independent_review": {
     "existing_record": "evidence/v5/wp-v5-05/review/review-record.md",
     "reviewer_recommendation": "Proceed to Candidate Freeze & Owner Exit Decision",

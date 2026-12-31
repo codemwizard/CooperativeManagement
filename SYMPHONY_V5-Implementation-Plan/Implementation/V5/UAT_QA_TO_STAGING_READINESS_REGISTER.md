@@ -8,7 +8,7 @@ This register tracks persistent environment setup and promotion evidence. It doe
 
 ## Current CI prerequisite
 
-The WP-V5 CI job now starts an ephemeral SeaweedFS S3 service with test-only credentials, checks the bucket, and seeds its accepted expected-red snapshot after manifest/hash validation. Hosted rerun remains pending. This service is scoped to one GitHub Actions job and is not a UAT, QA or Staging object store. See [WP-V5-05 runtime validation](../../../evidence/v5/wp-v5-05/runtime-validation.md).
+The WP-V5 CI job starts an ephemeral SeaweedFS S3 service with test-only credentials, checks the bucket, and seeds its accepted expected-red snapshot after manifest/hash validation. WP-V5-05 passed hosted run `52878360961`; its service remains scoped to one GitHub Actions job and is not a UAT, QA or Staging object store. See [WP-V5-05 runtime validation](../../../evidence/v5/wp-v5-05/runtime-validation.md).
 
 ## Known effects from remediation
 

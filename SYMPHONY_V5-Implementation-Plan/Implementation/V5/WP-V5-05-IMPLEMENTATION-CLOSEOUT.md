@@ -1,10 +1,10 @@
 # WP-V5-05 implementation closeout status
 
-**Lifecycle:** original implementation candidate frozen; hosted CI exposed an evidence-store environment gap. A follow-up CI correction is in progress and has not yet been frozen as a new candidate. Formal development exit remains pending.
+**Lifecycle:** hosted CI passed on feature candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979` in run `52878360961`. Exact-candidate independent review and the Product Owner exit decision remain pending.
 
-**Candidate:** `120ac20e137d3ce065b9c472695e9d798230e7a8`
-**Tree:** `f1adc298b7e938a8f9667a6bfb4fea44bd4d5513`
-**Branch:** `feature/phase2/wp-v5-05-start-gate-remediation` (candidate and closeout records are local; no push)
+**Candidate:** `3c49c409985bef4a0f6e22b3f1e2853a50adf979`
+**Tree:** `406a55393346697ee3052f965efbfd3f037275ed`
+**Branch:** `feature/phase2/wp-v5-05-start-gate-remediation` (candidate SHA supplied from GitHub; no push was performed by this agent)
 
 ## Candidate validation
 
@@ -18,7 +18,7 @@
 
 The existing independent review recommends candidate freeze, but its record identifies the reviewed state as an uncommitted working tree and does not name this candidate SHA. That review record is preserved unchanged. An independent reviewer must inspect this exact candidate and update the review through their own process.
 
-Hosted CI first failed AT-067/AT-068 on candidate `b3e4a26cff3ad5bec4a3d02abbdf73b6a0a88f2f` because the job lacked an S3-compatible store. The follow-up at `CI-Results/wp-v5-05-CI-Fail-3` reached SeaweedFS but failed to retrieve the accepted expected-red pointer from the fresh bucket. The workflow now seeds the manifest-verified snapshot and performs read-after-write checks before start-gate evaluation. The next artifact, `CI-Results/wp-v5-05_SeaweedFS-Fail`, stopped at TypeScript compilation because the new seeder module lacked a declaration (`TS7016`); an adjacent `.d.mts` declaration fixes that local typecheck failure. `CI-Results/wp-v5-05-CI-Fail-5` then failed the Phase 1 API regression because WP5.3 teardown checked for PostgreSQL connections immediately after pool shutdown. Teardown now waits briefly for graceful session closure; the full local API suite passes and persistent connections still fail the test without being terminated. A hosted rerun on the corrected candidate is pending. The owner exit decision remains pending, and WP-V5-06 remains held. This record does not change the accepted AT-080 pre-implementation expected-red evidence.
+Hosted run `52878360961` passed the WP-V5-05 implementation path: the start gate verified the accepted expected-red pointer, all seven primary scenarios passed (42/42 steps), and Phase 0 plus all 15 Phase 1 regression commands passed. Earlier failures and fixes are retained in the runtime validation record. The local candidate is `3c49c409985bef4a0f6e22b3f1e2853a50adf979`; CI artifact metadata records workflow head `c67e94001005fb4973aff17b96c4de900331ee9c`, both recorded in the exit evidence manifest for independent verification. Exact-candidate independent review and the owner exit decision remain pending; WP-V5-06 remains held. The passing implementation run does not change the accepted AT-080 pre-implementation expected-red evidence.
 
 Persistent UAT/QA and staging evidence-store setup is tracked separately in the [UAT/QA-to-Staging Readiness Register](UAT_QA_TO_STAGING_READINESS_REGISTER.md). No staging bucket is provisioned by the CI remediation.
 

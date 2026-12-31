@@ -1,6 +1,6 @@
 # WP-V5-05 runtime implementation validation
 
-Status: original implementation candidate `120ac20e137d3ce065b9c472695e9d798230e7a8` (tree `f1adc298b7e938a8f9667a6bfb4fea44bd4d5513`) passed local runtime validation. Hosted CI later exposed an evidence-store environment gap; its workflow correction is being prepared on the feature branch and is not yet frozen as a new candidate. Formal development exit remains pending exact-candidate review and hosted CI evidence.
+Status: feature candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979` (tree `406a55393346697ee3052f965efbfd3f037275ed`) passed hosted CI run `52878360961`. WP-V5-START selected the implementation path, verified the accepted expected-red pointer, and all seven WP-V5-05 primary scenarios passed. Exact-candidate independent review and the Product Owner exit decision remain pending.
 
 ## Implemented runtime slices
 
@@ -30,11 +30,11 @@ The accepted AT-080 test-only expected-red evidence remains pinned to its pre-im
 
 ## Remaining process steps
 
-1. Independent Architecture and QA review of the runtime diff and recorded test evidence.
-2. Candidate freeze and owner exit decision under the WP-V5 phase governance process.
-3. Update the implementation status and exit evidence only after those records are complete.
+1. Independent Architecture and QA review of candidate `3c49c409985bef4a0f6e22b3f1e2853a50adf979` and the bound hosted CI evidence.
+2. Product Owner exit decision against that exact candidate after independent review.
+3. Update the implementation status and exit evidence to the recorded decision, then release WP-V5-06 to its own start gate.
 
-No GitHub push has been performed.
+The owner-pushed feature candidate and hosted CI evidence are recorded below; no push was performed by this agent.
 
 ## Hosted CI evidence-store remediation
 
@@ -42,6 +42,6 @@ The retained hosted CI artifact at `CI-Results/Remediation/wp-v5-05_CI-Fail-2` r
 
 The CI workflow now starts an ephemeral SeaweedFS S3 service with a test-only candidate bucket and credentials, waits for a signed bucket check, and seeds the accepted expected-red snapshot before the WP start gate. The seeding step validates the local fixture against its manifest and reads every uploaded object back through the S3 client. This service is isolated to the GitHub Actions job; it does not provision a UAT, QA or staging bucket.
 
-The next hosted artifact at `CI-Results/wp-v5-05-CI-Fail-3` confirms that SeaweedFS is reachable but the fresh bucket lacks the accepted WP05 expected-red pointer; the gate stopped on S3 `GET 404` before starting runtime acceptance. The new seed step addresses this by restoring the manifest-pinned expected-red objects into the ephemeral bucket with read-after-write hash verification. A follow-up artifact at `CI-Results/wp-v5-05_SeaweedFS-Fail` then failed in TypeScript compilation (`TS7016`) because the test imported the new `.mjs` module without a declaration. The adjacent `.d.mts` declaration now supplies the module contract; local typecheck and process tests pass. `CI-Results/wp-v5-05-CI-Fail-5` passed Phase 0 but failed the Phase 1 API suite when WP5.3 teardown observed one PostgreSQL session immediately after pool shutdown. Teardown now polls for graceful closure for up to five seconds and still fails without terminating a persistent client. The full local API suite passes with this change. Hosted verification of the current candidate remains required; do not mark WP-V5-05 exit accepted from local checks alone.
+The hosted failures and corrections are recorded in `CI-Results/wp-v5-05-CI-Fail-3`, `CI-Results/wp-v5-05_SeaweedFS-Fail` and `CI-Results/wp-v5-05-CI-Fail-5`: missing expected-red objects in the fresh bucket, a missing TypeScript declaration, and a PostgreSQL test teardown timing race. The workflow now selects `V5_WP_ID` before seeding; the seeder verifies its snapshot and performs read-after-write checks. The passing hosted artifact at `CI-Results/wp-v5-05_CI-Pass` records run `52878360961`, an implementation-ready start gate, the verified expected-red pointer, and 7/7 WP-V5-05 scenarios passed (42/42 steps); Phase 0 and all 15 Phase 1 regression commands passed. The feature candidate supplied by the Product Owner is `3c49c409985bef4a0f6e22b3f1e2853a50adf979`; the run artifact metadata records workflow head `c67e94001005fb4973aff17b96c4de900331ee9c`. Both are preserved in the exit evidence manifest for reviewer verification. Do not mark exit accepted before exact-candidate independent review and the owner decision.
 
 Future persistent UAT/QA and staging object-store setup is tracked separately in [the UAT/QA-to-Staging Readiness Register](../../../SYMPHONY_V5-Implementation-Plan/Implementation/V5/UAT_QA_TO_STAGING_READINESS_REGISTER.md). It is not a new acceptance scenario or a CF-EG item.
