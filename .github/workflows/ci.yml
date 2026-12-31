@@ -509,6 +509,12 @@ jobs:
           test "$(command -v npm)" = "$NPM_BIN"
           npm --version
       - run: npm ci
+      - name: Select the classifier-routed work package
+        run: |
+          wp_suffix="${V5_PHASE_GATE##*-}"
+          test "$V5_PHASE_GATE" = "v5-wp-$wp_suffix"
+          echo "V5_WP_ID=WP-V5-$wp_suffix" >> "$GITHUB_ENV"
+          mkdir -p artifacts/v5
       - name: Wait for isolated V5 evidence store
         run: |
           ready=false
@@ -545,12 +551,6 @@ jobs:
         run: node tools/bootstrap_wp1_5_database.mjs
       - name: Apply candidate migrations to the isolated test database
         run: npm run db:migrate:test
-      - name: Select the classifier-routed work package
-        run: |
-          wp_suffix="${V5_PHASE_GATE##*-}"
-          test "$V5_PHASE_GATE" = "v5-wp-$wp_suffix"
-          echo "V5_WP_ID=WP-V5-$wp_suffix" >> "$GITHUB_ENV"
-          mkdir -p artifacts/v5
       - name: Validate WP scope and start-gate readiness
         id: v5-wp-start
         run: npm run verify:v5:wp-start -- "$V5_WP_ID" 2>&1 | tee artifacts/v5/wp-start.raw.log
