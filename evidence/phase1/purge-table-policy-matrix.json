@@ -836,6 +836,226 @@
       "table": "transcript_versions",
       "disposition": "preserve_until_wp_v5_05_purge_disposition_is_reviewed",
       "reason": "WP-V5-05 meeting audio source, processing provenance, transcript version and review records are outside the approved Phase 1 purge execution plan."
+    },
+    {
+      "table": "asset_lifecycle_events",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "assets",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "business_plan_assumptions",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "business_plan_versions",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "buyer_profiles",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "cashbook_accounts",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "cashbook_entries",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "cashbook_reconciliations",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "delivery_acceptances",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "equipment_assessments",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "equipment_financiers",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "equipment_lifecycle_events",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "equipment_purchases",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "equipment_quotations",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "equipment_suppliers",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "goods_receipt_lines",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "goods_receipts",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "input_application_reversals",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "input_applications",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "inventory_events",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "inventory_items",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "inventory_ledger_entries",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "inventory_lot_input_applications",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "inventory_lots",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "inventory_process_events",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "member_input_issues",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "payment_evidence",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "plan_variance_sources",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "plan_variances",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "product_specifications",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "production_cycles",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "project_budget_lines",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "project_budgets",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "project_financial_actuals",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "project_financial_obligations",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "purchase_order_lines",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "purchase_orders",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "requirement_applicability_evaluations",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "requirement_applicability_rules",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "requirement_catalogue_entries",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "sales_invoices",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "sales_orders",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "sensitivity_scenario_runs",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
+    },
+    {
+      "table": "supplier_invoices",
+      "disposition": "preserve_pending_scoped_purge_design",
+      "reason": "WP-V5-06 tenant operational records are not yet integrated into the isolated purge dependency order; preserve them until a scoped purge implementation and tenant-specific deletion tests are reviewed."
     }
   ],
   "audit_ledger": {
